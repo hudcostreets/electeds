@@ -1,0 +1,9 @@
+name = "electeds"
+main = "src/index.ts"
+compatibility_date = "2026-04-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "electeds"
+database_id = "REPLACE_AFTER_wrangler_d1_create"
+migrations_dir = "migrations"
