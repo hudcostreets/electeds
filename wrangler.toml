@@ -1,11 +1,22 @@
 name = "electeds"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
+# HCCS (pinned so a deploy can't land in another account).
+account_id = "2363642879f18d37d52dca114059937e"
 
+# `wrangler deploy` creates the custom domain (and its DNS record) in the hccs.dev zone.
+routes = [
+  { pattern = "electeds-api.hccs.dev", custom_domain = true },
+]
+
+# The DB is rebuilt from `data/` by `build/seed.sql` (`pnpm seed:remote`). With no
+# `database_id`, the first `wrangler deploy` creates it and writes the id back here.
 [[d1_databases]]
 binding = "DB"
 database_name = "electeds"
-database_id = "REPLACE_AFTER_wrangler_d1_create"
+
+[observability]
+enabled = true
 
 [dev]
 port = 7450

@@ -6,7 +6,7 @@ A shared database of **elected officials**: who held which seat, when, and what 
 
 - **Seed files** (YAML, [`data/`]) are the source of truth: hand-curated and reviewed as git diffs, with sources and a `basis` on each term. Format: [`data/README.md`].
 - **`electeds` CLI** (Python, [`electeds/`]) checks the seeds and renders `build/seed.sql`, which drops every table, recreates it from [`schema.sql`], and loads the rows.
-- **D1** (SQLite on Cloudflare) serves the data, through a **Worker** ([Hono], [`src/index.ts`]) with read-only JSON endpoints.
+- **D1** (SQLite on Cloudflare) serves the data, through a **Worker** ([Hono], [`src/index.ts`]) with read-only JSON endpoints, at https://electeds-api.hccs.dev.
 
 D1 is a derived artifact, rebuilt from the seeds on every deploy rather than edited in place, so schema changes need no migrations. Git history is the change record: D1's own ([Time Travel]) is point-in-time restore for 30 days, not a log.
 
@@ -62,7 +62,11 @@ pnpm dev               # http://localhost:7450
 
 ## Deploying
 
-Not deployed yet.
+[`wrangler.toml`] declares everything deployed: the Worker, its D1 binding, the `electeds-api.hccs.dev` custom domain (wrangler creates the DNS record), and logs. CI ([`.github/workflows/ci.yml`]) tests every push; on `main` it runs `wrangler deploy`, then `pnpm seed:remote` to rebuild D1, then a smoke test.
+
+CI deploys once the repo has a Cloudflare API token (secret `CLOUDFLARE_API_TOKEN`) and the HCCS account id (variable `CLOUDFLARE_ACCOUNT_ID`). The token needs, for the HCCS account: Workers Scripts Edit, D1 Edit; for the `hccs.dev` zone: Workers Routes Edit, DNS Edit.
+
+First deploy, by hand: `wrangler deploy` creates the D1 database (none exists yet) and writes its `database_id` into `wrangler.toml`; commit that, then `pnpm seed:remote`.
 
 ## Open questions
 
@@ -79,4 +83,6 @@ Not deployed yet.
 [`electeds/`]: electeds
 [`src/index.ts`]: src/index.ts
 [`schema.sql`]: schema.sql
+[`wrangler.toml`]: wrangler.toml
+[`.github/workflows/ci.yml`]: .github/workflows/ci.yml
 [Time Travel]: https://developers.cloudflare.com/d1/reference/time-travel/
