@@ -9,11 +9,12 @@ routes = [
   { pattern = "electeds-api.hccs.dev", custom_domain = true },
 ]
 
-# The DB is rebuilt from `data/` by `build/seed.sql` (`pnpm seed:remote`). With no
-# `database_id`, the first `wrangler deploy` creates it and writes the id back here.
+# The DB is rebuilt from `data/` by `build/seed.sql` (`pnpm seed:remote`). The first
+# `wrangler deploy` created it; to recreate from scratch, drop `database_id` and deploy.
 [[d1_databases]]
 binding = "DB"
 database_name = "electeds"
+database_id = "ba912bf7-0126-48bb-aa1c-dae63c233bff"
 
 [observability]
 enabled = true

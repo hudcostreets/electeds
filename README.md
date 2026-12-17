@@ -64,9 +64,9 @@ pnpm dev               # http://localhost:7450
 
 [`wrangler.toml`] declares everything deployed: the Worker, its D1 binding, the `electeds-api.hccs.dev` custom domain (wrangler creates the DNS record), and logs. CI ([`.github/workflows/ci.yml`]) tests every push; on `main` it runs `wrangler deploy`, then `pnpm seed:remote` to rebuild D1, then a smoke test.
 
-CI deploys once the repo has a Cloudflare API token (secret `CLOUDFLARE_API_TOKEN`) and the HCCS account id (variable `CLOUDFLARE_ACCOUNT_ID`). The token needs, for the HCCS account: Workers Scripts Edit, D1 Edit; for the `hccs.dev` zone: Workers Routes Edit, DNS Edit.
+CI deploys once the repo has a Cloudflare API token (secret `CLOUDFLARE_API_TOKEN`) and the HCCS account id (variable `CLOUDFLARE_ACCOUNT_ID`). The token (account-owned, "electeds deploy") has, on the HCCS account: Workers Scripts Edit, D1 Edit, Account Settings Read; on the `hccs.dev` zone: Workers Routes Edit, DNS Edit, Zone Read.
 
-First deploy, by hand: `wrangler deploy` creates the D1 database (none exists yet) and writes its `database_id` into `wrangler.toml`; commit that, then `pnpm seed:remote`.
+To recreate from scratch (e.g. in another account): remove `database_id` from `wrangler.toml`, then `wrangler deploy` creates the D1 database and binds it; put its id back in `wrangler.toml` (`wrangler d1 list`), then `pnpm seed:remote`.
 
 ## Open questions
 
