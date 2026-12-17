@@ -1,0 +1,87 @@
+# Cumberland County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34011'
+  kind: county
+  name: Cumberland County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://media.newjerseyglobe.com/wp-content/uploads/2026/11/17172120/Cumberland-2026-Results-All-Contests-17Nov26-2.pdf
+- https://newjerseyglobe.com/local/how-a-76-year-old-former-cumberland-sheriff-rode-a-blue-wave-back-into-office/
+- https://newjerseyglobe.com/campaigns/cumberland-democrats-pick-al-jones-to-replace-austino-as-county-commissioner/
+- https://www.cumberlandcountynj.gov/filestorage/22641/24559/2026_Cumberland_County_Directory.pdf
+- https://newjerseyglobe.com/local/democrats-flip-two-cumberland-county-commissioner-seats/
+- https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-cumberland-county-in-2026/
+- https://www.nj.gov/state/elections/assets/pdf/election-results/2026/audits/2026-post-election-audit-report-cumberland.pdf
+notes: |-
+  2026 (county clerk's official results, PDF hosted by NJ Globe, 11/17/2026): Democrats swept the three seats (a control election): Pepitone 21,761, Franceschini 21,543, Smith 21,337 beat incumbents Taylor 16,727, Marchand 16,509, Sauro 16,298. Sheriff: Austino (D, sheriff 2009-2023) beat incumbent Donato 21,218 to 17,493 (2023 rematch). From Jan 2027 the board is 6D-1R (Romero the lone Republican). Nov 2025: Democrats Capizola and Garcia-Balicki unseated Republicans Douglas Albrecht and Victoria Lods, making the 2026 board 4R-3D. The 2026 county directory gives Taylor as Director and Marchand as Deputy Director; it shows Capizola's and Garcia-Balicki's terms 'through December 2029', probably an error for 2028. Wikipedia ('as of 2025') is stale.
+offices:
+- id: 34011-commissioner
+  type: county_commissioner
+  name: Cumberland County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 7
+  terms:
+  - name: Sandra J. Taylor
+    seat: at-large
+    party: R
+    end: 2027-01-01
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: Arthur L. "Art" Marchand II
+    seat: at-large
+    party: R
+    end: 2027-01-01
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: James R. "Jim" Sauro
+    seat: at-large
+    party: R
+    end: 2027-01-01
+  - name: Antonio "Tony" Romero
+    seat: at-large
+    party: R
+  - name: John "Johnny" Capizola Jr.
+    seat: at-large
+    party: D
+  - name: Yolanda Garcia-Balicki
+    seat: at-large
+    party: D
+  - name: Robert A. Austino
+    seat: at-large
+    party: D
+    end: 2026-12-04
+    notes: resigned 2026-12-04 to become sheriff (takes office 2027-01-01); start of his commissioner term not recorded here
+  - name: Albert "Al" Jones
+    seat: at-large
+    party: D
+    start: 2026-12-14
+    notes: |-
+      appointed 2026-12-14 (certified 2026-12-15) to Robert Austino's seat after Austino resigned 2026-12-04 to become sheriff; serves through 2027
+  - name: Joseph Pepitone
+    seat: at-large
+    party: D
+    start: 2027-01-01
+  - name: Ronald J. Franceschini Jr.
+    seat: at-large
+    party: D
+    start: 2027-01-01
+  - name: LaRae H. Smith
+    seat: at-large
+    party: D
+    start: 2027-01-01
+- id: 34011-sheriff
+  type: sheriff
+  name: Cumberland County Sheriff
+  terms:
+  - name: Michael Donato
+    party: R
+    end: 2027-01-01
+  - name: Robert A. Austino
+    party: D
+    start: 2027-01-01

@@ -1,0 +1,134 @@
+# Atlantic County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34001'
+  kind: county
+  name: Atlantic County
+  parent: '34'
+as_of: 2026-12-16
+basis: secondary
+sources:
+- https://results.enr.clarityelections.com/NJ/Atlantic/127487/
+- https://results.enr.clarityelections.com/NJ/Atlantic/125304/
+- https://newjerseyglobe.com/local/risley-to-seek-re-election-to-atlantic-commissionership/
+- https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-atlantic-county-in-2026/
+- https://www.mccarter.com/insights/2026-election-results-bring-change-to-new-jersey/
+- https://en.wikipedia.org/wiki/Atlantic_County,_New_Jersey
+- https://en.wikipedia.org/wiki/Atlantic_County_Board_of_County_Commissioners
+- https://www.atlanticcountynj.gov/government/county-government/board-of-county-commissioners/atlantic-county-district-map
+notes: |-
+  Board uses Chairman/Vice Chairman. Risley is 2026 Chairman (NJ Globe, 2026-02-23); the 2026 Vice Chair was not found (Bertino held it in earlier years). Nov 2025 (Clarity 125304, final 2026-02-05): Schenker (R) won the at-large seat 47,556 to 47,285 over Victoria Dolceamore, replacing Amy Gatto; Collins A. Days Sr. (D) won the open District 1 seat (Ernest Coursey's) 8,515 to 6,098; Dase (R) re-elected in District 4 10,532 to 9,802 over Jonathan Marcellus. A later county resolution memorializes Coursey. Nov 2026 (Clarity 127487, updated 2026-11-19): Democrats Marcellus 51,209 and Gornick 50,997 beat at-large incumbents Risley 41,474 and Byrnes 40,807; Healey (D) beat Parker 10,891 to 8,736 in District 3; Riggin (D) beat Sheriff O'Donoghue 50,409 to 42,977; Lisa Bender (D) beat County Clerk Joseph Giralo (out of scope). Board goes 8R-1D to 5R-4D in Jan 2027. Executive Levinson (R) was re-elected in 2023; term ends 2027-12-31. Wikipedia's roster ('as of 2025') is stale. atlanticcountynj.gov blocks automated fetches, so the roster was not checked against the county's own commissioners page.
+
+  Commissioner-district boundaries: No county-published commissioner-district layer found (Atlantic's ArcGIS Online org z18KTAVDZDXq9ZmQ has none; atlanticcountynj.gov returns 403 to automated fetches, and its district map is a PDF 'graphical approximation'). The only machine-readable source is NJOGIS's statewide election-district layer (filter where=COUNTY='Atlantic', dissolve on COCOM_DIST '01'-'05'; 151 EDs; data last edited 2021-11-24). It reflects the PRE-2022 lines (e.g. Pleasantville in D1, Longport/Margate/Ventnor in D2) and does NOT match the map adopted by the 2022 redistricting commission on 2022-03-07 (D1 = Atlantic City all wards + Longport + Margate + Ventnor + Egg Harbor Twp ED 13). Do not use it for current districts. Possible rebuild: per-contest precinct lists from Clarity ENR (2025 D1/D4 contests, election 125304; 2026 D3 contest, 127487; 2024 D2/D5 contests) joined to ED polygons.
+areas:
+- id: 34001-commissioner-district-1
+  kind: commissioner_district
+  name: Atlantic County Commissioner District 1
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
+  boundary_current: false
+- id: 34001-commissioner-district-2
+  kind: commissioner_district
+  name: Atlantic County Commissioner District 2
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
+  boundary_current: false
+- id: 34001-commissioner-district-3
+  kind: commissioner_district
+  name: Atlantic County Commissioner District 3
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
+  boundary_current: false
+- id: 34001-commissioner-district-4
+  kind: commissioner_district
+  name: Atlantic County Commissioner District 4
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
+  boundary_current: false
+- id: 34001-commissioner-district-5
+  kind: commissioner_district
+  name: Atlantic County Commissioner District 5
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
+  boundary_current: false
+offices:
+- id: 34001-commissioner
+  type: county_commissioner
+  name: Atlantic County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 4
+  - id: district-1
+    label: District 1
+    area: 34001-commissioner-district-1
+  - id: district-2
+    label: District 2
+    area: 34001-commissioner-district-2
+  - id: district-3
+    label: District 3
+    area: 34001-commissioner-district-3
+  - id: district-4
+    label: District 4
+    area: 34001-commissioner-district-4
+  - id: district-5
+    label: District 5
+    area: 34001-commissioner-district-5
+  terms:
+  - name: Collins A. Days Sr.
+    seat: district-1
+    party: D
+  - name: Maureen Kern
+    seat: district-2
+    party: R
+  - name: Andrew W. Parker III
+    seat: district-3
+    party: R
+    end: 2027-01-01
+  - name: Richard R. Dase
+    seat: district-4
+    party: R
+  - name: James A. Bertino
+    seat: district-5
+    party: R
+  - name: John W. Risley Jr.
+    seat: at-large
+    party: R
+    end: 2027-01-01
+    roles:
+    - role: director
+      title: Chairman
+      end: 2027-01-01
+  - name: June Byrnes
+    seat: at-large
+    party: R
+    end: 2027-01-01
+  - name: Michael Ruffu
+    seat: at-large
+    party: R
+  - name: Art Schenker
+    seat: at-large
+    party: R
+  - name: Richard Healey
+    seat: district-3
+    party: D
+    start: 2027-01-01
+  - name: Jonathan Marcellus
+    seat: at-large
+    party: D
+    start: 2027-01-01
+  - name: Kyle Gornick
+    seat: at-large
+    party: D
+    start: 2027-01-01
+- id: 34001-executive
+  type: county_executive
+  name: Atlantic County Executive
+  terms:
+  - name: Dennis Levinson
+    party: R
+- id: 34001-sheriff
+  type: sheriff
+  name: Atlantic County Sheriff
+  terms:
+  - name: Joe O'Donoghue
+    party: R
+    end: 2027-01-01
+  - name: Sean Riggin
+    party: D
+    start: 2027-01-01

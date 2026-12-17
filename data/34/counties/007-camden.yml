@@ -1,0 +1,60 @@
+# Camden County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34007'
+  kind: county
+  name: Camden County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://www.camdencounty.com/about-the-commissioners
+- https://camdencounty.com/wp-content/elections/general2026/2026_General_Election_Canvasser.pdf
+- https://newjerseyglobe.com/local/democrats-retain-camden-county-offices/
+- https://www.njpen.com/?p=43953
+- https://www.inquirer.com/politics/new-jersey/county-commissioner-races-burlington-gloucester-camden-election-20261102.html
+- https://en.wikipedia.org/wiki/Camden_County,_New_Jersey
+- https://newjerseyglobe.com/local/wardlow-hurley-is-new-camden-county-commissioner/
+notes: |-
+  2026 (official canvass, 11/17/2026): Cappelli 131,380 and Young 129,806 re-elected over Republican Robert Stone 44,989. No sheriff race in 2026: Billingham was elected Nov 2024 to succeed the retiring Gilbert 'Whip' Wilson; term ends 2027 (the county's Wilson contact page is stale). Nov 2025: McDonnell re-elected; Bianco Bezich replaced Virginia Betteridge (retired); Fleisher won the unexpired term of Melinda Kane, who resigned Feb 2025 to join the Assembly (Rhonda Wardlow-Hurley held the seat in the interim per NJ Globe Feb 2025, but NJ Globe's Nov 2025 story calls Fleisher the incumbent, so the 2025 sequence is unclear). Conflict: the county site gives Fleisher's term as Jan 2026-Dec 2028, but an unexpired Kane term should end Dec 2027. 2026 Director/Deputy Director come from the county site only (no Jan 2026 minutes found). Wikipedia's roster ('as of 2025') is stale.
+offices:
+- id: 34007-commissioner
+  type: county_commissioner
+  name: Camden County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 7
+  terms:
+  - name: Louis Cappelli Jr.
+    seat: at-large
+    party: D
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: Edward T. McDonnell
+    seat: at-large
+    party: D
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: Colleen Bianco Bezich
+    seat: at-large
+    party: D
+  - name: Almar "Al" Dyer
+    seat: at-large
+    party: D
+  - name: Jennifer Cooley Fleisher
+    seat: at-large
+    party: D
+  - name: Jeffrey L. Nash
+    seat: at-large
+    party: D
+  - name: Jonathan L. Young Sr.
+    seat: at-large
+    party: D
+- id: 34007-sheriff
+  type: sheriff
+  name: Camden County Sheriff
+  terms:
+  - name: Charles "Chuck" Billingham
+    party: D

@@ -1,0 +1,54 @@
+# Somerset County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34035'
+  kind: county
+  name: Somerset County
+  parent: '34'
+as_of: 2026-12-16
+basis: secondary
+sources:
+- https://www.somersetcountynj.gov/home/showpublisheddocument/65430/639119504705200000
+- https://en.wikipedia.org/wiki/Somerset_County,_New_Jersey
+- https://www.insidernj.com/newly-appointed-somerset-county-commissioner-elizabeth-graner-sworn-in
+- https://newjerseyglobe.com/campaigns/is-western-new-jersey-turning-purple/
+- https://www.nj.com/somerset/2026/11/nj-election-day-2026-somerset-county-live-results.html
+- https://patch.com/new-jersey/bridgewater/2025-election-results-certified-see-how-bridgewater-voted
+notes: |-
+  Robinson as Director and Drake as Deputy come from the county org chart dated Jan 1, 2026 and Wikipedia ('as of 2026'). A separate county '2026 assignments' document lists both roles as TBD, and I found no news report of the January 2026 reorganization, so treat the officer roles as likely but not fully confirmed. Nov 2026: Drake and Graner re-elected over Dan Gallic (R) and Rakesh 'Rocky' Ganta (R); NJ Globe puts it at about 65% to 35%. The nj.com snippet (Graner 59,370, Drake 58,732, Gallic 30,389, Ganta 29,951, '100% reporting') looks incomplete against about 134k Senate votes in the county, and I found no certified totals. Graner was appointed in June 2025 to replace Douglas Singleterry, who became a judge, won the unexpired term in Nov 2025, and has now won a full term. Nov 2025 (certified): Marano re-elected; Russo re-elected sheriff 80,547 to 54,872. The county site returns 403.
+offices:
+- id: 34035-commissioner
+  type: county_commissioner
+  name: Somerset County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 5
+  terms:
+  - name: Shanel Y. Robinson
+    seat: at-large
+    party: D
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: Paul M. Drake
+    seat: at-large
+    party: D
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: Sara Sooy
+    seat: at-large
+    party: D
+  - name: Melonie Marano
+    seat: at-large
+    party: D
+  - name: Elizabeth Graner
+    seat: at-large
+    party: D
+- id: 34035-sheriff
+  type: sheriff
+  name: Somerset County Sheriff
+  terms:
+  - name: Darrin Russo
+    party: D

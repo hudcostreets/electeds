@@ -1,0 +1,56 @@
+# Sussex County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34037'
+  kind: county
+  name: Sussex County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://www.sussex.nj.us/DocumentCenter/View/4874/2026-NOV-3-GE---OFFICIAL-results---countywide-SUPP
+- https://newjerseyglobe.com/local/sussex-republicans-sweep-county-races-but-democrats-narrow-margins-in-gop-stronghold/
+- https://newjerseyglobe.com/campaigns/sussex-democrats-already-have-two-commissioner-candidates-for-2027/
+- https://www.townshipjournal.com/news/local-news/marks-appointed-county-administrator-BX5462245
+- https://www.townshipjournal.com/news/local-news/degroot-to-seek-re-election-as-sussex-county-commissioner-FB5571135
+- https://www.aol.com/articles/sussex-county-election-results-councils-053438855.html
+- https://en.wikipedia.org/wiki/Sussex_County,_New_Jersey
+notes: |-
+  Nov 2026, certified Nov 18: DeGroot re-elected 30,591 (54.99%) to 24,968 for Philip DeStefano (D). NJ Globe's 30,241/24,387 (election night) and 30,481/24,790 (Nov 16) were earlier counts. Carney (R) was elected County Clerk 30,436 to 26,216 over Clare Golden. His commissioner seat opens in January 2027, and the GOP county committee will choose an interim replacement then; no name yet. That seat and Henderson's are on the 2027 ballot. Space as 2026 Director comes from the Township Journal (Jan 13, 2026). DeGroot as Deputy Director comes from search snippets of a Feb 2026 Township Journal article and a DeGroot press release; I did not load either page. Nov 2025: Space re-elected; Silverthorne elected, replacing William Hayden; Strada re-elected unopposed. Stale: Wikipedia lists Carney as Director and Space as Deputy (those were the 2025 roles); the Board of Commissioners Wikipedia page is far older.
+
+  Pending (at-large, Chris Carney): Carney (R) was elected Sussex County Clerk on 2026-11-03 (30,436 to 26,216) and leaves the board when he takes that office in Jan 2027; the Republican county committee will pick an interim replacement (not yet named as of 2026-12-16); the seat is on the Nov 2027 ballot.
+offices:
+- id: 34037-commissioner
+  type: county_commissioner
+  name: Sussex County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 5
+  terms:
+  - name: Jill Space
+    seat: at-large
+    party: R
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: Jack DeGroot
+    seat: at-large
+    party: R
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: Chris Carney
+    seat: at-large
+    party: R
+  - name: Alan Henderson
+    seat: at-large
+    party: R
+  - name: David Silverthorne
+    seat: at-large
+    party: R
+- id: 34037-sheriff
+  type: sheriff
+  name: Sussex County Sheriff
+  terms:
+  - name: Michael F. Strada
+    party: R

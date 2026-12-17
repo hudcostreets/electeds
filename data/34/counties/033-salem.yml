@@ -1,0 +1,69 @@
+# Salem County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34033'
+  kind: county
+  name: Salem County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://salemcountyclerk.org/wp-content/uploads/2026/11/2026GeneralElectionSummaryReport-without-Write-Ins.pdf
+- https://www.salemcountynj.gov/wp-content/uploads/2026/01/Minutes-1-7-26-Reorg-mtg-Approved_Optimized.pdf
+- https://www.salemcountynj.gov/about-salem-county/media-2/
+- https://newjerseyglobe.com/campaigns/ramsay-beats-challenger-for-renomination-to-salem-commissioner-seat/
+- https://salemcountyclerk.org/wp-content/uploads/2025/11/Official-Election-Summary-Report-min.pdf
+- https://newjerseyglobe.com/local/salem-gop-sweeps-again/
+- https://en.wikipedia.org/wiki/Salem_County,_New_Jersey
+notes: |-
+  2026 (clerk's official summary, 11/18/2026), two Democratic flips: 3-year seat Hassler (D, former freeholder) 11,039 (52.7%) to Ramsay 9,865; 1-year unexpired seat Ayars (D) 10,780 (50.83%) to Collier 10,399. Board goes 5-0 R to 3R-2D. No sheriff race in 2026: Miller won a 7th term in Nov 2024 (NJ Globe search snippet), term ends 2027; the sheriff site's 'sixth term' line is stale. Nov 2025: Cordy Taylor and Timmerman (R) won; Commissioner Gordon 'Mickey' Ostrum won Surrogate and resigned his seat; a GOP convention picked Collier (33-16 over Wayne Pelura) for Ostrum's term. Jan 7, 2026 reorganization: Laury Director, Taylor Deputy Director, both 5-0.
+offices:
+- id: 34033-commissioner
+  type: county_commissioner
+  name: Salem County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 5
+  terms:
+  - name: Benjamin H. "Ben" Laury
+    seat: at-large
+    party: R
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: Virgil C. "Cordy" Taylor
+    seat: at-large
+    party: R
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: Edward A. "Ed" Ramsay
+    seat: at-large
+    party: R
+    end: 2027-01-01
+  - name: Daniel S. Timmerman
+    seat: at-large
+    party: R
+  - name: Paul M. Collier
+    seat: at-large
+    party: R
+    end: 2027-01-01
+    notes: |-
+      appointed early 2026 to Gordon Ostrum's unexpired term; lost the Nov 2026 special election for it to John Ayars (D), who may already be seated (unconfirmed)
+  - name: Charles Hassler
+    seat: at-large
+    party: D
+    start: 2027-01-01
+  - name: John "Buddy" Ayars
+    seat: at-large
+    party: D
+    start: 2027-01-01
+    end: 2028-01-01
+    notes: |-
+      1-year unexpired term through 2027-12-31. `start` is the latest it can be: NJ law seats unexpired-term winners on certification (results certified 2026-11-18), but no swearing-in record found and the county site still lists Collier
+- id: 34033-sheriff
+  type: sheriff
+  name: Salem County Sheriff
+  terms:
+  - name: Charles M. "Chuck" Miller III
+    party: R

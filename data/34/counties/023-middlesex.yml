@@ -1,0 +1,59 @@
+# Middlesex County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34023'
+  kind: county
+  name: Middlesex County
+  parent: '34'
+as_of: 2026-12-16
+basis: secondary
+sources:
+- https://results.enr.clarityelections.com/NJ/Middlesex/127580/
+- https://newjerseyglobe.com/local/middlesex-democrats-sweep-county-elections-extending-35-year-winning-streak/
+- https://newjerseyglobe.com/local/middlesex-democrats-sweep-county-races/
+- https://online.flippingbook.com/view/343508587/6-7
+- https://en.wikipedia.org/wiki/Middlesex_County,_New_Jersey
+notes: |-
+  Rios and Narra were re-elected Director and Deputy Director on Jan 7, 2026. Nov 2026, two seats (Clarity, 617/647 precincts, updated 11/19/2026): incumbents Koppel 169,592 and Tomaro 168,924 were re-elected over Republicans Jack Mikolajczyk 75,268 and Andrew Zaborney 74,386; the board stays 7-0 D. The sheriff seat was not up: Scott was re-elected in Nov 2025 (64-36 over Peter Pisar), term through 2028. Nov 2025: incumbents Azcona-Barber, Kenny and Scott McCullum were re-elected, so the roster did not change in Jan 2026. One Jan 2026 recap calls them 'new commissioners'; it is wrong, they were incumbents. The county website (Akamai) returns 403. The roster comes from the county's Spring 2026 magazine photo caption, NJ Globe and Wikipedia term years, and is not checked against the live county page. One outlet spells the Deputy Director 'Nara'; the county spells it 'Narra'. No county executive.
+offices:
+- id: 34023-commissioner
+  type: county_commissioner
+  name: Middlesex County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 7
+  terms:
+  - name: Ronald G. Rios
+    seat: at-large
+    party: D
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: Shanti Narra
+    seat: at-large
+    party: D
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: Claribel A. "Clary" Azcona-Barber
+    seat: at-large
+    party: D
+  - name: Charles Kenny
+    seat: at-large
+    party: D
+  - name: Leslie Koppel
+    seat: at-large
+    party: D
+  - name: Chanelle Scott McCullum
+    seat: at-large
+    party: D
+  - name: Charles E. Tomaro
+    seat: at-large
+    party: D
+- id: 34023-sheriff
+  type: sheriff
+  name: Middlesex County Sheriff
+  terms:
+  - name: Mildred S. Scott
+    party: D

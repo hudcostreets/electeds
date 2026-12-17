@@ -1,0 +1,47 @@
+# Warren County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34041'
+  kind: county
+  name: Warren County
+  parent: '34'
+as_of: 2026-12-16
+basis: secondary
+sources:
+- https://wrnjradio.com/warren-county-commissioners-reorganize-board-name-lori-ciesla-director-for-2026/
+- https://newjerseyglobe.com/campaigns/warren-gop-incumbents-launch-re-election-bids/
+- https://www.nj.com/warren/2026/11/nj-election-day-2026-warren-county-live-results.html
+- https://www.warrencountynj.gov/Home/Components/StaffDirectory/StaffDirectory/36/131
+- https://en.wikipedia.org/wiki/Warren_County,_New_Jersey
+notes: |-
+  Three-member board, one seat up each year. Nov 2026: Ciesla re-elected unopposed (NJ Globe); an nj.com snippet shows 27,098 votes. Nov 2025: Sarnoski re-elected (sworn in Jan 2026 for a 6th term); McDonald re-elected (sworn in Jan 2026 for a 4th three-year term). Kern is up in 2027. Ignore search results from the 'Warren County Record': that is Warren County, Missouri. Wikipedia lists Sarnoski as Director (the 2025 role), which is stale. The clerk's results site returns 403.
+offices:
+- id: 34041-commissioner
+  type: county_commissioner
+  name: Warren County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 3
+  terms:
+  - name: Lori Ciesla
+    seat: at-large
+    party: R
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: James R. Kern III
+    seat: at-large
+    party: R
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: Jason J. Sarnoski
+    seat: at-large
+    party: R
+- id: 34041-sheriff
+  type: sheriff
+  name: Warren County Sheriff
+  terms:
+  - name: James McDonald Sr.
+    party: R

@@ -1,0 +1,59 @@
+# Burlington County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34005'
+  kind: county
+  name: Burlington County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://southjersey.media/cinnaminson-news/commissioner-felicia-hopson-selected-to-lead-burlington-county-commissioners/
+- https://results.enr.clarityelections.com/NJ/Burlington/127582/
+- https://www.burlingtoncountynj.gov/598/Election-Results
+- https://newjerseyglobe.com/campaigns/democrats-complete-another-burlington-county-sweep-extending-control-of-county-government/
+- https://newjerseyglobe.com/local/burlington-county-commissioner-won-seek-re-election-to-fourth-term/
+- https://newjerseyglobe.com/local/burlington-democrats-keep-sheriffs-office-commission-seats/
+- https://en.wikipedia.org/wiki/Burlington_County,_New_Jersey
+notes: |-
+  Hopson (6th year as Director) and Eckel (Deputy Director) were chosen Jan 7, 2026. Wikipedia's 'As of 2026' roster matches. Nov 2026, two seats (Clarity, 400/445 precincts, updated 11/18/2026): Brolo (D, incumbent) 110,125 and Chebra (D) 109,506 beat James Melton (R) 55,975 and Joseph Abegg (R) 55,768. Brolo won a full term. Chebra takes the open seat of Pullion, who retired after three terms. The board stays 5-0 D. The sheriff seat was not up: Kostoplis was re-elected in Nov 2025 (59-41), term to 2028; one article spells him 'Kostopolis'. Nov 2025: Eckel was re-elected to a full term, and Brolo won the unexpired term of Balvir Singh, who left for the Assembly; Brolo had been named at a special party convention in early 2025. Both were sworn in Jan 7, 2026. Out of scope: Surrogate Brian Carlin (D) was re-elected. No county executive.
+offices:
+- id: 34005-commissioner
+  type: county_commissioner
+  name: Burlington County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 5
+  terms:
+  - name: Felicia Hopson
+    seat: at-large
+    party: D
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: Allison Eckel
+    seat: at-large
+    party: D
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: Randy Brolo
+    seat: at-large
+    party: D
+  - name: Tyler Burrell
+    seat: at-large
+    party: D
+  - name: Tom Pullion
+    seat: at-large
+    party: D
+    end: 2027-01-01
+  - name: Jonathan Chebra
+    seat: at-large
+    party: D
+    start: 2027-01-01
+- id: 34005-sheriff
+  type: sheriff
+  name: Burlington County Sheriff
+  terms:
+  - name: James H. Kostoplis
+    party: D

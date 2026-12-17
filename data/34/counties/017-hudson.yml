@@ -1,0 +1,167 @@
+# Hudson County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34017'
+  kind: county
+  name: Hudson County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://results.enr.clarityelections.com/NJ/Hudson/127495/
+- https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Commissioner_Districts/FeatureServer/4
+- https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- https://hudsoncountyview.com/romano-named-to-2nd-full-term-as-chair-for-hudson-county-commissioners/
+- https://www.insidernj.com/press-release/assemblyman-jerry-walker-congratulates-celeste-williams-on-her-appointment-to-the-hudson-county-commissioner-board
+- https://newjerseyglobe.com/local/davis-elected-hudson-sheriff/
+- https://en.wikipedia.org/wiki/2025_Hudson_County_Sheriff_election
+- https://newjerseyglobe.com/local/craig-guy-will-seek-re-election-as-hudson-county-executive/
+notes: |-
+  Titles are Chair/Vice Chair/Chair Pro Tempore (2026: Romano, Cedeño, O'Dea, per Hudson County View; that article is undated in search results but references the Nov 2025 Jersey City election, so it is the Jan 2026 reorganization; it labels Cedeño 'D-7', which conflicts with the official 6th-district listing). All nine seats were on the Nov 2026 ballot (Clarity 127495, updated 2026-11-20); all Democrats won, mostly unopposed: re-elected Kopacz, O'Dea, Aponte-Lipski (10,864 to Aaron Weiner 3,746), Cedeño, Rodriguez, Baselice; new: Pam Johnson (D3), Ron Bautista (D5; Romano did not run), Alex Valdez (D9; 10,657 to Anmol Gopalak (R) 3,394). Sheriff Davis (former Bayonne mayor) unseated Frank Schillari in the June 2025 primary, won the Nov 2025 general, and was sworn in 2026-01-01; the precinct layer spells him 'James A. Davis', but the sheriff's office and Ballotpedia use James M. Davis. Executive Craig Guy (D) was elected 2023; term ends 2027-12-31 (Ballotpedia says 2028-01-03). The county layers spell Cedeño's middle initial inconsistently ('Fanny E.' vs 'Fanny J.').
+
+  Commissioner-district boundaries: Hudson County GIS (ArcGIS Online org Stu7jwuXrnM0myT0). One polygon per district: NAME = district number as a string ('1'-'9'), Commissioner = 2026 member (data last edited 2026-02-06; will need updating for the 3 Jan 2027 changes). Same 2022 geometry also in Commissioner_Districts/FeatureServer/14 (no names; last edited 2022-09-14) and as precinct polygons with an HCCD field in HC_Wards_and_Committee_Person_Districts/FeatureServer/17 (476 features; the layer this project already uses). That precinct layer's FH_Dist field is the OLD freeholder district and disagrees with HCCD for some precincts; use HCCD. NJOGIS's statewide ED layer also has Hudson COCOM_DIST values but they are pre-2022 and should not be used.
+areas:
+- id: 34017-commissioner-district-1
+  kind: commissioner_district
+  name: Hudson County Commissioner District 1
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Commissioner_Districts/FeatureServer/4
+  boundary_current: true
+- id: 34017-commissioner-district-2
+  kind: commissioner_district
+  name: Hudson County Commissioner District 2
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Commissioner_Districts/FeatureServer/4
+  boundary_current: true
+- id: 34017-commissioner-district-3
+  kind: commissioner_district
+  name: Hudson County Commissioner District 3
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Commissioner_Districts/FeatureServer/4
+  boundary_current: true
+- id: 34017-commissioner-district-4
+  kind: commissioner_district
+  name: Hudson County Commissioner District 4
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Commissioner_Districts/FeatureServer/4
+  boundary_current: true
+- id: 34017-commissioner-district-5
+  kind: commissioner_district
+  name: Hudson County Commissioner District 5
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Commissioner_Districts/FeatureServer/4
+  boundary_current: true
+- id: 34017-commissioner-district-6
+  kind: commissioner_district
+  name: Hudson County Commissioner District 6
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Commissioner_Districts/FeatureServer/4
+  boundary_current: true
+- id: 34017-commissioner-district-7
+  kind: commissioner_district
+  name: Hudson County Commissioner District 7
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Commissioner_Districts/FeatureServer/4
+  boundary_current: true
+- id: 34017-commissioner-district-8
+  kind: commissioner_district
+  name: Hudson County Commissioner District 8
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Commissioner_Districts/FeatureServer/4
+  boundary_current: true
+- id: 34017-commissioner-district-9
+  kind: commissioner_district
+  name: Hudson County Commissioner District 9
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Commissioner_Districts/FeatureServer/4
+  boundary_current: true
+offices:
+- id: 34017-commissioner
+  type: county_commissioner
+  name: Hudson County Board of County Commissioners
+  seats:
+  - id: district-1
+    label: District 1
+    area: 34017-commissioner-district-1
+  - id: district-2
+    label: District 2
+    area: 34017-commissioner-district-2
+  - id: district-3
+    label: District 3
+    area: 34017-commissioner-district-3
+  - id: district-4
+    label: District 4
+    area: 34017-commissioner-district-4
+  - id: district-5
+    label: District 5
+    area: 34017-commissioner-district-5
+  - id: district-6
+    label: District 6
+    area: 34017-commissioner-district-6
+  - id: district-7
+    label: District 7
+    area: 34017-commissioner-district-7
+  - id: district-8
+    label: District 8
+    area: 34017-commissioner-district-8
+  - id: district-9
+    label: District 9
+    area: 34017-commissioner-district-9
+  terms:
+  - name: Kenneth Kopacz
+    seat: district-1
+    party: D
+  - name: William "Bill" O'Dea
+    seat: district-2
+    party: D
+    roles:
+    - title: Chair Pro Tempore
+      end: 2027-01-01
+  - name: Celeste Williams
+    seat: district-3
+    party: D
+    end: 2027-01-01
+    notes: appointed early 2026 to replace Jerry Walker, who left for the Assembly (LD31)
+  - name: Yraida Aponte-Lipski
+    seat: district-4
+    party: D
+  - name: Anthony L. Romano
+    seat: district-5
+    party: D
+    end: 2027-01-01
+    roles:
+    - role: director
+      title: Chair
+      end: 2027-01-01
+  - name: Fanny Cedeño
+    seat: district-6
+    party: D
+    roles:
+    - role: deputy_director
+      title: Vice Chair
+      end: 2027-01-01
+  - name: Caridad Rodriguez
+    seat: district-7
+    party: D
+  - name: Robert Baselice
+    seat: district-8
+    party: D
+  - name: Albert J. Cifelli
+    seat: district-9
+    party: D
+    end: 2027-01-01
+  - name: Pam Johnson
+    seat: district-3
+    party: D
+    start: 2027-01-01
+  - name: Ron Bautista
+    seat: district-5
+    party: D
+    start: 2027-01-01
+  - name: Alex Valdez
+    seat: district-9
+    party: D
+    start: 2027-01-01
+- id: 34017-executive
+  type: county_executive
+  name: Hudson County Executive
+  terms:
+  - name: Craig Guy
+    party: D
+- id: 34017-sheriff
+  type: sheriff
+  name: Hudson County Sheriff
+  terms:
+  - name: James M. Davis
+    party: D
+    start: 2026-01-01

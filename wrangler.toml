@@ -1,9 +1,12 @@
 name = "electeds"
 main = "src/index.ts"
-compatibility_date = "2026-04-01"
+compatibility_date = "2026-12-01"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "electeds"
 database_id = "REPLACE_AFTER_wrangler_d1_create"
-migrations_dir = "migrations"
+
+[dev]
+port = 7450
+ip = "0.0.0.0"  # reachable over the tailnet, e.g. m3:7450

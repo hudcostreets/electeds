@@ -1,0 +1,63 @@
+# Monmouth County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34025'
+  kind: county
+  name: Monmouth County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://www.visitmonmouth.com/PressDetail.aspx?ID=4010
+- https://results.enr.clarityelections.com/NJ/Monmouth/127586/
+- https://newjerseyglobe.com/local/how-democrats-turned-monmouth-county-blue-for-the-first-time-in-18-years/
+- https://newjerseyglobe.com/local/a-tale-of-two-republican-strongholds-monmouth-falls-ocean-holds/
+- https://newjerseyglobe.com/local/monmouth-commissioner-wont-run-again-tony-perry-is-leading-candidate-to-replace-him/
+- https://en.wikipedia.org/wiki/Monmouth_County,_New_Jersey
+notes: |-
+  The county release of Jan 7, 2026 names Arnone Director and DiRocco Deputy Director; both were re-elected in Nov 2025, so the roster did not change. Sheriff Golden was sworn in for a 6th term in Jan 2026 (term to 2028) and was not up in 2026. Nov 2026, two seats (Clarity, 485/488 precincts, last updated 11/17/2026): Tanner (D) 121,427, Ugarte (D) 119,716, Anderson (R, incumbent) 114,385, Tony Perry (R, Middletown mayor, running for retiring Licitra's open seat) 114,039. NJ Globe on Nov 16 called the results unofficial and uncertified; I found no recount news. These are Democrats' first countywide wins since 2008, and the board becomes 3-2 R in 2027. Both seats were at-large, so pairing Tanner with Licitra and Ugarte with Anderson is nominal: Licitra retired and Anderson was defeated. An earlier NJ Globe article has lower totals (Tanner 115,713), from an earlier count. One NJ Globe photo caption spells her 'Chelsea'; the ballot says 'Chelsey'. Also out of scope: Surrogate Maureen Raisch (R) lost to Anthony Cherry (D). No county executive; Monmouth has an appointed County Administrator.
+offices:
+- id: 34025-commissioner
+  type: county_commissioner
+  name: Monmouth County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 5
+  terms:
+  - name: Thomas A. Arnone
+    seat: at-large
+    party: R
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: Dominick "Nick" DiRocco
+    seat: at-large
+    party: R
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: Susan M. Kiley
+    seat: at-large
+    party: R
+  - name: Ross F. Licitra
+    seat: at-large
+    party: R
+    end: 2027-01-01
+  - name: Erik Anderson
+    seat: at-large
+    party: R
+    end: 2027-01-01
+  - name: Chelsey Tanner
+    seat: at-large
+    party: D
+    start: 2027-01-01
+  - name: Sofia J. Ugarte
+    seat: at-large
+    party: D
+    start: 2027-01-01
+- id: 34025-sheriff
+  type: sheriff
+  name: Monmouth County Sheriff
+  terms:
+  - name: Shaun Golden
+    party: R

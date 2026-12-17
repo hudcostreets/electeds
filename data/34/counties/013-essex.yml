@@ -1,0 +1,138 @@
+# Essex County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34013'
+  kind: county
+  name: Essex County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://results.enr.clarityelections.com/NJ/Essex/127486/
+- https://results.enr.clarityelections.com/NJ/Essex/126379/
+- https://jerseybee.org/?p=70003
+- https://newjerseyglobe.com/campaigns/engel-wins-at-large-essex-commissioner-nomination-in-win-for-progressives-mcgrath-richardson-and-yasin-win-rest-of-nominations/
+- https://newjerseyglobe.com/local/three-more-essex-county-commissioners-will-retire-bringing-total-to-five-so-far/
+- https://newjerseyglobe.com/local/pat-sebold-wont-seek-re-election-as-essex-county-commissioner/
+- https://ecfnj.com/cms/23/index.php
+- https://en.wikipedia.org/wiki/Essex_County,_New_Jersey
+notes: |-
+  Board titles are President/Vice President. Murray-Thomas elected 2026 Vice President (Jersey Bee, 2026-01-21); Pomares is described as board president in June 2026 NJ Globe coverage (no direct report of the Jan 2026 vote found). All nine seats (concurrent 3-year terms) and the County Executive were on the Nov 2026 ballot (Clarity 127486, updated 2026-11-18): DiVincenzo re-elected to a 7th term 187,540 to 34,355 over Maritza Mathews (R); at-large McGrath 171,681, Engel 169,331, Richardson 165,848 (incumbent), Yasin 165,090 beat four Republicans (~36-40k each); D1 Pichardo and D2 Murray-Thomas and D3 Muhammad unopposed; D4 Luciano 40,487 to Adam Kraemer 21,861; D5 Pomares 41,850 to Frank Contella 11,418. Retiring/not returning: Mercado, Cooper, Gill, Graham, Sebold. Sheriff Jones (D) term ends 2027 (not on the 2026 ballot). The Essex Clerk's district page (ecfnj.com) lists outdated members (e.g. Richardson in D2). The Essex Clerk's results page did not yet link the 2026 general (Clarity ID found by probing).
+
+  Commissioner-district boundaries: No Essex County GIS service with commissioner districts was found. NJOGIS's statewide election-district layer has a COCOM_DIST field (filter where=COUNTY='Essex', dissolve on COCOM_DIST '01'-'05'; 550 EDs; data last edited 2021-11-24). Its composition matches the Essex Clerk's district listing exactly (D1 Newark 78 EDs; D2 Newark 53 + Irvington + Maplewood; D3 Newark West Ward 31 + East Orange + Orange + South Orange; D4 Caldwell, Cedar Grove, Essex Fells, Fairfield, Livingston, Millburn, North Caldwell, Roseland, Verona, West Caldwell, West Orange; D5 Belleville, Bloomfield, Glen Ridge, Montclair, Nutley), and D4/D5 are whole municipalities, so the outer lines are reliable. Caveat: the 2026 ballot had more precincts (Clarity: D1 86, D2 111, D3 115, D4 134, D5 129) than the layer's EDs, so ED lines (and possibly the Newark D1/D2/D3 splits) have changed since 2021. Verify the Newark splits before relying on them.
+areas:
+- id: 34013-commissioner-district-1
+  kind: commissioner_district
+  name: Essex County Commissioner District 1
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
+- id: 34013-commissioner-district-2
+  kind: commissioner_district
+  name: Essex County Commissioner District 2
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
+- id: 34013-commissioner-district-3
+  kind: commissioner_district
+  name: Essex County Commissioner District 3
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
+- id: 34013-commissioner-district-4
+  kind: commissioner_district
+  name: Essex County Commissioner District 4
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
+- id: 34013-commissioner-district-5
+  kind: commissioner_district
+  name: Essex County Commissioner District 5
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
+offices:
+- id: 34013-commissioner
+  type: county_commissioner
+  name: Essex County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 4
+  - id: district-1
+    label: District 1
+    area: 34013-commissioner-district-1
+  - id: district-2
+    label: District 2
+    area: 34013-commissioner-district-2
+  - id: district-3
+    label: District 3
+    area: 34013-commissioner-district-3
+  - id: district-4
+    label: District 4
+    area: 34013-commissioner-district-4
+  - id: district-5
+    label: District 5
+    area: 34013-commissioner-district-5
+  terms:
+  - name: Robert Mercado
+    seat: district-1
+    party: D
+    end: 2027-01-01
+  - name: A'Dorian Murray-Thomas
+    seat: district-2
+    party: D
+    roles:
+    - role: deputy_director
+      title: Vice President
+      end: 2027-01-01
+  - name: Tyshammie L. Cooper
+    seat: district-3
+    party: D
+    end: 2027-01-01
+  - name: Leonard M. Luciano
+    seat: district-4
+    party: D
+  - name: Carlos M. Pomares
+    seat: district-5
+    party: D
+    roles:
+    - role: director
+      title: President
+      end: 2027-01-01
+  - name: Brendan W. Gill
+    seat: at-large
+    party: D
+    end: 2027-01-01
+  - name: Romaine Graham
+    seat: at-large
+    party: D
+    end: 2027-01-01
+  - name: Wayne L. Richardson
+    seat: at-large
+    party: D
+  - name: Patricia Sebold
+    seat: at-large
+    party: D
+    end: 2027-01-01
+  - name: Wilson A. Pichardo
+    seat: district-1
+    party: D
+    start: 2027-01-01
+  - name: Medinah Muhammad
+    seat: district-3
+    party: D
+    start: 2027-01-01
+  - name: Christine McGrath
+    seat: at-large
+    party: D
+    start: 2027-01-01
+  - name: Deborah Engel
+    seat: at-large
+    party: D
+    start: 2027-01-01
+  - name: Abdur R. Yasin
+    seat: at-large
+    party: D
+    start: 2027-01-01
+- id: 34013-executive
+  type: county_executive
+  name: Essex County Executive
+  terms:
+  - name: Joseph N. DiVincenzo Jr.
+    party: D
+- id: 34013-sheriff
+  type: sheriff
+  name: Essex County Sheriff
+  terms:
+  - name: Amir Jones
+    party: D

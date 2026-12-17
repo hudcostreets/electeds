@@ -1,27 +1,14 @@
 # Ingest scripts
 
-Each script writes officials/terms rows into the electeds CFW (which
-proxies to D1). Defaults assume the worker runs locally on
-`http://localhost:8787`.
+Each script pulls an upstream source and writes seed files under [`data/`](../data) (format: [`data/README.md`](../data/README.md)); `electeds build` then loads them into D1. Scripts never write to D1 directly.
 
 ```
 uv run federal.py             # US legislators (federal)
 uv run nj_governors.py        # NJ governors (statewide)
 ```
 
-All scripts support `--dry-run` to validate sourcing without writing.
+Both are scaffolds: running them prints what they would do.
 
-## Status
+## Adding one
 
-Both scripts are scaffolds. The actual fetch + insert paths are
-unimplemented; running them prints what they would do.
-
-## Adding a new ingest
-
-Pattern: `<jurisdiction>_<office>.py`. Pull from the source, normalize
-to `(officials, terms)` tuples, POST to a (yet-to-be-built) write
-endpoint on the worker.
-
-The write endpoint is intentionally absent for now — bootstrap the DB
-by running migrations with raw SQL inserts until ingest volume justifies
-a write API.
+Name it `<jurisdiction>_<office>.py`. Normalize the source into seed YAML (areas, offices, seats, terms with `sources`), run `electeds check`, and review the diff before committing. Hand-curated rosters (like `data/34/counties/`) can skip a script and be edited directly.

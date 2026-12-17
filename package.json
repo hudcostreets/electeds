@@ -7,15 +7,16 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "tc": "tsc --noEmit",
-    "migrate:local": "wrangler d1 migrations apply electeds --local",
-    "migrate:remote": "wrangler d1 migrations apply electeds --remote"
+    "build:seed": "uv run electeds build",
+    "seed:local": "pnpm build:seed && wrangler d1 execute electeds --local --file build/seed.sql",
+    "seed:remote": "pnpm build:seed && wrangler d1 execute electeds --remote --yes --file build/seed.sql"
   },
   "dependencies": {
     "hono": "^4.10.4"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20251101.0",
+    "@cloudflare/workers-types": "^5.20261216.1",
     "typescript": "~5.9.3",
-    "wrangler": "^4.50.0"
+    "wrangler": "^4.175.0"
   }
 }

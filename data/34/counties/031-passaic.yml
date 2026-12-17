@@ -1,0 +1,80 @@
+# Passaic County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34031'
+  kind: county
+  name: Passaic County
+  parent: '34'
+as_of: 2026-12-16
+basis: secondary
+sources:
+- https://www.insidernj.com/press-release/passaic-county-swears-in-commissioners-michael-ramaglia-and-christina-schratz
+- https://newjerseyglobe.com/local/democrats-retain-unanimity-on-passaic-county-commission/
+- https://newjerseyglobe.com/local/passaic-dems-hold-on-despite-trump-win/amp/
+- https://newjerseyglobe.com/local/passaic-dems-pick-veliky-to-replace-bartlett-as-county-commissioner/
+- https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-passaic-county-in-2026/
+- https://newjerseyglobe.com/tag/bruce-james/
+- https://newjerseyglobe.com/local/tasic-will-wait-until-january-to-join-passaic-county-commissioners/
+- https://www.tapinto.net/towns/wayne/sections/elections/articles/how-wayne-township-and-passaic-county-voted-in-this-year-s-general-election
+- https://en.wikipedia.org/wiki/Passaic_County,_New_Jersey
+notes: |-
+  Changes during 2026: Bartlett resigned in June to become general counsel of the Gateway Development Corporation, and Veliky was appointed to his seat. James had already declined to run again, then died Aug 27. Tasić became eligible to take office after certification but chose to wait until Jan 1 (NJ Globe, Dec 2) so Veliky can finish the year in Bartlett's seat. Nov 2026: Cruz re-elected. Approximate totals from a TAPinto search snippet (the page returns 403): Cruz 82,205, Veliky 81,931, Ed Leonard (R) 45,105, John Rodriguez (R) 44,945. Unexpired term: Tasić 81,294 to 44,858 for Marko Kopec (R; also spelled Kopic). No certified totals found; NJ Globe confirms the D sweep. Conflict: one Globe item says Veliky ran for the 'remaining two years' of James's term, but the Jul 22 preview and Dec 2 Globe articles say a full three-year term; I used full term. Nov 2025: Ramaglia and Schratz were elected, replacing Pat Lepore (retired) and Terry Duffy (lost party support); sworn in Jan 7, 2026. Lazzara (Director) and Cruz (Deputy Director) are from the Jan 2026 InsiderNJ release. Adamo was elected in 2024 to the open seat after Richard Berdnik's death; term ends 2027. Wikipedia is stale: it still lists James. The county site returns 403.
+
+  Vacancy (at-large): James (who had already declined to seek re-election) died 2026-08-27; Democrats chose not to appoint a caretaker; Nick Veliky fills the seat for a full term from 2027-01-01.
+offices:
+- id: 34031-commissioner
+  type: county_commissioner
+  name: Passaic County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 7
+  terms:
+  - name: Bruce James
+    seat: at-large
+    party: D
+    end: 2026-08-27
+    notes: died 2026-08-27; seat left vacant until Veliky's term starts 2027-01-01; start of his term not recorded here
+  - name: Cassandra "Sandi" Lazzara
+    seat: at-large
+    party: D
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: Orlando Cruz
+    seat: at-large
+    party: D
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: Rodney DeVore
+    seat: at-large
+    party: D
+  - name: Michael Ramaglia
+    seat: at-large
+    party: D
+  - name: Christina Schratz
+    seat: at-large
+    party: D
+  - name: Nick Veliky
+    seat: at-large
+    party: D
+    end: 2027-01-01
+    notes: interim appointee in John Bartlett's seat, late June to Dec 31, 2026
+  - name: Nick Veliky
+    seat: at-large
+    party: D
+    start: 2027-01-01
+    notes: full 3-year term; moves over from his interim seat
+  - name: Aleksandra Tasić
+    seat: at-large
+    party: D
+    start: 2027-01-01
+    end: 2028-01-01
+    notes: special election for the rest of Bartlett's term, through Dec 31, 2027
+- id: 34031-sheriff
+  type: sheriff
+  name: Passaic County Sheriff
+  terms:
+  - name: Thomas Adamo
+    party: D

@@ -1,0 +1,60 @@
+# Cape May County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34009'
+  kind: county
+  name: Cape May County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://nj.gov/state/elections/assets/pdf/periodic-report/2026/2026-1118-capemay-periodic-report.pdf
+- https://newjerseyglobe.com/campaigns/democratic-wave-reshapes-south-jersey-but-cape-may-remains-a-republican-fortress/
+- http://capemaynjdaily.com/news/2026/jan/09/barr-bulakowski-sworn-in-for-new-terms-in-cape-may-county/
+- http://capemaynjdaily.com/news/2026/apr/14/rosenello-becomes-county-commissioner/
+- https://newjerseyglobe.com/local/bashaw-will-run-for-cape-may-county-commissioner/
+- https://en.wikipedia.org/wiki/Cape_May_County,_New_Jersey
+notes: |-
+  2026 (official county summary dated 11/16/2026, inside the state's 11/18 periodic-report PDF): Bashaw 22,683 and Rosenello 22,462 (R) beat Democrats Eric J. Morey 17,746 and David Temple 16,955; board stays 5-0 R. Will Morey did not run. Rosenello won a full term. Sheriff Nolan re-elected unopposed (26,234). Jan 2026: Barr and Bulakowski sworn in to new terms (re-elected Nov 2025); Desiderio kept as Director, Bulakowski as Vice-Director. Wikipedia's 2026 roster matches.
+offices:
+- id: 34009-commissioner
+  type: county_commissioner
+  name: Cape May County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 5
+  terms:
+  - name: Leonard C. Desiderio
+    seat: at-large
+    party: R
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: Andrew Bulakowski
+    seat: at-large
+    party: R
+    roles:
+    - role: deputy_director
+      title: Vice-Director
+      end: 2027-01-01
+  - name: Robert "Bob" Barr
+    seat: at-large
+    party: R
+  - name: Will Morey
+    seat: at-large
+    party: R
+    end: 2027-01-01
+  - name: Patrick Rosenello
+    seat: at-large
+    party: R
+    notes: sworn in 2026-04-14 to Melanie Collette's seat (she resigned in March 2026)
+  - name: Curtis Bashaw
+    seat: at-large
+    party: R
+    start: 2027-01-01
+- id: 34009-sheriff
+  type: sheriff
+  name: Cape May County Sheriff
+  terms:
+  - name: Robert A. "Bob" Nolan
+    party: R

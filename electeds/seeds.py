@@ -1,0 +1,315 @@
+"""Load and check the seed files under `data/` (format: `data/README.md`)."""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+import yaml
+
+BASES = ("official", "secondary")
+ROLES = ("director", "deputy_director")
+PEOPLE_FILE = "people.yml"
+PERSON_ATTRS = ("bioguide_id", "ballotpedia", "wikidata", "photo_url", "photo_credit", "notes")
+
+FILE_KEYS = {"area", "as_of", "basis", "sources", "notes", "areas", "offices"}
+AREA_KEYS = {"id", "kind", "name", "parent", "boundary_url", "boundary_current", "notes"}
+OFFICE_KEYS = {"id", "type", "name", "seats", "terms"}
+SEAT_KEYS = {"id", "label", "area", "members"}
+TERM_KEYS = {"name", "person", "seat", "party", "start", "end", "observed", "basis", "roles", "sources", "notes"}
+ROLE_KEYS = {"role", "title", "start", "end", "observed"}
+YMD_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+class SeedError(Exception):
+    def __init__(self, errors: list[str]):
+        self.errors = errors
+        super().__init__("\n".join(errors))
+
+
+@dataclass
+class Area:
+    id: str
+    kind: str
+    name: str
+    parent_id: str | None = None
+    boundary_url: str | None = None
+    boundary_current: bool | None = None
+    notes: str | None = None
+
+
+@dataclass
+class Person:
+    id: str
+    name: str
+    bioguide_id: str | None = None
+    ballotpedia: str | None = None
+    wikidata: str | None = None
+    photo_url: str | None = None
+    photo_credit: str | None = None
+    notes: str | None = None
+
+
+@dataclass
+class Office:
+    id: str
+    type: str
+    name: str
+    jurisdiction_id: str
+
+
+@dataclass
+class Seat:
+    id: str
+    office_id: str
+    area_id: str
+    label: str
+    members: int = 1
+
+
+@dataclass
+class Role:
+    person_id: str
+    office_id: str
+    role: str | None
+    title: str | None
+    start: str | None = None
+    end: str | None = None
+    observed: str | None = None
+
+
+@dataclass
+class Term:
+    person_id: str
+    seat_id: str
+    party: str | None
+    start: str | None
+    end: str | None
+    observed: str | None
+    basis: str
+    notes: str | None = None
+    sources: list[str] = field(default_factory=list)
+
+    @property
+    def from_date(self) -> str | None:
+        """First date the term counts as in effect: its start, else the date it was observed."""
+        return self.start or self.observed
+
+    def active(self, at: str) -> bool:
+        return self.from_date is not None and self.from_date <= at and (self.end is None or at < self.end)
+
+
+@dataclass
+class Seeds:
+    areas: dict[str, Area] = field(default_factory=dict)
+    people: dict[str, Person] = field(default_factory=dict)
+    offices: dict[str, Office] = field(default_factory=dict)
+    seats: dict[str, Seat] = field(default_factory=dict)
+    terms: list[Term] = field(default_factory=list)
+    roles: list[Role] = field(default_factory=list)
+
+
+def slug(name: str) -> str:
+    """Person id from a name: drop quoted nicknames and diacritics.
+
+    `'William "Bill" O\\'Dea'` → `'william-odea'`; `'Fanny Cedeño'` → `'fanny-cedeno'`.
+    """
+    s = re.sub(r'"[^"]*"', " ", name)
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    s = re.sub(r"['’]", "", s.lower())
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def _ymd(v, where: str, errors: list[str]) -> str | None:
+    if v is None:
+        return None
+    s = v.isoformat() if isinstance(v, date) else str(v)
+    if not YMD_RE.match(s):
+        errors.append(f"{where}: bad date {v!r} (want YYYY-MM-DD)")
+        return None
+    return s
+
+
+def _check_keys(d: dict, allowed: set[str], where: str, errors: list[str]) -> None:
+    extra = set(d) - allowed
+    if extra:
+        errors.append(f"{where}: unknown keys {sorted(extra)}")
+
+
+def _add(table: dict, key: str, value, where: str, errors: list[str]) -> None:
+    if key in table:
+        errors.append(f"{where}: duplicate id {key!r}")
+    else:
+        table[key] = value
+
+
+def _area(d: dict, default_parent: str | None, where: str, errors: list[str]) -> Area | None:
+    _check_keys(d, AREA_KEYS, where, errors)
+    missing = [k for k in ("id", "kind", "name") if not d.get(k)]
+    if missing:
+        errors.append(f"{where}: missing {missing}")
+        return None
+    return Area(
+        id=str(d["id"]),
+        kind=d["kind"],
+        name=d["name"],
+        parent_id=str(d["parent"]) if d.get("parent") else default_parent,
+        boundary_url=d.get("boundary_url"),
+        boundary_current=d.get("boundary_current"),
+        notes=d.get("notes"),
+    )
+
+
+def load_file(path: Path, seeds: Seeds, errors: list[str]) -> None:
+    doc = yaml.safe_load(path.read_text())
+    where = str(path)
+    _check_keys(doc, FILE_KEYS, where, errors)
+    area = _area(doc.get("area") or {}, None, f"{where}: area", errors)
+    if area is None:
+        return
+    _add(seeds.areas, area.id, area, f"{where}: area", errors)
+    as_of = _ymd(doc.get("as_of"), f"{where}: as_of", errors)
+    basis = doc.get("basis", "official")
+    file_sources = list(doc.get("sources") or [])
+    for i, a in enumerate(doc.get("areas") or []):
+        sub = _area(a, area.id, f"{where}: areas[{i}]", errors)
+        if sub:
+            _add(seeds.areas, sub.id, sub, f"{where}: areas[{i}]", errors)
+
+    for o in doc.get("offices") or []:
+        ow = f"{where}: office {o.get('id')!r}"
+        _check_keys(o, OFFICE_KEYS, ow, errors)
+        office = Office(id=o["id"], type=o["type"], name=o["name"], jurisdiction_id=area.id)
+        _add(seeds.offices, office.id, office, ow, errors)
+        local_seats: dict[str, Seat] = {}
+        for s in o.get("seats") or []:
+            _check_keys(s, SEAT_KEYS, f"{ow} seat {s.get('id')!r}", errors)
+            seat = Seat(
+                id=f"{office.id}-{s['id']}",
+                office_id=office.id,
+                area_id=str(s.get("area") or area.id),
+                label=s["label"],
+                members=s.get("members", 1),
+            )
+            local_seats[s["id"]] = seat
+            _add(seeds.seats, seat.id, seat, ow, errors)
+        if not local_seats:
+            seat = Seat(id=office.id, office_id=office.id, area_id=area.id, label=area.name)
+            _add(seeds.seats, seat.id, seat, ow, errors)
+
+        for j, t in enumerate(o.get("terms") or []):
+            tw = f"{ow} terms[{j}] ({t.get('name')})"
+            _check_keys(t, TERM_KEYS, tw, errors)
+            if not t.get("name"):
+                errors.append(f"{tw}: missing name")
+                continue
+            person_id = t.get("person") or slug(t["name"])
+            person = seeds.people.get(person_id)
+            if person is None:
+                seeds.people[person_id] = Person(id=person_id, name=t["name"])
+            elif person.name != t["name"]:
+                errors.append(f"{tw}: person {person_id!r} is also named {person.name!r}")
+            if local_seats:
+                seat = local_seats.get(t.get("seat"))
+                if seat is None:
+                    errors.append(f"{tw}: seat {t.get('seat')!r} not in {sorted(local_seats)}")
+                    continue
+                seat_id = seat.id
+            else:
+                if t.get("seat"):
+                    errors.append(f"{tw}: office has a single seat; drop `seat`")
+                seat_id = office.id
+            start = _ymd(t.get("start"), f"{tw}: start", errors)
+            end = _ymd(t.get("end"), f"{tw}: end", errors)
+            # A term with no start was in effect on the file's `as_of`, unless it had already ended.
+            observed = _ymd(t.get("observed"), f"{tw}: observed", errors) or (
+                as_of if start is None and as_of and (end is None or as_of < end) else None
+            )
+            if start and end and not start < end:
+                errors.append(f"{tw}: start {start} is not before end {end}")
+            term_basis = t.get("basis", basis)
+            if term_basis not in BASES:
+                errors.append(f"{tw}: basis {term_basis!r} not in {BASES}")
+            seeds.terms.append(Term(
+                person_id=person_id,
+                seat_id=seat_id,
+                party=t.get("party"),
+                start=start,
+                end=end,
+                observed=observed,
+                basis=term_basis,
+                notes=t.get("notes"),
+                sources=list(t.get("sources") or file_sources),
+            ))
+            for k, r in enumerate(t.get("roles") or []):
+                rw = f"{tw} roles[{k}]"
+                _check_keys(r, ROLE_KEYS, rw, errors)
+                if r.get("role") is not None and r["role"] not in ROLES:
+                    errors.append(f"{rw}: role {r['role']!r} not in {ROLES}")
+                if not (r.get("role") or r.get("title")):
+                    errors.append(f"{rw}: needs a role or a title")
+                r_start = _ymd(r.get("start"), f"{rw}: start", errors)
+                seeds.roles.append(Role(
+                    person_id=person_id,
+                    office_id=office.id,
+                    role=r.get("role"),
+                    title=r.get("title"),
+                    start=r_start,
+                    end=_ymd(r.get("end"), f"{rw}: end", errors),
+                    observed=_ymd(r.get("observed"), f"{rw}: observed", errors) or (as_of if r_start is None else None),
+                ))
+
+
+def load_people(path: Path, seeds: Seeds, errors: list[str]) -> None:
+    """Merge `people.yml` (id → attributes) into people found in the seeds."""
+    for person_id, attrs in (yaml.safe_load(path.read_text()) or {}).items():
+        where = f"{path}: {person_id}"
+        person = seeds.people.get(person_id)
+        if person is None:
+            errors.append(f"{where}: no term references this person")
+            continue
+        _check_keys(attrs, set(PERSON_ATTRS), where, errors)
+        for k in PERSON_ATTRS:
+            if k in attrs:
+                setattr(person, k, attrs[k])
+
+
+def check(seeds: Seeds, errors: list[str]) -> None:
+    for a in seeds.areas.values():
+        if a.parent_id is not None and a.parent_id not in seeds.areas:
+            errors.append(f"area {a.id!r}: parent {a.parent_id!r} not defined")
+    for s in seeds.seats.values():
+        if s.area_id not in seeds.areas:
+            errors.append(f"seat {s.id!r}: area {s.area_id!r} not defined")
+    for t in seeds.terms:
+        if t.from_date is None and t.end is None:
+            errors.append(f"term {t.person_id} @ {t.seat_id}: needs start, end or observed")
+    # No seat may hold more people than it has members, checked on each date a term takes effect.
+    by_seat: dict[str, list[Term]] = {}
+    for t in seeds.terms:
+        by_seat.setdefault(t.seat_id, []).append(t)
+    for seat_id, terms in by_seat.items():
+        members = seeds.seats[seat_id].members
+        for at in sorted({t.from_date for t in terms if t.from_date}):
+            holders = [t.person_id for t in terms if t.active(at)]
+            if len(holders) > members:
+                errors.append(f"seat {seat_id!r} on {at}: {len(holders)} holders > {members} members: {holders}")
+
+
+def load(data_dir: Path) -> Seeds:
+    """Load every `*.yml` under `data_dir` (then `people.yml`, if present), and check them."""
+    seeds = Seeds()
+    errors: list[str] = []
+    people = data_dir / PEOPLE_FILE
+    for path in sorted(data_dir.rglob("*.yml")):
+        if path != people:
+            load_file(path, seeds, errors)
+    if people.exists():
+        load_people(people, seeds, errors)
+    check(seeds, errors)
+    if errors:
+        raise SeedError(errors)
+    return seeds

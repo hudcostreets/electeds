@@ -1,0 +1,67 @@
+# Union County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34039'
+  kind: county
+  name: Union County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://ucnj.org/commissioners/
+- https://ucnj.org/press-releases/public-info/2026/01/01/union-county-commissioner-joseph-c-bodek-sworn-in-as-chairman-at-the-169th-annual-re-organization-meeting/
+- https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-union-county-in-2026/
+- https://results.enr.clarityelections.com/NJ/Union/127567/
+- https://newjerseyglobe.com/local/veteran-union-county-commissioner-will-retire/
+- https://en.wikipedia.org/wiki/Union_County,_New_Jersey
+notes: |-
+  Union's titles are Chairman and Vice Chair, mapped here to Director and Deputy Director; Bodek and Williams have been in those roles since Jan 1, 2026. The county site lists no parties. All nine are D per NJ Globe (no Republican elected since 1995) and Wikipedia. Nov 2026, three seats (Clarity, 434/434 precincts): incumbents Leon 120,852, Bodek 120,247 and Delisfort 119,950 were re-elected over Republicans Rodriguez 48,317, Bacey 48,299 and Jakositz 48,139. Sheriff Corvelli was re-elected to a 4th term, 124,574 to 47,439 over Gerardo Napolitano (R). Jan 2026 changes: Neron and Signorello (D, elected Nov 2025) replaced Sergio Granados (left to run for Assembly) and Bette Jane Kowalski (retired); which of them took which seat is inferred from NJ Globe's Feb 2025 report. Williams was re-elected in Nov 2025. No county executive; Union has an appointed County Manager. Aside, not researched: a new County Clerk, Tai Cooper (D), was elected in Nov 2026.
+offices:
+- id: 34039-commissioner
+  type: county_commissioner
+  name: Union County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 9
+  terms:
+  - name: Joseph C. Bodek
+    seat: at-large
+    party: D
+    roles:
+    - role: director
+      title: Chairman
+      end: 2027-01-01
+  - name: Rebecca L. Williams
+    seat: at-large
+    party: D
+    roles:
+    - role: deputy_director
+      title: Vice Chair
+      end: 2027-01-01
+  - name: James E. Baker Jr.
+    seat: at-large
+    party: D
+  - name: Michèle S. Delisfort
+    seat: at-large
+    party: D
+  - name: Lourdes M. Leon
+    seat: at-large
+    party: D
+  - name: Alexander Mirabella
+    seat: at-large
+    party: D
+  - name: Stanley J. Neron
+    seat: at-large
+    party: D
+  - name: Kimberly Palmieri-Mouded
+    seat: at-large
+    party: D
+  - name: Joseph Signorello III
+    seat: at-large
+    party: D
+- id: 34039-sheriff
+  type: sheriff
+  name: Union County Sheriff
+  terms:
+  - name: Peter Corvelli
+    party: D

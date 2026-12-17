@@ -1,0 +1,61 @@
+# Gloucester County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34015'
+  kind: county
+  name: Gloucester County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://www.gloucestercountynj.gov/AgendaCenter/ViewFile/Minutes/_01022026-612
+- https://results.enr.clarityelections.com/NJ/Gloucester/127298/web.345435/#/summary
+- https://results.enr.clarityelections.com/NJ/Gloucester/124692/web.345435/#/summary
+- https://newjerseyglobe.com/local/gloucester-county-commissioner-unexpectedly-resigns/
+- https://www.inquirer.com/south-jersey/james-hogan-gloucester-county-clerk-20261204.html
+- https://newjerseyglobe.com/tag/frank-dimarco/
+notes: |-
+  2026 (Clarity, updated 11/16/2026): Gattinelli 69,380, Jefferson 69,205 and Weng 67,800 (D) re-elected over Republicans McCormick 46,541, Falcone 45,507 and Cartier 44,526; board stays 5D-2R. No sheriff race in 2026: Morina (D) beat incumbent Republican Jonathan Sammons in Nov 2024, 79,465 to 78,896; term ends 2027. Jan 2, 2026 reorganization minutes: DiMarco Director, Jefferson Deputy Director; DiMarco (re-elected) and Bianco sworn in. Nov 2025: DiMarco and Bianco beat Byron Driscoll and Sammons; Bianco took the seat of Denice DiCarlo, who resigned 2025-07-03. Wikipedia still lists DiCarlo (stale).
+
+  Pending (at-large, Frank J. DiMarco): On 2026-11-30 Gov. Sherrill nominated DiMarco to replace retiring County Clerk Jim Hogan; Senate confirmation not done as of 2026-12-04 (Inquirer). If confirmed he vacates his commissioner seat; per County Administrator Steve Sweeney, Jefferson would become Director and Weng Deputy Director, the board has 30 days to appoint a replacement, and the seat is up in Nov 2027.
+offices:
+- id: 34015-commissioner
+  type: county_commissioner
+  name: Gloucester County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 7
+  terms:
+  - name: Frank J. DiMarco
+    seat: at-large
+    party: D
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: Jim Jefferson
+    seat: at-large
+    party: D
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: Joann Gattinelli
+    seat: at-large
+    party: D
+  - name: Matt Weng
+    seat: at-large
+    party: D
+  - name: Thomas "Tom" Bianco
+    seat: at-large
+    party: D
+  - name: Christopher Konawel Jr.
+    seat: at-large
+    party: R
+  - name: Nicholas DeSilvio
+    seat: at-large
+    party: R
+- id: 34015-sheriff
+  type: sheriff
+  name: Gloucester County Sheriff
+  terms:
+  - name: Carmel Morina
+    party: D

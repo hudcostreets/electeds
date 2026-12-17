@@ -1,0 +1,74 @@
+# Mercer County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34021'
+  kind: county
+  name: Mercer County
+  parent: '34'
+as_of: 2026-12-16
+basis: secondary
+sources:
+- https://patch.com/new-jersey/eastwindsor/mercer-county-executive-dan-benson-state-mercer-county-strong
+- https://newjerseyglobe.com/local/democrats-sweep-every-partisan-race-in-mercer-county-keeps-gop-without-a-single-local-elected-official/
+- https://media.newjerseyglobe.com/wp-content/uploads/2026/11/19190406/Mercer-2026-Results-All-Contests-2.pdf
+- https://newjerseyglobe.com/campaigns/white-barr-ousts-cimino-for-mercer-commissioner-nomination-walter-secures-renomination/
+- https://newjerseyglobe.com/section-2/trio-of-mercer-commissioners-win-reelection/
+- https://newjerseyglobe.com/local/melker-will-run-for-mayor-of-hamilton/
+- https://en.wikipedia.org/wiki/Mercer_County,_New_Jersey
+notes: |-
+  Mercer's titles are Chair and Vice Chair, mapped here to Director and Deputy Director. Stokes and Lewis are confirmed in those roles by Patch (June 15, 2026); I found no coverage of the Jan 2026 reorganization itself. mercercounty.org returns 403, so the roster is assembled from sources. Wikipedia's stale table gives names and term-end years: Walter and Cimino 2026; Frisby, McLaughlin and Stokes 2027, re-elected Nov 2024 per NJ Globe; Lewis and Melker 2025, re-elected Nov 2025. No 2026 source lists Frisby and McLaughlin by name, but I found nothing saying they left. Nov 2026, two seats (NJ Globe results PDF): White Barr (D) 85,857 and Walter (D, incumbent) 84,603 beat Kevin Monte De Ramos (R) 28,013 and Donald Ober (R) 27,711. White Barr had beaten incumbent Cimino in the June 2 primary; Cimino serves through 12/31/2026. Sheriff Kemler was re-elected to a 6th term, 89,127 to 25,728 over David Meiswinkle (R). The board stays 7-0 D. The executive was not up. Watch: Melker is entering the 2027 Hamilton mayoral race, which could create a vacancy in 2028.
+offices:
+- id: 34021-commissioner
+  type: county_commissioner
+  name: Mercer County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 7
+  terms:
+  - name: Terrance Stokes
+    seat: at-large
+    party: D
+    roles:
+    - role: director
+      title: Chair
+      end: 2027-01-01
+  - name: Cathleen M. Lewis
+    seat: at-large
+    party: D
+    roles:
+    - role: deputy_director
+      title: Vice Chair
+      end: 2027-01-01
+  - name: John A. Cimino
+    seat: at-large
+    party: D
+    end: 2027-01-01
+  - name: Samuel T. Frisby Sr.
+    seat: at-large
+    party: D
+  - name: Kristin L. McLaughlin
+    seat: at-large
+    party: D
+  - name: Nina D. Melker
+    seat: at-large
+    party: D
+  - name: Lucylle R. S. Walter
+    seat: at-large
+    party: D
+  - name: Nakia White Barr
+    seat: at-large
+    party: D
+    start: 2027-01-01
+- id: 34021-executive
+  type: county_executive
+  name: Mercer County Executive
+  terms:
+  - name: Daniel R. Benson
+    party: D
+- id: 34021-sheriff
+  type: sheriff
+  name: Mercer County Sheriff
+  terms:
+  - name: John A. "Jack" Kemler
+    party: D

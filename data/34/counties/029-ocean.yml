@@ -1,0 +1,54 @@
+# Ocean County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34029'
+  kind: county
+  name: Ocean County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://co.ocean.nj.us/oc/ch/frmCommissionersListing.aspx
+- https://co.ocean.nj.us/GalleryWP/ocean-county-kicks-off-2026/
+- https://www.co.ocean.nj.us//WebContentFiles//c596766c-ad8d-4a1b-a1a6-178c540291ba.pdf
+- https://newjerseyglobe.com/local/a-tale-of-two-republican-strongholds-monmouth-falls-ocean-holds/
+- https://newjerseyglobe.com/local/after-gop-primaries-big-changes-coming-to-ocean-county-government/
+- https://co.ocean.nj.us/frmGovDirPage.aspx?ID=180
+- https://en.wikipedia.org/wiki/Ocean_County,_New_Jersey
+notes: |-
+  Officers for 2026 were chosen Jan 7, 2026. The county site spells the Deputy Director 'Jennifier', a typo. The county site lists no parties; NJ Globe says Republicans hold all five seats. Nov 2026, one seat: Sadeghi was re-elected 125,884 (60.18%) to 82,957 over Kia C. Phua (D), per NJ Globe. The clerk's official winners list (updated 11/18/2026) confirms Sadeghi. The sheriff seat was not up: Mastronardy was re-elected in Nov 2025, term to 2028. Jan 2026 changes: Ellenbogen and Gormley (R, elected Nov 2025) replaced John P. 'Jack' Kelly, who left to run for County Clerk and won, and Virginia 'Ginny' Haines, who retired. No county executive.
+offices:
+- id: 34029-commissioner
+  type: county_commissioner
+  name: Ocean County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 5
+  terms:
+  - name: Frank Sadeghi
+    seat: at-large
+    party: R
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: Jennifer Bacchione
+    seat: at-large
+    party: R
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: Robert S. Arace
+    seat: at-large
+    party: R
+  - name: Sam (Shmuel) Ellenbogen
+    seat: at-large
+    party: R
+  - name: Ray Gormley
+    seat: at-large
+    party: R
+- id: 34029-sheriff
+  type: sheriff
+  name: Ocean County Sheriff
+  terms:
+  - name: Michael G. Mastronardy
+    party: R

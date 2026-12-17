@@ -1,0 +1,64 @@
+# Morris County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34027'
+  kind: county
+  name: Morris County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://www.morriscountynj.gov/Morris-County-News/Morris-County-Reorganizes-in-Nations-Semiquincentennial-Year
+- https://newjerseyglobe.com/local/morris-county-republicans-sweep-commissioner-seats-gannon-to-remain-sheriff/
+- https://www.yahoo.com/news/politics/articles/see-morris-county-election-results-000314841.html
+- https://www.mccarter.com/insights/2026-election-results-bring-change-to-new-jersey/
+- https://newjerseyglobe.com/tag/tayfun-selen/
+- https://en.wikipedia.org/wiki/Morris_County,_New_Jersey
+notes: |-
+  The 2026 roster and officers are from the county's Jan 2, 2026 reorganization release. Only one commissioner seat was up in 2026. Russo, a Morristown councilman, beat Selen 104,665 to 83,938 (unofficial USA Today/Yahoo snapshot, Nov 4; NJ Globe says 56-44). It is the first Democratic countywide win in Morris since 1973, and Russo will be the board's only Democrat. No certified totals found. Nov 2025: Cabana, Mastrangelo and Myers re-elected; Gannon re-elected unopposed and sworn in Jan 2026 for a 4th term (Wikipedia: term ends 2028). Discard one search summary that claimed other Morris races (Marcellus/Gornick at-large seats, Healey over Parker in a '3rd District'). Its cited source, McCarter, mentions only Russo and Selen, and Morris has no districts.
+offices:
+- id: 34027-commissioner
+  type: county_commissioner
+  name: Morris County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 7
+  terms:
+  - name: Stephen H. Shaw
+    seat: at-large
+    party: R
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: John Krickus
+    seat: at-large
+    party: R
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: Douglas R. Cabana
+    seat: at-large
+    party: R
+  - name: Thomas J. Mastrangelo
+    seat: at-large
+    party: R
+  - name: Christine Myers
+    seat: at-large
+    party: R
+  - name: Deborah Smith
+    seat: at-large
+    party: R
+  - name: Tayfun Selen
+    seat: at-large
+    party: R
+    end: 2027-01-01
+  - name: Christopher "Chris" Russo
+    seat: at-large
+    party: D
+    start: 2027-01-01
+- id: 34027-sheriff
+  type: sheriff
+  name: Morris County Sheriff
+  terms:
+  - name: James M. Gannon
+    party: R

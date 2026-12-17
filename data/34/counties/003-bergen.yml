@@ -1,0 +1,70 @@
+# Bergen County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34003'
+  kind: county
+  name: Bergen County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://bergencountynj.gov/?p=396
+- https://bergencountynj.gov/?p=451
+- https://media.newjerseyglobe.com/wp-content/uploads/2026/11/17151831/Bergen-2026-Results-All-Contests-17Nov26.pdf
+- https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-bergen-county-in-2026/
+- https://newjerseyglobe.com/local/bergen-democrats-sweep-commissioner-races/
+- https://bergencountynj.gov/wp-content/uploads/2025/05/BCSO_Newsletter_Jan_Mar_2025.pdf
+notes: |-
+  Bergen's board uses Chair / Vice Chair / Chair Pro Tempore, not Director / Deputy Director. 2026 officers are confirmed on the county's board page. The individual bio pages for Tanelli and Zur still show older 'Vice-Chair' titles (stale). Wikipedia spells Zur's middle name 'Sina'. Nov 2026: incumbents Voss (192,595) and Marte (189,856) re-elected over Republicans John Dinice (114,154) and Maria Soledad Laman (113,106). Tedesco re-elected to a 4th term, 200,917 (64.6%) to 110,335 for Todd Hennessey (R). These are unofficial county clerk numbers as of Nov 16, compiled in the NJ Globe PDF; I found no certified totals. No sheriff race in 2026: Cureton was re-elected in Nov 2024, sworn in Jan 2025 for a 3rd term, and is next up in 2027. Nov 2025: Amoroso, Ortiz and Sullivan re-elected; the board stays 7-0 D. Out of scope: Linda Schwager (D) won the open Surrogate seat, and Clerk John Hogan was re-elected.
+offices:
+- id: 34003-commissioner
+  type: county_commissioner
+  name: Bergen County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 7
+  terms:
+  - name: Steven A. Tanelli
+    seat: at-large
+    party: D
+    roles:
+    - role: director
+      title: Chair
+      end: 2027-01-01
+  - name: Tracy Silna Zur
+    seat: at-large
+    party: D
+    roles:
+    - role: deputy_director
+      title: Vice Chair
+      end: 2027-01-01
+  - name: Joan M. Voss
+    seat: at-large
+    party: D
+    roles:
+    - title: Chair Pro Tempore
+      end: 2027-01-01
+  - name: Mary J. Amoroso
+    seat: at-large
+    party: D
+  - name: Rafael Marte
+    seat: at-large
+    party: D
+  - name: Germaine M. Ortiz
+    seat: at-large
+    party: D
+  - name: Thomas J. Sullivan
+    seat: at-large
+    party: D
+- id: 34003-executive
+  type: county_executive
+  name: Bergen County Executive
+  terms:
+  - name: James J. Tedesco III
+    party: D
+- id: 34003-sheriff
+  type: sheriff
+  name: Bergen County Sheriff
+  terms:
+  - name: Anthony Cureton
+    party: D

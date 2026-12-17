@@ -1,0 +1,52 @@
+# Hunterdon County, NJ: county-level elected offices.
+# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+area:
+  id: '34019'
+  kind: county
+  name: Hunterdon County
+  parent: '34'
+as_of: 2026-12-16
+sources:
+- https://wrnjradio.com/hunterdon-county-commissioner-calls-for-2026-tax-rate-freeze-proposes-new-fire-and-ems-grant-program/
+- https://newjerseyglobe.com/campaigns/is-western-new-jersey-turning-purple/
+- https://newjerseyglobe.com/local/how-mary-melfi-defied-democratic-wave-in-hunterdon-county/
+- https://wrnjradio.com/hunterdon-county-sheriff-honors-two-officers-as-2025-officers-of-the-year/
+- https://en.wikipedia.org/wiki/Hunterdon_County,_New_Jersey
+notes: |-
+  The Jan 6, 2026 reorganization kept Lanza as Director and named Kuhl Deputy Director; Rich was sworn in. Nov 2026: Van Doren narrowly re-elected over Jason Blazakis (D), 30,680 to 29,971 (709 votes, unofficial, NJ Globe Nov 11). A Nov 25 Globe article gives a 560-vote margin, probably the final count, but I found no certified totals. The board stays all-R, as it has been since 1982. Nov 2025: Rich re-elected; Lanza's term also ran through 2025 and he remains Director in 2026, but I didn't see his 2025 result directly. Brown won a 6th term in 2025 over Viriyah Hodges (D); that comes from a search snippet. Soloway (term through 2027) appears in 2026 news. Stale: Wikipedia lists Kuhl as Director and Soloway as Deputy (2025 roles). Out of scope: Clerk Mary Melfi re-elected 33,442 to 27,710.
+offices:
+- id: 34019-commissioner
+  type: county_commissioner
+  name: Hunterdon County Board of County Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 5
+  terms:
+  - name: John E. Lanza
+    seat: at-large
+    party: R
+    roles:
+    - role: director
+      end: 2027-01-01
+  - name: Jeff Kuhl
+    seat: at-large
+    party: R
+    roles:
+    - role: deputy_director
+      end: 2027-01-01
+  - name: Zachary T. Rich
+    seat: at-large
+    party: R
+  - name: Shaun C. Van Doren
+    seat: at-large
+    party: R
+  - name: Susan Soloway
+    seat: at-large
+    party: R
+- id: 34019-sheriff
+  type: sheriff
+  name: Hunterdon County Sheriff
+  terms:
+  - name: Fredrick W. Brown
+    party: R

@@ -1,0 +1,92 @@
+-- Elected officials, the seats they hold, and the areas those seats represent.
+--
+-- The seed files under `data/` are the source of truth. `electeds build` renders
+-- `build/seed.sql`: it drops these tables, recreates them from this file, and
+-- loads the seeds. D1 is a derived artifact, so schema changes need no
+-- migrations; edit this file and rebuild.
+--
+-- Dates are ISO `YYYY-MM-DD`. Term and role windows are half-open:
+-- [start_date, end_date). A term with an unknown start is in effect from
+-- `observed_on`, the date a source last confirmed it.
+
+-- States, counties, munis (Census GEOIDs) and the non-Census districts seats
+-- are elected from (commissioner districts, wards, …).
+CREATE TABLE areas (
+  id TEXT PRIMARY KEY,           -- Census GEOID ('34', '34017') or '<parent>-<slug>' ('34017-commissioner-district-5')
+  kind TEXT NOT NULL,            -- state | county | commissioner_district | …
+  name TEXT NOT NULL,
+  parent_id TEXT REFERENCES areas(id),
+  boundary_url TEXT,             -- where a non-Census area's polygons come from
+  boundary_current INTEGER,      -- 1: that source has the lines in effect; 0: it is stale; NULL: unknown
+  notes TEXT
+);
+CREATE INDEX idx_areas_parent ON areas(parent_id);
+
+CREATE TABLE people (
+  id TEXT PRIMARY KEY,           -- slug of the name, unless a seed sets `person`
+  name TEXT NOT NULL,
+  bioguide_id TEXT UNIQUE,
+  ballotpedia TEXT,              -- page name, e.g. 'Craig_Guy'
+  wikidata TEXT,                 -- QID
+  photo_url TEXT,
+  photo_credit TEXT,
+  notes TEXT
+);
+
+-- An elected body or position in a jurisdiction, e.g. Hudson County's Board of
+-- County Commissioners.
+CREATE TABLE offices (
+  id TEXT PRIMARY KEY,           -- e.g. '34017-commissioner'
+  type TEXT NOT NULL,            -- county_commissioner | county_executive | sheriff | …
+  name TEXT NOT NULL,
+  jurisdiction_id TEXT NOT NULL REFERENCES areas(id)
+);
+CREATE INDEX idx_offices_jurisdiction ON offices(jurisdiction_id);
+
+-- A seat (or pool of interchangeable at-large seats) on an office.
+CREATE TABLE seats (
+  id TEXT PRIMARY KEY,           -- the office's id, plus '-<slug>' when it has several seats
+  office_id TEXT NOT NULL REFERENCES offices(id),
+  area_id TEXT NOT NULL REFERENCES areas(id),  -- the area the seat represents
+  label TEXT NOT NULL,           -- 'District 5' | 'At-large' | 'Hudson County'
+  members INTEGER NOT NULL DEFAULT 1
+);
+CREATE INDEX idx_seats_office ON seats(office_id);
+CREATE INDEX idx_seats_area ON seats(area_id);
+
+CREATE TABLE terms (
+  id INTEGER PRIMARY KEY,
+  person_id TEXT NOT NULL REFERENCES people(id),
+  seat_id TEXT NOT NULL REFERENCES seats(id),
+  party TEXT,                    -- 'D' | 'R' | …, at the time of the term
+  start_date TEXT,               -- NULL: unknown
+  end_date TEXT,                 -- exclusive; NULL: open-ended
+  observed_on TEXT,              -- a date a source confirmed the term was in effect
+  basis TEXT NOT NULL,           -- official: checked against the government's own roster / results; secondary: news, Wikipedia, …
+  notes TEXT
+);
+CREATE INDEX idx_terms_person ON terms(person_id);
+CREATE INDEX idx_terms_seat ON terms(seat_id);
+
+-- Officer roles on a body (Director, Chair, …), usually chosen each January.
+CREATE TABLE roles (
+  person_id TEXT NOT NULL REFERENCES people(id),
+  office_id TEXT NOT NULL REFERENCES offices(id),
+  role TEXT,                     -- director | deputy_director | NULL (a local title with no normalized role)
+  title TEXT,                    -- the body's own title: 'Chair', 'President', 'Chair Pro Tempore', …
+  start_date TEXT,
+  end_date TEXT,
+  observed_on TEXT
+);
+CREATE INDEX idx_roles_person ON roles(person_id);
+
+CREATE TABLE sources (
+  id INTEGER PRIMARY KEY,
+  url TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE term_sources (
+  term_id INTEGER NOT NULL REFERENCES terms(id),
+  source_id INTEGER NOT NULL REFERENCES sources(id),
+  PRIMARY KEY (term_id, source_id)
+);
