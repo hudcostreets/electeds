@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # `electeds build` diffs every commit to `data/` into the changelog
       - uses: astral-sh/setup-uv@v7
       - run: uv sync --frozen
       - run: uv run pytest
@@ -43,6 +45,8 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # `electeds build` diffs every commit to `data/` into the changelog
       - uses: astral-sh/setup-uv@v7
       - run: uv sync --frozen
       - uses: pnpm/action-setup@v4
@@ -64,3 +68,6 @@ jobs:
           n=$(curl -sf 'https://electeds-api.hccs.dev/areas/34017?at=2026-12-17' | jq '.terms | length')
           echo "Hudson terms on 2026-12-17: $n"
           [ "$n" -ge 11 ]  # 9 commissioners, executive, sheriff
+          changes=$(curl -sf 'https://electeds-api.hccs.dev/changes?limit=1' | jq '.changes | length')
+          echo "changes: $changes"
+          [ "$changes" -eq 1 ]

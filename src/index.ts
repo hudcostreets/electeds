@@ -3,6 +3,7 @@ import { cors } from 'hono/cors'
 
 interface Env {
   DB: D1Database
+  REPO_URL: string
 }
 
 interface AreaRow {
@@ -34,6 +35,19 @@ interface TermRow {
   jurisdiction_id: string
 }
 
+interface ChangeRow {
+  id: number
+  sha: string
+  date: string
+  subject: string
+  op: string
+  entity: string
+  key: string
+  area_id: string | null
+  person_id: string | null
+  fields: string
+}
+
 interface RoleRow {
   person_id: string
   office_id: string
@@ -45,6 +59,8 @@ interface RoleRow {
 }
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/
+const ENTITIES = ['area', 'office', 'seat', 'person', 'term', 'role']
+const MAX_LIMIT = 1000
 const SCOPES = ['within', 'covering'] as const
 type Scope = typeof SCOPES[number]
 
@@ -184,6 +200,51 @@ app.get('/people/:id', async (c) => {
       sources: sources.results.filter(s => s.term_id === t.term_id).map(s => s.url),
     })),
   })
+})
+
+// The changelog, newest first: what each commit to the seed files added, removed or
+// changed. Filters: `area` (that area and everything under it), `person`, `entity`.
+// Pages: `limit` (default 100), then `before=<next>` from the previous page.
+app.get('/changes', async (c) => {
+  const area = c.req.query('area') ?? null
+  const person = c.req.query('person') ?? null
+  const entity = c.req.query('entity') ?? null
+  if (entity !== null && !ENTITIES.includes(entity)) {
+    return c.json({ error: `bad entity=${entity}: want ${ENTITIES.join(' | ')}` }, 400)
+  }
+  const limit = Number(c.req.query('limit') ?? 100)
+  if (!Number.isInteger(limit) || limit < 1 || limit > MAX_LIMIT) {
+    return c.json({ error: `bad limit: want 1-${MAX_LIMIT}` }, 400)
+  }
+  const beforeQ = c.req.query('before')
+  const before = beforeQ === undefined ? null : Number(beforeQ)
+  if (before !== null && !Number.isInteger(before)) return c.json({ error: `bad before=${beforeQ}` }, 400)
+
+  // `area_id = ?1` too: a removed area is no longer in `areas`, so not in `scope`.
+  const rows = await c.env.DB.prepare(`
+    WITH RECURSIVE scope(id) AS (
+      SELECT id FROM areas WHERE id = ?1
+      UNION SELECT a.id FROM areas a JOIN scope s ON a.parent_id = s.id
+    )
+    SELECT ch.*, cm.date, cm.subject FROM changes ch JOIN commits cm ON cm.sha = ch.sha
+    WHERE (?1 IS NULL OR ch.area_id = ?1 OR ch.area_id IN (SELECT id FROM scope))
+      AND (?2 IS NULL OR ch.person_id = ?2)
+      AND (?3 IS NULL OR ch.entity = ?3)
+      AND (?4 IS NULL OR ch.id < ?4)
+    ORDER BY ch.id DESC
+    LIMIT ?5`,
+  ).bind(area, person, entity, before, limit).all<ChangeRow>()
+  const changes = rows.results.map(r => ({
+    id: r.id,
+    commit: { sha: r.sha, date: r.date, subject: r.subject, url: `${c.env.REPO_URL}/commit/${r.sha}` },
+    op: r.op,
+    entity: r.entity,
+    key: r.key,
+    area_id: r.area_id,
+    person_id: r.person_id,
+    fields: JSON.parse(r.fields),
+  }))
+  return c.json({ changes, next: changes.length === limit ? changes[changes.length - 1].id : null })
 })
 
 export default app

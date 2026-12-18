@@ -5,10 +5,10 @@ A shared database of **elected officials**: who held which seat, when, and what 
 ## Architecture
 
 - **Seed files** (YAML, [`data/`]) are the source of truth: hand-curated and reviewed as git diffs, with sources and a `basis` on each term. Format: [`data/README.md`].
-- **`electeds` CLI** (Python, [`electeds/`]) checks the seeds and renders `build/seed.sql`, which drops every table, recreates it from [`schema.sql`], and loads the rows.
+- **`electeds` CLI** (Python, [`electeds/`]) checks the seeds and renders `build/seed.sql`, which drops every table, recreates it from [`schema.sql`], and loads the rows, plus a changelog diffed from git history.
 - **D1** (SQLite on Cloudflare) serves the data, through a **Worker** ([Hono], [`src/index.ts`]) with read-only JSON endpoints, at https://electeds-api.hccs.dev.
 
-D1 is a derived artifact, rebuilt from the seeds on every deploy rather than edited in place, so schema changes need no migrations. Git history is the change record: D1's own ([Time Travel]) is point-in-time restore for 30 days, not a log.
+D1 is a derived artifact, rebuilt from the seeds on every deploy rather than edited in place, so schema changes need no migrations. Git history is the change record (D1's own [Time Travel] is point-in-time restore for 30 days, not a log), and the build turns it into one: `electeds build` loads the seeds at every commit that touched `data/`, diffs each against the one before, and loads the result into `commits` and `changes`, served at `/changes`.
 
 ## Schema
 
@@ -23,6 +23,7 @@ D1 is a derived artifact, rebuilt from the seeds on every deploy rather than edi
 | `terms` | person × seat × dates, with party, `basis` (`official` \| `secondary`) and notes |
 | `roles` | officer role on a body (Director, Chair, …) for a period |
 | `sources`, `term_sources` | URLs backing each term |
+| `commits`, `changes` | changelog: each commit to `data/`, and each entity it added, removed or changed (`fields`: JSON, `{field: [old, new]}` for changes) |
 
 Dates are `YYYY-MM-DD`; windows are half-open, `[start_date, end_date)`. A term with an unknown start counts as in effect from `observed_on`, the date a source confirmed it.
 
@@ -33,16 +34,20 @@ Dates are `YYYY-MM-DD`; windows are half-open, `[start_date, end_date)`. A term 
 | `/health` | liveness |
 | `/areas/:id` | the area, its ancestors and children, and the terms of seats in scope, with their officer roles |
 | `/people/:id` | a person, with all their terms (and each term's sources) and roles |
+| `/changes` | changelog, newest first: each added / removed / changed area, office, seat, person, term or role, with its commit |
 
 `/areas/:id` params:
 - `at=YYYY-MM-DD` (default: today, UTC), or `at=all` for every term, past and future.
 - `scope=within` (default): seats representing the area or anything inside it (a county's district seats too). `scope=covering`: seats representing the area or anything containing it (who represents a district).
+
+`/changes` params: `area` (that area and everything under it), `person`, `entity` (`area` \| `office` \| `seat` \| `person` \| `term` \| `role`), `limit` (default 100, max 1000), `before` (the previous page's `next`).
 
 ```bash
 curl 'localhost:7450/areas/34017'                                     # Hudson County officials, today
 curl 'localhost:7450/areas/34017?at=2027-01-02'                       # after the Jan 1 changeover
 curl 'localhost:7450/areas/34017-commissioner-district-5?scope=covering'
 curl 'localhost:7450/people/nick-veliky'
+curl 'localhost:7450/changes?area=34017&entity=term'                  # Hudson term edits, newest first
 ```
 
 ## Data
@@ -58,7 +63,9 @@ pnpm seed:local        # electeds build → build/seed.sql → local D1 (tables 
 pnpm dev               # http://localhost:7450
 ```
 
-`electeds check` validates the seeds; `pytest` runs the tests. Re-run `pnpm seed:local` after editing `data/` or `schema.sql`.
+`electeds check` validates the seeds; `electeds changes` prints the changelog (`-n 3`: the last 3 commits); `pytest` runs the tests. Re-run `pnpm seed:local` after editing `data/` or `schema.sql`; the changelog covers committed edits only.
+
+The changelog loads every past commit's seeds with the current code, so a seed-format change must keep older commits loading (the build fails if they don't). It also needs full history: CI checks out with `fetch-depth: 0`, and `electeds build -H` skips the changelog where there's no clone.
 
 ## Deploying
 

@@ -16,6 +16,9 @@ binding = "DB"
 database_name = "electeds"
 database_id = "ba912bf7-0126-48bb-aa1c-dae63c233bff"
 
+[vars]
+REPO_URL = "https://github.com/hudcostreets/electeds"  # `/changes` links each commit
+
 [observability]
 enabled = true
 

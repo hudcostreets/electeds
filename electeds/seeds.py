@@ -163,9 +163,9 @@ def _area(d: dict, default_parent: str | None, where: str, errors: list[str]) ->
     )
 
 
-def load_file(path: Path, seeds: Seeds, errors: list[str]) -> None:
-    doc = yaml.safe_load(path.read_text())
-    where = str(path)
+def load_file(path: str, text: str, seeds: Seeds, errors: list[str]) -> None:
+    doc = yaml.safe_load(text)
+    where = path
     _check_keys(doc, FILE_KEYS, where, errors)
     area = _area(doc.get("area") or {}, None, f"{where}: area", errors)
     if area is None:
@@ -263,9 +263,9 @@ def load_file(path: Path, seeds: Seeds, errors: list[str]) -> None:
                 ))
 
 
-def load_people(path: Path, seeds: Seeds, errors: list[str]) -> None:
+def load_people(path: str, text: str, seeds: Seeds, errors: list[str]) -> None:
     """Merge `people.yml` (id → attributes) into people found in the seeds."""
-    for person_id, attrs in (yaml.safe_load(path.read_text()) or {}).items():
+    for person_id, attrs in (yaml.safe_load(text) or {}).items():
         where = f"{path}: {person_id}"
         person = seeds.people.get(person_id)
         if person is None:
@@ -299,17 +299,25 @@ def check(seeds: Seeds, errors: list[str]) -> None:
                 errors.append(f"seat {seat_id!r} on {at}: {len(holders)} holders > {members} members: {holders}")
 
 
-def load(data_dir: Path) -> Seeds:
-    """Load every `*.yml` under `data_dir` (then `people.yml`, if present), and check them."""
+def load_texts(texts: dict[str, str], people: str | None = None) -> Seeds:
+    """Load seed files given as {path: YAML text}, in order, then `people` (one of those paths), and check them."""
     seeds = Seeds()
     errors: list[str] = []
-    people = data_dir / PEOPLE_FILE
-    for path in sorted(data_dir.rglob("*.yml")):
+    for path, text in texts.items():
         if path != people:
-            load_file(path, seeds, errors)
-    if people.exists():
-        load_people(people, seeds, errors)
+            load_file(path, text, seeds, errors)
+    if people is not None:
+        load_people(people, texts[people], seeds, errors)
     check(seeds, errors)
     if errors:
         raise SeedError(errors)
     return seeds
+
+
+def load(data_dir: Path) -> Seeds:
+    """Load every `*.yml` under `data_dir` (then `people.yml`, if present), and check them."""
+    people = data_dir / PEOPLE_FILE
+    return load_texts(
+        {str(path): path.read_text() for path in sorted(data_dir.rglob("*.yml"))},
+        str(people) if people.exists() else None,
+    )

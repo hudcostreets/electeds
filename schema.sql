@@ -90,3 +90,24 @@ CREATE TABLE term_sources (
   source_id INTEGER NOT NULL REFERENCES sources(id),
   PRIMARY KEY (term_id, source_id)
 );
+
+-- The changelog: what each commit that touched `data/` changed, from diffing
+-- the seeds before and after it (`electeds build`, `electeds/changes.py`).
+CREATE TABLE commits (
+  sha TEXT PRIMARY KEY,
+  date TEXT NOT NULL,            -- committer date, UTC ('2026-12-17T15:31:19Z')
+  subject TEXT NOT NULL
+);
+
+CREATE TABLE changes (
+  id INTEGER PRIMARY KEY,        -- oldest first
+  sha TEXT NOT NULL REFERENCES commits(sha),
+  op TEXT NOT NULL,              -- added | removed | changed
+  entity TEXT NOT NULL,          -- area | office | seat | person | term | role
+  key TEXT NOT NULL,             -- the entity's id; terms: '<seat>/<person>'; roles: '<office>/<person>/<role or title>'
+  area_id TEXT,                  -- where it happened, for filtering (no reference: the area may since have been removed)
+  person_id TEXT,
+  fields TEXT NOT NULL           -- JSON; added / removed: the entity's fields; changed: {"<field>": [old, new]}
+);
+CREATE INDEX idx_changes_area ON changes(area_id);
+CREATE INDEX idx_changes_person ON changes(person_id);
