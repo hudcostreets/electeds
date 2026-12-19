@@ -1,0 +1,82 @@
+area:
+  id: '3401703580'
+  kind: muni
+  name: Bayonne
+  parent: '34017'
+as_of: 2026-12-19
+basis: official
+sources:
+- https://www.bayonnenj.org/Directory
+- https://www.bayonnenj.org/_Content/pdf/minutes/2026-07-01-Council-ReOrg-Minutes.pdf
+- https://www.bayonnenj.org/_Content/pdf/minutes/2026-10-07-Council-Minutes.pdf
+- https://riverviewobserver.net/?p=16998
+- https://hudsontv.com/?p=81212
+- https://newjerseyglobe.com/campaigns/ashe-nadrowski-wins-bayonne-mayorship/
+notes: |-
+  Form of government: Faulkner Act mayor-council (Plan C). Directly elected mayor; five-member council (three wards, two at-large). Nonpartisan May elections, so `party` is omitted. All six offices are elected together for four years: last elected May 12, 2026, "for a term of four years commencing July 1, 2026" (City Clerk's certification in the July 1, 2026 reorganization minutes); next up May 2030. The whole government turned over on 2026-07-01, and nobody here takes or leaves office on 2027-01-01.
+
+  Wards 2 and 3 were headed for a June 9, 2026 runoff, but a court let the city cancel it after the opponents (Omar Elgarhi, Gary LaPelusa) withdrew, and ordered the leaders, Godesky Rodriguez and Gillen, certified as elected (Hudson TV, June 3, 2026; its headline says NJ Supreme Court, its text Superior Court). Both were sworn in July 1.
+
+  The council elected Godesky Rodriguez as Council President on July 1, 2026. How long that appointment runs wasn't found, so no role `end` is set.
+
+  Wikipedia's town article is stale: it still lists interim mayor Robert Kubert (appointed after James M. Davis left to become sheriff) and the previous council, whose terms ended 2026-06-30.
+
+  Name variants: the mayor is "Sharon Ashe-Nadrowski" in the city's directory and news, "Sharon A. Nadrowski" in clerk's documents and "Mayor Sharon Nadrowski" in city news; "Godesky-Rodriguez" with a hyphen in news; Gillen is "Thomas Gillen, Jr." in formal documents.
+
+  The directory page fills in its list of officials with a script, so a plain fetch of the page shows none; the list was read from the data that script loads. Not used because they refuse automated access (403): hudsoncountyclerk.org, the county's Clarity results, hudsoncountyview.com.
+areas:
+- id: 3401703580-ward-1
+  kind: ward
+  name: Bayonne Ward 1
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401703580-ward-2
+  kind: ward
+  name: Bayonne Ward 2
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401703580-ward-3
+  kind: ward
+  name: Bayonne Ward 3
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+offices:
+- id: 3401703580-mayor
+  type: mayor
+  name: Mayor of Bayonne
+  terms:
+  - name: Sharon Ashe-Nadrowski
+    start: 2026-07-01
+- id: 3401703580-council
+  type: municipal_council
+  name: Bayonne City Council
+  seats:
+  - id: ward-1
+    label: Ward 1
+    area: 3401703580-ward-1
+  - id: ward-2
+    label: Ward 2
+    area: 3401703580-ward-2
+  - id: ward-3
+    label: Ward 3
+    area: 3401703580-ward-3
+  - id: at-large
+    label: At-large
+    members: 2
+  terms:
+  - name: Gene Perry
+    seat: ward-1
+    start: 2026-07-01
+  - name: Melissa Godesky Rodriguez
+    seat: ward-2
+    start: 2026-07-01
+    roles:
+    - role: director
+      title: City Council President
+      start: 2026-07-01
+  - name: Tommy Gillen
+    seat: ward-3
+    start: 2026-07-01
+  - name: Mariam Salama
+    seat: at-large
+    start: 2026-07-01
+  - name: Mark Bottino
+    seat: at-large
+    start: 2026-07-01

@@ -1,0 +1,65 @@
+area:
+  id: '3401728650'
+  kind: muni
+  name: Guttenberg
+  parent: '34017'
+as_of: 2026-12-19
+basis: official
+sources:
+- https://www.guttenbergnj.org/Directory
+- https://www.guttenbergnj.org/Page/the-mayors-corner
+- https://www.guttenbergnj.org/_Content/pdf/minutes/2026-01-05-Council-ReOrg-Minutes.pdf
+- https://www.guttenbergnj.org/_Content/pdf/guttenberg-brief/Newsletter-December-2026.pdf
+- https://www.guttenbergnj.org/_Content/pdf/budgets/2025-Introduced-Budget.pdf
+- https://www.guttenbergnj.org/_Content/pdf/minutes/2018-01-02-Council-Reorganization-Minutes.pdf
+- https://www.guttenbergnj.org/_Content/pdf/minutes/2019-01-02-Council-Caucus-ReOrg-SineDie-Minutes.pdf
+- https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-hudson-county-in-2026/
+- https://en.wikipedia.org/wiki/Guttenberg,_New_Jersey
+notes: |-
+  Form of government: Town. Directly elected mayor and five council members, all at-large. Partisan November elections, staggered four-year terms: the mayor, Delafuente, Fundora and Habermann were re-elected Nov 2025 and sworn in Jan 5, 2026 (next up Nov 2029); Hokien and Malave were up Nov 2026 (next up Nov 2030).
+
+  Nov 3, 2026: Hokien and Malave were the only candidates, both incumbents, so no membership changes on 2027-01-01. New Jersey Globe (July 2026) says Democrats were unopposed here. The names and the result (Hokien 1,859, Malave 1,857) come only from search excerpts of the county clerk's candidate list and nj.com's live results, both of which refuse automated access; no certified count was read. The reorganization meeting is scheduled for Jan 4, 2027.
+
+  Starts: Delafuente and Zitt took their oaths at the Jan 2, 2018 reorganization, and neither held that seat at the closing meeting of the old council earlier that evening (Zitt was then a council member). Malave and Hokien took their oaths at the Jan 2, 2019 reorganization. Fundora and Habermann were already on the council before Jan 2, 2018; when they started wasn't found.
+
+  No council president or deputy mayor among the members was found.
+
+  Name variants: "Wayne D. Zitt, Jr." in minutes and the budget; "John D. Habermann" in the budget; "Richie Delafuente" in newsletters. Wikipedia still shows the 2025 class's old term dates.
+
+  The directory page fills in its list of officials with a script; the list was read from the data that script loads. The 2018 and 2019 minutes are scans, read as images. Not used because they refuse automated access (403): hudsoncountyclerk.org, the county's Clarity results, hudsoncountyview.com, nj.com.
+offices:
+- id: 3401728650-mayor
+  type: mayor
+  name: Mayor of Guttenberg
+  terms:
+  - name: Wayne Zitt
+    party: D
+    start: 2018-01-02
+- id: 3401728650-council
+  type: municipal_council
+  name: Guttenberg Town Council
+  seats:
+  - id: at-large
+    label: At-large
+    members: 5
+  terms:
+  - name: Richard Delafuente
+    seat: at-large
+    party: D
+    start: 2018-01-02
+  - name: Monica Fundora
+    seat: at-large
+    party: D
+    notes: already on the council before 2018-01-02; start not found
+  - name: John D. Habermann
+    seat: at-large
+    party: D
+    notes: already on the council before 2018-01-02; start not found
+  - name: William Hokien
+    seat: at-large
+    party: D
+    start: 2019-01-02
+  - name: Juana Malave
+    seat: at-large
+    party: D
+    start: 2019-01-02

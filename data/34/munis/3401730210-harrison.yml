@@ -1,0 +1,124 @@
+area:
+  id: '3401730210'
+  kind: muni
+  name: Harrison
+  parent: '34017'
+as_of: 2026-12-19
+basis: official
+sources:
+- https://www.townofharrison.com/184/Mayor-City-Council
+- https://www.townofharrison.com/AgendaCenter/ViewFile/Minutes/_11052026-679
+- https://www.townofharrison.com/AgendaCenter/ViewFile/Minutes/_01202026-647
+- https://townofharrison.com/ArchiveCenter/ViewFile/Item/203
+- https://www.yourharrison.com/blog/write-in-challengers-confront-steep-odds-mayor-fife-incumbents-win
+- https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-hudson-county-in-2026/
+- https://en.wikipedia.org/wiki/Harrison,_New_Jersey
+notes: |-
+  Form of government: Town. Directly elected mayor and eight council members, two from each of four wards. Partisan November elections, staggered four-year terms. Up Nov 2026 and next up Nov 2030: the mayor and the seats of Huaranga, Diaco, Bennett (now Woods) and Doran. Next up Nov 2027: Camano, Villalta, Sarabando and Dolaghan, whose terms run to 12/31/2027.
+
+  Change on 2027-01-01: Woods (D) replaces Bennett in Ward 3. Bennett ran for county commissioner instead and lost the June 2026 primary; Bennett was still on the Nov 5, 2026 council roll call. Nov 3, 2026 results, all otherwise unopposed on the ballot: Fife 2,479 (281 write-ins), Huaranga 448, Diaco 777, Woods 686, Doran 600. They come from yourharrison.com, a local site citing the county's results spreadsheet; no certified count was read, so Woods's term is `basis: secondary`.
+
+  Spelling unsettled: "James T. Woods" on the county clerk's official Nov 3 candidate list and nj.com's list (both seen only as search excerpts) and in yourharrison.com's results; "James T. Wood" on the clerk's June primary list (excerpt) and yourharrison.com's primary guide, and "James Wood" in New Jersey Globe. The November ballot spelling is used. Check it against the January 2027 reorganization minutes.
+
+  Other recent changes: Diaco was appointed Jan 20, 2026 to the Ward 2 seat of Ellen Mendoza, whose resignation letter was read Nov 18, 2025, and won a full term in Nov 2026. Dolaghan resigned effective Nov 1, 2024, won the unexpired term in Nov 2025 and was sworn in Nov 18, 2025; `start` is the return, since the service wasn't continuous. The county precinct layer and Wikipedia still list Mendoza.
+
+  Omitted starts: no exact days were found for Huaranga, Camano, Villalta, Bennett or Doran. Sarabando was appointed around February 2022 to Francisco Nascimento's seat.
+
+  Doran is Council President in the 2025 and 2026 minutes; no term for that role was found, so it has no `start` or `end`.
+
+  Name variants: "Jesus R. Huaranga" on the ballot; "Lawrence Bennett" in the budget; "Dr. James P. Doran" in minutes. Not used because they refuse automated access (403): hudsoncountyclerk.org, the county's Clarity results, hudsoncountyview.com, nj.com.
+areas:
+- id: 3401730210-ward-1
+  kind: ward
+  name: Harrison Ward 1
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401730210-ward-2
+  kind: ward
+  name: Harrison Ward 2
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401730210-ward-3
+  kind: ward
+  name: Harrison Ward 3
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401730210-ward-4
+  kind: ward
+  name: Harrison Ward 4
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+offices:
+- id: 3401730210-mayor
+  type: mayor
+  name: Mayor of Harrison
+  terms:
+  - name: James A. Fife
+    party: D
+    start: 2014-02-27
+    notes: installed after Raymond McDonough's death (town page)
+- id: 3401730210-council
+  type: municipal_council
+  name: Harrison Town Council
+  seats:
+  - id: ward-1
+    label: Ward 1
+    area: 3401730210-ward-1
+    members: 2
+  - id: ward-2
+    label: Ward 2
+    area: 3401730210-ward-2
+    members: 2
+  - id: ward-3
+    label: Ward 3
+    area: 3401730210-ward-3
+    members: 2
+  - id: ward-4
+    label: Ward 4
+    area: 3401730210-ward-4
+    members: 2
+  terms:
+  - name: Jesus Huaranga
+    seat: ward-1
+    party: D
+  - name: Maria Camano
+    seat: ward-1
+    party: D
+  - name: Joseph Diaco
+    seat: ward-2
+    party: D
+    start: 2026-01-20
+    notes: appointed to Ellen Mendoza's seat; won a full term Nov 2026
+  - name: Eleanor Villalta
+    seat: ward-2
+    party: D
+  - name: Laurence Bennett
+    seat: ward-3
+    party: D
+    end: 2027-01-01
+    notes: didn't seek re-election in 2026
+  - name: Delfim Sarabando
+    seat: ward-3
+    party: D
+    notes: appointed around February 2022; exact day not found
+  - name: James T. Woods
+    seat: ward-3
+    party: D
+    start: 2027-01-01
+    basis: secondary
+    sources:
+    - https://www.yourharrison.com/blog/write-in-challengers-confront-steep-odds-mayor-fife-incumbents-win
+    - https://www.yourharrison.com/blog/primary-election-day-2026-6-am-to-8-pm-voters-guide-go-out-to-vote
+    - https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-hudson-county-in-2026/
+    notes: also spelled Wood; see the file's notes
+  - name: James P. Doran
+    seat: ward-4
+    party: D
+    roles:
+    - role: director
+      title: Council President
+  - name: Michael T. Dolaghan
+    seat: ward-4
+    party: D
+    start: 2025-11-18
+    sources:
+    - https://www.townofharrison.com/184/Mayor-City-Council
+    - https://www.townofharrison.com/AgendaCenter/ViewFile/Minutes/_11182025-643
+    - https://theobserver.com/2024/11/25/stunner-dolaghan-resigns-retires-from-harrison-council
+    notes: returned to the seat after resigning effective 2024-11-01

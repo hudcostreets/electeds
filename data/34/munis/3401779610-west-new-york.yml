@@ -1,0 +1,56 @@
+area:
+  id: '3401779610'
+  kind: muni
+  name: West New York
+  parent: '34017'
+as_of: 2026-12-19
+basis: official
+sources:
+- https://www.westnewyorknj.org/officials/
+- https://www.westnewyorknj.org/wp-content/uploads/2026/12/1-Approval-of-Minutes-December-2-2026.pdf
+- https://www.westnewyorknj.org/wp-content/uploads/2023/11/2023-05-16-Commissioners-ReOrg-Agenda.pdf
+- https://hudsontv.com/?p=66577
+- https://en.wikipedia.org/wiki/West_New_York,_New_Jersey
+notes: |-
+  Form of government: Walsh Act commission. Five commissioners elected at-large; they pick the mayor from among themselves and each runs a department. Nonpartisan May elections, so `party` is omitted. All five seats are elected together for four years: last elected May 9, 2023; next up May 2027, with terms ending mid-May 2027 (Wikipedia says May 15; the town calendar has a noon board meeting on Tuesday, May 18, 2027, which looks like the reorganization). Nobody here takes or leaves office on 2027-01-01, but expect changes in May 2027.
+
+  All five were on the roll call of the Dec 2, 2026 board meeting. The oaths of office and the designation of the mayor were on the agenda of the May 16, 2023 reorganization meeting; Hudson TV reported the inauguration the same day. Barrera was the only incumbent re-elected in 2023, having first taken office with Gabriel Rodriguez's slate on May 21, 2019. Sires was also mayor before going to Congress, an earlier, separate stint.
+
+  Departments: Sires, Public Safety; Parkinson, Revenue and Finance; Diaz, Public Affairs; Barrera, Parks and Public Property; Arroyo, Public Works. No deputy mayor was found.
+
+  The precinct GIS layer labels the commissioners "Council Member"; the town's title is Commissioner. Name variants: "Marielka Diaz" and "Victor Barrera" without initials; "Adam W. Parkinson, Ed. D" in minutes.
+
+  Not used because they refuse automated access (403): hudsoncountyclerk.org, the county's Clarity results, hudsoncountyview.com.
+offices:
+- id: 3401779610-commission
+  type: municipal_commission
+  name: West New York Board of Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 5
+  terms:
+  - name: Albio Sires
+    seat: at-large
+    start: 2023-05-16
+    roles:
+    - role: mayor
+      title: Mayor
+      start: 2023-05-16
+  - name: Marcos A. Arroyo
+    seat: at-large
+    start: 2023-05-16
+  - name: Victor M. Barrera
+    seat: at-large
+    start: 2019-05-21
+    sources:
+    - https://www.westnewyorknj.org/officials/
+    - https://www.westnewyorknj.org/wp-content/uploads/2026/12/1-Approval-of-Minutes-December-2-2026.pdf
+    - https://newjerseyglobe.com/local/rodriguez-slate-takes-office/
+    - https://hudsontv.com/?p=66577
+  - name: Marielka A. Diaz
+    seat: at-large
+    start: 2023-05-16
+  - name: Adam W. Parkinson
+    seat: at-large
+    start: 2023-05-16

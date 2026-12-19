@@ -1,0 +1,78 @@
+area:
+  id: '3401719360'
+  kind: muni
+  name: East Newark
+  parent: '34017'
+as_of: 2026-12-19
+basis: official
+sources:
+- https://www.boroughofeastnewark.com/directory
+- https://www.boroughofeastnewark.com/_Content/pdf/minutes/2026-10-26-Council-Minutes.pdf
+- https://www.boroughofeastnewark.com/_Content/pdf/minutes/2026-01-07-Council-Minutes.pdf
+- https://www.boroughofeastnewark.com/_Content/pdf/minutes/2025-01-08-Council-Minutes.pdf
+- https://www.boroughofeastnewark.com/_Content/pdf/minutes/2025-01-30-Council-Special-Meeting-Minutes.pdf
+- https://www.boroughofeastnewark.com/_Content/pdf/minutes/2024-01-03-Council-ReOrg-Minutes.pdf
+- https://www.boroughofeastnewark.com/_Content/pdf/minutes/2020-01-01-Council-Minutes.pdf
+- https://www.boroughofeastnewark.com/_Content/pdf/minutes/2018-06-06-Council-Minutes.pdf
+- https://www.boroughofeastnewark.com/_Content/pdf/minutes/2018-02-14-Council-Minutes.pdf
+- https://www.boroughofeastnewark.com/_Content/pdf/budgets/2026-Introduced-Budget.pdf
+- https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-hudson-county-in-2026/
+- https://en.wikipedia.org/wiki/East_Newark,_New_Jersey
+notes: |-
+  Form of government: Borough. Directly elected mayor (four-year term) and six council members at-large (staggered three-year terms, two seats a year). Partisan November elections. Council terms, per the 2026 budget's official list: DeOliveira and Zincavage to 12/31/2026 (re-elected Nov 2026, next up Nov 2029); Evaristo and Kenneth Graham to 12/31/2027 (next up Nov 2027); Raymond Graham and Pinto to 12/31/2028 (next up Nov 2028).
+
+  Mayor's term: Grilo was sworn in again Jan 3, 2024, and a four-year term from then ends 12/31/2027 (next up Nov 2027). The 2026 budget prints December 31, 2028 instead, which doesn't fit a four-year term.
+
+  Nov 3, 2026: DeOliveira and Zincavage were the only candidates, both incumbents, so no membership changes on 2027-01-01. New Jersey Globe (July 2026) says Democrats were unopposed here. The names and the result (De Oliveira 271, Zincavage 269) come only from search excerpts of the county clerk's candidate list and nj.com's live results, both of which refuse automated access; no certified count was read.
+
+  Starts are first oaths in council minutes: Evaristo Feb 14, 2018; Kenneth Graham June 6, 2018; Grilo Jan 1, 2020; DeOliveira Jan 30, 2025 (appointed to an unexpired term last held by Kenneth M. Sheehan); Raymond Graham and Pinto Jan 7, 2026, replacing Jessica Diaz and Christopher Reis. Kenneth Graham missed the Jan 5, 2022 oath for a new term and was seated by Jan 12, 2022; that's treated as continuous. Zincavage was already on the council on Jan 4, 2017, the earliest minutes posted, so `start` is omitted.
+
+  The council president changes each calendar year: Kenneth Graham 2024, Reis 2025, Zincavage 2026. Kenneth Graham's bio still says President.
+
+  Name variants: "DeOliveira" on the borough site, "De Oliveira" in minutes, the budget and on the ballot. Wikipedia still lists Reis and Diaz. The borough site fills in its list of officials with a script; the list was read from the data that script loads. Not used because they refuse automated access (403): hudsoncountyclerk.org, the county's Clarity results, hudsoncountyview.com, nj.com.
+offices:
+- id: 3401719360-mayor
+  type: mayor
+  name: Mayor of East Newark
+  terms:
+  - name: Dina M. Grilo
+    party: D
+    start: 2020-01-01
+- id: 3401719360-council
+  type: municipal_council
+  name: East Newark Borough Council
+  seats:
+  - id: at-large
+    label: At-large
+    members: 6
+  terms:
+  - name: Rose M. Evaristo
+    seat: at-large
+    party: D
+    start: 2018-02-14
+  - name: Kenneth J. Graham
+    seat: at-large
+    party: D
+    start: 2018-06-06
+  - name: Jeanne Zincavage
+    seat: at-large
+    party: D
+    roles:
+    - role: director
+      title: Council President
+      start: 2026-01-07
+      end: 2027-01-01
+    notes: on the council since before 2017-01-04; start not found
+  - name: Acacio DeOliveira
+    seat: at-large
+    party: D
+    start: 2025-01-30
+    notes: appointed to an unexpired term; spelled De Oliveira in minutes
+  - name: Raymond Graham
+    seat: at-large
+    party: D
+    start: 2026-01-07
+  - name: Jeffrey Pinto
+    seat: at-large
+    party: D
+    start: 2026-01-07

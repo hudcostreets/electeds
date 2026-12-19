@@ -1,0 +1,186 @@
+area:
+  id: '3401736510'
+  kind: muni
+  name: Kearny
+  parent: '34017'
+as_of: 2026-12-19
+basis: official
+sources:
+- https://www.kearnynj.org/town-council/
+- https://www.kearnynj.org/mayors-office/
+- https://www.kearnynj.org/wp-content/uploads/2026/01/1.January-07-2026-Reorganization-Meeting.pdf
+- https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf
+- https://www.theobserver.com/2026/11/11/kearny-dems-sweep-to-victory-last-week/
+- https://newjerseyglobe.com/local/bonilla-wins-kearnys-3rd-ward-council-seat/
+- https://newjerseyglobe.com/campaigns/kearny-mayor-rival-slate-split-each-win-two-council-seats/
+- https://www.theobserver.com/2025/11/04/doyle-kearny-dems-cruise-to-lopsided-victory-over-ferreira-gop-slate/
+- https://en.wikipedia.org/wiki/Kearny,_New_Jersey
+notes: |-
+  Form of government: Town. Directly elected mayor and eight council members, two from each of four wards. Partisan November elections, staggered four-year terms, one seat per ward each time. The 2026 budget's official list gives every term's end: 12/31/2029 for Doyle, De Castro, Rodrigues, Esteves and Ficeto (next up Nov 2029); 12/31/2026 for Zapata, Solano, Eckel and Theodoropoulos.
+
+  Changes on 2027-01-01, from the Nov 3, 2026 election (seats next up Nov 2030): Ward 2, Huancaya replaces Solano, who lost the June primary 213-175; Ward 3, Bonilla replaces Eckel, who didn't run, beating Dariusz Bystrowski (R) 626-183; Ward 4, Miranda replaces Theodoropoulos, who lost the June primary 335-303. Zapata was re-elected in Ward 1. Results are from The Observer (Nov 11, 2026) and New Jersey Globe; the county's certified results refuse automated access, so the three incoming terms are `basis: secondary`.
+
+  `start` 2027-01-01 is the start of the new terms. The town has announced its reorganization meeting (Dec 18, 2026 notice), but the page gave no date for it, and the oaths may be a few days into January.
+
+  The council president is appointed each January for a one-year term: De Castro on Jan 7, 2026 (before that Eckel in 2025 and Ficeto in 2024). The role `end` is one year on; check it after the January 2027 reorganization.
+
+  Omitted starts: De Castro was appointed around February 2015 and Eckel was elected in 2004, but no exact day was found for either.
+
+  Spelling: Huancaya is "Huancaya" in New Jersey Globe, The Observer (March 2026) and the town's Jan 7, 2026 agenda, but "Juancaya" in The Observer's Nov 11, 2026 results story. Theodoropoulos is "Stathis A Theodoropoulos" on the town page.
+
+  Stale sources: the county precinct layer still lists Richard Konopka (now Rodrigues) and Renato da Silva (now Esteves), and Wikipedia's roster is out of date. HudPost mentions two deputy mayors, George J. Harris and Melanie Ryan; they're appointees, not council members, so they aren't here.
+
+  Not used because they refuse automated access (403): hudsoncountyclerk.org, the county's Clarity results, hudsoncountyview.com, nj.com.
+areas:
+- id: 3401736510-ward-1
+  kind: ward
+  name: Kearny Ward 1
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401736510-ward-2
+  kind: ward
+  name: Kearny Ward 2
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401736510-ward-3
+  kind: ward
+  name: Kearny Ward 3
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401736510-ward-4
+  kind: ward
+  name: Kearny Ward 4
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+offices:
+- id: 3401736510-mayor
+  type: mayor
+  name: Mayor of Kearny
+  terms:
+  - name: Carol Jean Doyle
+    party: D
+    start: 2023-11-08
+    sources:
+    - https://www.kearnynj.org/mayors-office/
+    - https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf
+    - https://theobserver.com/2023/11/15/madame-mayor-doyle-sworn-in-as-kearnys-first-elected-female-mayor
+    - https://www.theobserver.com/2025/11/04/doyle-kearny-dems-cruise-to-lopsided-victory-over-ferreira-gop-slate/
+    notes: won the Nov 7, 2023 special election as an unaffiliated Democrat (The Observer; Wikipedia says independent); re-elected on the Democratic line Nov 2025
+- id: 3401736510-council
+  type: municipal_council
+  name: Kearny Town Council
+  seats:
+  - id: ward-1
+    label: Ward 1
+    area: 3401736510-ward-1
+    members: 2
+  - id: ward-2
+    label: Ward 2
+    area: 3401736510-ward-2
+    members: 2
+  - id: ward-3
+    label: Ward 3
+    area: 3401736510-ward-3
+    members: 2
+  - id: ward-4
+    label: Ward 4
+    area: 3401736510-ward-4
+    members: 2
+  terms:
+  - name: Marytrine De Castro
+    seat: ward-1
+    party: D
+    roles:
+    - role: director
+      title: Council President
+      start: 2026-01-07
+      end: 2027-01-07
+    notes: appointed around February 2015; exact day not found
+  - name: George A. Zapata
+    seat: ward-1
+    party: D
+    start: 2023-01-03
+    sources:
+    - https://www.kearnynj.org/town-council/
+    - https://www.kearnynj.org/wp-content/uploads/2022/12/1...January-03-2023-Reorganization-Meeting2.pdf
+    - https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf
+    - https://www.theobserver.com/2026/11/11/kearny-dems-sweep-to-victory-last-week/
+  - name: Jose Rodrigues
+    seat: ward-2
+    party: D
+    start: 2025-01-21
+    sources:
+    - https://www.kearnynj.org/town-council/
+    - https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf
+    - https://www.kearnynj.org/news/kearny-welcomes-newest-town-council-member/
+    - https://theobserver.com/2025/01/21/developing-rodrigues-takes-oath-as-kearnys-second-ward-councilman-after-unanimous-vote
+    notes: appointed after Richard Konopka resigned; elected Nov 2025
+  - name: Dennis Solano
+    seat: ward-2
+    party: D
+    start: 2023-08-08
+    end: 2027-01-01
+    sources:
+    - https://www.kearnynj.org/town-council/
+    - https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf
+    - https://www.kearnynj.org/news/2nd-ward-councilman-dennis-solano-swearing-in/
+    - https://www.theobserver.com/2023/08/08/solano-appointed-to-kearny-town-council/
+    - https://newjerseyglobe.com/campaigns/kearny-mayor-rival-slate-split-each-win-two-council-seats/
+    notes: lost the June 2026 primary
+  - name: Julio Huancaya
+    seat: ward-2
+    party: D
+    start: 2027-01-01
+    basis: secondary
+    sources:
+    - https://www.theobserver.com/2026/11/11/kearny-dems-sweep-to-victory-last-week/
+    - https://newjerseyglobe.com/campaigns/kearny-mayor-rival-slate-split-each-win-two-council-seats/
+    - https://www.kearnynj.org/wp-content/uploads/2026/01/1.January-07-2026-Reorganization-Meeting.pdf
+    notes: spelled Juancaya in The Observer's Nov 11, 2026 story
+  - name: Eileen Eckel
+    seat: ward-3
+    party: D
+    end: 2027-01-01
+    sources:
+    - https://www.kearnynj.org/town-council/
+    - https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf
+    - https://www.theobserver.com/2026/11/11/kearny-dems-sweep-to-victory-last-week/
+    - https://newjerseyglobe.com/local/bonilla-wins-kearnys-3rd-ward-council-seat/
+    notes: elected 2004; exact first day not found; didn't seek re-election in 2026
+  - name: Fred Esteves
+    seat: ward-3
+    party: D
+    start: 2024-11-06
+    sources:
+    - https://www.kearnynj.org/town-council/
+    - https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf
+    - https://www.kearnynj.org/news/swearing/
+    - https://www.theobserver.com/2024/11/07/esteves-holds-off-strong-showing-from-santos-in-kearnys-third-ward-council-race-nagop-incumbents-cruise/
+    notes: won the Nov 5, 2024 special election; re-elected Nov 2025
+  - name: Sarah Bonilla
+    seat: ward-3
+    party: D
+    start: 2027-01-01
+    basis: secondary
+    sources:
+    - https://www.theobserver.com/2026/11/11/kearny-dems-sweep-to-victory-last-week/
+    - https://newjerseyglobe.com/local/bonilla-wins-kearnys-3rd-ward-council-seat/
+  - name: Gerald Ficeto
+    seat: ward-4
+    party: D
+    start: 2019-02-05
+  - name: Stathis Theodoropoulos
+    seat: ward-4
+    party: D
+    start: 2023-01-03
+    end: 2027-01-01
+    sources:
+    - https://www.kearnynj.org/town-council/
+    - https://www.kearnynj.org/wp-content/uploads/2022/12/1...January-03-2023-Reorganization-Meeting2.pdf
+    - https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf
+    - https://newjerseyglobe.com/campaigns/kearny-mayor-rival-slate-split-each-win-two-council-seats/
+    notes: lost the June 2026 primary
+  - name: Orlando Miranda
+    seat: ward-4
+    party: D
+    start: 2027-01-01
+    basis: secondary
+    sources:
+    - https://www.theobserver.com/2026/11/11/kearny-dems-sweep-to-victory-last-week/
+    - https://newjerseyglobe.com/campaigns/kearny-mayor-rival-slate-split-each-win-two-council-seats/

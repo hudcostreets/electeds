@@ -62,7 +62,7 @@ curl 'https://electeds-api.hccs.dev/changes?area=34017&entity=term'             
 
 ## Data
 
-All 21 NJ counties' commissioners, county executives and sheriffs (as of 2026-12-16, including Jan 1, 2027 changes), and the commissioner districts of the three districted counties (Atlantic, Essex, Hudson). See [`data/README.md`].
+All 21 NJ counties' commissioners, county executives and sheriffs (as of 2026-12-16, including Jan 1, 2027 changes), and the commissioner districts of the three districted counties (Atlantic, Essex, Hudson). The mayors and councils of Hudson County's 12 towns, with their wards (as of 2026-12-19). See [`data/README.md`].
 
 ## Local development
 
@@ -90,7 +90,7 @@ To recreate from scratch (e.g. in another account): remove `database_id` from `w
 
 ## Open questions
 
-- **Office types**: `offices.type` is free text so far (`county_commissioner`, `county_executive`, `sheriff`); settle on a list as more levels arrive (`us_senator`, `us_rep`, `governor`, `state_senator`, `state_assembly`, `mayor`, `council`, …).
+- **Office types**: `offices.type` is free text so far (`county_commissioner`, `county_executive`, `sheriff`, `mayor`, `municipal_council`, `municipal_commission`); settle on a list as more levels arrive (`us_senator`, `us_rep`, `governor`, `state_senator`, `state_assembly`, …).
 - **Redistricting**: a district whose lines change is probably a new area (e.g. with a vintage suffix), with seats moving to it; not needed until historical districts are loaded.
 - **Boundaries**: the site has simplified outlines, good for locator maps but not for deciding which district a point near a line is in. A point lookup needs full-resolution polygons. Atlantic's and Essex's commissioner districts have no outline yet.
 - **Term starts**: most current terms have only `observed_on`; backfill `start` from election results / swearing-in records.

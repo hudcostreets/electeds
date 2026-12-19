@@ -1,0 +1,56 @@
+area:
+  id: '3401774630'
+  kind: muni
+  name: Union City
+  parent: '34017'
+as_of: 2026-12-19
+basis: official
+sources:
+- https://www.ucnj.com/Directory
+- https://www.ucnj.com/_Content/pdf/minutes/2026-05-21-Commissioner-Minutes.pdf
+- https://www.ucnj.com/_Content/pdf/minutes/2026-11-17-Commissioners-Minutes.pdf
+- https://newjerseyglobe.com/campaigns/stack-wins-re-election-as-union-city-mayor/
+- https://en.wikipedia.org/wiki/Union_City,_New_Jersey
+notes: |-
+  Form of government: Walsh Act commission. Five commissioners elected at-large; they pick the mayor from among themselves and each runs a department. Nonpartisan May elections, so `party` is omitted. All five seats are elected together for four years: last elected May 12, 2026 (all incumbents, unopposed); next up May 2030. Nobody here takes or leaves office on 2027-01-01.
+
+  The board reorganized May 21, 2026, approving Stack as mayor for 2026-2030. All five were present at the Nov 17, 2026 meeting, the latest minutes posted.
+
+  Starts: Stack became mayor 2000-10-24 (New Jersey Globe); when the current unbroken run as commissioner began wasn't confirmed, so only the mayor role has a `start`. Grullon was sworn in at the May 18, 2018 reorganization; Tilo Rivas still held that seat on May 9, 2018. City bios give years only for Fernandez (elected 2006) and Martinetti (commissioner since 2004). Valdivia was on the board by Jan 7, 2014 (minutes); start not found. `start` is omitted for those three.
+
+  Departments for 2026-2030: Stack, Public Safety; Fernandez, Public Affairs; Grullon, Public Works; Valdivia, Parks and Recreation; Martinetti, Revenue and Finance. No deputy mayor was found.
+
+  The directory page fills in its list of officials with a script; the list was read from the data that script loads. Not used because they refuse automated access (403): hudsoncountyclerk.org, the county's Clarity results, hudsoncountyview.com, nj.com.
+offices:
+- id: 3401774630-commission
+  type: municipal_commission
+  name: Union City Board of Commissioners
+  seats:
+  - id: at-large
+    label: At-large
+    members: 5
+  terms:
+  - name: Brian P. Stack
+    seat: at-large
+    roles:
+    - role: mayor
+      title: Mayor
+      start: 2000-10-24
+  - name: Lucio P. Fernandez
+    seat: at-large
+    notes: elected to the commission in 2006 (city bio); exact day not found
+  - name: Wendy A. Grullon
+    seat: at-large
+    start: 2018-05-18
+    sources:
+    - https://www.ucnj.com/Directory
+    - https://www.ucnj.com/_Content/pdf/minutes/2018-05-09-Commissioners-Minutes.pdf
+    - https://www.ucnj.com/_Content/pdf/minutes/2018-05-18-Commissioners-Minutes.pdf
+    - https://www.ucnj.com/_Content/pdf/minutes/2026-05-21-Commissioner-Minutes.pdf
+    - https://www.ucnj.com/_Content/pdf/minutes/2026-11-17-Commissioners-Minutes.pdf
+    notes: start is the day of the ceremonial oath and reorganization meeting; the term may have legally begun a few days earlier
+  - name: Maryury A. Martinetti
+    seat: at-large
+    notes: commissioner since 2004 (city bio); exact day not found
+  - name: Celin J. Valdivia
+    seat: at-large

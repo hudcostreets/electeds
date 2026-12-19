@@ -1,0 +1,87 @@
+area:
+  id: '3401766570'
+  kind: muni
+  name: Secaucus
+  parent: '34017'
+as_of: 2026-12-19
+basis: official
+sources:
+- https://secaucusnj.gov/government/mayor
+- https://secaucusnj.gov/agenda-library/mayor-council-meeting/2026-mayor-council-meeting-documents/2026-minutes-mayor-council/1680-01-06-2026-council-meeting-minutes/file
+- https://secaucusnj.gov/agenda-library/mayor-council-meeting/2026-mayor-council-meeting-documents/2026-minutes-mayor-council/1975-11-24-2026-mayor-council-meeting-minutes/file
+- https://secaucusnj.gov/government/documents/forms-documents/financial-documents/2024/1423-2024-adopted-budget/file
+- https://secaucusnj.gov/forms-documents/forms/newsletters-calendars/secaucus-monthly/2026-3/1891-08-2026-secaucus-newsletter/file
+- https://secaucusscoop.com/2025/11/gonnelli-and-incumbent-slate-sweep-secaucus-election/
+- https://patch.com/new-jersey/secaucus/secaucus-mayor-gonnelli-3-councilmen-take-oath-office-plus-new-firefighters
+- https://secaucus.swapniltamse.com/town/
+- https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-hudson-county-in-2026/
+- https://en.wikipedia.org/wiki/Secaucus,_New_Jersey
+notes: |-
+  Form of government: Town. Directly elected mayor and six council members, two from each of three wards. November elections, staggered four-year terms, one seat per ward each time: Gonnelli, Costantino, Dehnert and McKeever were re-elected Nov 2025 and sworn in Jan 6, 2026 (next up Nov 2029); Gerbasio, Clancy and Tringali were up Nov 2026 (next up Nov 2030).
+
+  `party` is omitted. Everyone here runs by petition as an independent (the "Moving Secaucus Forward" slate; Wikipedia lists all seven as Independent), and New Jersey Globe calls the election nonpartisan.
+
+  Nov 3, 2026: Gerbasio, Clancy and Tringali were unopposed, so nothing changes on 2027-01-01. New Jersey Globe says the election was uncontested; the names and win come from a resident-run site citing the county's Clarity results, plus search excerpts of the county clerk's candidate list and nj.com's live results (Gerbasio 578, Clancy 1,227, Tringali 1,060). No certified count was read. All seven were present at the Nov 24, 2026 meeting.
+
+  Starts: no exact days were found, so all are omitted. Years from the town site unless noted: Gonnelli elected Nov 2009, mayor since 2010; Costantino since January 2010; McKeever since 2010; Clancy since 2010 (and 1986-1993); Dehnert since 2014; Gerbasio since January 2017 (Wikipedia: appointed after Gary Jeffas resigned in 2016); Tringali appointed January 2018 to Susan Pirro's seat.
+
+  Sources disagree on terms: the town's mayor and council page prints expired term dates (2025 and 2022). The 2024 budget's official list has Clancy, Gerbasio and Tringali through 12/31/2026, which fits the Nov 2026 election.
+
+  No council president or deputy mayor was found. Name variants: "Jim Clancy" on the town page, "James J. Clancy Sr." on the ballot; "Bill McKeever".
+
+  Not used because they refuse automated access (403): hudsoncountyclerk.org, the county's Clarity results, hudsoncountyview.com, nj.com. The Dec 15, 2026 council agenda is a scan and wasn't read.
+areas:
+- id: 3401766570-ward-1
+  kind: ward
+  name: Secaucus Ward 1
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401766570-ward-2
+  kind: ward
+  name: Secaucus Ward 2
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401766570-ward-3
+  kind: ward
+  name: Secaucus Ward 3
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+offices:
+- id: 3401766570-mayor
+  type: mayor
+  name: Mayor of Secaucus
+  terms:
+  - name: Michael Gonnelli
+    notes: elected Nov 2009, mayor since 2010 (town site); exact day not found
+- id: 3401766570-council
+  type: municipal_council
+  name: Secaucus Town Council
+  seats:
+  - id: ward-1
+    label: Ward 1
+    area: 3401766570-ward-1
+    members: 2
+  - id: ward-2
+    label: Ward 2
+    area: 3401766570-ward-2
+    members: 2
+  - id: ward-3
+    label: Ward 3
+    area: 3401766570-ward-3
+    members: 2
+  terms:
+  - name: Robert Costantino
+    seat: ward-1
+    notes: on the council since January 2010 (town site); exact day not found
+  - name: John Gerbasio
+    seat: ward-1
+    notes: on the council since January 2017 (town site); exact day not found
+  - name: James Clancy
+    seat: ward-2
+    notes: on the council since 2010, and earlier 1986-1993 (town site); exact day not found
+  - name: Mark Dehnert
+    seat: ward-2
+    notes: on the council since 2014 (town site); exact day not found
+  - name: William McKeever
+    seat: ward-3
+    notes: on the council since 2010 (town site); exact day not found
+  - name: Orietta Tringali
+    seat: ward-3
+    notes: on the council since January 2018 (town site); exact day not found

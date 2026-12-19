@@ -1,0 +1,160 @@
+area:
+  id: '3401732250'
+  kind: muni
+  name: Hoboken
+  parent: '34017'
+as_of: 2026-12-19
+basis: official
+sources:
+- https://hobokennj.gov/departments/city-council
+- http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True
+- http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2269&Inline=True
+- https://hobokennj.gov/news/city-of-hoboken-inaugurates-emily-b-jabbour-as-40th-mayor
+- https://en.wikipedia.org/wiki/Hoboken,_New_Jersey
+notes: |-
+  Form of government: Faulkner Act mayor-council (Plan D). Directly elected mayor; nine-member council (six wards, three at-large). Nonpartisan, so `party` is omitted. Staggered four-year terms, elected in November of odd years: the six ward seats are next up Nov 2027 (terms end 2027-12-31); mayor and at-large seats next up Nov 2029 (terms end 2030-01-14). Nobody here takes or leaves office on 2027-01-01.
+
+  All nine council members were on the roll call of the Dec 2, 2026 council meeting (iqm2 minutes ID 2390).
+
+  The mayor and at-large terms began 2026-01-15, not Jan 1, because the 2025 mayoral race went to a December runoff. The city's inauguration release is dated Jan 16 and says "today", but its photos are dated 1-15-26, the city's term table says Jan. 15, 2026, and Wikipedia has Jan 15.
+
+  Council President Ramos and Vice President Cohen were appointed Jan 15, 2026 for one-year terms expiring Jan 14, 2027 "and until a successor is appointed and qualified" (minutes ID 2269), so the role `end` is 2027-01-15: check it after the January 2027 reorganization.
+
+  Ward 6: Jen Giattino died in Nov 2024 and the seat sat vacant until the Nov 4, 2025 special election, won by Diane Imus. Imus is absent from the Nov 5, 2025 roll call and present on Nov 17, 2025 (minutes IDs 2247, 2253); no exact oath date found, so `start` is omitted. The city's term table shows Jan. 1, 2024 for Imus, which is the start of the unexpired term, not of Imus's service. The precinct GIS layer still lists Giattino.
+
+  Other omitted starts: Russo has held Ward 3 since 2003 (city bio; no day given). Ramos was already the Ward 4 incumbent when re-elected in Nov 2019 (https://patch.com/new-jersey/hoboken/hoboken-city-council-2019-election-live-results), and news search excerpts (not read in full) have Ramos winning it in Nov 2015, which would mean a Jan 2016 start.
+
+  Name variants: the city's term table has "Joseph Quintero" where the minutes and bio have "Joe"; "Steven Firestone" in minutes.
+
+  Not used because they refuse automated access (403): hudsoncountyclerk.org, the county's Clarity results, hudsoncountyview.com, hobokengirl.com.
+areas:
+- id: 3401732250-ward-1
+  kind: ward
+  name: Hoboken Ward 1
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401732250-ward-2
+  kind: ward
+  name: Hoboken Ward 2
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401732250-ward-3
+  kind: ward
+  name: Hoboken Ward 3
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401732250-ward-4
+  kind: ward
+  name: Hoboken Ward 4
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401732250-ward-5
+  kind: ward
+  name: Hoboken Ward 5
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401732250-ward-6
+  kind: ward
+  name: Hoboken Ward 6
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+offices:
+- id: 3401732250-mayor
+  type: mayor
+  name: Mayor of Hoboken
+  terms:
+  - name: Emily B. Jabbour
+    start: 2026-01-15
+    sources:
+    - https://hobokennj.gov/news/city-of-hoboken-inaugurates-emily-b-jabbour-as-40th-mayor
+    - https://en.wikipedia.org/wiki/Mayor_of_Hoboken,_New_Jersey
+- id: 3401732250-council
+  type: municipal_council
+  name: Hoboken City Council
+  seats:
+  - id: ward-1
+    label: Ward 1
+    area: 3401732250-ward-1
+  - id: ward-2
+    label: Ward 2
+    area: 3401732250-ward-2
+  - id: ward-3
+    label: Ward 3
+    area: 3401732250-ward-3
+  - id: ward-4
+    label: Ward 4
+    area: 3401732250-ward-4
+  - id: ward-5
+    label: Ward 5
+    area: 3401732250-ward-5
+  - id: ward-6
+    label: Ward 6
+    area: 3401732250-ward-6
+  - id: at-large
+    label: At-large
+    members: 3
+  terms:
+  - name: Paul Presinzano
+    seat: ward-1
+    start: 2024-01-01
+    sources:
+    - https://hobokennj.gov/departments/city-council
+    - http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=1998&Inline=True
+    - http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True
+  - name: Tiffanie Fisher
+    seat: ward-2
+    start: 2016-01-01
+    sources:
+    - https://hobokennj.gov/departments/city-council
+    - https://www.hobokennj.gov/members/tiffanie-fisher
+    - http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True
+  - name: Michael Russo
+    seat: ward-3
+    sources:
+    - https://hobokennj.gov/departments/city-council
+    - https://www.hobokennj.gov/members/michael-russo
+    - http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True
+    notes: has held the seat since 2003 (city bio); exact day not found
+  - name: Ruben Ramos Jr.
+    seat: ward-4
+    roles:
+    - role: director
+      title: Council President
+      start: 2026-01-15
+      end: 2027-01-15
+    sources:
+    - https://hobokennj.gov/departments/city-council
+    - http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2269&Inline=True
+    - http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True
+  - name: Phil Cohen
+    seat: ward-5
+    start: 2020-01-01
+    roles:
+    - role: deputy_director
+      title: Council Vice President
+      start: 2026-01-15
+      end: 2027-01-15
+    sources:
+    - https://hobokennj.gov/departments/city-council
+    - https://www.hobokennj.gov/members/phil-cohen
+    - http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=1457&Inline=True
+    - http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2269&Inline=True
+    - http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True
+    notes: the city bio says "since 2020" and the Jan 2, 2020 minutes list Cohen; the day is from the Jan 1 start of ward terms
+  - name: Diane Imus
+    seat: ward-6
+    sources:
+    - https://hobokennj.gov/departments/city-council
+    - http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2247&Inline=True
+    - http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2253&Inline=True
+    - http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True
+    - https://en.wikipedia.org/wiki/Hoboken,_New_Jersey
+    notes: won the Nov 4, 2025 special election for the rest of Jen Giattino's term; took office between Nov 6 and Nov 17, 2025
+  - name: Steve Firestone
+    seat: at-large
+    start: 2026-01-15
+  - name: Caitlin Layson
+    seat: at-large
+    start: 2026-01-15
+  - name: Joseph Quintero
+    seat: at-large
+    start: 2022-01-01
+    sources:
+    - https://hobokennj.gov/departments/city-council
+    - https://www.hobokennj.gov/members/joe-quintero
+    - https://www.hobokennj.gov/news/mayor-bhalla-and-councilmembers-doyle-jabbour-and-quintero-sworn-into-office
+    - http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True

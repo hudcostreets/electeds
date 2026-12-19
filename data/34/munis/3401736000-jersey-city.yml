@@ -1,0 +1,151 @@
+area:
+  id: '3401736000'
+  kind: muni
+  name: Jersey City
+  parent: '34017'
+as_of: 2026-12-19
+basis: official
+sources:
+- https://www.jerseycitynj.gov/cityhall/CityCouncil
+- https://www.jerseycitynj.gov/mayorsolomon
+- https://en.wikipedia.org/wiki/Jersey_City,_New_Jersey
+- https://en.wikipedia.org/wiki/Jersey_City_Council
+notes: |-
+  Form of government: Faulkner Act mayor-council. Directly elected mayor; nine-member council (six wards, three at-large). Nonpartisan, so `party` is omitted. All ten offices are elected together for four years: last elected Nov 4, 2025 with runoffs Dec 2, 2025; next up Nov 2029. Nobody here takes or leaves office on 2027-01-01.
+
+  Term dates: the city's member pages give "Current Term Expires: January 14, 2030" for all nine council members, so the four-year terms began 2026-01-15, the day the mayor was sworn in. Wikipedia's town article says the terms end 2029-12-31; the city's date is used. The city's "First Elected To Council" dates are election days, not first days in office. Ridley (2018-01-01) and Gilmore (2022-01-01) are the only members who carried over; Lavarro's earlier council service (2011 to 2021) ended before this term.
+
+  Council President Ridley and President Pro Tempore Gilmore were chosen at the Jan 15, 2026 reorganization (date from a Jersey City Times article of that day cited by Wikipedia; the article itself returned 429). The city page says the council picks its president every two years, so no role `end` is set. Hudson County View calls Gilmore's post "vice president"; the city's page for Gilmore says Council President Pro Tempore.
+
+  The precinct GIS layer is stale for Wards B, C, D and E (it has Prinz-Arey, Boggiano, Saleh and Solomon).
+
+  Name variants: the mayor's page uses both "James S. Solomon" and "James Slater Solomon", news uses "James Solomon"; "Jake G. Ephros" on the Ward D page; "Michael Griffin" and "Thomas Zuppa" without initial / suffix elsewhere.
+
+  Not used because they refuse automated access (403): hudsoncountyclerk.org, the county's Clarity results, hudsoncountyview.com, hobokengirl.com.
+areas:
+- id: 3401736000-ward-a
+  kind: ward
+  name: Jersey City Ward A
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401736000-ward-b
+  kind: ward
+  name: Jersey City Ward B
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401736000-ward-c
+  kind: ward
+  name: Jersey City Ward C
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401736000-ward-d
+  kind: ward
+  name: Jersey City Ward D
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401736000-ward-e
+  kind: ward
+  name: Jersey City Ward E
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+- id: 3401736000-ward-f
+  kind: ward
+  name: Jersey City Ward F
+  boundary_url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+offices:
+- id: 3401736000-mayor
+  type: mayor
+  name: Mayor of Jersey City
+  terms:
+  - name: James S. Solomon
+    start: 2026-01-15
+    sources:
+    - https://www.jerseycitynj.gov/mayorsolomon
+    - https://en.wikipedia.org/wiki/James_Solomon_(politician)
+- id: 3401736000-council
+  type: municipal_council
+  name: Jersey City Council
+  seats:
+  - id: ward-a
+    label: Ward A
+    area: 3401736000-ward-a
+  - id: ward-b
+    label: Ward B
+    area: 3401736000-ward-b
+  - id: ward-c
+    label: Ward C
+    area: 3401736000-ward-c
+  - id: ward-d
+    label: Ward D
+    area: 3401736000-ward-d
+  - id: ward-e
+    label: Ward E
+    area: 3401736000-ward-e
+  - id: ward-f
+    label: Ward F
+    area: 3401736000-ward-f
+  - id: at-large
+    label: At-large
+    members: 3
+  terms:
+  - name: Denise Ridley
+    seat: ward-a
+    start: 2018-01-01
+    roles:
+    - role: director
+      title: Council President
+      start: 2026-01-15
+    sources:
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil/deniseridleywarda
+    - https://en.wikipedia.org/wiki/Jersey_City_Council
+    - https://en.wikipedia.org/wiki/James_Solomon_(politician)
+    notes: won the Dec 5, 2017 runoff (city page); the start day is the swearing-in date Wikipedia gives for Solomon, who joined the council in the same class
+  - name: Joel A. Brooks
+    seat: ward-b
+    start: 2026-01-15
+    sources:
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil/joel_a__brooks__ward_b
+  - name: Thomas Zuppa Jr.
+    seat: ward-c
+    start: 2026-01-15
+    sources:
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil/thomas_zuppa_jr___ward_c
+  - name: Jake Ephros
+    seat: ward-d
+    start: 2026-01-15
+    sources:
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil/jake_ephros__ward_d
+  - name: Eleana Little
+    seat: ward-e
+    start: 2026-01-15
+    sources:
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil/eleana_little__ward_e
+  - name: Frank E. Gilmore
+    seat: ward-f
+    start: 2022-01-01
+    roles:
+    - role: deputy_director
+      title: Council President Pro Tempore
+      start: 2026-01-15
+    sources:
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil/frankegilmore
+    - https://hudsontv.com/?p=56323
+    - https://en.wikipedia.org/wiki/Jersey_City_Council
+  - name: Mamta Singh
+    seat: at-large
+    start: 2026-01-15
+    sources:
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil/mamta_singh__council_at-large_
+  - name: Michael O. Griffin
+    seat: at-large
+    start: 2026-01-15
+    sources:
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil/michael_o__griffin__council_at-large
+  - name: Rolando R. Lavarro Jr.
+    seat: at-large
+    start: 2026-01-15
+    sources:
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil
+    - https://www.jerseycitynj.gov/cityhall/CityCouncil/rolando_r__lavarro_jr___city_council_at-large
+    notes: also served on the council from 2011 to the end of 2021 (city page)
