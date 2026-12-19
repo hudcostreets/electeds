@@ -1,0 +1,118 @@
+/** API response shapes, shared by the Worker and the site (`www/`). */
+
+export interface Area {
+  id: string
+  kind: string
+  name: string
+  parent_id: string | null
+  /** Page path, without the leading slash: `nj/hudson/jersey-city/ward-e`. */
+  path: string
+  boundary_url: string | null
+  boundary_current: number | null
+  notes: string | null
+}
+
+export type AreaRef = Pick<Area, 'id' | 'name' | 'path'>
+
+export interface Role {
+  role: string | null
+  title: string | null
+  start_date: string | null
+  end_date: string | null
+  observed_on: string | null
+}
+
+/** When a term (or role) is in effect; `observed_on` stands in for an unknown start. */
+export type Window = Pick<Role, 'start_date' | 'end_date' | 'observed_on'>
+
+export interface Term extends Window {
+  id: number
+  person: { id: string, name: string }
+  /** "Hudson County Commissioner, District 5" */
+  title: string
+  party: string | null
+  basis: string
+  notes: string | null
+  office: { id: string, type: string, name: string, jurisdiction_id: string, jurisdiction: AreaRef }
+  seat: { id: string, label: string, members: number, area_id: string, area: AreaRef }
+  roles: Role[]
+  sources?: string[]
+}
+
+export interface AreaResponse {
+  area: Area
+  ancestors: Area[]
+  children: Area[]
+  at: string | null
+  scope: 'within' | 'covering'
+  terms: Term[]
+}
+
+export interface Person {
+  id: string
+  name: string
+  bioguide_id: string | null
+  ballotpedia: string | null
+  wikidata: string | null
+  photo_url: string | null
+  photo_credit: string | null
+  notes: string | null
+}
+
+export interface PersonResponse {
+  person: Person
+  terms: Term[]
+}
+
+export interface PersonSummary {
+  id: string
+  name: string
+  party: string | null
+  /** Their current seat (else the next, else the last). */
+  title: string
+  area: AreaRef
+  status: Status
+}
+
+export interface TurnoverResponse {
+  from: string
+  to: string
+  terms: Term[]
+}
+
+export interface Commit {
+  sha: string
+  date: string
+  subject: string
+  url: string
+}
+
+export type Op = 'added' | 'removed' | 'changed'
+export type Entity = 'area' | 'office' | 'seat' | 'person' | 'term' | 'role'
+
+export interface Change {
+  id: number
+  commit: Commit
+  op: Op
+  entity: Entity
+  key: string
+  area_id: string | null
+  person_id: string | null
+  area: AreaRef | null
+  person: { id: string, name: string } | null
+  /** The seat or office involved, if it still exists: "Hudson County Commissioner, District 5". */
+  title: string | null
+  /** added / removed: the entity's fields; changed: `{field: [old, new]}`. */
+  fields: Record<string, unknown>
+}
+
+export interface ChangesResponse {
+  changes: Change[]
+  next: number | null
+}
+
+export interface CommitsResponse {
+  commits: (Commit & { counts: Partial<Record<Entity, Partial<Record<Op, number>>>> })[]
+}
+
+export type Status = 'current' | 'upcoming' | 'past'

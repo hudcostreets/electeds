@@ -11,6 +11,7 @@ from click import Path as ClickPath, group, option
 
 from electeds.changes import Change, Commit, HistoryError, history
 from electeds.seeds import Seeds, SeedError, load
+from electeds.shapes import build as build_shapes
 from electeds.sql import render
 
 err = partial(print, file=sys.stderr)
@@ -19,6 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 SCHEMA = ROOT / "schema.sql"
 SEED_SQL = ROOT / "build" / "seed.sql"
+SHAPES = ROOT / "www" / "public" / "geo" / "areas.json"
+SHAPES_SRC = ROOT.parent / "household-vehicles" / "www" / "public" / "data"
 
 data_dir_opt = option("-d", "--data-dir", type=ClickPath(exists=True, file_okay=False, path_type=Path), default=DATA, help="Seed-file root")
 
@@ -90,3 +93,15 @@ def changes_cmd(data_dir: Path, max_commits: int | None):
         for c in by_sha.get(commit.sha, []):
             sign = {"added": "+", "removed": "-", "changed": "~"}[c.op]
             print(f"  {sign} {c.entity} {c.key} {json.dumps(c.fields, ensure_ascii=False)}")
+
+
+@cli.command("shapes")
+@data_dir_opt
+@option("-o", "--out", type=ClickPath(dir_okay=False, path_type=Path), default=SHAPES, help="TopoJSON output path")
+@option("-s", "--src", type=ClickPath(exists=True, file_okay=False, path_type=Path), default=SHAPES_SRC, help="household-vehicles' built layers")
+def shapes_cmd(data_dir: Path, out: Path, src: Path):
+    """Write the areas' outlines (for the site's maps and preview cards). Needs `mapshaper`; re-run after adding areas."""
+    missing = build_shapes(_load(data_dir).areas, src, out)
+    err(f"wrote {out}: {out.stat().st_size:,} bytes")
+    if missing:
+        err(f"no outline for {len(missing)} areas: {', '.join(missing)}")

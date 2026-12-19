@@ -1,8 +1,8 @@
 name: CI
 
-# Every push / PR: tests, seed checks, type-check. On `main`: deploy the Worker
-# (`wrangler.toml`: D1 binding, `electeds-api.hccs.dev`), then rebuild the D1 DB
-# from `data/`. Deploy waits for the repo's Cloudflare credentials: secret
+# Every push / PR: tests, seed checks, type-check, site build. On `main`: deploy the
+# Worker and site (`wrangler.toml`: D1 binding, `electeds.hccs.dev`, `electeds-api.hccs.dev`),
+# then rebuild the D1 DB from `data/`. Deploy waits for the repo's Cloudflare credentials: secret
 # `CLOUDFLARE_API_TOKEN` and variable `CLOUDFLARE_ACCOUNT_ID`.
 on:
   push:
@@ -31,7 +31,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm tc
+      - run: pnpm test
+      - run: pnpm build  # type-checks, then builds the site
 
   deploy:
     needs: test
@@ -57,7 +58,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec wrangler deploy
+      - run: pnpm run deploy
       - run: pnpm seed:remote
       - name: Smoke test
         run: |
@@ -71,3 +72,7 @@ jobs:
           changes=$(curl -sf 'https://electeds-api.hccs.dev/changes?limit=1' | jq '.changes | length')
           echo "changes: $changes"
           [ "$changes" -eq 1 ]
+          curl -sf https://electeds.hccs.dev/nj/hudson | grep -q '<title>Hudson County elected officials'
+          type=$(curl -sf -o /dev/null -w '%{content_type}' https://electeds.hccs.dev/og/nj/hudson.png)
+          echo "card: $type"
+          [ "$type" = image/png ]

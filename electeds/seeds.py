@@ -3,15 +3,16 @@
 from __future__ import annotations
 
 import re
-import unicodedata
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
 import yaml
 
+from electeds.paths import area_path, slug
+
 BASES = ("official", "secondary")
-ROLES = ("director", "deputy_director")
+ROLES = ("director", "deputy_director", "mayor", "deputy_mayor")
 PEOPLE_FILE = "people.yml"
 PERSON_ATTRS = ("bioguide_id", "ballotpedia", "wikidata", "photo_url", "photo_credit", "notes")
 
@@ -110,17 +111,6 @@ class Seeds:
     seats: dict[str, Seat] = field(default_factory=dict)
     terms: list[Term] = field(default_factory=list)
     roles: list[Role] = field(default_factory=list)
-
-
-def slug(name: str) -> str:
-    """Person id from a name: drop quoted nicknames and diacritics.
-
-    `'William "Bill" O\\'Dea'` → `'william-odea'`; `'Fanny Cedeño'` → `'fanny-cedeno'`.
-    """
-    s = re.sub(r'"[^"]*"', " ", name)
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
-    s = re.sub(r"['’]", "", s.lower())
-    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
 def _ymd(v, where: str, errors: list[str]) -> str | None:
@@ -281,6 +271,13 @@ def check(seeds: Seeds, errors: list[str]) -> None:
     for a in seeds.areas.values():
         if a.parent_id is not None and a.parent_id not in seeds.areas:
             errors.append(f"area {a.id!r}: parent {a.parent_id!r} not defined")
+    if not errors:  # a path needs every ancestor
+        by_path: dict[str, str] = {}
+        for a in seeds.areas.values():
+            path = area_path(seeds.areas, a.id)
+            other = by_path.setdefault(path, a.id)
+            if other != a.id:
+                errors.append(f"areas {other!r} and {a.id!r} share the path {path!r}")
     for s in seeds.seats.values():
         if s.area_id not in seeds.areas:
             errors.append(f"seat {s.id!r}: area {s.area_id!r} not defined")

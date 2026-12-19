@@ -13,9 +13,10 @@
 -- are elected from (commissioner districts, wards, …).
 CREATE TABLE areas (
   id TEXT PRIMARY KEY,           -- Census GEOID ('34', '34017') or '<parent>-<slug>' ('34017-commissioner-district-5')
-  kind TEXT NOT NULL,            -- state | county | commissioner_district | …
+  kind TEXT NOT NULL,            -- state | county | muni | ward | commissioner_district | …
   name TEXT NOT NULL,
   parent_id TEXT REFERENCES areas(id),
+  path TEXT NOT NULL UNIQUE,     -- page path on electeds.hccs.dev: 'nj/hudson/jersey-city/ward-e'
   boundary_url TEXT,             -- where a non-Census area's polygons come from
   boundary_current INTEGER,      -- 1: that source has the lines in effect; 0: it is stale; NULL: unknown
   notes TEXT
@@ -37,7 +38,7 @@ CREATE TABLE people (
 -- County Commissioners.
 CREATE TABLE offices (
   id TEXT PRIMARY KEY,           -- e.g. '34017-commissioner'
-  type TEXT NOT NULL,            -- county_commissioner | county_executive | sheriff | …
+  type TEXT NOT NULL,            -- county_commissioner | county_executive | sheriff | mayor | municipal_council | municipal_commission | …
   name TEXT NOT NULL,
   jurisdiction_id TEXT NOT NULL REFERENCES areas(id)
 );
@@ -72,7 +73,7 @@ CREATE INDEX idx_terms_seat ON terms(seat_id);
 CREATE TABLE roles (
   person_id TEXT NOT NULL REFERENCES people(id),
   office_id TEXT NOT NULL REFERENCES offices(id),
-  role TEXT,                     -- director | deputy_director | NULL (a local title with no normalized role)
+  role TEXT,                     -- director (presides over the body) | deputy_director | mayor | deputy_mayor (chosen by the body from its members) | NULL (a local title with no normalized role)
   title TEXT,                    -- the body's own title: 'Chair', 'President', 'Chair Pro Tempore', …
   start_date TEXT,
   end_date TEXT,

@@ -1,6 +1,7 @@
 import pytest
 
-from electeds.seeds import Area, Office, Person, Role, Seat, SeedError, Term, load, slug
+from electeds.paths import area_path, slug
+from electeds.seeds import Area, Office, Person, Role, Seat, SeedError, Term, load
 from electeds.sql import render
 from fixtures import COUNTY, STATE, write
 
@@ -80,6 +81,32 @@ def test_bad_refs(tmp_path):
     ]
 
 
+def test_area_paths(tmp_path):
+    muni = """\
+        area: {id: '3401736000', kind: muni, name: Jersey City, parent: '34017'}
+        areas:
+        - {id: 3401736000-ward-e, kind: ward, name: Jersey City Ward E}
+    """
+    files = {"34/state.yml": STATE, "34/counties/017-hudson.yml": COUNTY, "34/munis/3401736000-jersey-city.yml": muni}
+    areas = load(write(tmp_path, files)).areas
+    assert {id: area_path(areas, id) for id in areas} == {
+        "34": "nj",
+        "34017": "nj/hudson",
+        "34017-commissioner-district-5": "nj/hudson/commissioner-district-5",
+        "3401736000": "nj/hudson/jersey-city",
+        "3401736000-ward-e": "nj/hudson/jersey-city/ward-e",
+    }
+
+
+def test_duplicate_path(tmp_path):
+    muni = "area: {{id: '{id}', kind: muni, name: Union, parent: '34017'}}\n"
+    files = {"34/state.yml": STATE, "34/counties/017-hudson.yml": COUNTY}
+    files |= {f"34/munis/{id}.yml": muni.format(id=id) for id in ("3401774480", "3401774510")}
+    with pytest.raises(SeedError) as e:
+        load(write(tmp_path, files))
+    assert e.value.errors == ["areas '3401774480' and '3401774510' share the path 'nj/hudson/union'"]
+
+
 def test_render(tmp_path):
     seeds = load(write(tmp_path, {"34/state.yml": STATE, "34/counties/017-hudson.yml": COUNTY}))
     schema = "CREATE TABLE areas (…);\nCREATE TABLE people (…);\n"
@@ -97,10 +124,10 @@ def test_render(tmp_path):
         "DROP TABLE IF EXISTS areas;",
         "CREATE TABLE areas (…);",
         "CREATE TABLE people (…);",
-        "INSERT INTO areas (id, kind, name, parent_id, boundary_url, boundary_current, notes) VALUES",
-        "('34', 'state', 'New Jersey', NULL, NULL, NULL, NULL),",
-        "('34017', 'county', 'Hudson County', '34', NULL, NULL, NULL),",
-        "('34017-commissioner-district-5', 'commissioner_district', 'Hudson County Commissioner District 5', '34017', NULL, 1, NULL);",
+        "INSERT INTO areas (id, kind, name, parent_id, path, boundary_url, boundary_current, notes) VALUES",
+        "('34', 'state', 'New Jersey', NULL, 'nj', NULL, NULL, NULL),",
+        "('34017', 'county', 'Hudson County', '34', 'nj/hudson', NULL, NULL, NULL),",
+        "('34017-commissioner-district-5', 'commissioner_district', 'Hudson County Commissioner District 5', '34017', 'nj/hudson/commissioner-district-5', NULL, 1, NULL);",
         "INSERT INTO people (id, name, bioguide_id, ballotpedia, wikidata, photo_url, photo_credit, notes) VALUES",
         "('anthony-l-romano', 'Anthony L. Romano', NULL, NULL, NULL, NULL, NULL, NULL),",
         "('ron-bautista', 'Ron Bautista', NULL, NULL, NULL, NULL, NULL, NULL),",

@@ -6,6 +6,7 @@ import json
 from collections.abc import Sequence
 
 from electeds.changes import Change, Commit
+from electeds.paths import area_path
 from electeds.seeds import Seeds
 
 # Children before parents, so drops don't trip foreign keys.
@@ -61,8 +62,11 @@ def render(
     areas = sorted(seeds.areas.values(), key=lambda a: _depth(seeds, a.id))
     stmts += inserts(
         "areas",
-        ("id", "kind", "name", "parent_id", "boundary_url", "boundary_current", "notes"),
-        [(a.id, a.kind, a.name, a.parent_id, a.boundary_url, a.boundary_current, a.notes) for a in areas],
+        ("id", "kind", "name", "parent_id", "path", "boundary_url", "boundary_current", "notes"),
+        [
+            (a.id, a.kind, a.name, a.parent_id, area_path(seeds.areas, a.id), a.boundary_url, a.boundary_current, a.notes)
+            for a in areas
+        ],
     )
     stmts += inserts(
         "people",

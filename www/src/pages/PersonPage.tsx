@@ -1,0 +1,72 @@
+import { Link, useParams } from 'react-router-dom'
+import { fmtDate, roleTitles, sortTerms, status, termDates } from '../../../src/terms'
+import type { Term } from '../../../src/types'
+import { AreaMap } from '../components/AreaMap'
+import { ChangeLog } from '../components/ChangeLog'
+import { Crumbs, Failed, Loading, Party, Section, useTitle } from '../components/bits'
+import { useArea, useAreas, usePerson } from '../lib/api'
+
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+
+function TermCard({ term }: { term: Term }) {
+  const s = status(term)
+  const roles = roleTitles(term.roles)
+  return (
+    <li className={`term ${s}`}>
+      <h3><Link to={`/${term.seat.area.path}`}>{term.title}</Link></h3>
+      <p>
+        {roles.map(r => <span key={r} className="role">{r}</span>)}
+        {termDates(term) || `In office; start date not confirmed yet (last checked ${fmtDate(term.observed_on!)})`}
+      </p>
+      {term.notes && <p className="muted">{term.notes}</p>}
+      <details>
+        <summary>
+          {term.basis === 'official' ? 'Checked against official records' : 'From news and reference sources'}
+          {' '}({term.sources?.length ?? 0} {term.sources?.length === 1 ? 'source' : 'sources'})
+        </summary>
+        <ul>{term.sources?.map(url => <li key={url}><a href={url} target="_blank" rel="noreferrer">{host(url)}</a> <span className="muted url">{url}</span></li>)}</ul>
+      </details>
+    </li>
+  )
+}
+
+/** The area their main seat represents, among its siblings. */
+function SeatMap({ term }: { term: Term }) {
+  const { data: areas } = useAreas()
+  const { data: seat } = useArea(term.seat.area_id)
+  if (!areas || !seat) return null
+  const { area, ancestors } = seat
+  const parent = ancestors[ancestors.length - 1] ?? area
+  return <AreaMap areas={areas.areas.filter(a => a.parent_id === area.parent_id && a.kind === area.kind)} frame={parent.id} focus={area.id} />
+}
+
+export default function PersonPage() {
+  const { id = '' } = useParams()
+  const { data, error } = usePerson(id)
+  useTitle(data?.person.name ?? null)
+  if (error) return <Failed error={error} what="official" />
+  if (!data) return <Loading />
+  const { person } = data
+  const terms = sortTerms(data.terms)
+  const [main] = terms
+  return (
+    <>
+      <section className="split">
+        <div>
+          <Crumbs items={[main.office.jurisdiction, ...(main.seat.area_id === main.office.jurisdiction_id ? [] : [main.seat.area])]} />
+          <h1>{person.name} <Party party={main.party} /></h1>
+          {person.photo_url && (
+            <figure className="photo">
+              <img src={person.photo_url} alt={person.name} />
+              {person.photo_credit && <figcaption>{person.photo_credit}</figcaption>}
+            </figure>
+          )}
+          {person.notes && <p>{person.notes}</p>}
+          <ul className="terms">{terms.map(t => <TermCard key={t.id} term={t} />)}</ul>
+        </div>
+        <SeatMap term={main} />
+      </section>
+      <Section title="Changes to this record"><ChangeLog filter={{ person: person.id }} /></Section>
+    </>
+  )
+}

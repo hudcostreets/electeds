@@ -1,0 +1,84 @@
+/** Pure helpers over terms, shared by the API, the preview cards and the site. */
+import type { Role, Status, Term, Window } from './types'
+
+export const today = (): string => new Date().toISOString().slice(0, 10)
+
+/** Windows are half-open, `[start_date, end_date)`. */
+export function status(w: Window, at = today()): Status {
+  if (w.end_date !== null && w.end_date <= at) return 'past'
+  if (w.start_date !== null && w.start_date > at) return 'upcoming'
+  return 'current'
+}
+
+/** Display order of offices within a jurisdiction; unlisted types go last. */
+const OFFICE_ORDER = [
+  'county_executive', 'county_commissioner', 'sheriff',
+  'mayor', 'municipal_council', 'municipal_commission',
+]
+
+export function officeRank(type: string): number {
+  const i = OFFICE_ORDER.indexOf(type)
+  return i < 0 ? OFFICE_ORDER.length : i
+}
+
+/** "Hudson County Commissioner", "Mayor of Hoboken"; unlisted types use the office's own name. */
+export function officeTitle(type: string, officeName: string, jurisdiction: string): string {
+  switch (type) {
+    case 'county_commissioner':
+    case 'municipal_commission': return `${jurisdiction} Commissioner`
+    case 'county_executive': return `${jurisdiction} Executive`
+    case 'sheriff': return `${jurisdiction} Sheriff`
+    case 'mayor': return `Mayor of ${jurisdiction}`
+    case 'municipal_council': return `${jurisdiction} Council Member`
+    default: return officeName
+  }
+}
+
+/** An office's title plus the seat, when the office has several. */
+export function seatTitle(
+  office: { id: string, type: string, name: string },
+  seat: { id: string, label: string },
+  jurisdiction: string,
+): string {
+  const title = officeTitle(office.type, office.name, jurisdiction)
+  return seat.id === office.id ? title : `${title}, ${seat.label}`
+}
+
+/** Titles of the officer roles in effect while `at`: "Chair", "Mayor". */
+export function roleTitles(roles: Role[], at = today()): string[] {
+  return roles
+    .filter(r => status(r, at) === 'current')
+    .map(r => r.title ?? r.role ?? '')
+    .filter(Boolean)
+}
+
+const STATUS_ORDER: Record<Status, number> = { current: 0, upcoming: 1, past: 2 }
+
+/** Current first, then upcoming, then past; by office, seat and name within each. */
+export function sortTerms(terms: Term[], at = today()): Term[] {
+  const byLabel = new Intl.Collator('en', { numeric: true }).compare
+  const presides = (t: Term) => t.roles.some(r => r.role === 'mayor' && status(r, at) === 'current') ? 0 : 1
+  return [...terms].sort((a, b) =>
+    STATUS_ORDER[status(a, at)] - STATUS_ORDER[status(b, at)]
+    || officeRank(a.office.type) - officeRank(b.office.type)
+    || byLabel(a.office.id, b.office.id)
+    || presides(a) - presides(b)
+    || Number(a.seat.members > 1) - Number(b.seat.members > 1)
+    || byLabel(a.seat.label, b.seat.label)
+    || byLabel(a.person.name, b.person.name))
+}
+
+/** `'2027-01-01'` → "Jan 1, 2027". */
+export function fmtDate(ymd: string): string {
+  const [y, m, d] = ymd.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
+}
+
+/** "since Jan 1, 2026", "takes office Jan 1, 2027", "until Jan 1, 2027"; '' when no dates are known. */
+export function termDates(w: Window, at = today()): string {
+  const s = status(w, at)
+  if (s === 'past') return `${w.start_date ? `${fmtDate(w.start_date)} – ` : 'until '}${fmtDate(w.end_date!)}`
+  const start = w.start_date && (s === 'upcoming' ? `takes office ${fmtDate(w.start_date)}` : `since ${fmtDate(w.start_date)}`)
+  const end = w.end_date && `leaves ${fmtDate(w.end_date)}`
+  return [start, end].filter(Boolean).join(', ')
+}
