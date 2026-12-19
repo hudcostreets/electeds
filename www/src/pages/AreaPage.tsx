@@ -88,6 +88,10 @@ function AreaView({ data }: { data: AreaResponse }) {
   const own = terms.filter(t => t.office.jurisdiction_id === area.id || t.seat.area_id === area.id)
   const ownIds = new Set(own.map(t => t.id))
   const above = covering?.terms.filter(t => !ownIds.has(t.id)) ?? []
+  const { data: areas } = useAreas()
+  // Districts that cross town lines: which of them a town or ward is in takes a point, not an area.
+  const districted = ancestors.find(a => a.kind === 'county'
+    && areas?.areas.some(d => d.parent_id === a.id && d.kind === 'commissioner_district'))
   const places = children.filter(c => c.kind === 'county' || c.kind === 'muni')
   return (
     <>
@@ -103,8 +107,15 @@ function AreaView({ data }: { data: AreaResponse }) {
         </div>
         <Locator data={data} at={at} />
       </section>
-      {above.some(t => status(t, at) !== 'past') && (
-        <Section title={`Also representing ${area.name}`}><Officials terms={above} at={at} /></Section>
+      {above.some(t => ['current', 'upcoming'].includes(status(t, at))) && (
+        <Section title={`Also representing ${area.name}`}>
+          <Officials terms={above} at={at} />
+          {districted && area.kind !== 'commissioner_district' && (
+            <p className="muted">
+              Plus one or more county commissioners. They’re elected by district, and districts cross town and ward lines: see <Link to={`/${districted.path}?map=commissioner_district`}>{districted.name}’s districts</Link>.
+            </p>
+          )}
+        </Section>
       )}
       {places.length > 0 && (
         <Section title={KIND_PLURAL[places[0].kind]}>

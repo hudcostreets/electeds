@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { roleTitles, seatTitle, sortTerms, status, termDates } from './terms'
+import { personTitle, roleTitles, seatTitle, sortTerms, status, termDates } from './terms'
 import type { Role, Term } from './types'
 
 const dates = (start_date: string | null, end_date: string | null, observed_on: string | null = null) => ({ start_date, end_date, observed_on })
@@ -8,7 +8,12 @@ test('status: windows are half-open', () => {
   const w = dates('2026-01-01', '2027-01-01')
   expect(['2025-12-31', '2026-01-01', '2026-12-31', '2027-01-01'].map(at => status(w, at)))
     .toEqual(['upcoming', 'current', 'current', 'past'])
-  expect(status(dates(null, null, '2026-12-16'), '2026-12-19')).toBe('current')
+})
+
+test('status: an unknown start counts from the day it was confirmed', () => {
+  const at = ['2026-12-15', '2026-12-16', '2027-01-01']
+  expect(at.map(d => status(dates(null, '2027-01-01', '2026-12-16'), d))).toEqual(['unconfirmed', 'current', 'past'])
+  expect(at.map(d => status(dates(null, '2027-01-01'), d))).toEqual(['unconfirmed', 'unconfirmed', 'past'])
 })
 
 test('termDates', () => {
@@ -42,14 +47,20 @@ test('roleTitles: only those in effect', () => {
   expect(roleTitles([role('Chair', null, '2027-01-01'), role('Vice Chair', '2027-01-01', null)], '2026-12-19')).toEqual(['Chair'])
 })
 
+const area = { id: 'x', name: 'X', path: 'x' }
+const term = (name: string, type: string, label: string, members: number, start: string, roles: Role[] = []): Term => ({
+  id: 0, person: { id: name, name }, title: `X Commissioner, ${label}`, party: null, basis: 'official', notes: null, roles, ...dates(start, null),
+  office: { id: type, type, name: type, jurisdiction_id: 'x', jurisdiction: area },
+  seat: { id: `${type}-${label}`, label, members, area_id: 'x', area },
+})
+const mayor: Role = { role: 'mayor', title: 'Mayor', ...dates('2026-01-01', null) }
+
+test('personTitle: a commissioner chosen as mayor, only while in that role', () => {
+  const t = term('Zoe', 'municipal_commission', 'At-large', 5, '2023-01-01', [mayor])
+  expect(['2025-12-31', '2026-01-01'].map(at => personTitle(t, at))).toEqual(['X Commissioner, At-large', 'Mayor of X'])
+})
+
 test('sortTerms: current first; the mayor leads a commission; wards before at-large', () => {
-  const area = { id: 'x', name: 'X', path: 'x' }
-  const term = (name: string, type: string, label: string, members: number, start: string, roles: Role[] = []): Term => ({
-    id: 0, person: { id: name, name }, title: '', party: null, basis: 'official', notes: null, roles, ...dates(start, null),
-    office: { id: type, type, name: type, jurisdiction_id: 'x', jurisdiction: area },
-    seat: { id: `${type}-${label}`, label, members, area_id: 'x', area },
-  })
-  const mayor: Role = { role: 'mayor', title: 'Mayor', ...dates('2026-01-01', null) }
   expect(sortTerms([
     term('Next', 'mayor', '', 1, '2027-01-01'),
     term('At-large', 'municipal_council', 'At-large', 3, '2026-01-01'),

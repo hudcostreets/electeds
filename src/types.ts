@@ -115,4 +115,4 @@ export interface CommitsResponse {
   commits: (Commit & { counts: Partial<Record<Entity, Partial<Record<Op, number>>>> })[]
 }
 
-export type Status = 'current' | 'upcoming' | 'past'
+export type Status = 'current' | 'upcoming' | 'unconfirmed' | 'past'

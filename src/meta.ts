@@ -3,7 +3,7 @@ import { getArea, getPerson } from './api'
 import type { Env } from './env'
 import { areaSubtitle, ownTerms, shortTitle } from './og/card'
 import { SITE_DESCRIPTION } from './og/serve'
-import { roleTitles, sortTerms, termDates } from './terms'
+import { personTitle, roleTitles, sortTerms, termDates } from './terms'
 
 export interface Meta {
   title: string
@@ -28,7 +28,7 @@ export async function pageMeta(path: string, env: Env): Promise<Meta | null> {
     if (!p) return null
     const [main] = sortTerms(p.terms)
     return {
-      title: `${p.person.name}: ${main.title} · ${site}`,
+      title: `${p.person.name}: ${personTitle(main)} · ${site}`,
       description: [main.title, ...roleTitles(main.roles), termDates(main)].filter(Boolean).join(' · '),
       card: path,
     }

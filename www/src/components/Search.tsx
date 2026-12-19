@@ -41,7 +41,7 @@ export function Search() {
   const officials = useMemo(() => matcher((people?.people ?? []).map(p => ({
     id: `person:${p.id}`,
     label: p.name,
-    description: { current: '', upcoming: 'Incoming: ', past: 'Former: ' }[p.status] + p.title,
+    description: { current: '', upcoming: 'Incoming: ', unconfirmed: '', past: 'Former: ' }[p.status] + p.title,
     group: 'People',
     keywords: [p.area.name],
     handler: () => navigate(`/people/${p.id}`),

@@ -53,9 +53,9 @@ function Row({ term, at, seat }: { term: Term, at: string, seat: boolean }) {
 
 /** Each office's current holders at `at`, each seat's incoming ones right after it. */
 export function Officials({ terms, at }: { terms: Term[], at: string }) {
-  const shown = sortTerms(terms, at).filter(t => status(t, at) !== 'past')
-  if (!shown.length) return <p className="muted">No officials on record for {fmtDate(at)}.</p>
-  return groupBy(shown, t => t.office.id).map(([id, ts]) => {
+  const shown = sortTerms(terms, at).filter(t => ['current', 'upcoming'].includes(status(t, at)))
+  const unconfirmed = terms.filter(t => status(t, at) === 'unconfirmed').length
+  const offices = groupBy(shown, t => t.office.id).map(([id, ts]) => {
     const multi = ts.some(t => t.seat.id !== id)
     return (
       <div key={id} className="office">
@@ -67,4 +67,14 @@ export function Officials({ terms, at }: { terms: Term[], at: string }) {
       </div>
     )
   })
+  return (
+    <>
+      {offices.length > 0 ? offices : <p className="muted">No officials on record for {fmtDate(at)}.</p>}
+      {unconfirmed > 0 && (
+        <p className="muted">
+          Not shown: {unconfirmed} {unconfirmed === 1 ? 'official' : 'officials'} who may have been in office on {fmtDate(at)}, but whose start date we don’t have.
+        </p>
+      )}
+    </>
+  )
 }

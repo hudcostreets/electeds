@@ -3,10 +3,14 @@ import type { Role, Status, Term, Window } from './types'
 
 export const today = (): string => new Date().toISOString().slice(0, 10)
 
-/** Windows are half-open, `[start_date, end_date)`. */
+/**
+ * Windows are half-open, `[start_date, end_date)`. Without a start, a term counts from the day a
+ * source confirmed it (`observed_on`), as in the API's `at` filter; before that it's `unconfirmed`.
+ */
 export function status(w: Window, at = today()): Status {
   if (w.end_date !== null && w.end_date <= at) return 'past'
   if (w.start_date !== null && w.start_date > at) return 'upcoming'
+  if (w.start_date === null && (w.observed_on === null || w.observed_on > at)) return 'unconfirmed'
   return 'current'
 }
 
@@ -44,6 +48,13 @@ export function seatTitle(
   return seat.id === office.id ? title : `${title}, ${seat.label}`
 }
 
+/** What to call a term's holder: mayors chosen by their own board go by that, not by their seat. */
+export function personTitle(t: Term, at = today()): string {
+  return t.roles.some(r => r.role === 'mayor' && status(r, at) === 'current')
+    ? officeTitle('mayor', t.office.name, t.office.jurisdiction.name)
+    : t.title
+}
+
 /** Titles of the officer roles in effect while `at`: "Chair", "Mayor". */
 export function roleTitles(roles: Role[], at = today()): string[] {
   return roles
@@ -52,7 +63,7 @@ export function roleTitles(roles: Role[], at = today()): string[] {
     .filter(Boolean)
 }
 
-const STATUS_ORDER: Record<Status, number> = { current: 0, upcoming: 1, past: 2 }
+export const STATUS_ORDER: Record<Status, number> = { current: 0, upcoming: 1, unconfirmed: 2, past: 3 }
 
 /** Current first, then upcoming, then past; by office, seat and name within each. */
 export function sortTerms(terms: Term[], at = today()): Term[] {

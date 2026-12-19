@@ -1,5 +1,5 @@
 /** Preview cards (1200×630 SVG): a locator map beside an area's officials, or one official's seats. */
-import { fmtDate, officeTitle, roleTitles, sortTerms, status, termDates } from '../terms'
+import { fmtDate, officeTitle, personTitle, roleTitles, sortTerms, status, termDates } from '../terms'
 import type { Area, AreaResponse, PersonResponse, Term } from '../types'
 import { pathD, projector, type Shape, type Shapes } from './shapes'
 import { ACCENT, BG, EDGE, H, INK, MUTED, PANEL, W, clip, rect, text, textWidth, wrap } from './svg'
@@ -117,19 +117,20 @@ export function areaCard(r: AreaResponse, siblings: Area[], shapes: Shapes, o: C
 export function personCard(p: PersonResponse, seat: AreaResponse, siblings: Area[], shapes: Shapes, o: CardOpts): string {
   const terms = sortTerms(p.terms)
   const main = terms[0]
-  const { svg, y: y0 } = heading(p.person.name, main.title)
+  const title = personTitle(main)
+  const { svg, y: y0 } = heading(p.person.name, title)
   let y = y0
   const lines: string[] = []
   const add = (s: string, size = 24, fill = INK) => {
     lines.push(text(X, y, clip(s, TEXT_W, size), size, { fill }))
     y += LINE
   }
-  const roles = roleTitles(main.roles)
+  const roles = title === main.title ? roleTitles(main.roles) : [main.title]
   if (roles.length) add(roles.join(', '), 26, ACCENT)
   const dates = termDates(main)
   if (dates) add(dates[0].toUpperCase() + dates.slice(1))
   for (const t of terms.slice(1, 4)) {
-    add(`${{ current: 'Also', upcoming: 'Next', past: 'Formerly' }[status(t)]}: ${t.title}`, 20, MUTED)
+    add(`${{ current: 'Also', upcoming: 'Next', unconfirmed: 'Also', past: 'Formerly' }[status(t)]}: ${t.title}`, 20, MUTED)
   }
   return frame(locator(shapes, seat, siblings) + svg + lines.join(''), o)
 }

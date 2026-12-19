@@ -2,7 +2,7 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { Env } from './env'
-import { seatTitle, status, today } from './terms'
+import { personTitle, seatTitle, status, STATUS_ORDER, today } from './terms'
 import type {
   Area, AreaRef, AreaResponse, ChangesResponse, CommitsResponse, Entity, Op, Person, PersonResponse, PersonSummary,
   Role, Term, TurnoverResponse,
@@ -235,18 +235,18 @@ api.get('/areas/:id', async (c) => {
 
 // Everyone, with the one seat that best identifies them (for search).
 api.get('/people', async (c) => {
-  const rows = await c.env.DB.prepare(
-    `SELECT ${TERM_COLS} ${TERM_JOINS} ORDER BY p.name, p.id`,
-  ).all<TermRow>()
-  const order = { current: 0, upcoming: 1, past: 2 }
+  const [rows, roles] = await c.env.DB.batch([
+    c.env.DB.prepare(`SELECT ${TERM_COLS} ${TERM_JOINS} ORDER BY p.name, p.id`),
+    c.env.DB.prepare(`SELECT * FROM roles WHERE role = 'mayor'`),
+  ]) as [D1Result<TermRow>, D1Result<RoleRow>]
   const best = new Map<string, Term>()
   for (const row of rows.results) {
-    const t = shapeTerm(row, [])
+    const t = shapeTerm(row, roles.results)
     const prev = best.get(t.person.id)
-    if (!prev || order[status(t)] < order[status(prev)]) best.set(t.person.id, t)
+    if (!prev || STATUS_ORDER[status(t)] < STATUS_ORDER[status(prev)]) best.set(t.person.id, t)
   }
   const people: PersonSummary[] = [...best.values()].map(t => ({
-    ...t.person, party: t.party, title: t.title, area: t.seat.area, status: status(t),
+    ...t.person, party: t.party, title: personTitle(t), area: t.seat.area, status: status(t),
   }))
   return c.json({ people })
 })
