@@ -27,7 +27,9 @@ export default function App() {
   const { pathname } = useLocation()
   const { theme, cycle } = useTheme()
   const { openOmnibar } = useHotkeysContext()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)  // returns a promise in newer browsers, which React would call as the effect's cleanup
+  }, [pathname])
 
   const go = (label: string, key: string, path: string) =>
     ({ label, group: 'Go to', defaultBindings: [`g ${key}`], handler: () => navigate(path) })
