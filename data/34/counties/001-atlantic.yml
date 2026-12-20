@@ -19,33 +19,38 @@ sources:
 notes: |-
   Board uses Chairman/Vice Chairman. Risley is 2026 Chairman (NJ Globe, 2026-02-23); the 2026 Vice Chair was not found (Bertino held it in earlier years). Nov 2025 (Clarity 125304, final 2026-02-05): Schenker (R) won the at-large seat 47,556 to 47,285 over Victoria Dolceamore, replacing Amy Gatto; Collins A. Days Sr. (D) won the open District 1 seat (Ernest Coursey's) 8,515 to 6,098; Dase (R) re-elected in District 4 10,532 to 9,802 over Jonathan Marcellus. A later county resolution memorializes Coursey. Nov 2026 (Clarity 127487, updated 2026-11-19): Democrats Marcellus 51,209 and Gornick 50,997 beat at-large incumbents Risley 41,474 and Byrnes 40,807; Healey (D) beat Parker 10,891 to 8,736 in District 3; Riggin (D) beat Sheriff O'Donoghue 50,409 to 42,977; Lisa Bender (D) beat County Clerk Joseph Giralo (out of scope). Board goes 8R-1D to 5R-4D in Jan 2027. Executive Levinson (R) was re-elected in 2023; term ends 2027-12-31. Wikipedia's roster ('as of 2025') is stale. atlanticcountynj.gov blocks automated fetches, so the roster was not checked against the county's own commissioners page.
 
-  Commissioner-district boundaries: No county-published commissioner-district layer found (Atlantic's ArcGIS Online org z18KTAVDZDXq9ZmQ has none; atlanticcountynj.gov returns 403 to automated fetches, and its district map is a PDF 'graphical approximation'). The only machine-readable source is NJOGIS's statewide election-district layer (filter where=COUNTY='Atlantic', dissolve on COCOM_DIST '01'-'05'; 151 EDs; data last edited 2021-11-24). It reflects the PRE-2022 lines (e.g. Pleasantville in D1, Longport/Margate/Ventnor in D2) and does NOT match the map adopted by the 2022 redistricting commission on 2022-03-07 (D1 = Atlantic City all wards + Longport + Margate + Ventnor + Egg Harbor Twp ED 13). Do not use it for current districts. Possible rebuild: per-contest precinct lists from Clarity ENR (2025 D1/D4 contests, election 125304; 2026 D3 contest, 127487; 2024 D2/D5 contests) joined to ED polygons.
+  Commissioner-district boundaries: No county-published commissioner-district layer found (Atlantic's ArcGIS Online org z18KTAVDZDXq9ZmQ has none; atlanticcountynj.gov returns 403 to automated fetches, and its district map is a PDF 'graphical approximation'). The State's voting-district layer (NJOGIS; filter where=COUNTY='Atlantic'; 151 districts; data last edited 2021-11-24) has the voting districts still in use, but its COCOM_DIST field has the lines the 2022 redistricting commission replaced on 2022-03-07. So `electeds boundaries` assembles the current districts from its polygons by which race each voting district voted in: Districts 2 and 5 in 2024 (County Clerk's 2024 general results PDF), 1 and 4 in 2025 (Clarity 125304), 3 in 2026 (Clarity 127487). Every voting district voted in exactly one of the five. Only two towns are split: Egg Harbor Township (voting district 1 in District 2; 10, 14, 15 and 16 in District 4; 13 in District 1; the rest in District 3) and Hamilton Township (1, 2, 3, 5, 6 and 12 in District 5; the rest in District 3). Assumes neither town has redrawn its voting districts since 2021 (their counts haven't changed; Northfield's 8 are now 2, but the whole city is in District 2). 2024 results by voting district: https://www.atlanticcountyclerk.org/wp-content/uploads/2024/12/2024-General-Election-Results-Full.pdf.
 areas:
 - id: 34001-commissioner-district-1
   kind: commissioner_district
   name: Atlantic County Commissioner District 1
   boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
-  boundary_current: false
+  boundary_current: true
+  notes: Map assembled from voting districts, by which race each one voted in (2024–2026).
 - id: 34001-commissioner-district-2
   kind: commissioner_district
   name: Atlantic County Commissioner District 2
   boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
-  boundary_current: false
+  boundary_current: true
+  notes: Map assembled from voting districts, by which race each one voted in (2024–2026).
 - id: 34001-commissioner-district-3
   kind: commissioner_district
   name: Atlantic County Commissioner District 3
   boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
-  boundary_current: false
+  boundary_current: true
+  notes: Map assembled from voting districts, by which race each one voted in (2024–2026).
 - id: 34001-commissioner-district-4
   kind: commissioner_district
   name: Atlantic County Commissioner District 4
   boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
-  boundary_current: false
+  boundary_current: true
+  notes: Map assembled from voting districts, by which race each one voted in (2024–2026).
 - id: 34001-commissioner-district-5
   kind: commissioner_district
   name: Atlantic County Commissioner District 5
   boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
-  boundary_current: false
+  boundary_current: true
+  notes: Map assembled from voting districts, by which race each one voted in (2024–2026).
 offices:
 - id: 34001-commissioner
   type: county_commissioner
