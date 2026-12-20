@@ -9,15 +9,16 @@
 -- [start_date, end_date). A term with an unknown start is in effect from
 -- `observed_on`, the date a source last confirmed it.
 
--- States, counties, munis (Census GEOIDs) and the non-Census districts seats
--- are elected from (commissioner districts, wards, …).
+-- States, counties, munis (Census GEOIDs) and the districts seats are elected
+-- from (congressional, legislative and commissioner districts, wards, …).
 CREATE TABLE areas (
-  id TEXT PRIMARY KEY,           -- Census GEOID ('34', '34017') or '<parent>-<slug>' ('34017-commissioner-district-5')
-  kind TEXT NOT NULL,            -- state | county | muni | ward | commissioner_district | …
+  id TEXT PRIMARY KEY,           -- Census GEOID ('34', '34017') or '<parent>-<slug>' ('34017-commissioner-district-5', '34-ld-33')
+  kind TEXT NOT NULL,            -- state | county | muni | ward | commissioner_district | legislative_district | congressional_district
   name TEXT NOT NULL,
   parent_id TEXT REFERENCES areas(id),
   path TEXT NOT NULL UNIQUE,     -- page path on electeds.hccs.dev: 'nj/hudson/jersey-city/ward-e'
-  boundary_url TEXT,             -- where a non-Census area's polygons come from
+  geoid TEXT,                    -- Census GEOID, unique only within a kind (Salem County and LD 33 are both '34033'); NULL: not a Census area
+  boundary_url TEXT,             -- where a district's polygons come from
   boundary_current INTEGER,      -- 1: that source has the lines in effect; 0: it is stale; NULL: unknown
   notes TEXT
 );
@@ -35,7 +36,7 @@ CREATE TABLE boundaries (
   edited TEXT NOT NULL           -- when that layer's data last changed
 );
 
--- Districts that cross town lines: each town or ward, and the commissioner districts it's at least partly in.
+-- Districts that cross county or town lines: each county, town or ward, and the districts it's at least partly in.
 CREATE TABLE overlaps (
   area_id TEXT NOT NULL REFERENCES areas(id),
   district_id TEXT NOT NULL REFERENCES areas(id),
@@ -59,9 +60,10 @@ CREATE TABLE people (
 -- County Commissioners.
 CREATE TABLE offices (
   id TEXT PRIMARY KEY,           -- e.g. '34017-commissioner'
-  type TEXT NOT NULL,            -- county_commissioner | county_executive | sheriff | mayor | municipal_council | municipal_commission | …
+  type TEXT NOT NULL,            -- governor | lieutenant_governor | state_senate | state_assembly | us_senate | us_house
+                                 -- | county_executive | county_commissioner | sheriff | mayor | municipal_council | municipal_commission
   name TEXT NOT NULL,
-  jurisdiction_id TEXT NOT NULL REFERENCES areas(id)
+  jurisdiction_id TEXT NOT NULL REFERENCES areas(id)  -- for seats in Congress, the state they represent
 );
 CREATE INDEX idx_offices_jurisdiction ON offices(jurisdiction_id);
 

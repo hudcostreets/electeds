@@ -1,5 +1,43 @@
-# New Jersey: statewide offices go here (none yet).
 area:
   id: '34'
   kind: state
   name: New Jersey
+as_of: 2026-12-20
+basis: official
+sources:
+- https://www.nj.gov/governor/
+notes: |-
+  The governor and lieutenant governor are elected together for four years, next in November 2029; this term ends in January 2030. A governor who loses a lieutenant governor appoints another for the rest of the term, with no confirmation vote.
+
+  Legislators are in `legislature.yml` and members of Congress in `congress.yml`.
+offices:
+- id: 34-governor
+  type: governor
+  name: Governor of New Jersey
+  terms:
+  - name: Mikie Sherrill
+    party: D
+    start: 2026-01-20
+    sources:
+    - https://www.nj.gov/governor/admin/about/
+    - https://whyy.org/articles/mikie-sherrill-new-jersey-governor-sworn/
+- id: 34-lieutenant-governor
+  type: lieutenant_governor
+  name: Lieutenant Governor of New Jersey
+  terms:
+  - name: Dale Caldwell
+    party: D
+    start: 2026-01-20
+    end: 2026-09-25
+    basis: secondary
+    notes: Resigned. The office was vacant until November 9, 2026.
+    sources:
+    - https://newjerseyglobe.com/section-2/caldwell-will-resign-as-lieutenant-governor-after-harassment-ethics-findings/
+    - https://en.wikipedia.org/wiki/Lieutenant_Governor_of_New_Jersey
+  - name: Shirley U. Emehelu
+    party: D
+    start: 2026-11-09
+    notes: Appointed by the governor for the rest of the term, which ends in January 2030. Also secretary of state.
+    sources:
+    - https://www.nj.gov/governor/news/2026/20261109a.shtml
+    - https://www.nj.gov/governor/admin/ltgovernor

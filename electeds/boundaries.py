@@ -70,6 +70,14 @@ def layers(areas: dict[str, Area]) -> tuple[Layer, ...]:
     eds = f"{NJ}/Election_Districts_for_New_Jersey/FeatureServer/0"
     return (
         Layer(
+            "nj-congressional-districts", f"{NJ}/Congressional_Districts_of_NJ_Hosted_3424/FeatureServer/1", ("DISTRICT",),
+            lambda p: (f"34-cd-{int(p['DISTRICT'])}",),
+        ),
+        Layer(
+            "nj-legislative-districts", f"{NJ}/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0", ("DISTRICT",),
+            lambda p: (f"34-ld-{int(p['DISTRICT'])}",),
+        ),
+        Layer(
             "nj-munis", f"{NJ}/NJ_Municipal_Boundaries_3424/FeatureServer/0", ("CENSUS2020",),
             lambda p: (p["CENSUS2020"], p["CENSUS2020"][:5]),
         ),
@@ -172,7 +180,7 @@ def merge(parts: Iterable[BaseGeometry]) -> MultiPolygon:
     return MultiPolygon(sorted(parts, key=lambda p: p.bounds))
 
 
-DISTRICTS = ("commissioner_district",)
+DISTRICTS = ("commissioner_district", "congressional_district", "legislative_district")
 
 
 def _ancestors(areas: dict[str, Area], id: str) -> list[str]:
@@ -185,7 +193,7 @@ def _ancestors(areas: dict[str, Area], id: str) -> list[str]:
 
 def overlaps(areas: dict[str, Area], shapes: dict[str, BaseGeometry]) -> list[tuple[str, str, float]]:
     """Places (counties, towns, wards) × the districts they're at least partly in: (place, district, share of the place's
-    area, open water included). Only districts of a jurisdiction the place is in: a town and its own county's."""
+    area, open water included). Only districts of a jurisdiction the place is in: a town and its own county's or state's."""
     out = []
     for id, g in shapes.items():
         if areas[id].kind in DISTRICTS:

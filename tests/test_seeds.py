@@ -107,6 +107,48 @@ def test_duplicate_path(tmp_path):
     assert e.value.errors == ["areas '3401774480' and '3401774510' share the path 'nj/hudson/union'"]
 
 
+SENATE = """\
+    area: '34'
+    as_of: 2026-12-19
+    areas:
+    - {id: 34-ld-17, kind: legislative_district, name: New Jersey Legislative District 17, geoid: '34017'}
+    offices:
+    - id: 34-us-senate
+      type: us_senate
+      name: U.S. Senate
+      members: 2
+      terms:
+      - {name: Andy Kim, party: D, start: 2024-12-09}
+      - {name: Cory A. Booker, party: D, start: 2013-10-31}
+"""
+
+
+def test_area_in_another_file(tmp_path):
+    """A file can add offices and areas to a jurisdiction defined elsewhere, even in a file that sorts after it."""
+    seeds = load(write(tmp_path, {"34/congress.yml": SENATE, "34/counties/017-hudson.yml": COUNTY, "34/state.yml": STATE}))
+    assert {a.id: (a.parent_id, a.census_geoid) for a in seeds.areas.values()} == {
+        "34": (None, "34"),
+        "34017": ("34", "34017"),
+        "34017-commissioner-district-5": ("34017", None),
+        "34-ld-17": ("34", "34017"),  # the same GEOID as Hudson County's
+    }
+    assert seeds.offices["34-us-senate"] == Office(id="34-us-senate", type="us_senate", name="U.S. Senate", jurisdiction_id="34")
+    assert seeds.seats["34-us-senate"] == Seat(id="34-us-senate", office_id="34-us-senate", area_id="34", label="New Jersey", members=2)
+
+
+def test_undefined_area(tmp_path):
+    with pytest.raises(SeedError) as e:
+        load(write(tmp_path, {"34/congress.yml": SENATE}))
+    assert e.value.errors == [f"{tmp_path}/34/congress.yml: area '34' not defined in another file"]
+
+
+def test_duplicate_geoid(tmp_path):
+    senate = SENATE.replace("    offices:\n", "    - {id: 34-ld-18, kind: legislative_district, name: District 18, geoid: '34017'}\n    offices:\n")
+    with pytest.raises(SeedError) as e:
+        load(write(tmp_path, {"34/state.yml": STATE, "34/congress.yml": senate}))
+    assert e.value.errors == ["areas '34-ld-17' and '34-ld-18' share the GEOID '34017'"]
+
+
 def test_render(tmp_path):
     seeds = load(write(tmp_path, {"34/state.yml": STATE, "34/counties/017-hudson.yml": COUNTY}))
     schema = "CREATE TABLE areas (…);\nCREATE TABLE people (…);\n"
@@ -130,10 +172,10 @@ def test_render(tmp_path):
         "DROP TABLE IF EXISTS areas;",
         "CREATE TABLE areas (…);",
         "CREATE TABLE people (…);",
-        "INSERT INTO areas (id, kind, name, parent_id, path, boundary_url, boundary_current, notes) VALUES",
-        "('34', 'state', 'New Jersey', NULL, 'nj', NULL, NULL, NULL),",
-        "('34017', 'county', 'Hudson County', '34', 'nj/hudson', NULL, NULL, NULL),",
-        "('34017-commissioner-district-5', 'commissioner_district', 'Hudson County Commissioner District 5', '34017', 'nj/hudson/commissioner-district-5', NULL, 1, NULL);",
+        "INSERT INTO areas (id, kind, name, parent_id, path, geoid, boundary_url, boundary_current, notes) VALUES",
+        "('34', 'state', 'New Jersey', NULL, 'nj', '34', NULL, NULL, NULL),",
+        "('34017', 'county', 'Hudson County', '34', 'nj/hudson', '34017', NULL, NULL, NULL),",
+        "('34017-commissioner-district-5', 'commissioner_district', 'Hudson County Commissioner District 5', '34017', 'nj/hudson/commissioner-district-5', NULL, NULL, 1, NULL);",
         "INSERT INTO boundaries (area_id, west, south, east, north, source, edited) VALUES",
         "('34017', -74.2, 40.6, -73.9, 40.9, 'https://example.gov/layer', '2026-02-05');",
         "INSERT INTO overlaps (area_id, district_id, share) VALUES",

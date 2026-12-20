@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+from datetime import date
 from functools import partial
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from click import Path as ClickPath, group, option
 
 from electeds.boundaries import build as build_boundaries
 from electeds.changes import Change, Commit, HistoryError, history
+from electeds.rosters import compare, fetch
 from electeds.seeds import Area, Seeds, SeedError, load
 from electeds.shapes import build as build_shapes
 from electeds.sql import render
@@ -53,6 +55,20 @@ def cli():
 def check_cmd(data_dir: Path):
     """Load and check the seed files."""
     _load(data_dir)
+
+
+@cli.command("compare")
+@option("-a", "--at", default=lambda: date.today().isoformat(), help="Compare the seeds as of this date (default: today)")
+@data_dir_opt
+def compare_cmd(at: str, data_dir: Path):
+    """Compare legislators and members of Congress with their published rosters; exit 1 if any differ."""
+    seeds = _load(data_dir)
+    members = fetch()
+    diffs = compare(seeds, members, at)
+    for d in diffs:
+        print(d)
+    err(f"{len(members)} members on the rosters, {len(diffs)} differences")
+    sys.exit(1 if diffs else 0)
 
 
 def _boundaries(areas: dict[str, Area]) -> dict:

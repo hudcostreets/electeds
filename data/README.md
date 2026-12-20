@@ -2,12 +2,12 @@
 
 These YAML files are the source of truth for the electeds DB. `electeds build` checks them and renders `build/seed.sql`, which rebuilds D1 (tables and rows); `pnpm seed:local` / `pnpm seed:remote` build and load it. Edit here, run `electeds check`, rebuild; never edit D1 directly. A new area also needs a boundary and an outline: see [Local development].
 
-Layout: one file per jurisdiction, under its state FIPS: `34/state.yml`, `34/counties/017-hudson.yml`, `34/munis/3401736000-jersey-city.yml`, …
+Layout: one file per jurisdiction (three for the state), under its state FIPS: `34/state.yml`, `34/legislature.yml`, `34/congress.yml`, `34/counties/017-hudson.yml`, `34/munis/3401736000-jersey-city.yml`, …
 
 ## Format
 
 ```yaml
-area:                     # the jurisdiction this file covers
+area:                     # the jurisdiction this file covers; or just its id (`area: '34'`), if another file defines it
   id: '34017'             # Census GEOID (quote it: YAML would read it as a number)
   kind: county
   name: Hudson County
@@ -22,13 +22,14 @@ areas:                    # non-Census areas that seats are elected from; `paren
 - id: 34017-commissioner-district-5
   kind: commissioner_district
   name: Hudson County Commissioner District 5
+  geoid: '…'              # Census GEOID, for a district that has one (a state, county or town's is its id)
   boundary_url: https://…/FeatureServer/4
   boundary_current: true  # true: the source has the lines in effect; false: stale; omit if unknown
 offices:
 - id: 34017-commissioner
   type: county_commissioner
   name: Hudson County Board of County Commissioners
-  seats:                  # omit for one seat representing the whole jurisdiction (sheriff, executive)
+  seats:                  # omit for one seat representing the whole jurisdiction (sheriff, executive); `members: 2` on the office if two hold it (U.S. Senate)
   - id: district-5        # local; the seat's DB id is '<office id>-<id>'
     label: District 5
     area: 34017-commissioner-district-5   # default: `area.id`
@@ -57,6 +58,25 @@ Other term keys:
 
 A term needs at least one of `start`, `end` or `observed`. Dates are `YYYY-MM-DD`, and windows are half-open: `[start, end)`.
 
+### Office types
+
+| `type` | title |
+|---|---|
+| `governor`, `lieutenant_governor` | Governor of New Jersey, … |
+| `state_senate`, `state_assembly` | New Jersey State Senator, New Jersey Assembly Member |
+| `us_senate`, `us_house` | U.S. Senator from New Jersey, U.S. Representative from New Jersey |
+| `county_executive`, `county_commissioner`, `sheriff` | Hudson County Executive, … |
+| `mayor`, `municipal_council`, `municipal_commission` | Mayor of Hoboken, … |
+
+A new type needs a title and a place in the order, in [`src/terms.ts`].
+
+### State and Congress
+
+- Districts are `34-ld-<n>` (`kind: legislative_district`) and `34-cd-<n>` (`kind: congressional_district`), with the Census's number for them as `geoid`. It can't be the id: Legislative District 33 and Salem County are both `34033`.
+- Each legislative district elects one senator and two Assembly members (one seat, `members: 2`).
+- Leadership titles are `roles`, worded as on the Legislature's roster; the Senate President and Assembly Speaker are `role: director`, and their Pro Tempores `role: deputy_director`.
+- A member of Congress's `name` is the one they run under.
+
 ### Towns
 
 - `area.id` is the 10-digit county subdivision GEOID, `kind: muni`. Wards are `<geoid>-ward-<x>` (lowercase), `kind: ward`.
@@ -66,15 +86,24 @@ A term needs at least one of `start`, `end` or `observed`. Dates are `YYYY-MM-DD
 - `party` is set only where the election is partisan. The file's `notes` give the form of government and when each seat is next up.
 - `start` is the first day of continuous service in the seat, across re-elections.
 
-`people.yml` (optional, at the top of `data/`) holds per-person attributes, keyed by person id: `bioguide_id`, `ballotpedia`, `wikidata`, `photo_url`, `photo_credit`, `notes`.
+## People
+
+`people.yml`, at the top of `data/`, holds per-person attributes, keyed by person id: `bioguide_id`, `ballotpedia`, `wikidata`, `photo_url`, `photo_credit`, `notes`.
 
 ## Checks
 
-`electeds check` (also run by `build`) fails on: unknown keys, bad dates, duplicate ids, dangling area / seat references, a person id used with two different names, and any seat holding more people than its `members` on a date when one of its terms takes effect.
+`electeds check` (also run by `build`) fails on: unknown keys, bad dates, duplicate ids, two areas of a kind with the same GEOID, dangling area / seat references, a person id used with two different names, and any seat holding more people than its `members` on a date when one of its terms takes effect.
+
+`electeds compare` checks the Legislature and Congress against their published rosters.
 
 ## Contents
 
+- `34/state.yml`: the governor and lieutenant governor, as of 2026-12-20.
+- `34/legislature.yml`: the 40 legislative districts, and all 120 senators and Assembly members with their leadership titles, as of 2026-12-20. Their start dates are from the Legislature's records, or from Wikipedia for three who took office mid-term before those go online (Rumpf, Sarlo, Singer).
+- `34/congress.yml`: the 12 congressional districts, and New Jersey's senators and representatives, as of 2026-12-20, including the three taking office 2027-01-03.
+- `people.yml`: Wikidata ids for all of those but one, and for Congress, Bioguide ids and official portraits.
 - `34/munis/*.yml`: the mayors and councils (or commissions) of Hudson County's 12 towns, with ward districts where they have them, as of 2026-12-19, including people taking office 2027-01-01. Weehawken, and the four people newly elected in Kearny and Harrison, are `basis: secondary`: the township's site and the county's certified results refuse automated access.
 - `34/counties/*.yml`: all 21 NJ counties' commissioners, county executives (5 counties) and sheriffs, as of 2026-12-16, including people taking office 2027-01-01. Bootstrapped from household-vehicles@`b58a7e8` (`data/officials/nj_county_officials.json` and its README, which lists the research gaps), then hand-edited. Counties whose rosters couldn't be checked against the county's own site are `basis: secondary`: Atlantic, Mercer, Middlesex, Passaic, Somerset, Warren.
 
 [Local development]: ../README.md#local-development
+[`src/terms.ts`]: ../src/terms.ts

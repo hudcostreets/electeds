@@ -19,13 +19,16 @@ from shapely.geometry import MultiPolygon, mapping, shape
 from electeds.boundaries import polygons, to_deg, to_m
 from electeds.seeds import Area
 
-# (file, layer, its feature id → our area id); '*' = the file's only layer.
+# (file, layer, its feature id → our area id, metres to simplify it to); '*' = the file's only layer.
 LAYERS = (
-    ("outlines_34.json", "state", lambda id: id),
-    ("outlines_34.json", "county", lambda id: id),
-    ("cousub_34_2024.json", "*", lambda id: id),
-    ("wards_34.json", "*", lambda id: re.sub(r"-(\w+)$", lambda m: f"-ward-{m[1].lower()}", id)),
-    ("cocom_34.json", "*", lambda id: id.replace("-", "-commissioner-district-")),
+    ("outlines_34.json", "state", lambda id: id, None),
+    ("outlines_34.json", "county", lambda id: id, None),
+    # Their own copies of the state's edges, much finer than the maps show.
+    ("cd_34_2024.json", "*", lambda id: f"34-cd-{int(id[2:])}", 100),
+    ("sldu_34_2024.json", "*", lambda id: f"34-ld-{int(id[2:])}", 100),
+    ("cousub_34_2024.json", "*", lambda id: id, None),
+    ("wards_34.json", "*", lambda id: re.sub(r"-(\w+)$", lambda m: f"-ward-{m[1].lower()}", id), None),
+    ("cocom_34.json", "*", lambda id: id.replace("-", "-commissioner-district-"), None),
 )
 QUANTIZATION = 20_000
 TOLERANCE = 60       # m, for outlines made from full-resolution boundaries; about what household-vehicles' have
@@ -54,9 +57,10 @@ def build(areas: dict[str, Area], src: Path, boundaries: Path, out: Path) -> lis
     """Write `out`; return the ids of areas with no polygon in `src` or `boundaries`."""
     features: dict[str, dict] = {}
     with TemporaryDirectory() as tmp:
-        for name, layer, area_id in LAYERS:
+        for name, layer, area_id, interval in LAYERS:
             geojson = Path(tmp) / "layer.json"
-            _mapshaper(str(src / name), "-o", "format=geojson", f"target={layer}", "force", str(geojson))
+            simplify = ("-simplify", f"interval={interval}", "keep-shapes", f"target={layer}") if interval else ()
+            _mapshaper(str(src / name), *simplify, "-o", "format=geojson", f"target={layer}", "force", str(geojson))
             for f in json.loads(geojson.read_text())["features"]:
                 id = area_id(str(f.get("id") or f["properties"]["GEOID"]))
                 if id in areas:

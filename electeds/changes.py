@@ -46,7 +46,7 @@ class Change:
 
 def area_fields(a: Area) -> dict:
     return {
-        "kind": a.kind, "name": a.name, "parent_id": a.parent_id,
+        "kind": a.kind, "name": a.name, "parent_id": a.parent_id, "geoid": a.geoid,
         "boundary_url": a.boundary_url, "boundary_current": a.boundary_current, "notes": a.notes,
     }
 

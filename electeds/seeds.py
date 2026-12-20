@@ -9,6 +9,11 @@ from pathlib import Path
 
 import yaml
 
+try:
+    from yaml import CSafeLoader as YamlLoader
+except ImportError:  # PyYAML built without libyaml: the same loader, slower
+    from yaml import SafeLoader as YamlLoader
+
 from electeds.paths import area_path, slug
 
 BASES = ("official", "secondary")
@@ -17,8 +22,8 @@ PEOPLE_FILE = "people.yml"
 PERSON_ATTRS = ("bioguide_id", "ballotpedia", "wikidata", "photo_url", "photo_credit", "notes")
 
 FILE_KEYS = {"area", "as_of", "basis", "sources", "notes", "areas", "offices"}
-AREA_KEYS = {"id", "kind", "name", "parent", "boundary_url", "boundary_current", "notes"}
-OFFICE_KEYS = {"id", "type", "name", "seats", "terms"}
+AREA_KEYS = {"id", "kind", "name", "parent", "geoid", "boundary_url", "boundary_current", "notes"}
+OFFICE_KEYS = {"id", "type", "name", "members", "seats", "terms"}
 SEAT_KEYS = {"id", "label", "area", "members"}
 TERM_KEYS = {"name", "person", "seat", "party", "start", "end", "observed", "basis", "roles", "sources", "notes"}
 ROLE_KEYS = {"role", "title", "start", "end", "observed"}
@@ -37,9 +42,15 @@ class Area:
     kind: str
     name: str
     parent_id: str | None = None
+    geoid: str | None = None
     boundary_url: str | None = None
     boundary_current: bool | None = None
     notes: str | None = None
+
+    @property
+    def census_geoid(self) -> str | None:
+        """Its `geoid`, or for a state, county or town, its id."""
+        return self.geoid or (self.id if self.id.isdigit() else None)
 
 
 @dataclass
@@ -147,20 +158,32 @@ def _area(d: dict, default_parent: str | None, where: str, errors: list[str]) ->
         kind=d["kind"],
         name=d["name"],
         parent_id=str(d["parent"]) if d.get("parent") else default_parent,
+        geoid=str(d["geoid"]) if d.get("geoid") else None,
         boundary_url=d.get("boundary_url"),
         boundary_current=d.get("boundary_current"),
         notes=d.get("notes"),
     )
 
 
-def load_file(path: str, text: str, seeds: Seeds, errors: list[str]) -> None:
-    doc = yaml.safe_load(text)
+def _refers(doc: dict) -> bool:
+    """Whether a file's `area` is just the id of one that another file defines."""
+    return isinstance(doc.get("area"), (str, int))
+
+
+def load_file(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
+    """Add a parsed file to `seeds`; one that refers to another's area must come after it."""
     where = path
     _check_keys(doc, FILE_KEYS, where, errors)
-    area = _area(doc.get("area") or {}, None, f"{where}: area", errors)
-    if area is None:
-        return
-    _add(seeds.areas, area.id, area, f"{where}: area", errors)
+    if _refers(doc):
+        area = seeds.areas.get(str(doc["area"]))
+        if area is None:
+            errors.append(f"{where}: area {doc['area']!r} not defined in another file")
+            return
+    else:
+        area = _area(doc.get("area") or {}, None, f"{where}: area", errors)
+        if area is None:
+            return
+        _add(seeds.areas, area.id, area, f"{where}: area", errors)
     as_of = _ymd(doc.get("as_of"), f"{where}: as_of", errors)
     basis = doc.get("basis", "official")
     file_sources = list(doc.get("sources") or [])
@@ -187,8 +210,10 @@ def load_file(path: str, text: str, seeds: Seeds, errors: list[str]) -> None:
             local_seats[s["id"]] = seat
             _add(seeds.seats, seat.id, seat, ow, errors)
         if not local_seats:
-            seat = Seat(id=office.id, office_id=office.id, area_id=area.id, label=area.name)
+            seat = Seat(id=office.id, office_id=office.id, area_id=area.id, label=area.name, members=o.get("members", 1))
             _add(seeds.seats, seat.id, seat, ow, errors)
+        elif "members" in o:
+            errors.append(f"{ow}: set `members` on its seats")
 
         for j, t in enumerate(o.get("terms") or []):
             tw = f"{ow} terms[{j}] ({t.get('name')})"
@@ -253,9 +278,9 @@ def load_file(path: str, text: str, seeds: Seeds, errors: list[str]) -> None:
                 ))
 
 
-def load_people(path: str, text: str, seeds: Seeds, errors: list[str]) -> None:
+def load_people(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
     """Merge `people.yml` (id → attributes) into people found in the seeds."""
-    for person_id, attrs in (yaml.safe_load(text) or {}).items():
+    for person_id, attrs in doc.items():
         where = f"{path}: {person_id}"
         person = seeds.people.get(person_id)
         if person is None:
@@ -278,6 +303,11 @@ def check(seeds: Seeds, errors: list[str]) -> None:
             other = by_path.setdefault(path, a.id)
             if other != a.id:
                 errors.append(f"areas {other!r} and {a.id!r} share the path {path!r}")
+    by_geoid: dict[tuple[str, str], str] = {}
+    for a in seeds.areas.values():  # unique within a kind: a county and a legislative district can have the same one
+        other = by_geoid.setdefault((a.kind, a.census_geoid), a.id) if a.census_geoid else a.id
+        if other != a.id:
+            errors.append(f"areas {other!r} and {a.id!r} share the GEOID {a.census_geoid!r}")
     for s in seeds.seats.values():
         if s.area_id not in seeds.areas:
             errors.append(f"seat {s.id!r}: area {s.area_id!r} not defined")
@@ -300,11 +330,12 @@ def load_texts(texts: dict[str, str], people: str | None = None) -> Seeds:
     """Load seed files given as {path: YAML text}, in order, then `people` (one of those paths), and check them."""
     seeds = Seeds()
     errors: list[str] = []
-    for path, text in texts.items():
-        if path != people:
-            load_file(path, text, seeds, errors)
+    docs = {path: yaml.load(text, YamlLoader) or {} for path, text in texts.items()}
+    attrs = docs.pop(people) if people is not None else {}
+    for path, doc in sorted(docs.items(), key=lambda item: _refers(item[1])):  # a stable sort: otherwise as given
+        load_file(path, doc, seeds, errors)
     if people is not None:
-        load_people(people, texts[people], seeds, errors)
+        load_people(people, attrs, seeds, errors)
     check(seeds, errors)
     if errors:
         raise SeedError(errors)

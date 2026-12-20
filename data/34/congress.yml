@@ -1,0 +1,267 @@
+# New Jersey's 12 congressional districts and its members of the U.S. Senate and House.
+area: '34'
+as_of: 2026-12-20
+basis: official
+sources:
+- https://github.com/unitedstates/congress-legislators
+- https://www.nj.gov/state/elections/election-information-2026.shtml
+notes: |-
+  Starts are from congress-legislators (CC0): the first day of continuous service in the seat, counting terms up to a week apart as continuous. Every House seat and Booker's Senate seat were on the November 3, 2026 ballot; the State's official results have new members in Districts 2, 7 and 12, who take office with the new Congress on January 3, 2027. House seats are next up in November 2028, Kim's Senate seat in November 2030.
+
+  The districts are the map adopted in December 2021, in use from 2022 through 2030. The State's lines put each of the 564 towns in the same districts as its official 2026 results by town do, but for Seaside Heights: 343 of its votes are listed under District 2, the rest under District 4. The State's map, the Census's and the 2024 results have the whole borough in District 4.
+
+  Robert Menendez Jr. is listed as Rob Menendez, the name on the ballot, and isn't former Senator Bob Menendez. `electeds compare` checks these members against congress-legislators.
+areas:
+- id: 34-cd-1
+  kind: congressional_district
+  name: New Jersey Congressional District 1
+  geoid: '3401'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Congressional_Districts_of_NJ_Hosted_3424/FeatureServer/1
+  boundary_current: true
+- id: 34-cd-2
+  kind: congressional_district
+  name: New Jersey Congressional District 2
+  geoid: '3402'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Congressional_Districts_of_NJ_Hosted_3424/FeatureServer/1
+  boundary_current: true
+- id: 34-cd-3
+  kind: congressional_district
+  name: New Jersey Congressional District 3
+  geoid: '3403'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Congressional_Districts_of_NJ_Hosted_3424/FeatureServer/1
+  boundary_current: true
+- id: 34-cd-4
+  kind: congressional_district
+  name: New Jersey Congressional District 4
+  geoid: '3404'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Congressional_Districts_of_NJ_Hosted_3424/FeatureServer/1
+  boundary_current: true
+- id: 34-cd-5
+  kind: congressional_district
+  name: New Jersey Congressional District 5
+  geoid: '3405'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Congressional_Districts_of_NJ_Hosted_3424/FeatureServer/1
+  boundary_current: true
+- id: 34-cd-6
+  kind: congressional_district
+  name: New Jersey Congressional District 6
+  geoid: '3406'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Congressional_Districts_of_NJ_Hosted_3424/FeatureServer/1
+  boundary_current: true
+- id: 34-cd-7
+  kind: congressional_district
+  name: New Jersey Congressional District 7
+  geoid: '3407'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Congressional_Districts_of_NJ_Hosted_3424/FeatureServer/1
+  boundary_current: true
+- id: 34-cd-8
+  kind: congressional_district
+  name: New Jersey Congressional District 8
+  geoid: '3408'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Congressional_Districts_of_NJ_Hosted_3424/FeatureServer/1
+  boundary_current: true
+- id: 34-cd-9
+  kind: congressional_district
+  name: New Jersey Congressional District 9
+  geoid: '3409'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Congressional_Districts_of_NJ_Hosted_3424/FeatureServer/1
+  boundary_current: true
+- id: 34-cd-10
+  kind: congressional_district
+  name: New Jersey Congressional District 10
+  geoid: '3410'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Congressional_Districts_of_NJ_Hosted_3424/FeatureServer/1
+  boundary_current: true
+- id: 34-cd-11
+  kind: congressional_district
+  name: New Jersey Congressional District 11
+  geoid: '3411'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Congressional_Districts_of_NJ_Hosted_3424/FeatureServer/1
+  boundary_current: true
+- id: 34-cd-12
+  kind: congressional_district
+  name: New Jersey Congressional District 12
+  geoid: '3412'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Congressional_Districts_of_NJ_Hosted_3424/FeatureServer/1
+  boundary_current: true
+offices:
+- id: 34-us-senate
+  type: us_senate
+  name: U.S. Senate
+  members: 2
+  terms:
+  - name: Cory A. Booker
+    party: D
+    start: 2013-10-31
+    notes: Re-elected November 3, 2026, to a term that runs to January 3, 2033.
+    sources:
+    - https://bioguide.congress.gov/search/bio/B001288
+    - https://www.booker.senate.gov
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-senate.pdf
+  - name: Andy Kim
+    party: D
+    start: 2024-12-09
+    notes: Represented House District 3 from January 3, 2019, to December 8, 2024.
+    sources:
+    - https://bioguide.congress.gov/search/bio/K000394
+    - https://www.kim.senate.gov
+- id: 34-us-house
+  type: us_house
+  name: U.S. House of Representatives
+  seats:
+  - id: district-1
+    label: District 1
+    area: 34-cd-1
+  - id: district-2
+    label: District 2
+    area: 34-cd-2
+  - id: district-3
+    label: District 3
+    area: 34-cd-3
+  - id: district-4
+    label: District 4
+    area: 34-cd-4
+  - id: district-5
+    label: District 5
+    area: 34-cd-5
+  - id: district-6
+    label: District 6
+    area: 34-cd-6
+  - id: district-7
+    label: District 7
+    area: 34-cd-7
+  - id: district-8
+    label: District 8
+    area: 34-cd-8
+  - id: district-9
+    label: District 9
+    area: 34-cd-9
+  - id: district-10
+    label: District 10
+    area: 34-cd-10
+  - id: district-11
+    label: District 11
+    area: 34-cd-11
+  - id: district-12
+    label: District 12
+    area: 34-cd-12
+  terms:
+  - name: Donald Norcross
+    seat: district-1
+    party: D
+    start: 2014-11-12
+    sources:
+    - https://bioguide.congress.gov/search/bio/N000188
+    - https://norcross.house.gov
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district1.pdf
+  - name: Jefferson Van Drew
+    seat: district-2
+    party: R
+    start: 2019-01-03
+    end: 2027-01-03
+    notes: Elected in 2018 as a Democrat; became a Republican on December 19, 2019.
+    sources:
+    - https://bioguide.congress.gov/search/bio/V000133
+    - https://vandrew.house.gov
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district2.pdf
+  - name: Zack Mullock
+    seat: district-2
+    party: D
+    start: 2027-01-03
+    sources:
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district2.pdf
+  - name: Herbert C. Conaway Jr.
+    seat: district-3
+    party: D
+    start: 2025-01-03
+    sources:
+    - https://bioguide.congress.gov/search/bio/C001136
+    - https://conaway.house.gov
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district3.pdf
+  - name: Christopher H. Smith
+    seat: district-4
+    party: R
+    start: 1981-01-05
+    sources:
+    - https://bioguide.congress.gov/search/bio/S000522
+    - https://chrissmith.house.gov
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district4.pdf
+  - name: Josh Gottheimer
+    seat: district-5
+    party: D
+    start: 2017-01-03
+    sources:
+    - https://bioguide.congress.gov/search/bio/G000583
+    - https://gottheimer.house.gov
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district5.pdf
+  - name: Frank Pallone Jr.
+    seat: district-6
+    party: D
+    start: 1993-01-05
+    notes: In the House since November 8, 1988, from District 3 until District 6 in January 1993.
+    sources:
+    - https://bioguide.congress.gov/search/bio/P000034
+    - https://pallone.house.gov
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district6.pdf
+  - name: Thomas H. Kean Jr.
+    seat: district-7
+    party: R
+    start: 2023-01-03
+    end: 2027-01-03
+    sources:
+    - https://bioguide.congress.gov/search/bio/K000398
+    - https://kean.house.gov
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district7.pdf
+  - name: Rebecca Bennett
+    seat: district-7
+    party: D
+    start: 2027-01-03
+    sources:
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district7.pdf
+  - name: Rob Menendez
+    seat: district-8
+    party: D
+    start: 2023-01-03
+    sources:
+    - https://bioguide.congress.gov/search/bio/M001226
+    - https://menendez.house.gov
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district8.pdf
+  - name: Nellie Pou
+    seat: district-9
+    party: D
+    start: 2025-01-03
+    sources:
+    - https://bioguide.congress.gov/search/bio/P000621
+    - https://pou.house.gov
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district9.pdf
+  - name: LaMonica McIver
+    seat: district-10
+    party: D
+    start: 2024-09-18
+    sources:
+    - https://bioguide.congress.gov/search/bio/M001229
+    - https://mciver.house.gov
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district10.pdf
+  - name: Analilia Mejia
+    seat: district-11
+    party: D
+    start: 2026-04-20
+    sources:
+    - https://bioguide.congress.gov/search/bio/M001246
+    - https://mejia.house.gov
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district11.pdf
+  - name: Bonnie Watson Coleman
+    seat: district-12
+    party: D
+    start: 2015-01-06
+    end: 2027-01-03
+    sources:
+    - https://bioguide.congress.gov/search/bio/W000822
+    - https://watsoncoleman.house.gov
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district12.pdf
+  - name: Adam Hamawy
+    seat: district-12
+    party: D
+    start: 2027-01-03
+    sources:
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district12.pdf

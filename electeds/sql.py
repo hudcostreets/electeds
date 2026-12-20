@@ -66,9 +66,12 @@ def render(
     areas = sorted(seeds.areas.values(), key=lambda a: _depth(seeds, a.id))
     stmts += inserts(
         "areas",
-        ("id", "kind", "name", "parent_id", "path", "boundary_url", "boundary_current", "notes"),
+        ("id", "kind", "name", "parent_id", "path", "geoid", "boundary_url", "boundary_current", "notes"),
         [
-            (a.id, a.kind, a.name, a.parent_id, area_path(seeds.areas, a.id), a.boundary_url, a.boundary_current, a.notes)
+            (
+                a.id, a.kind, a.name, a.parent_id, area_path(seeds.areas, a.id), a.census_geoid,
+                a.boundary_url, a.boundary_current, a.notes,
+            )
             for a in areas
         ],
     )

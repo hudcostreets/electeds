@@ -41,6 +41,7 @@ def test_overlaps():
         area("d2", "commissioner_district", "hudson"),
         area("d3", "commissioner_district", "hudson"),
         area("essex-d1", "commissioner_district", "essex"),
+        area("ld1", "legislative_district", "nj"),
     )}
     shapes = {
         "hudson": box(0, 0, 4000, 1000),
@@ -50,5 +51,13 @@ def test_overlaps():
         "d2": box(1500, 0, 3000, 1000),
         "d3": box(1990, 0, 4000, 1000),        # 10 m into the town: the same line, drawn differently
         "essex-d1": box(-1000, 0, 500, 1000),  # another county's
+        "ld1": box(-1000, 0, 1000, 1000),      # the state's: in every county
     }
-    assert overlaps(areas, shapes) == [("town", "d1", 0.75), ("town", "d2", 0.25), ("ward", "d1", 1.0)]
+    assert overlaps(areas, shapes) == [  # not a county's own districts: they're within it
+        ("hudson", "ld1", 0.25),
+        ("town", "d1", 0.75),
+        ("town", "d2", 0.25),
+        ("town", "ld1", 0.5),
+        ("ward", "d1", 1.0),
+        ("ward", "ld1", 1.0),
+    ]

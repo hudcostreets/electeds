@@ -1,0 +1,1437 @@
+# New Jersey's 40 legislative districts, its Senate and its General Assembly.
+area: '34'
+as_of: 2026-12-20
+basis: official
+sources:
+- https://www.njleg.state.nj.us/legislative-roster
+- https://www.njleg.state.nj.us/leadership
+- https://en.wikipedia.org/wiki/222nd_New_Jersey_Legislature
+notes: |-
+  Each of the 40 districts elects one senator and two Assembly members. The districts are the map adopted in February 2022, in use since the 2023 elections, until the one that follows the 2030 census. The State's lines match the Legislature's list of every district's counties and towns; only Newark and Jersey City are split. Every seat is next up on November 2, 2027; this Legislature ends at noon on January 11, 2028. No seat was vacant on 2026-12-20.
+
+  Names, parties, districts and leadership titles are from the Legislature's roster and leadership pages, which `electeds compare` checks the seeds against. The four presiding titles have a normalized `role` (Senate President and Assembly Speaker: `director`; the two Presidents or Speakers Pro Tempore: `deputy_director`); the rest are titles only.
+
+  Starts: each member's page gives the years they served in each house. Those who took office with a new Legislature started on its first day, the second Tuesday of January in an even year. The others were sworn in mid-term, on the day the Legislature's daily digest records (cited on each term), except: Spearman was sworn in on Saturday 2018-06-30 (Courier-Post) and is in the next digest; Verrelli on Monday 2018-08-06 (New Jersey Globe); for Rumpf, Sarlo and Singer, who started before the online digests, the day is Wikipedia's and the year matches the Legislature's. All 120 service years were also checked against Wikipedia's dates; where the two gave different days (Beach, Calabrese, DiMaio, Pintor Marin, Sauickie), the digest's is used.
+
+  Bergen is the only member who represented a district with a different number before that map; this term starts with the District 26 seat.
+areas:
+- id: 34-ld-1
+  kind: legislative_district
+  name: New Jersey Legislative District 1
+  geoid: '34001'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-2
+  kind: legislative_district
+  name: New Jersey Legislative District 2
+  geoid: '34002'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-3
+  kind: legislative_district
+  name: New Jersey Legislative District 3
+  geoid: '34003'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-4
+  kind: legislative_district
+  name: New Jersey Legislative District 4
+  geoid: '34004'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-5
+  kind: legislative_district
+  name: New Jersey Legislative District 5
+  geoid: '34005'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-6
+  kind: legislative_district
+  name: New Jersey Legislative District 6
+  geoid: '34006'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-7
+  kind: legislative_district
+  name: New Jersey Legislative District 7
+  geoid: '34007'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-8
+  kind: legislative_district
+  name: New Jersey Legislative District 8
+  geoid: '34008'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-9
+  kind: legislative_district
+  name: New Jersey Legislative District 9
+  geoid: '34009'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-10
+  kind: legislative_district
+  name: New Jersey Legislative District 10
+  geoid: '34010'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-11
+  kind: legislative_district
+  name: New Jersey Legislative District 11
+  geoid: '34011'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-12
+  kind: legislative_district
+  name: New Jersey Legislative District 12
+  geoid: '34012'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-13
+  kind: legislative_district
+  name: New Jersey Legislative District 13
+  geoid: '34013'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-14
+  kind: legislative_district
+  name: New Jersey Legislative District 14
+  geoid: '34014'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-15
+  kind: legislative_district
+  name: New Jersey Legislative District 15
+  geoid: '34015'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-16
+  kind: legislative_district
+  name: New Jersey Legislative District 16
+  geoid: '34016'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-17
+  kind: legislative_district
+  name: New Jersey Legislative District 17
+  geoid: '34017'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-18
+  kind: legislative_district
+  name: New Jersey Legislative District 18
+  geoid: '34018'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-19
+  kind: legislative_district
+  name: New Jersey Legislative District 19
+  geoid: '34019'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-20
+  kind: legislative_district
+  name: New Jersey Legislative District 20
+  geoid: '34020'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-21
+  kind: legislative_district
+  name: New Jersey Legislative District 21
+  geoid: '34021'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-22
+  kind: legislative_district
+  name: New Jersey Legislative District 22
+  geoid: '34022'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-23
+  kind: legislative_district
+  name: New Jersey Legislative District 23
+  geoid: '34023'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-24
+  kind: legislative_district
+  name: New Jersey Legislative District 24
+  geoid: '34024'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-25
+  kind: legislative_district
+  name: New Jersey Legislative District 25
+  geoid: '34025'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-26
+  kind: legislative_district
+  name: New Jersey Legislative District 26
+  geoid: '34026'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-27
+  kind: legislative_district
+  name: New Jersey Legislative District 27
+  geoid: '34027'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-28
+  kind: legislative_district
+  name: New Jersey Legislative District 28
+  geoid: '34028'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-29
+  kind: legislative_district
+  name: New Jersey Legislative District 29
+  geoid: '34029'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-30
+  kind: legislative_district
+  name: New Jersey Legislative District 30
+  geoid: '34030'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-31
+  kind: legislative_district
+  name: New Jersey Legislative District 31
+  geoid: '34031'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-32
+  kind: legislative_district
+  name: New Jersey Legislative District 32
+  geoid: '34032'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-33
+  kind: legislative_district
+  name: New Jersey Legislative District 33
+  geoid: '34033'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-34
+  kind: legislative_district
+  name: New Jersey Legislative District 34
+  geoid: '34034'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-35
+  kind: legislative_district
+  name: New Jersey Legislative District 35
+  geoid: '34035'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-36
+  kind: legislative_district
+  name: New Jersey Legislative District 36
+  geoid: '34036'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-37
+  kind: legislative_district
+  name: New Jersey Legislative District 37
+  geoid: '34037'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-38
+  kind: legislative_district
+  name: New Jersey Legislative District 38
+  geoid: '34038'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-39
+  kind: legislative_district
+  name: New Jersey Legislative District 39
+  geoid: '34039'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+- id: 34-ld-40
+  kind: legislative_district
+  name: New Jersey Legislative District 40
+  geoid: '34040'
+  boundary_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Legislative_Districts_of_NJ_Hosted_3424/FeatureServer/0
+  boundary_current: true
+offices:
+- id: 34-state-senate
+  type: state_senate
+  name: New Jersey Senate
+  seats:
+  - id: district-1
+    label: District 1
+    area: 34-ld-1
+  - id: district-2
+    label: District 2
+    area: 34-ld-2
+  - id: district-3
+    label: District 3
+    area: 34-ld-3
+  - id: district-4
+    label: District 4
+    area: 34-ld-4
+  - id: district-5
+    label: District 5
+    area: 34-ld-5
+  - id: district-6
+    label: District 6
+    area: 34-ld-6
+  - id: district-7
+    label: District 7
+    area: 34-ld-7
+  - id: district-8
+    label: District 8
+    area: 34-ld-8
+  - id: district-9
+    label: District 9
+    area: 34-ld-9
+  - id: district-10
+    label: District 10
+    area: 34-ld-10
+  - id: district-11
+    label: District 11
+    area: 34-ld-11
+  - id: district-12
+    label: District 12
+    area: 34-ld-12
+  - id: district-13
+    label: District 13
+    area: 34-ld-13
+  - id: district-14
+    label: District 14
+    area: 34-ld-14
+  - id: district-15
+    label: District 15
+    area: 34-ld-15
+  - id: district-16
+    label: District 16
+    area: 34-ld-16
+  - id: district-17
+    label: District 17
+    area: 34-ld-17
+  - id: district-18
+    label: District 18
+    area: 34-ld-18
+  - id: district-19
+    label: District 19
+    area: 34-ld-19
+  - id: district-20
+    label: District 20
+    area: 34-ld-20
+  - id: district-21
+    label: District 21
+    area: 34-ld-21
+  - id: district-22
+    label: District 22
+    area: 34-ld-22
+  - id: district-23
+    label: District 23
+    area: 34-ld-23
+  - id: district-24
+    label: District 24
+    area: 34-ld-24
+  - id: district-25
+    label: District 25
+    area: 34-ld-25
+  - id: district-26
+    label: District 26
+    area: 34-ld-26
+  - id: district-27
+    label: District 27
+    area: 34-ld-27
+  - id: district-28
+    label: District 28
+    area: 34-ld-28
+  - id: district-29
+    label: District 29
+    area: 34-ld-29
+  - id: district-30
+    label: District 30
+    area: 34-ld-30
+  - id: district-31
+    label: District 31
+    area: 34-ld-31
+  - id: district-32
+    label: District 32
+    area: 34-ld-32
+  - id: district-33
+    label: District 33
+    area: 34-ld-33
+  - id: district-34
+    label: District 34
+    area: 34-ld-34
+  - id: district-35
+    label: District 35
+    area: 34-ld-35
+  - id: district-36
+    label: District 36
+    area: 34-ld-36
+  - id: district-37
+    label: District 37
+    area: 34-ld-37
+  - id: district-38
+    label: District 38
+    area: 34-ld-38
+  - id: district-39
+    label: District 39
+    area: 34-ld-39
+  - id: district-40
+    label: District 40
+    area: 34-ld-40
+  terms:
+  - name: Michael L. Testa Jr.
+    seat: district-1
+    party: R
+    start: 2019-12-05
+    roles:
+    - title: Republican Whip
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/424/senator-testa
+    - https://www.njleg.state.nj.us/legislativepub/digest/120519.htm
+  - name: Vincent J. Polistina
+    seat: district-2
+    party: R
+    start: 2021-11-08
+    roles:
+    - title: Deputy Conference Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/432/senator-polistina
+    - https://www.njleg.state.nj.us/legislativepub/digest/110821.htm
+  - name: John J. Burzichelli
+    seat: district-3
+    party: D
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/458/senator-burzichelli
+  - name: Paul D. Moriarty
+    seat: district-4
+    party: D
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/461/senator-moriarty
+  - name: Nilsa I. Cruz-Perez
+    seat: district-5
+    party: D
+    start: 2014-12-15
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/371/senator-cruz-perez
+    - https://www.njleg.state.nj.us/legislativepub/digest/121514.htm
+  - name: James Beach
+    seat: district-6
+    party: D
+    start: 2009-01-13
+    roles:
+    - title: Deputy Majority Whip
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/310/senator-beach
+    - https://www.njleg.state.nj.us/legislativepub/digest/011309.htm
+  - name: Troy Singleton
+    seat: district-7
+    party: D
+    start: 2018-01-09
+    roles:
+    - title: Majority Caucus Chair
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/395/senator-singleton
+  - name: Latham Tiver
+    seat: district-8
+    party: R
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/464/senator-tiver
+  - name: Carmen F. Amato Jr.
+    seat: district-9
+    party: R
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/465/senator-amato
+  - name: James W. Holzapfel
+    seat: district-10
+    party: R
+    start: 2012-01-10
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/334/senator-holzapfel
+  - name: Vin Gopal
+    seat: district-11
+    party: D
+    start: 2018-01-09
+    roles:
+    - title: Majority Whip
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/405/senator-gopal
+  - name: Owen Henry
+    seat: district-12
+    party: R
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/470/senator-henry
+  - name: Declan J. O'Scanlon Jr.
+    seat: district-13
+    party: R
+    start: 2018-01-09
+    roles:
+    - title: Republican Budget Officer
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/394/senator-o'scanlon
+  - name: Linda R. Greenstein
+    seat: district-14
+    party: D
+    start: 2010-12-06
+    roles:
+    - title: Assistant Majority Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/329/senator-greenstein
+    - https://www.njleg.state.nj.us/legislativepub/digest/120610.htm
+  - name: Shirley K. Turner
+    seat: district-15
+    party: D
+    start: 1998-01-13
+    roles:
+    - role: deputy_director
+      title: Senate President Pro Tempore
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/47/senator-turner
+  - name: Andrew Zwicker
+    seat: district-16
+    party: D
+    start: 2022-01-11
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/436/senator-zwicker
+  - name: Bob Smith
+    seat: district-17
+    party: D
+    start: 2002-01-08
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/53/senator-smith
+  - name: Patrick J. Diegnan Jr.
+    seat: district-18
+    party: D
+    start: 2016-05-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/387/senator-diegnan
+    - https://www.njleg.state.nj.us/legislativepub/digest/050916.htm
+  - name: Joseph F. Vitale
+    seat: district-19
+    party: D
+    start: 1998-01-13
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/175/senator-vitale
+  - name: Joseph P. Cryan
+    seat: district-20
+    party: D
+    start: 2018-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/406/senator-cryan
+  - name: Jon M. Bramnick
+    seat: district-21
+    party: R
+    start: 2022-01-11
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/433/senator-bramnick
+  - name: Nicholas P. Scutari
+    seat: district-22
+    party: D
+    start: 2004-01-13
+    roles:
+    - role: director
+      title: Senate President
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/237/senator-scutari
+  - name: Douglas J. Steinhardt
+    seat: district-23
+    party: R
+    start: 2022-12-19
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/456/senator-steinhardt
+    - https://www.njleg.state.nj.us/legislativepub/digest/121922.htm
+  - name: Parker Space
+    seat: district-24
+    party: R
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/473/senator-space
+  - name: Anthony M. Bucco
+    seat: district-25
+    party: R
+    start: 2019-10-24
+    roles:
+    - title: Republican Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/419/senator-bucco
+    - https://www.njleg.state.nj.us/legislativepub/digest/102419.htm
+  - name: Joseph Pennacchio
+    seat: district-26
+    party: R
+    start: 2008-01-08
+    roles:
+    - title: Deputy Republican Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/305/senator-pennacchio
+  - name: John F. McKeon
+    seat: district-27
+    party: D
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/478/senator-mckeon
+  - name: Renee C. Burgess
+    seat: district-28
+    party: D
+    start: 2022-09-29
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/455/senator-burgess
+    - https://www.njleg.state.nj.us/legislativepub/digest/092922.htm
+  - name: M. Teresa Ruiz
+    seat: district-29
+    party: D
+    start: 2008-01-08
+    roles:
+    - title: Senate Majority Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/287/senator-ruiz
+  - name: Robert W. Singer
+    seat: district-30
+    party: R
+    start: 1993-10-14
+    roles:
+    - title: Deputy Republican Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/93/senator-singer
+    - https://en.wikipedia.org/wiki/Robert_Singer_(American_politician)
+  - name: Angela V. McKnight
+    seat: district-31
+    party: D
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/483/senator-mcknight
+  - name: Raj Mukherji
+    seat: district-32
+    party: D
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/485/senator-mukherji
+  - name: Brian P. Stack
+    seat: district-33
+    party: D
+    start: 2008-01-08
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/306/senator-stack
+  - name: Britnee N. Timberlake
+    seat: district-34
+    party: D
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/490/senator-timberlake
+  - name: Benjie E. Wimberly
+    seat: district-35
+    party: D
+    start: 2025-01-30
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/499/senator-wimberly
+    - https://www.njleg.state.nj.us/legislativepub/digest/013025.htm
+  - name: Paul A. Sarlo
+    seat: district-36
+    party: D
+    start: 2003-05-19
+    roles:
+    - title: Deputy Majority Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/223/senator-sarlo
+    - https://en.wikipedia.org/wiki/Paul_Sarlo
+  - name: Gordon M. Johnson
+    seat: district-37
+    party: D
+    start: 2022-01-11
+    roles:
+    - title: Assistant Majority Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/434/senator-johnson
+  - name: Joseph A. Lagana
+    seat: district-38
+    party: D
+    start: 2018-04-12
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/411/senator-lagana
+    - https://www.njleg.state.nj.us/legislativepub/digest/041218.htm
+  - name: Holly T. Schepisi
+    seat: district-39
+    party: R
+    start: 2021-03-25
+    roles:
+    - title: Conference Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/430/senator-schepisi
+    - https://www.njleg.state.nj.us/legislativepub/digest/032521.htm
+  - name: Kristin M. Corrado
+    seat: district-40
+    party: R
+    start: 2017-10-05
+    roles:
+    - title: Ranking Member Judiciary Committee
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/392/senator-corrado
+    - https://www.njleg.state.nj.us/legislativepub/digest/100517.htm
+- id: 34-state-assembly
+  type: state_assembly
+  name: New Jersey General Assembly
+  seats:
+  - id: district-1
+    label: District 1
+    area: 34-ld-1
+    members: 2
+  - id: district-2
+    label: District 2
+    area: 34-ld-2
+    members: 2
+  - id: district-3
+    label: District 3
+    area: 34-ld-3
+    members: 2
+  - id: district-4
+    label: District 4
+    area: 34-ld-4
+    members: 2
+  - id: district-5
+    label: District 5
+    area: 34-ld-5
+    members: 2
+  - id: district-6
+    label: District 6
+    area: 34-ld-6
+    members: 2
+  - id: district-7
+    label: District 7
+    area: 34-ld-7
+    members: 2
+  - id: district-8
+    label: District 8
+    area: 34-ld-8
+    members: 2
+  - id: district-9
+    label: District 9
+    area: 34-ld-9
+    members: 2
+  - id: district-10
+    label: District 10
+    area: 34-ld-10
+    members: 2
+  - id: district-11
+    label: District 11
+    area: 34-ld-11
+    members: 2
+  - id: district-12
+    label: District 12
+    area: 34-ld-12
+    members: 2
+  - id: district-13
+    label: District 13
+    area: 34-ld-13
+    members: 2
+  - id: district-14
+    label: District 14
+    area: 34-ld-14
+    members: 2
+  - id: district-15
+    label: District 15
+    area: 34-ld-15
+    members: 2
+  - id: district-16
+    label: District 16
+    area: 34-ld-16
+    members: 2
+  - id: district-17
+    label: District 17
+    area: 34-ld-17
+    members: 2
+  - id: district-18
+    label: District 18
+    area: 34-ld-18
+    members: 2
+  - id: district-19
+    label: District 19
+    area: 34-ld-19
+    members: 2
+  - id: district-20
+    label: District 20
+    area: 34-ld-20
+    members: 2
+  - id: district-21
+    label: District 21
+    area: 34-ld-21
+    members: 2
+  - id: district-22
+    label: District 22
+    area: 34-ld-22
+    members: 2
+  - id: district-23
+    label: District 23
+    area: 34-ld-23
+    members: 2
+  - id: district-24
+    label: District 24
+    area: 34-ld-24
+    members: 2
+  - id: district-25
+    label: District 25
+    area: 34-ld-25
+    members: 2
+  - id: district-26
+    label: District 26
+    area: 34-ld-26
+    members: 2
+  - id: district-27
+    label: District 27
+    area: 34-ld-27
+    members: 2
+  - id: district-28
+    label: District 28
+    area: 34-ld-28
+    members: 2
+  - id: district-29
+    label: District 29
+    area: 34-ld-29
+    members: 2
+  - id: district-30
+    label: District 30
+    area: 34-ld-30
+    members: 2
+  - id: district-31
+    label: District 31
+    area: 34-ld-31
+    members: 2
+  - id: district-32
+    label: District 32
+    area: 34-ld-32
+    members: 2
+  - id: district-33
+    label: District 33
+    area: 34-ld-33
+    members: 2
+  - id: district-34
+    label: District 34
+    area: 34-ld-34
+    members: 2
+  - id: district-35
+    label: District 35
+    area: 34-ld-35
+    members: 2
+  - id: district-36
+    label: District 36
+    area: 34-ld-36
+    members: 2
+  - id: district-37
+    label: District 37
+    area: 34-ld-37
+    members: 2
+  - id: district-38
+    label: District 38
+    area: 34-ld-38
+    members: 2
+  - id: district-39
+    label: District 39
+    area: 34-ld-39
+    members: 2
+  - id: district-40
+    label: District 40
+    area: 34-ld-40
+    members: 2
+  terms:
+  - name: Antwan L. McClellan
+    seat: district-1
+    party: R
+    start: 2020-01-14
+    roles:
+    - title: Deputy Minority Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/425/assemblyman-mcclellan
+  - name: Erik K. Simonsen
+    seat: district-1
+    party: R
+    start: 2020-01-14
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/426/assemblyman-simonsen
+  - name: Donald A. Guardian
+    seat: district-2
+    party: R
+    start: 2022-01-11
+    roles:
+    - title: Assistant Minority Whip
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/437/assemblyman-guardian
+  - name: Maureen Rowan
+    seat: district-2
+    party: D
+    start: 2026-01-13
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/501/assemblywoman-rowan
+  - name: David Bailey Jr.
+    seat: district-3
+    party: D
+    start: 2024-01-09
+    roles:
+    - title: Deputy Majority Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/459/assemblyman-bailey
+  - name: Heather Simmons
+    seat: district-3
+    party: D
+    start: 2024-01-09
+    roles:
+    - title: Deputy Whip
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/460/assemblywoman-simmons
+  - name: Cody D. Miller
+    seat: district-4
+    party: D
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/463/assemblyman-miller
+  - name: Dan Hutchison
+    seat: district-4
+    party: D
+    start: 2024-01-09
+    roles:
+    - title: Deputy Whip
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/462/assemblyman-hutchison
+  - name: William F. Moen Jr.
+    seat: district-5
+    party: D
+    start: 2020-01-14
+    roles:
+    - title: Deputy Speaker
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/420/assemblyman-moen
+  - name: William W. Spearman
+    seat: district-5
+    party: D
+    start: 2018-06-30
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/415/assemblyman-spearman
+    - https://www.njleg.state.nj.us/legislativepub/digest/070118.htm
+  - name: Louis D. Greenwald
+    seat: district-6
+    party: D
+    start: 1996-01-09
+    roles:
+    - title: Majority Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/155/assemblyman-greenwald
+  - name: Melinda Kane
+    seat: district-6
+    party: D
+    start: 2025-01-23
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/497/assemblywoman-kane
+    - https://www.njleg.state.nj.us/legislativepub/digest/012325.htm
+  - name: Balvir Singh
+    seat: district-7
+    party: D
+    start: 2025-01-30
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/500/assemblyman-singh
+    - https://www.njleg.state.nj.us/legislativepub/digest/013025.htm
+  - name: Carol A. Murphy
+    seat: district-7
+    party: D
+    start: 2018-01-09
+    roles:
+    - title: Deputy Speaker
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/397/assemblywoman-murphy
+  - name: Andrea Katz
+    seat: district-8
+    party: D
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/496/assemblywoman-katz
+  - name: Anthony Angelozzi
+    seat: district-8
+    party: D
+    start: 2026-01-13
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/502/assemblyman-angelozzi
+  - name: Brian E. Rumpf
+    seat: district-9
+    party: R
+    start: 2003-06-23
+    roles:
+    - title: Minority Budget Officer
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/228/assemblyman-rumpf
+    - https://en.wikipedia.org/wiki/Brian_E._Rumpf
+  - name: Gregory E. Myhre
+    seat: district-9
+    party: R
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/466/assemblyman-myhre
+  - name: Gregory P. McGuckin
+    seat: district-10
+    party: R
+    start: 2012-01-10
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/341/assemblyman-mcguckin
+  - name: Paul Kanitra
+    seat: district-10
+    party: R
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/467/assemblyman-kanitra
+  - name: Luanne M. Peterpaul
+    seat: district-11
+    party: D
+    start: 2024-01-09
+    roles:
+    - title: Deputy Majority Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/469/assemblywoman-peterpaul
+  - name: Margie Donlon
+    seat: district-11
+    party: D
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/468/assemblywoman-donlon
+  - name: Alex Sauickie
+    seat: district-12
+    party: R
+    start: 2022-09-15
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/454/assemblyman-sauickie
+    - https://www.njleg.state.nj.us/legislativepub/digest/091522.htm
+  - name: Robert D. Clifton
+    seat: district-12
+    party: R
+    start: 2012-01-10
+    roles:
+    - title: Assistant Minority Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/342/assemblyman-clifton
+  - name: Gerry Scharfenberger
+    seat: district-13
+    party: R
+    start: 2020-01-14
+    roles:
+    - title: Minority Policy Chair
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/422/assemblyman-scharfenberger
+  - name: Victoria A. Flynn
+    seat: district-13
+    party: R
+    start: 2022-01-11
+    roles:
+    - title: Minority Parliamentarian
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/446/assemblywoman-flynn
+  - name: Tennille R. McCoy
+    seat: district-14
+    party: D
+    start: 2024-01-08
+    roles:
+    - title: Deputy Conference Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/471/assemblywoman-mccoy
+    - https://www.njleg.state.nj.us/legislativepub/digest/010824.htm
+  - name: Wayne P. DeAngelo
+    seat: district-14
+    party: D
+    start: 2008-01-08
+    roles:
+    - title: Deputy Speaker
+    - title: Deputy Whip
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/279/assemblyman-deangelo
+  - name: Anthony S. Verrelli
+    seat: district-15
+    party: D
+    start: 2018-08-06
+    roles:
+    - title: Deputy Majority Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/416/assemblyman-verrelli
+    - https://newjerseyglobe.com/legislature/verrelli-sworn-in/
+  - name: Verlina Reynolds-Jackson
+    seat: district-15
+    party: D
+    start: 2018-02-15
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/409/assemblywoman-reynolds-jackson
+    - https://www.njleg.state.nj.us/legislativepub/digest/021518.htm
+  - name: Mitchelle Drulis
+    seat: district-16
+    party: D
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/472/assemblywoman-drulis
+  - name: Roy Freiman
+    seat: district-16
+    party: D
+    start: 2018-01-09
+    roles:
+    - title: Deputy Majority Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/400/assemblyman-freiman
+  - name: Joe Danielsen
+    seat: district-17
+    party: D
+    start: 2014-10-16
+    roles:
+    - title: Deputy Parliamentarian
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/370/assemblyman-danielsen
+    - https://www.njleg.state.nj.us/legislativepub/digest/101614.htm
+  - name: Kevin P. Egan
+    seat: district-17
+    party: D
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/495/assemblyman-egan
+  - name: Robert J. Karabinchak
+    seat: district-18
+    party: D
+    start: 2016-05-26
+    roles:
+    - title: Deputy Speaker
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/388/assemblyman-karabinchak
+    - https://www.njleg.state.nj.us/legislativepub/digest/052616.htm
+  - name: Sterley S. Stanley
+    seat: district-18
+    party: D
+    start: 2021-01-27
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/429/assemblyman-stanley
+    - https://www.njleg.state.nj.us/legislativepub/digest/012721.htm
+  - name: Craig J. Coughlin
+    seat: district-19
+    party: D
+    start: 2010-01-12
+    roles:
+    - role: director
+      title: Assembly Speaker
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/319/assemblyman-coughlin
+  - name: Yvonne Lopez
+    seat: district-19
+    party: D
+    start: 2018-01-09
+    end: 2027-01-01
+    notes: Resigning at the end of 2026. The district’s Democratic county committee members choose a successor in January 2027.
+    roles:
+    - title: Deputy Speaker
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/401/assemblywoman-lopez
+    - https://newjerseyglobe.com/legislature/yvonne-lopez-will-resign-from-state-assembly/
+  - name: Annette Quijano
+    seat: district-20
+    party: D
+    start: 2008-09-25
+    roles:
+    - role: deputy_director
+      title: Speaker Pro Tempore
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/309/assemblywoman-quijano
+    - https://www.njleg.state.nj.us/legislativepub/digest/092508.htm
+  - name: Ed Rodriguez
+    seat: district-20
+    party: D
+    start: 2026-01-13
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/503/assemblyman-rodriguez
+  - name: Andrew Macurdy
+    seat: district-21
+    party: D
+    start: 2026-01-13
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/505/assemblyman-macurdy
+  - name: Vincent M. "Vinnie" Kearney
+    seat: district-21
+    party: D
+    start: 2026-01-13
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/504/assemblyman-kearney
+  - name: James J. Kennedy
+    seat: district-22
+    party: D
+    start: 2016-01-12
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/381/assemblyman-kennedy
+  - name: Linda S. Carter
+    seat: district-22
+    party: D
+    start: 2018-05-24
+    roles:
+    - title: Majority Conference Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/414/assemblywoman-carter
+    - https://www.njleg.state.nj.us/legislativepub/digest/052418.htm
+  - name: Erik Peterson
+    seat: district-23
+    party: R
+    start: 2009-12-07
+    roles:
+    - title: Deputy Minority Whip
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/320/assemblyman-peterson
+    - https://www.njleg.state.nj.us/legislativepub/digest/120709.htm
+  - name: John DiMaio
+    seat: district-23
+    party: R
+    start: 2009-03-16
+    roles:
+    - title: Minority Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/313/assemblyman-dimaio
+    - https://www.njleg.state.nj.us/legislativepub/digest/031609.htm
+  - name: Dawn Fantasia
+    seat: district-24
+    party: R
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/474/assemblywoman-fantasia
+  - name: Michael Inganamort
+    seat: district-24
+    party: R
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/475/assemblyman-inganamort
+  - name: Aura K. Dunn
+    seat: district-25
+    party: R
+    start: 2020-02-03
+    notes: Also held this seat from November 2019 to January 14, 2020.
+    roles:
+    - title: Assistant Minority Whip
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/428/assemblywoman-dunn
+    - https://www.njleg.state.nj.us/legislativepub/digest/020320.htm
+  - name: Marisa Sweeney
+    seat: district-25
+    party: D
+    start: 2026-01-13
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/506/assemblywoman-sweeney
+  - name: Brian Bergen
+    seat: district-26
+    party: R
+    start: 2024-01-09
+    notes: In the Assembly since January 14, 2020, from District 25 until District 26 in January 2024.
+    roles:
+    - title: Minority Whip
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/423/assemblyman-bergen
+  - name: Jay Webber
+    seat: district-26
+    party: R
+    start: 2008-01-08
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/283/assemblyman-webber
+  - name: Alixon Collazos-Gill
+    seat: district-27
+    party: D
+    start: 2024-01-09
+    roles:
+    - title: Deputy Conference Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/480/assemblywoman-collazos-gill
+  - name: Rosaura "Rosy" Bagolie
+    seat: district-27
+    party: D
+    start: 2024-01-09
+    roles:
+    - title: Deputy Parliamentarian
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/479/assemblywoman-bagolie
+  - name: Chigozie U. Onyema
+    seat: district-28
+    party: D
+    start: 2026-01-13
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/507/assemblyman-onyema
+  - name: Cleopatra G. Tucker
+    seat: district-28
+    party: D
+    start: 2008-01-08
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/285/assemblywoman-tucker
+  - name: Eliana Pintor Marin
+    seat: district-29
+    party: D
+    start: 2013-11-18
+    roles:
+    - title: Assembly Budget Chair
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/362/assemblywoman-pintor-marin
+    - https://www.njleg.state.nj.us/legislativepub/digest/111813.htm
+  - name: Shanique Speight
+    seat: district-29
+    party: D
+    start: 2018-01-09
+    roles:
+    - title: Deputy Speaker
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/403/assemblywoman-speight
+  - name: Alexander "Avi" Schnall
+    seat: district-30
+    party: D
+    start: 2024-01-09
+    roles:
+    - title: Deputy Whip
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/482/assemblyman-schnall
+  - name: Sean T. Kean
+    seat: district-30
+    party: R
+    start: 2012-01-10
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/333/assemblyman-kean
+  - name: Jerry Walker
+    seat: district-31
+    party: D
+    start: 2026-01-13
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/508/assemblyman-walker
+  - name: William B. Sampson IV
+    seat: district-31
+    party: D
+    start: 2022-01-11
+    roles:
+    - title: Deputy Speaker
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/451/assemblyman-sampson
+  - name: Katie Brennan
+    seat: district-32
+    party: D
+    start: 2026-01-13
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/510/assemblywoman-brennan
+  - name: Ravi S. Bhalla
+    seat: district-32
+    party: D
+    start: 2026-01-13
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/509/assemblyman-bhalla
+  - name: Gabriel Rodriguez
+    seat: district-33
+    party: D
+    start: 2024-01-09
+    roles:
+    - title: Constituent Outreach Chair
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/489/assemblyman-rodriguez
+  - name: Larry Wainstein
+    seat: district-33
+    party: D
+    start: 2026-01-13
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/511/assemblyman-wainstein
+  - name: Carmen Theresa Morales
+    seat: district-34
+    party: D
+    start: 2024-01-09
+    roles:
+    - title: Deputy Whip
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/491/assemblywoman-morales
+  - name: Michael Venezia
+    seat: district-34
+    party: D
+    start: 2024-01-09
+    roles:
+    - title: Majority Whip
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/492/assemblyman-venezia
+  - name: Al Abdelaziz
+    seat: district-35
+    party: D
+    start: 2025-01-23
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/498/assemblyman-abdelaziz
+    - https://www.njleg.state.nj.us/legislativepub/digest/012325.htm
+  - name: Kenyatta Stewart
+    seat: district-35
+    party: D
+    start: 2026-01-13
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/512/assemblyman-stewart
+  - name: Clinton Calabrese
+    seat: district-36
+    party: D
+    start: 2018-02-08
+    roles:
+    - title: Deputy Speaker
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/408/assemblyman-calabrese
+    - https://www.njleg.state.nj.us/legislativepub/digest/020818.htm
+  - name: Gary S. Schaer
+    seat: district-36
+    party: D
+    start: 2006-01-10
+    roles:
+    - title: Policy Chair
+    - title: Deputy Speaker
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/258/assemblyman-schaer
+  - name: Ellen J. Park
+    seat: district-37
+    party: D
+    start: 2022-01-11
+    roles:
+    - title: Deputy Speaker
+    - title: Parliamentarian
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/453/assemblywoman-park
+  - name: Shama A. Haider
+    seat: district-37
+    party: D
+    start: 2022-01-11
+    roles:
+    - title: Deputy Majority Leader
+    - title: Deputy Conference Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/452/assemblywoman-haider
+  - name: Chris Tully
+    seat: district-38
+    party: D
+    start: 2018-05-24
+    roles:
+    - title: Deputy Majority Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/412/assemblyman-tully
+    - https://www.njleg.state.nj.us/legislativepub/digest/052418.htm
+  - name: Lisa Swain
+    seat: district-38
+    party: D
+    start: 2018-05-24
+    roles:
+    - title: Assembly Appropriations Chair
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/413/assemblywoman-swain
+    - https://www.njleg.state.nj.us/legislativepub/digest/052418.htm
+  - name: John V. Azzariti Jr.
+    seat: district-39
+    party: R
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/493/assemblyman-azzariti-jr.
+  - name: Robert Auth
+    seat: district-39
+    party: R
+    start: 2014-01-14
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/366/assemblyman-auth
+  - name: Al Barlas
+    seat: district-40
+    party: R
+    start: 2024-01-09
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/494/assemblyman-barlas
+  - name: Christopher P. DePhillips
+    seat: district-40
+    party: R
+    start: 2018-01-09
+    roles:
+    - title: Minority Conference Leader
+    sources:
+    - https://www.njleg.state.nj.us/legislative-roster/404/assemblyman-dephillips
