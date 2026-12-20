@@ -103,7 +103,7 @@ A new type needs a title and a place in the order, in [`src/terms.ts`].
 - `34/congress.yml`: the 12 congressional districts, and New Jersey's senators and representatives, as of 2026-12-20, including the three taking office 2027-01-03.
 - `people.yml`: Wikidata ids for all of those but one, and for Congress, Bioguide ids and official portraits.
 - `34/munis/*.yml`: the mayors and councils (or commissions) of Hudson County's 12 towns, with ward districts where they have them, as of 2026-12-19, including people taking office 2027-01-01. Weehawken, and the four people newly elected in Kearny and Harrison, are `basis: secondary`: the township's site and the county's certified results refuse automated access.
-- `34/counties/*.yml`: all 21 NJ counties' commissioners, county executives (5 counties) and sheriffs, as of 2026-12-16, including people taking office 2027-01-01. Bootstrapped from household-vehicles@`b58a7e8` (`data/officials/nj_county_officials.json` and its README, which lists the research gaps), then hand-edited. Counties whose rosters couldn't be checked against the county's own site are `basis: secondary`: Atlantic, Mercer, Middlesex, Passaic, Somerset, Warren.
+- `34/counties/*.yml`: all 21 NJ counties' commissioners, county executives (5 counties) and sheriffs, as of 2026-12-16, including people taking office 2027-01-01. Bootstrapped from household-vehicles@`f75b2fd` (`data/officials/nj_county_officials.json` and its README, which lists the research gaps), then hand-edited. Counties whose rosters couldn't be checked against the county's own site are `basis: secondary`: Atlantic, Mercer, Middlesex, Passaic, Somerset, Warren.
 
 [Local development]: ../README.md#local-development
 [`src/terms.ts`]: ../src/terms.ts

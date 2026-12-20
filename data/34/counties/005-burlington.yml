@@ -1,5 +1,5 @@
 # Burlington County, NJ: county-level elected offices.
-# Bootstrapped from household-vehicles@b58a7e8:data/officials/nj_county_officials.json; hand-edited since.
+# Bootstrapped from household-vehicles@f75b2fd:data/officials/nj_county_officials.json; hand-edited since.
 area:
   id: '34005'
   kind: county

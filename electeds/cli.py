@@ -26,7 +26,6 @@ SEED_SQL = ROOT / "build" / "seed.sql"
 GEO = ROOT / "www" / "public" / "geo"
 SHAPES = GEO / "areas.json"
 BOUNDARY_CACHE = ROOT / "build" / "boundaries"
-SHAPES_SRC = ROOT.parent / "household-vehicles" / "www" / "public" / "data"
 
 data_dir_opt = option("-d", "--data-dir", type=ClickPath(exists=True, file_okay=False, path_type=Path), default=DATA, help="Seed-file root")
 
@@ -140,7 +139,7 @@ def boundaries_cmd(cache: Path, data_dir: Path, force: bool, out: Path):
 @cli.command("shapes")
 @data_dir_opt
 @option("-o", "--out", type=ClickPath(dir_okay=False, path_type=Path), default=SHAPES, help="TopoJSON output path")
-@option("-s", "--src", type=ClickPath(exists=True, file_okay=False, path_type=Path), default=SHAPES_SRC, help="household-vehicles' built layers")
+@option("-s", "--src", type=ClickPath(exists=True, file_okay=False, path_type=Path), required=True, help="household-vehicles' built layers (`www/public/data` in its clone)")
 def shapes_cmd(data_dir: Path, out: Path, src: Path):
     """Write the areas' outlines (for the site's maps and preview cards). Needs `mapshaper`; re-run after adding areas, following `electeds boundaries`."""
     missing = build_shapes(_load(data_dir).areas, src, GEO / "boundaries", out)

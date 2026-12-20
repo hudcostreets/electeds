@@ -113,7 +113,7 @@ The changelog loads every past commit's seeds with the current code, so a seed-f
 After adding areas, run these two, in order:
 
 1. `electeds boundaries` rewrites [`www/public/geo/boundaries/`] and its index from the State's and county's GIS layers. Downloads are cached in `build/boundaries/`; `-f` fetches them again, e.g. after a ward map changes. `electeds build` fails if an area has no boundary.
-2. `electeds shapes` (needs [mapshaper]) rewrites [`www/public/geo/areas.json`], the simplified outlines behind the site's maps and preview images, from a sibling [household-vehicles] clone, which builds them from Census TIGER, NJOGIS ward lines and Hudson County GIS. An area that clone doesn't have (Atlantic's and Essex's commissioner districts) gets its boundary from step 1, simplified and cut to the shoreline.
+2. `electeds shapes -s <household-vehicles clone>/www/public/data` (needs [mapshaper]) rewrites [`www/public/geo/areas.json`], the simplified outlines behind the site's maps and preview images, from the layers [household-vehicles] builds from Census TIGER, NJOGIS ward lines and Hudson County GIS. An area it doesn't have (Atlantic's and Essex's commissioner districts) gets its boundary from step 1, simplified and cut to the shoreline.
 
 ## Deploying
 
