@@ -16,6 +16,7 @@ from electeds.rosters import compare, fetch
 from electeds.seeds import Area, Seeds, SeedError, load
 from electeds.shapes import build as build_shapes
 from electeds.sql import render
+from electeds.updates import vet
 
 err = partial(print, file=sys.stderr)
 
@@ -26,6 +27,7 @@ SEED_SQL = ROOT / "build" / "seed.sql"
 GEO = ROOT / "www" / "public" / "geo"
 SHAPES = GEO / "areas.json"
 BOUNDARY_CACHE = ROOT / "build" / "boundaries"
+DIFFER = 3  # exit status, apart from 1 (an error, e.g. a roster that wouldn't load) and 2 (bad arguments)
 
 data_dir_opt = option("-d", "--data-dir", type=ClickPath(exists=True, file_okay=False, path_type=Path), default=DATA, help="Seed-file root")
 
@@ -60,14 +62,27 @@ def check_cmd(data_dir: Path):
 @option("-a", "--at", default=lambda: date.today().isoformat(), help="Compare the seeds as of this date (default: today)")
 @data_dir_opt
 def compare_cmd(at: str, data_dir: Path):
-    """Compare legislators and members of Congress with their published rosters; exit 1 if any differ."""
+    """Compare legislators and members of Congress with their published rosters; exit 3 if any differ."""
     seeds = _load(data_dir)
     members = fetch()
     diffs = compare(seeds, members, at)
     for d in diffs:
         print(d)
     err(f"{len(members)} members on the rosters, {len(diffs)} differences")
-    sys.exit(1 if diffs else 0)
+    sys.exit(DIFFER if diffs else 0)
+
+
+@cli.command("vet")
+@option("-a", "--at", default=lambda: date.today().isoformat(), help="Compare the seeds as of this date (default: today)")
+@option("-b", "--base", type=ClickPath(exists=True, file_okay=False, path_type=Path), required=True, help="Seed-file root from before the update")
+@data_dir_opt
+def vet_cmd(at: str, base: Path, data_dir: Path):
+    """Check that an update settles differences with the rosters and does nothing else; exit 3 if not."""
+    problems = vet(_load(base), _load(data_dir), fetch(), at)
+    for p in problems:
+        print(p)
+    err(f"{len(problems)} problems")
+    sys.exit(DIFFER if problems else 0)
 
 
 def _boundaries(areas: dict[str, Area]) -> dict:

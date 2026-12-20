@@ -94,7 +94,7 @@ A new type needs a title and a place in the order, in [`src/terms.ts`].
 
 `electeds check` (also run by `build`) fails on: unknown keys, bad dates, duplicate ids, two areas of a kind with the same GEOID, dangling area / seat references, a person id used with two different names, and any seat holding more people than its `members` on a date when one of its terms takes effect.
 
-`electeds compare` checks the Legislature and Congress against their published rosters.
+`electeds compare` checks the Legislature and Congress against their published rosters. It runs [every week], and agents settle any differences it finds.
 
 ## Contents
 
@@ -105,5 +105,6 @@ A new type needs a title and a place in the order, in [`src/terms.ts`].
 - `34/munis/*.yml`: the mayors and councils (or commissions) of Hudson County's 12 towns, with ward districts where they have them, as of 2026-12-19, including people taking office 2027-01-01. Weehawken, and the four people newly elected in Kearny and Harrison, are `basis: secondary`: the township's site and the county's certified results refuse automated access.
 - `34/counties/*.yml`: all 21 NJ counties' commissioners, county executives (5 counties) and sheriffs, as of 2026-12-16, including people taking office 2027-01-01. Bootstrapped from household-vehicles@`f75b2fd` (`data/officials/nj_county_officials.json` and its README, which lists the research gaps), then hand-edited. Counties whose rosters couldn't be checked against the county's own site are `basis: secondary`: Atlantic, Mercer, Middlesex, Passaic, Somerset, Warren.
 
+[every week]: ../README.md#weekly-updates
 [Local development]: ../README.md#local-development
 [`src/terms.ts`]: ../src/terms.ts

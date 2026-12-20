@@ -4,11 +4,11 @@
 
 ![Electeds preview card: a map of New Jersey's counties](https://electeds.hccs.dev/og/home.png)
 
-A shared database of **elected officials**: who held which seat, when, and what area each seat represents, with a site to browse it and [look up who represents an address]. Other projects (e.g. [household-vehicles], [crashes]) join their data against it for "stats during X's time in office" (crashes, vehicle ownership, auto debt) and "who represents this place".
+A shared database of **elected officials**: who held which seat, when, and what area each seat represents, with a site to browse it and [look up who represents an address]. Other projects can join their data against it for "stats during X's time in office" (crashes, vehicle ownership, auto debt) and "who represents this place" (see [Users](#users)).
 
 ## Architecture
 
-- **Seed files** (YAML, [`data/`]) are the source of truth: hand-curated and reviewed as git diffs, with sources and a `basis` on each term. Format: [`data/README.md`].
+- **Seed files** (YAML, [`data/`]) are the source of truth, with sources and a `basis` on each term. Format: [`data/README.md`].
 - **`electeds` CLI** (Python, [`electeds/`]) checks the seeds and renders `build/seed.sql`, which drops every table, recreates it from [`schema.sql`], and loads the rows, plus a changelog diffed from git history.
 - **D1** (SQLite on Cloudflare) serves the data, through a **Worker** ([`src/index.ts`]) with two hosts:
   - https://electeds-api.hccs.dev: read-only JSON ([Hono], [`src/api.ts`]).
@@ -94,7 +94,19 @@ For New Jersey, including changes already known for January 2027:
 - **Counties**: all 21 counties' commissioners, executives and sheriffs (as of 2026-12-16).
 - **Towns**: the mayors and councils of Hudson County's 12 towns (as of 2026-12-19).
 
-See [`data/README.md`]. `electeds compare` fetches the Legislature's roster and [congress-legislators], and lists where the seeds differ from them (and fails if they do).
+See [`data/README.md`].
+
+### Weekly updates
+
+Every Monday, the [Rosters workflow] runs `electeds compare`, which lists where the seeds differ from the Legislature's roster and [congress-legislators] (and exits 3 if they do). If anything differs:
+
+1. An agent ([its brief](.github/prompts/update.md)) finds out what happened, edits `data/`, and cites a source for each date. It leaves alone anything it can't confirm, or where the roster is the one that's behind.
+2. A second agent ([its brief](.github/prompts/review.md)) checks every fact in that against the sources.
+3. `electeds vet` checks that the update settles differences with the rosters and does nothing else: no past terms removed, nobody else's records touched.
+
+The update becomes a [pull request][roster PRs] that explains each change. It's merged and deployed if both checks pass; otherwise it stays open, and the next run tries again. Nobody reviews these by hand, so if you spot a mistake, please open an issue or a pull request.
+
+County and town officials have no roster to compare with, so they're updated as news of them comes up.
 
 ## Local development
 
@@ -123,13 +135,22 @@ CI deploys once the repo has a Cloudflare API token (secret `CLOUDFLARE_API_TOKE
 
 To recreate from scratch (e.g. in another account): remove `database_id` from `wrangler.toml`, then `wrangler deploy` creates the D1 database and binds it; put its id back in `wrangler.toml` (`wrangler d1 list`), then `pnpm seed:remote`.
 
+## Users
+
+Projects that use this data. Being listed isn't an endorsement, and what they publish is their own.
+
+- [household-vehicles]: pages for New Jersey's officials and the places they represent, from a snapshot of `data/` (in development).
+
+Using it for something? Open a pull request to add it here.
+
 ## Open questions
 
 - **Redistricting**: a district whose lines change is probably a new area (e.g. with a vintage suffix), with seats moving to it; not needed until historical districts are loaded.
 - **Term starts**: most county and some town terms have only `observed_on`; backfill `start` from election results / swearing-in records.
 
 [household-vehicles]: https://github.com/hudcostreets/household-vehicles
-[crashes]: https://github.com/hudcostreets/njdot
+[Rosters workflow]: .github/workflows/rosters.yml
+[roster PRs]: https://github.com/hudcostreets/electeds/pulls?q=is%3Apr+head%3Aroster-update
 [Hono]: https://hono.dev
 [look up who represents an address]: https://electeds.hccs.dev/find
 [boundary index]: https://electeds.hccs.dev/geo/boundaries.json

@@ -1,0 +1,230 @@
+name: Rosters
+
+# Every Monday: compare the seeds with the published rosters of the Legislature and Congress
+# (`electeds compare`). If they differ, an agent researches what changed and updates `data/`, a second
+# agent checks every fact in that, and `electeds vet` checks that it settles differences and does nothing
+# else. If all agree, the update is merged and deployed; if not, its pull request says why, and the next
+# run tries again. Nobody needs to look at any of it.
+#
+# The agents read web pages, so nothing they touch can write to the repo: each runs in a job with a
+# read-only token, and their work leaves as a patch. `publish`, which can write, runs only code from
+# `main`, after checking that the patch only edits seed files.
+on:
+  schedule:
+    - cron: '17 14 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: rosters
+  cancel-in-progress: false
+
+env:
+  BRANCH: roster-update
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      differences: ${{ steps.compare.outputs.differences }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen
+      - id: compare
+        run: |
+          for wait in 60 300 0; do
+            status=0
+            uv run electeds compare > "$RUNNER_TEMP/differences.txt" || status=$?
+            [ "$status" = 1 ] && [ "$wait" != 0 ] || break  # 1: a roster didn't load
+            sleep "$wait"
+          done
+          [ "$status" = 0 ] || [ "$status" = 3 ] || exit "$status"
+          {
+            echo 'differences<<END_OF_DIFFERENCES'
+            cat "$RUNNER_TEMP/differences.txt"
+            echo END_OF_DIFFERENCES
+          } >> "$GITHUB_OUTPUT"
+          { echo "## Differences with the rosters"; echo; sed 's/^/- /' "$RUNNER_TEMP/differences.txt"; [ "$status" = 3 ] || echo None; } >> "$GITHUB_STEP_SUMMARY"
+
+  update:
+    needs: compare
+    if: needs.compare.outputs.differences != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
+      result: ${{ steps.agent.outputs.structured_output }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen
+      - env:
+          DIFFERENCES: ${{ needs.compare.outputs.differences }}
+        run: mkdir -p tmp && printf '%s\n' "$DIFFERENCES" > tmp/differences.txt
+      - id: agent
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}  # this job's, which can only read; by default it's a Claude GitHub App token that can write
+          prompt: Do what `.github/prompts/update.md` says.
+          claude_args: |
+            --model claude-opus-5-5
+            --effort high
+            --max-budget-usd 10
+            --permission-mode dontAsk
+            --tools "Read,Glob,Grep,Edit,Bash,WebFetch,WebSearch"
+            --allowedTools "Edit(data/**),WebFetch,WebSearch,Bash(uv run electeds check),Bash(uv run electeds compare)"
+            --json-schema '{"type":"object","properties":{"title":{"type":"string"},"summary":{"type":"string"}},"required":["title","summary"],"additionalProperties":false}'
+      - id: patch
+        env:
+          RESULT: ${{ steps.agent.outputs.structured_output }}
+        run: |
+          git diff --binary -- data > "$RUNNER_TEMP/update.patch"
+          [ -s "$RUNNER_TEMP/update.patch" ] && changed=true || changed=false
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          { echo "## Update (changed: $changed)"; echo; jq -r .summary <<< "$RESULT"; } >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.patch.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: update
+          path: ${{ runner.temp }}/update.patch
+
+  review:
+    needs: [compare, update]
+    if: needs.update.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      result: ${{ steps.agent.outputs.structured_output }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: update
+          path: tmp
+      - env:
+          DIFFERENCES: ${{ needs.compare.outputs.differences }}
+        run: printf '%s\n' "$DIFFERENCES" > tmp/differences.txt
+      - id: agent
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          prompt: Do what `.github/prompts/review.md` says.
+          claude_args: |
+            --model claude-opus-5-5
+            --effort high
+            --max-budget-usd 10
+            --permission-mode dontAsk
+            --tools "Read,Glob,Grep,WebFetch,WebSearch"
+            --allowedTools "WebFetch,WebSearch"
+            --json-schema '{"type":"object","properties":{"approve":{"type":"boolean"},"findings":{"type":"string"}},"required":["approve","findings"],"additionalProperties":false}'
+
+  publish:
+    needs: [compare, update, review]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write  # start the deploy: a merge made with this token doesn't
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DIFFERENCES: ${{ needs.compare.outputs.differences }}
+      UPDATE: ${{ needs.update.outputs.result }}
+      REVIEW: ${{ needs.review.outputs.result }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # `electeds build` diffs every commit to `data/` into the changelog
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: update
+          path: ${{ runner.temp }}
+      - name: Apply the patch, if it only edits seed files
+        run: |
+          cp -R data "$RUNNER_TEMP/base"
+          git switch -c "$BRANCH"
+          git apply --index "$RUNNER_TEMP/update.patch"
+          if git diff --cached --name-status --no-renames | grep -vE $'^M\t(data/34/.+[.]yml|data/people[.]yml)$'; then
+            echo '::error::The patch does more than edit seed files'
+            exit 1
+          fi
+      - name: Vet it
+        run: |
+          status=0
+          uv run electeds vet -b "$RUNNER_TEMP/base" > "$RUNNER_TEMP/problems.txt" || status=$?
+          [ "$status" = 0 ] || [ "$status" = 3 ] || exit "$status"
+          cat "$RUNNER_TEMP/problems.txt"
+      - name: Open or update the pull request, and merge it if everything agrees
+        run: |
+          title=$(jq -r .title <<< "$UPDATE" | tr -s '[:space:]' ' ' | cut -c1-100 | sed 's/ $//')
+          jq -r .summary <<< "$UPDATE" > "$RUNNER_TEMP/summary.md"
+          approve=$(jq -r .approve <<< "$REVIEW")
+          merge=false
+          if [ "$approve" = true ] && [ ! -s "$RUNNER_TEMP/problems.txt" ]; then merge=true; fi
+          {
+            cat "$RUNNER_TEMP/summary.md"
+            printf '\n## Differences with the rosters\n\n'
+            awk '{ print "- " $0 }' <<< "$DIFFERENCES"
+            printf '\n## Second check: %s\n\n' "$([ "$approve" = true ] && echo approved || echo 'not approved')"
+            jq -r .findings <<< "$REVIEW"
+            printf '\n## Automatic checks: %s\n\n' "$([ -s "$RUNNER_TEMP/problems.txt" ] && echo failed || echo passed)"
+            sed 's/^/- /' "$RUNNER_TEMP/problems.txt"
+            printf '\n---\nWritten, checked and %s by the [Rosters workflow](%s).\n' "$([ "$merge" = true ] && echo merged || echo 'left open')" "$RUN_URL"
+          } > "$RUNNER_TEMP/body.md"
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "$title"
+          uv run electeds build -o "$RUNNER_TEMP/seed.sql"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          else
+            url=$(gh pr create --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md")
+            number=${url##*/}
+          fi
+          [ "$merge" = true ] || exit 0
+          for wait in 5 15 30 0; do  # GitHub takes a moment to work out that it can be merged
+            gh pr merge "$number" --squash --subject "$title (#$number)" --body-file "$RUNNER_TEMP/summary.md" && break
+            [ "$wait" != 0 ] || exit 1
+            sleep "$wait"
+          done
+          git push origin --delete "$BRANCH"
+          gh workflow run ci.yml --ref main
+
+  tidy:
+    needs: compare
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Close an update that's no longer needed
+        if: needs.compare.outputs.differences == ''
+        run: |
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          [ -z "$number" ] || gh pr close "$number" --delete-branch --comment 'The seeds match the rosters again.'
+      - name: Keep the schedule on  # GitHub turns it off after 60 days with no commits to the repo
+        run: gh api -X PUT "repos/$GH_REPO/actions/workflows/rosters.yml/enable"

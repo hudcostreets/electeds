@@ -33,6 +33,16 @@ class Member:
         return slug(self.name)
 
 
+@dataclass(frozen=True)
+class Difference:
+    seat_id: str
+    person_id: str
+    text: str
+
+    def __str__(self) -> str:
+        return f"{self.seat_id}: {self.text}"
+
+
 def _get(url: str) -> str:
     with urlopen(Request(url, headers={"User-Agent": "electeds (roster check)"}), timeout=60) as r:
         return r.read().decode()
@@ -80,8 +90,8 @@ def fetch() -> list[Member]:
     return parse_legislature(_get(ROSTER), _get(LEADERSHIP)) + parse_congress(_get(CONGRESS))
 
 
-def compare(seeds: Seeds, members: list[Member], at: str) -> list[str]:
-    """Differences between the seeds' legislators on `at` and the published `members`, one per line."""
+def compare(seeds: Seeds, members: list[Member], at: str) -> list[Difference]:
+    """Differences between the seeds' legislators on `at` and the published `members`."""
     by_bioguide = {p.bioguide_id: p.id for p in seeds.people.values() if p.bioguide_id}
     theirs = {(m.seat_id, by_bioguide.get(m.bioguide_id, m.person_id)): m for m in members}
     ours = {(t.seat_id, t.person_id): t for t in seeds.terms if seeds.seats[t.seat_id].office_id in OFFICES and t.active(at)}
@@ -90,20 +100,21 @@ def compare(seeds: Seeds, members: list[Member], at: str) -> list[str]:
         if r.title and (r.start or r.observed or "") <= at and (r.end is None or at < r.end):
             titles.setdefault((r.office_id, r.person_id), set()).add(r.title)
 
-    out = []
+    out: list[Difference] = []
     for key in sorted(ours.keys() | theirs.keys()):
         seat_id, person_id = key
+        differ = lambda text: out.append(Difference(seat_id, person_id, text))
         o, t = ours.get(key), theirs.get(key)
         if t is None:
-            out.append(f"{seat_id}: {seeds.people[person_id].name} is in the seeds, not on the roster")
+            differ(f"{seeds.people[person_id].name} is in the seeds, not on the roster")
         elif o is None:
-            out.append(f"{seat_id}: {t.name} ({t.party}) is on the roster, not in the seeds")
+            differ(f"{t.name} ({t.party}) is on the roster, not in the seeds")
         else:
             if o.party != t.party:
-                out.append(f"{seat_id}: {t.name}'s party is {o.party} in the seeds, {t.party} on the roster")
+                differ(f"{t.name}'s party is {o.party} in the seeds, {t.party} on the roster")
             if t.bioguide_id is None:  # congress-legislators lists no leadership titles
                 had = titles.get((seeds.seats[seat_id].office_id, person_id), set())
                 for title in sorted(had ^ set(t.titles)):
                     where = "in the seeds, not on the roster" if title in had else "on the roster, not in the seeds"
-                    out.append(f"{seat_id}: {t.name} as {title} is {where}")
+                    differ(f"{t.name} as {title} is {where}")
     return out

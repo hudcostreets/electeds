@@ -103,13 +103,13 @@ PEOPLE = "andy-kim: {bioguide_id: K000394}\n"
 def test_compare(tmp_path):
     seeds = load(write(tmp_path, {"34/state.yml": STATE, "34/legislature.yml": LEGISLATURE, "people.yml": PEOPLE}))
     senator = Member("34-us-senate", "Andy Kim", "D", bioguide_id="K000394")  # matched by id, though the names differ
-    assert compare(seeds, [*LEGISLATORS, senator], "2026-12-20") == [
+    assert [str(d) for d in compare(seeds, [*LEGISLATORS, senator], "2026-12-20")] == [
         "34-state-assembly-district-2: Donald A. Guardian's party is D in the seeds, R on the roster",
         "34-state-assembly-district-2: Donald A. Guardian as Deputy Whip is in the seeds, not on the roster",
         "34-state-assembly-district-2: Donald A. Guardian as Minority Whip is on the roster, not in the seeds",
         "34-state-assembly-district-2: Maureen Rowan is in the seeds, not on the roster",
         "34-state-assembly-district-8: Andrea Katz (D) is on the roster, not in the seeds",
     ]
-    assert compare(seeds, [LEGISLATORS[0]], "2020-01-01") == [  # before the others' terms: only Scutari
+    assert [str(d) for d in compare(seeds, [LEGISLATORS[0]], "2020-01-01")] == [  # before the others' terms: only Scutari
         "34-state-senate-district-22: Nicholas P. Scutari as Senate President is on the roster, not in the seeds",
     ]
