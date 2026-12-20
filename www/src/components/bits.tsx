@@ -4,14 +4,6 @@ import { Link } from 'react-router-dom'
 import { HttpError } from '../lib/api'
 import { Tooltip } from './Tooltip'
 
-export const KIND: Record<string, string> = {
-  state: 'State', county: 'County', muni: 'Municipality', ward: 'Ward', commissioner_district: 'Commissioner district',
-}
-
-export const KIND_PLURAL: Record<string, string> = {
-  county: 'Counties', muni: 'Towns', ward: 'Wards', commissioner_district: 'Commissioner districts',
-}
-
 const PARTY: Record<string, string> = { D: 'Democrat', R: 'Republican', I: 'Independent' }
 
 export function Party({ party }: { party: string | null }) {

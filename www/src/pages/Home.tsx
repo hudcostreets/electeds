@@ -70,6 +70,7 @@ export default function Home() {
           <ul className="places">
             {counties.map(c => <li key={c.id}><Link to={`/${c.path}`}>{c.name.replace(/ County$/, '')}</Link></li>)}
           </ul>
+          <p><Link to="/nj">All of New Jersey</Link>: the governor, the Legislature and members of Congress</p>
         </div>
         <AreaMap areas={counties} frame="34" />
       </section>

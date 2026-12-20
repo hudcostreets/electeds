@@ -2,7 +2,7 @@
 import { FloatingPortal, flip, offset, shift, useFloating } from '@floating-ui/react'
 import { useMemo, useState, type PointerEvent, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { pathD, projector, type Shape } from '../../../src/og/shapes'
+import { around, bounds, pathD, projector, type Shape } from '../../../src/og/shapes'
 import { useShapes } from '../lib/api'
 
 export interface MapArea {
@@ -23,10 +23,16 @@ interface Props {
   frame: string
   /** The one highlighted. */
   focus?: string
+  /** Zoom in on `focus` if it's small. */
+  zoom?: boolean
   pin?: { lat: number, lon: number }
 }
 
-export function AreaMap({ areas, frame, focus, pin }: Props) {
+const BOX = { x: 6, y: 6, w: W - 12, h: H - 12 }
+/** The share of a zoomed map's width or height its focus takes up. */
+const ZOOM = 0.25
+
+export function AreaMap({ areas, frame, focus, zoom = false, pin }: Props) {
   const { data: shapes } = useShapes()
   const navigate = useNavigate()
   const [hover, setHover] = useState<MapArea | null>(null)
@@ -35,16 +41,20 @@ export function AreaMap({ areas, frame, focus, pin }: Props) {
   const drawn = useMemo(() => {
     const outer = shapes?.get(frame)
     if (!shapes || !outer) return null
-    const project = projector([outer], { x: 6, y: 6, w: W - 12, h: H - 12 })
+    const center = zoom && focus ? shapes.get(focus) : undefined
+    const whole = bounds(outer)
+    const extent = center ? around(bounds(center), whole, ZOOM, BOX) : whole
+    const project = projector(extent, BOX)
     return {
       project,
+      zoomed: extent !== whole,
       outer: pathD(outer, project),
       areas: areas.flatMap(a => {
         const s: Shape | undefined = shapes.get(a.id)
         return s ? [{ ...a, d: pathD(s, project) }] : []
       }),
     }
-  }, [shapes, areas, frame])
+  }, [shapes, areas, frame, focus, zoom])
 
   if (!drawn) return null
   const track = (a: MapArea) => ({ clientX: x, clientY: y, pointerType }: PointerEvent) => {
@@ -54,7 +64,7 @@ export function AreaMap({ areas, frame, focus, pin }: Props) {
   }
   return (
     <figure className="area-map">
-      <svg viewBox={`0 0 ${W} ${H}`} onPointerLeave={() => setHover(null)}>
+      <svg className={drawn.zoomed ? 'zoomed' : undefined} viewBox={`0 0 ${W} ${H}`} onPointerLeave={() => setHover(null)}>
         <path className="outer" d={drawn.outer} />
         {drawn.areas.map(a => (
           <a

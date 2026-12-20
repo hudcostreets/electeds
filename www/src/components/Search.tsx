@@ -2,8 +2,8 @@
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useOmnibarEndpoint, type EndpointPagination, type OmnibarEntry } from 'use-kbd'
+import { KIND } from '../../../src/kinds'
 import { useAreas, usePeople } from '../lib/api'
-import { KIND } from './bits'
 
 /** "cedeno" finds "Cedeño". */
 const fold = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()

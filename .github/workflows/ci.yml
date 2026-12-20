@@ -74,7 +74,7 @@ jobs:
           [ "$changes" -eq 1 ]
           areas=$(curl -sf 'https://electeds-api.hccs.dev/point?lat=40.71775&lon=-74.04312' | jq -c '[.areas[].id]')
           echo "Jersey City's City Hall: $areas"
-          [ "$areas" = '["34","34017","34017-commissioner-district-4","3401736000","3401736000-ward-e"]' ]
+          [ "$areas" = '["34","34-cd-8","34017","34017-commissioner-district-4","3401736000","3401736000-ward-e","34-ld-32"]' ]
           curl -sf https://electeds.hccs.dev/nj/hudson | grep -q '<title>Hudson County elected officials'
           type=$(curl -sf -o /dev/null -w '%{content_type}' https://electeds.hccs.dev/og/nj/hudson.png)
           echo "card: $type"

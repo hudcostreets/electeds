@@ -75,3 +75,19 @@ test('sortTerms: current first; the mayor leads a commission; wards before at-la
     term('Zoe', 'municipal_commission', 'At-large', 5, '2026-01-01', [mayor]),
   ], '2026-12-19').map(t => t.person.name)).toEqual(['Ward 2', 'Ward 10', 'At-large', 'Zoe', 'Aaron', 'Next'])
 })
+
+test('seatTitle: state and federal offices', () => {
+  const title = (type: string, seat = type, label = 'New Jersey') =>
+    seatTitle({ id: type, type, name: type }, { id: seat, label }, 'New Jersey')
+  expect([
+    title('governor'), title('lieutenant_governor'), title('state_senate', 'ld-33', 'District 33'),
+    title('state_assembly', 'ld-33', 'District 33'), title('us_senate'), title('us_house', 'cd-8', 'District 8'),
+  ]).toEqual([
+    'Governor of New Jersey',
+    'Lieutenant Governor of New Jersey',
+    'New Jersey State Senator, District 33',
+    'New Jersey Assembly Member, District 33',
+    'U.S. Senator from New Jersey',
+    'U.S. Representative from New Jersey, District 8',
+  ])
+})

@@ -3,9 +3,9 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { Env } from './env'
 import { boundaryLoader, boxed, locate } from './locate'
-import { personTitle, seatTitle, status, STATUS_ORDER, today } from './terms'
+import { personTitle, seatTitle, sortTerms, status, today } from './terms'
 import type {
-  Area, AreaRef, AreaResponse, ChangesResponse, CommitsResponse, Entity, Op, Overlap, Person, PersonResponse, PersonSummary,
+  Area, AreaRef, AreaResponse, AreaSummary, ChangesResponse, CommitsResponse, Entity, Op, Overlap, Person, PersonResponse, PersonSummary,
   PointResponse, Role, Scope, Term, TurnoverResponse,
 } from './types'
 
@@ -237,8 +237,8 @@ api.get('/health', (c) => c.json({ ok: true }))
 // Every area, parents before children.
 api.get('/areas', async (c) => {
   const areas = await c.env.DB.prepare(
-    `SELECT id, kind, name, parent_id, path FROM areas ORDER BY path`,
-  ).all<Pick<Area, 'id' | 'kind' | 'name' | 'parent_id' | 'path'>>()
+    `SELECT id, kind, name, parent_id, path, geoid FROM areas ORDER BY path`,
+  ).all<AreaSummary>()
   return c.json({ areas: areas.results })
 })
 
@@ -296,15 +296,15 @@ api.get('/people', async (c) => {
     c.env.DB.prepare(`SELECT ${TERM_COLS} ${TERM_JOINS} ORDER BY p.name, p.id`),
     c.env.DB.prepare(`SELECT * FROM roles WHERE role = 'mayor'`),
   ]) as [D1Result<TermRow>, D1Result<RoleRow>]
-  const best = new Map<string, Term>()
+  const byPerson = new Map<string, Term[]>()
   for (const row of rows.results) {
     const t = shapeTerm(row, roles.results)
-    const prev = best.get(t.person.id)
-    if (!prev || STATUS_ORDER[status(t)] < STATUS_ORDER[status(prev)]) best.set(t.person.id, t)
+    byPerson.set(t.person.id, [...byPerson.get(t.person.id) ?? [], t])
   }
-  const people: PersonSummary[] = [...best.values()].map(t => ({
-    ...t.person, party: t.party, title: personTitle(t), area: t.seat.area, status: status(t),
-  }))
+  const people: PersonSummary[] = [...byPerson.values()].map(terms => {
+    const [t] = sortTerms(terms)
+    return { ...t.person, party: t.party, title: personTitle(t), area: t.seat.area, status: status(t) }
+  })
   return c.json({ people })
 })
 

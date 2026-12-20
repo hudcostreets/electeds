@@ -1,0 +1,30 @@
+/** Kinds of area, in words. */
+
+export const KIND: Record<string, string> = {
+  state: 'State',
+  county: 'County',
+  muni: 'Municipality',
+  ward: 'Ward',
+  commissioner_district: 'Commissioner district',
+  legislative_district: 'Legislative district',
+  congressional_district: 'Congressional district',
+}
+
+export const KIND_PLURAL: Record<string, string> = {
+  county: 'Counties',
+  muni: 'Towns',
+  ward: 'Wards',
+  commissioner_district: 'Commissioner districts',
+  legislative_district: 'Legislative districts',
+  congressional_district: 'Congressional districts',
+}
+
+/** The order to list an area's parts in. */
+const ORDER = ['county', 'muni', 'ward', 'commissioner_district', 'congressional_district', 'legislative_district']
+export const byKind = (a: string, b: string): number => ORDER.indexOf(a) - ORDER.indexOf(b)
+
+/** A state's districts: they cross county lines, and some are tiny on a map of the state. */
+export const STATE_DISTRICTS = ['congressional_district', 'legislative_district']
+
+/** Districts that cross the lines of the places in them; a ward is part of one town. */
+export const DISTRICTS = ['commissioner_district', ...STATE_DISTRICTS]

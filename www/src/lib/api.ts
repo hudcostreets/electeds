@@ -1,7 +1,7 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { decodeShapes, SHAPES_PATH } from '../../../src/og/shapes'
 import type {
-  Area, AreaResponse, ChangesResponse, CommitsResponse, PersonResponse, PersonSummary, PointResponse, Scope, TurnoverResponse,
+  AreaResponse, AreaSummary, ChangesResponse, CommitsResponse, PersonResponse, PersonSummary, PointResponse, Scope, TurnoverResponse,
 } from '../../../src/types'
 
 export class HttpError extends Error {
@@ -28,8 +28,6 @@ function useApi<T>(path: string | null, params: Params = {}) {
   const url = `/api${path}${query && `?${query}`}`
   return useQuery({ queryKey: [url], queryFn: () => get<T>(url), enabled: path !== null })
 }
-
-export type AreaSummary = Pick<Area, 'id' | 'kind' | 'name' | 'parent_id' | 'path'>
 
 export const useAreas = () => useApi<{ areas: AreaSummary[] }>('/areas')
 export const usePeople = () => useApi<{ people: PersonSummary[] }>('/people')

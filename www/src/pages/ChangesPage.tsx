@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { stringParam, useUrlState } from 'use-prms'
 import { ChangeLog } from '../components/ChangeLog'
 import { useTitle } from '../components/bits'
+import { KIND_PLURAL, STATE_DISTRICTS } from '../../../src/kinds'
 import { useAreas, usePeople } from '../lib/api'
 import { ENTITY_PLURAL } from '../lib/changes'
 
@@ -30,6 +31,13 @@ export default function ChangesPage() {
           <select value={area ?? ''} onChange={e => setArea(e.target.value || undefined)}>
             <option value="">all places</option>
             {areas?.areas.filter(a => ['county', 'muni'].includes(a.kind)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
+            {STATE_DISTRICTS.map(kind => (
+              <optgroup key={kind} label={KIND_PLURAL[kind]}>
+                {areas?.areas.filter(a => a.kind === kind)
+                  .toSorted((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
+                  .map(a => <option key={a.id} value={a.id}>{a.name.replace(/^.* (?=District )/, '')}</option>)}
+              </optgroup>
+            ))}
           </select>
         </label>
         {person && (

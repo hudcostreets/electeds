@@ -23,17 +23,48 @@ function rings(g: Geometry): Position[][] {
   return []
 }
 
-/** Equirectangular projection (longitudes scaled by cos(lat)) that fits `frame` into `box`. */
-export function projector(frame: Shape[], box: Box): Project {
+/** West, south, east, north. */
+export type Bounds = [number, number, number, number]
+
+export function bounds(f: Shape): Bounds {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
-  for (const [lon, lat] of frame.flatMap(f => rings(f.geometry).flat())) {
+  for (const [lon, lat] of rings(f.geometry).flat()) {
     x0 = Math.min(x0, lon)
     x1 = Math.max(x1, lon)
     y0 = Math.min(y0, lat)
     y1 = Math.max(y1, lat)
   }
+  return [x0, y0, x1, y1]
+}
+
+/** Scale that fits bounds in a box; `k`: how much shorter a degree of longitude is than one of latitude. */
+function fit([x0, y0, x1, y1]: Bounds, box: Box): { s: number, k: number } {
   const k = Math.cos((y0 + y1) / 2 * Math.PI / 180)
-  const s = Math.min(box.w / ((x1 - x0) * k || 1), box.h / ((y1 - y0) || 1))
+  return { k, s: Math.min(box.w / ((x1 - x0) * k || 1), box.h / ((y1 - y0) || 1)) }
+}
+
+/** The part of `frame` to draw for `focus` to take up `share` of the box's width or height; all of it, if it would anyway. */
+export function around(focus: Bounds, frame: Bounds, share: number, box: Box): Bounds {
+  const { s: full, k } = fit(focus, box)
+  const s = full * share
+  if (s <= fit(frame, box).s) return frame
+  // Centred on it, as far as that keeps within the frame.
+  const side = (i: 0 | 1, size: number): [number, number] => {
+    const [lo, hi] = [frame[i], frame[i + 2]]
+    const mid = size > hi - lo
+      ? (lo + hi) / 2
+      : Math.min(Math.max((focus[i] + focus[i + 2]) / 2, lo + size / 2), hi - size / 2)
+    return [mid - size / 2, mid + size / 2]
+  }
+  const [x0, x1] = side(0, box.w / s / k)
+  const [y0, y1] = side(1, box.h / s)
+  return [x0, y0, x1, y1]
+}
+
+/** Equirectangular projection (longitudes scaled by cos(lat)) that fits `frame` into `box`. */
+export function projector(frame: Bounds, box: Box): Project {
+  const [x0, y0, x1, y1] = frame
+  const { k, s } = fit(frame, box)
   const ox = box.x + (box.w - (x1 - x0) * k * s) / 2
   const oy = box.y + (box.h - (y1 - y0) * s) / 2
   return ([lon, lat]) => [ox + (lon - x0) * k * s, oy + (y1 - lat) * s]

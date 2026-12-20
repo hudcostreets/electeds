@@ -2,7 +2,7 @@
 import { useMemo } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { stringParam, useUrlState } from 'use-prms'
-import { today } from '../../../src/terms'
+import { isFederal, today } from '../../../src/terms'
 import type { Area, PointResponse } from '../../../src/types'
 import { AddressForm, type FoundState } from '../components/AddressForm'
 import { AreaMap } from '../components/AreaMap'
@@ -66,13 +66,17 @@ function Results({ data, label, accuracy }: { data: PointResponse } & FoundState
       </section>
     )
   }
-  // Each government here, most local first, with the parts of it the spot is in.
+  // Each government here, most local first, with the parts of it the spot is in. Congress's seats are the state's.
   const governments = areas.filter(a => ['state', 'county', 'muni'].includes(a.kind)).reverse()
-    .map(area => ({
-      area,
-      districts: areas.filter(a => a.parent_id === area.id && !['county', 'muni'].includes(a.kind)),
-      terms: terms.filter(t => t.office.jurisdiction_id === area.id),
-    }))
+    .flatMap(area => {
+      const own = terms.filter(t => t.office.jurisdiction_id === area.id)
+      const parts = areas.filter(a => a.parent_id === area.id && !['county', 'muni'].includes(a.kind))
+      const congress = parts.filter(a => a.kind === 'congressional_district')
+      return [
+        { name: area.name, area, districts: parts.filter(a => !congress.includes(a)), terms: own.filter(t => !isFederal(t.office.type)) },
+        { name: 'U.S. Congress', area, districts: congress, terms: own.filter(t => isFederal(t.office.type)) },
+      ]
+    })
     .filter(g => g.terms.length > 0)
   const place = areas.find(a => a.kind === 'ward') ?? areas.find(a => a.kind === 'muni') ?? areas.find(a => a.kind === 'county')!
   const county = areas.find(a => a.kind === 'county')!
@@ -85,15 +89,15 @@ function Results({ data, label, accuracy }: { data: PointResponse } & FoundState
           <DatePicker at={at} setAt={setAt} terms={terms} />
           <Nearby near={near} accuracy={accuracy} />
           {!areas.some(a => a.kind === 'muni') && (
-            <p className="notice">Only county officials are shown: we don’t have {county.name}’s town governments yet, just Hudson County’s.</p>
+            <p className="notice">Town officials aren’t shown: we don’t have {county.name}’s town governments yet, just Hudson County’s.</p>
           )}
         </div>
         <Pinned areas={areas} />
       </section>
-      {governments.map(({ area, districts, terms }) => (
+      {governments.map(({ name, area, districts, terms }) => (
         <Section
-          key={area.id}
-          title={<Link to={`/${area.path}`}>{area.name}</Link>}
+          key={name}
+          title={<Link to={`/${area.path}`}>{name}</Link>}
           aside={<span>{districts.map(d => <Link key={d.id} to={`/${d.path}`}>{d.name.replace(`${area.name} `, '')}</Link>)}</span>}
         >
           <Officials terms={terms} at={at} />
@@ -113,7 +117,7 @@ export default function FindPage() {
     <>
       <section>
         {!lat && <h1>Who represents you</h1>}
-        {!lat && <p className="lede">Enter an address in New Jersey to see the officials elected to represent it: town, ward, county and commissioner district.</p>}
+        {!lat && <p className="lede">Enter an address in New Jersey to see the officials elected to represent it, from town council to Congress.</p>}
         <AddressForm key={ll} />
         {!lat && <p className="muted">Addresses are looked up with the State of New Jersey’s address finder.</p>}
       </section>

@@ -37,7 +37,8 @@ async function cardSvg(path: string, env: Env, shapes: Shapes, o: CardOpts): Pro
   const areas = (where: string, id: string) =>
     env.DB.prepare(`SELECT * FROM areas WHERE ${where} = ?`).bind(id).all<Area>().then(r => r.results)
   if (path === 'home' || path === 'changes') {
-    const [[nj], counties] = await Promise.all([areas('id', '34'), areas('parent_id', '34')])
+    const [[nj], parts] = await Promise.all([areas('id', '34'), areas('parent_id', '34')])
+    const counties = parts.filter(a => a.kind === 'county')
     return path === 'home'
       ? siteCard('Who represents New Jersey', SITE_DESCRIPTION, nj, counties, shapes, o)
       : siteCard('Recent changes', 'Officials, seats and districts added, removed or corrected', nj, counties, shapes, o)

@@ -21,12 +21,17 @@ export function status(w: Window, at = today()): Status {
 const OFFICE_ORDER = [
   'county_executive', 'county_commissioner', 'sheriff',
   'mayor', 'municipal_council', 'municipal_commission',
+  'governor', 'lieutenant_governor', 'state_senate', 'state_assembly',
+  'us_senate', 'us_house',
 ]
 
 export function officeRank(type: string): number {
   const i = OFFICE_ORDER.indexOf(type)
   return i < 0 ? OFFICE_ORDER.length : i
 }
+
+/** A seat in Congress, whose `jurisdiction` is the state it represents. */
+export const isFederal = (officeType: string): boolean => officeType.startsWith('us_')
 
 /** "Hudson County Commissioner", "Mayor of Hoboken"; unlisted types use the office's own name. */
 export function officeTitle(type: string, officeName: string, jurisdiction: string): string {
@@ -37,6 +42,12 @@ export function officeTitle(type: string, officeName: string, jurisdiction: stri
     case 'sheriff': return `${jurisdiction} Sheriff`
     case 'mayor': return `Mayor of ${jurisdiction}`
     case 'municipal_council': return `${jurisdiction} Council Member`
+    case 'governor': return `Governor of ${jurisdiction}`
+    case 'lieutenant_governor': return `Lieutenant Governor of ${jurisdiction}`
+    case 'state_senate': return `${jurisdiction} State Senator`
+    case 'state_assembly': return `${jurisdiction} Assembly Member`
+    case 'us_senate': return `U.S. Senator from ${jurisdiction}`
+    case 'us_house': return `U.S. Representative from ${jurisdiction}`
     default: return officeName
   }
 }

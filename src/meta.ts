@@ -26,7 +26,7 @@ export async function pageMeta(path: string, env: Env): Promise<Meta | null> {
   if (path === 'find') {
     return {
       title: `Who represents you · ${site}`,
-      description: 'Enter an address in New Jersey to see the officials elected to represent it: town, ward, county and commissioner district.',
+      description: 'Enter an address in New Jersey to see the officials elected to represent it, from town council to Congress.',
       card: 'home',
     }
   }
@@ -42,11 +42,11 @@ export async function pageMeta(path: string, env: Env): Promise<Meta | null> {
   }
   const r = await getArea(env.DB, path, { by: 'path' })
   if (!r) return null
-  const terms = ownTerms(r)  // `getArea` defaults to today's
+  const { shown, more } = ownTerms(r, 9)  // `getArea` defaults to today's
   return {
     title: `${r.area.name} elected officials · ${site}`,
-    description: terms.length
-      ? terms.slice(0, 8).map(t => `${t.person.name} (${shortTitle(t)})`).join(', ') + (terms.length > 8 ? `, and ${terms.length - 8} more` : '')
+    description: shown.length
+      ? shown.map(t => `${t.person.name} (${shortTitle(t, r.area.id)})`).join(', ') + (more ? `, and ${more} more` : '')
       : areaSubtitle(r),
     card: path,
   }

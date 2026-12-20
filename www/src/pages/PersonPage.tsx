@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import { STATE_DISTRICTS } from '../../../src/kinds'
 import { fmtDate, roleTitles, sortTerms, status, termDates } from '../../../src/terms'
 import type { Term } from '../../../src/types'
 import { AreaMap } from '../components/AreaMap'
@@ -37,7 +38,14 @@ function SeatMap({ term }: { term: Term }) {
   if (!areas || !seat) return null
   const { area, ancestors } = seat
   const parent = ancestors[ancestors.length - 1] ?? area
-  return <AreaMap areas={areas.areas.filter(a => a.parent_id === area.parent_id && a.kind === area.kind)} frame={parent.id} focus={area.id} />
+  return (
+    <AreaMap
+      areas={areas.areas.filter(a => a.parent_id === area.parent_id && a.kind === area.kind)}
+      frame={parent.id}
+      focus={area.id}
+      zoom={STATE_DISTRICTS.includes(area.kind)}
+    />
+  )
 }
 
 export default function PersonPage() {

@@ -7,12 +7,15 @@ export interface Area {
   parent_id: string | null
   /** Page path, without the leading slash: `nj/hudson/jersey-city/ward-e`. */
   path: string
+  /** Census GEOID, unique only within a kind: Salem County and Legislative District 33 are both `34033`. */
+  geoid: string | null
   boundary_url: string | null
   boundary_current: number | null
   notes: string | null
 }
 
 export type AreaRef = Pick<Area, 'id' | 'name' | 'path'>
+export type AreaSummary = Pick<Area, 'id' | 'kind' | 'name' | 'parent_id' | 'path' | 'geoid'>
 
 export interface Role {
   role: string | null

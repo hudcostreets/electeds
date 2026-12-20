@@ -13,7 +13,7 @@ const FIELD: Record<string, string> = {
   start_date: 'start', end_date: 'end', observed_on: 'last confirmed', boundary_url: 'boundary source',
   boundary_current: 'boundary is current', photo_url: 'photo', photo_credit: 'photo credit', area_id: 'area',
   parent_id: 'parent', office_id: 'office', seat_id: 'seat', person_id: 'person', jurisdiction_id: 'jurisdiction',
-  bioguide_id: 'Bioguide id', basis: 'checked against',
+  bioguide_id: 'Bioguide id', geoid: 'Census id', basis: 'checked against',
 }
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/
