@@ -11,7 +11,8 @@ const OPS: Op[] = ['added', 'changed', 'removed']
 
 const FIELD: Record<string, string> = {
   start_date: 'start', end_date: 'end', observed_on: 'last confirmed', boundary_url: 'boundary source',
-  boundary_current: 'boundary is current', photo_url: 'photo', photo_credit: 'photo credit', area_id: 'area',
+  boundary_current: 'boundary is current', photo_url: 'photo', photo_credit: 'photo credit', photo_source: 'photo source',
+  photo_license: 'photo license', last_name: 'last name', area_id: 'area',
   parent_id: 'parent', office_id: 'office', seat_id: 'seat', person_id: 'person', jurisdiction_id: 'jurisdiction',
   bioguide_id: 'Bioguide id', geoid: 'Census id', basis: 'checked against',
 }

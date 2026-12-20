@@ -48,11 +48,15 @@ CREATE INDEX idx_overlaps_district ON overlaps(district_id);
 CREATE TABLE people (
   id TEXT PRIMARY KEY,           -- slug of the name, unless a seed sets `person`
   name TEXT NOT NULL,
+  last_name TEXT NOT NULL,       -- for short labels: 'Watson Coleman'
   bioguide_id TEXT UNIQUE,
   ballotpedia TEXT,              -- page name, e.g. 'Craig_Guy'
   wikidata TEXT,                 -- QID
-  photo_url TEXT,
-  photo_credit TEXT,
+  photo_url TEXT,                -- the original; the site serves a cropped copy at `/photos/<id>.jpg`
+  photo_source TEXT,             -- the page the photo and its license are on
+  photo_credit TEXT,             -- who took it, or whose it is
+  photo_license TEXT,            -- public domain | CC0 | CC BY … | CC BY-SA … | NJ.gov
+  photo_license_url TEXT,        -- NULL: public domain
   notes TEXT
 );
 

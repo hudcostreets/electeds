@@ -32,8 +32,8 @@ def test_diff():
             "boundary_current": [True, False],
         }),
         Change("abc", "added", "person", "jane-doe", None, "jane-doe", {
-            "name": "Jane Doe", "bioguide_id": None, "ballotpedia": None, "wikidata": None,
-            "photo_url": None, "photo_credit": None, "notes": None,
+            "name": "Jane Doe", "last_name": None, "bioguide_id": None, "ballotpedia": None, "wikidata": None,
+            "photo_url": None, "photo_source": None, "photo_credit": None, "photo_license": None, "notes": None,
         }),
         Change("abc", "changed", "term", "34017-commissioner-at-large/fanny-cedeno", "34017", "fanny-cedeno", {
             "end_date": [None, "2026-12-20"],

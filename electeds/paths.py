@@ -33,6 +33,12 @@ def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
+def last_name(name: str) -> str:
+    """Its last word, leaving out a generational suffix: `'Thomas H. Kean, Jr.'` → `'Kean'`."""
+    words = [w for w in name.replace(",", " ").split() if w.rstrip(".") not in ("Jr", "Sr", "II", "III", "IV")]
+    return words[-1]
+
+
 def area_path(areas: dict[str, Area], area_id: str) -> str:
     """`'3401736000-ward-e'` → `'nj/hudson/jersey-city/ward-e'`: drops a leading parent name and a county's "County"."""
     area = areas[area_id]

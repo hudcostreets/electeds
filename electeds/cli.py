@@ -10,6 +10,7 @@ from pathlib import Path
 
 from click import Path as ClickPath, group, option
 
+from electeds import photos
 from electeds.boundaries import build as build_boundaries
 from electeds.changes import Change, Commit, HistoryError, history
 from electeds.rosters import compare, fetch
@@ -27,6 +28,8 @@ SEED_SQL = ROOT / "build" / "seed.sql"
 GEO = ROOT / "www" / "public" / "geo"
 SHAPES = GEO / "areas.json"
 BOUNDARY_CACHE = ROOT / "build" / "boundaries"
+PHOTOS = ROOT / "www" / "public" / "photos"
+PHOTO_CACHE = ROOT / "build" / "photos"
 DIFFER = 3  # exit status, apart from 1 (an error, e.g. a roster that wouldn't load) and 2 (bad arguments)
 
 data_dir_opt = option("-d", "--data-dir", type=ClickPath(exists=True, file_okay=False, path_type=Path), default=DATA, help="Seed-file root")
@@ -94,6 +97,13 @@ def _boundaries(areas: dict[str, Area]) -> dict:
     return index
 
 
+def _check_photos(seeds: Seeds) -> None:
+    """The committed headshots must be exactly those the seeds have photos for."""
+    missing, stale = photos.out_of_date(seeds.people, PHOTOS)
+    if missing or stale:
+        sys.exit(f"headshots are out of date (re-run `electeds photos`): missing {missing}, gone {stale}")
+
+
 def _history(data_dir: Path) -> tuple[list[Commit], list[Change]]:
     try:
         commits, changes = history(data_dir)
@@ -110,6 +120,7 @@ def _history(data_dir: Path) -> tuple[list[Commit], list[Change]]:
 def build_cmd(data_dir: Path, no_history: bool, out: Path):
     """Write SQL that rebuilds the DB (tables and rows) from `schema.sql`, the seed files, and their git history."""
     seeds = _load(data_dir)
+    _check_photos(seeds)
     commits, changes = ([], []) if no_history else _history(data_dir)
     sql = render(seeds, SCHEMA.read_text(), commits, changes, _boundaries(seeds.areas))
     if str(out) == "-":
@@ -161,3 +172,16 @@ def shapes_cmd(data_dir: Path, out: Path, src: Path):
     err(f"wrote {out}: {out.stat().st_size:,} bytes")
     if missing:
         err(f"no outline for {len(missing)} areas: {', '.join(missing)}")
+
+
+@cli.command("photos")
+@option("-c", "--cache", type=ClickPath(file_okay=False, path_type=Path), default=PHOTO_CACHE, help="Where the originals are kept")
+@data_dir_opt
+@option("-o", "--out", type=ClickPath(file_okay=False, path_type=Path), default=PHOTOS, help="Output directory")
+def photos_cmd(cache: Path, data_dir: Path, out: Path):
+    """Write the cropped headshots the site serves. Re-run after changing anyone's `photo_url` or `photo_crop`."""
+    n, removed = photos.build(_load(data_dir).people, cache, out, err)
+    size = sum(p.stat().st_size for p in out.glob("*.jpg"))
+    err(f"wrote {n} headshots to {out}: {size:,} bytes")
+    if removed:
+        err(f"removed {len(removed)}: {', '.join(removed)}")

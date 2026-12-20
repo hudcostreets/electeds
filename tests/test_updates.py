@@ -86,7 +86,11 @@ def test_settles_nothing(seeds):
         ["added term 34-state-assembly-district-19/di-moss: can't cite https://electeds.hccs.dev/nj"],
     ),
     ({"label: District 19": "label: 19th District"}, "{}", ["changed seat 34-state-assembly-district-19: seats don't change when members do"]),
-    ({}, "di-moss: {photo_url: 'https://example.com/a.jpg'}", ["added person di-moss: sets photo_url"]),
+    (
+        {},
+        "di-moss: {photo_url: 'https://example.com/a.jpg', photo_source: 'https://example.com/a', photo_credit: A, photo_license: CC0}",
+        ["added person di-moss: sets photo_credit, photo_license, photo_source, photo_url"],
+    ),
 ])
 def test_does_more(seeds, replace, people, problems):
     assert vet(seeds(STAYS, LEAVES), seeds(STAYS, LEFT, JOINS, replace=replace, people=people), ROSTER, AT) == problems

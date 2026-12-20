@@ -2,7 +2,7 @@
  * Two hosts, one Worker. `API_HOST` is the JSON API. The site's host serves the React app (`www/`, built to `dist/`)
  * with per-page titles and preview images, the cards themselves (`/og/…png`), and the same API under `/api/`.
  *
- * Files under `/assets`, `/_fonts` and `/geo` skip the Worker (`run_worker_first` in `wrangler.toml`).
+ * Files under `/assets`, `/_fonts`, `/geo` and `/photos` skip the Worker (`run_worker_first` in `wrangler.toml`).
  */
 import { api } from './api'
 import type { Env } from './env'

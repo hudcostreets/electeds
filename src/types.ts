@@ -25,12 +25,21 @@ export interface Role {
   observed_on: string | null
 }
 
+export interface PersonRef {
+  id: string
+  name: string
+  /** For short labels: "Watson Coleman". */
+  last_name: string
+  /** Our cropped copy of their photo (320×400, or smaller). Its credit and license are on `/people/:id`. */
+  headshot_url: string | null
+}
+
 /** When a term (or role) is in effect; `observed_on` stands in for an unknown start. */
 export type Window = Pick<Role, 'start_date' | 'end_date' | 'observed_on'>
 
 export interface Term extends Window {
   id: number
-  person: { id: string, name: string }
+  person: PersonRef
   /** "Hudson County Commissioner, District 5" */
   title: string
   party: string | null
@@ -75,14 +84,19 @@ export interface PointResponse {
   terms: Term[]
 }
 
-export interface Person {
-  id: string
-  name: string
+export interface Person extends PersonRef {
   bioguide_id: string | null
   ballotpedia: string | null
   wikidata: string | null
+  /** The original. */
   photo_url: string | null
+  /** The page the photo and its license are on. */
+  photo_source: string | null
   photo_credit: string | null
+  /** `public domain`, `CC BY-SA 4.0`, … */
+  photo_license: string | null
+  /** Null for the public domain. */
+  photo_license_url: string | null
   notes: string | null
 }
 
@@ -91,9 +105,7 @@ export interface PersonResponse {
   terms: Term[]
 }
 
-export interface PersonSummary {
-  id: string
-  name: string
+export interface PersonSummary extends PersonRef {
   party: string | null
   /** Their current seat (else the next, else the last). */
   title: string

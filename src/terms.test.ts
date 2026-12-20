@@ -54,7 +54,7 @@ test('roleTitles: only those in effect', () => {
 
 const area = { id: 'x', name: 'X', path: 'x' }
 const term = (name: string, type: string, label: string, members: number, start: string, roles: Role[] = []): Term => ({
-  id: 0, person: { id: name, name }, title: `X Commissioner, ${label}`, party: null, basis: 'official', notes: null, roles, ...dates(start, null),
+  id: 0, person: { id: name, name, last_name: name, headshot_url: null }, title: `X Commissioner, ${label}`, party: null, basis: 'official', notes: null, roles, ...dates(start, null),
   office: { id: type, type, name: type, jurisdiction_id: 'x', jurisdiction: area },
   seat: { id: `${type}-${label}`, label, members, area_id: 'x', area },
 })

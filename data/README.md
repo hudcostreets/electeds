@@ -88,11 +88,31 @@ A new type needs a title and a place in the order, in [`src/terms.ts`].
 
 ## People
 
-`people.yml`, at the top of `data/`, holds per-person attributes, keyed by person id: `bioguide_id`, `ballotpedia`, `wikidata`, `photo_url`, `photo_credit`, `notes`.
+`people.yml`, at the top of `data/`, holds per-person attributes, keyed by person id: `last_name`, `bioguide_id`, `ballotpedia`, `wikidata`, `notes`, and a photo.
+
+`last_name` is for short labels. Set it only where it isn't the last word of the name, leaving out "Jr." and the like (`Watson Coleman`, `Van Drew`).
+
+### Photos
+
+A photo needs the first four of these:
+
+- `photo_url`: the photo. For one on Wikimedia Commons that's wider than 960 pixels, its 960-pixel preview.
+- `photo_source`: the page the photo and its license are on.
+- `photo_credit`: who took it, or whose it is.
+- `photo_license`: `public domain`, `CC0`, `CC BY` or `CC BY-SA` with its version, or `NJ.gov` (the State [lets anyone copy][NJ.gov terms] what's on its site).
+- `photo_crop`: the part to show, `[left, top, width, height]` in pixels of `photo_url`, 4 wide to 5 high. Leave room above the hair, and put the face in the top square: some sites crop that to a circle. Without it, the middle is used, from the top.
+
+Then run `electeds photos`, which writes everyone's crop to `www/public/photos/<person id>.jpg` (320×400, or smaller if the original is), and commit those too. `electeds build` fails if any are missing or left over.
+
+Before adding one:
+
+- **Check that it's them.** The caption, or the agency that posted it, has to say so. A matching name isn't enough: North Bergen's commissioner Nick Sacco Jr. isn't the Nick Sacco in the photos on Commons.
+- **Check the license at its source.** Commons pages are sometimes wrong: some call the Legislature's own portraits public domain, and its site says all rights reserved.
+- **Use one that's fair to them**: their face is visible, eyes open, and recent if there's a choice. Prefer an official portrait. No photo is better than a bad one.
 
 ## Checks
 
-`electeds check` (also run by `build`) fails on: unknown keys, bad dates, duplicate ids, two areas of a kind with the same GEOID, dangling area / seat references, a person id used with two different names, and any seat holding more people than its `members` on a date when one of its terms takes effect.
+`electeds check` (also run by `build`) fails on: unknown keys, bad dates, duplicate ids, a photo without its source, credit and license, two areas of a kind with the same GEOID, dangling area / seat references, a person id used with two different names, and any seat holding more people than its `members` on a date when one of its terms takes effect.
 
 `electeds compare` checks the Legislature and Congress against their published rosters. It runs [every week], and agents settle any differences it finds.
 
@@ -101,10 +121,12 @@ A new type needs a title and a place in the order, in [`src/terms.ts`].
 - `34/state.yml`: the governor and lieutenant governor, as of 2026-12-20.
 - `34/legislature.yml`: the 40 legislative districts, and all 120 senators and Assembly members with their leadership titles, as of 2026-12-20. Their start dates are from the Legislature's records, or from Wikipedia for three who took office mid-term before those go online (Rumpf, Sarlo, Singer).
 - `34/congress.yml`: the 12 congressional districts, and New Jersey's senators and representatives, as of 2026-12-20, including the three taking office 2027-01-03.
-- `people.yml`: Wikidata ids for all of those but one, and for Congress, Bioguide ids and official portraits.
+- `people.yml`: Wikidata ids for all of those but one, Bioguide ids for Congress, and photos of 93 people (everyone in Congress, the governor and lieutenant governor, 68 of the 120 legislators, and six other county and town officials). [`specs/done/headshots.md`] lists who's missing, and why.
 - `34/munis/*.yml`: the mayors and councils (or commissions) of Hudson County's 12 towns, with ward districts where they have them, as of 2026-12-19, including people taking office 2027-01-01. Weehawken, and the four people newly elected in Kearny and Harrison, are `basis: secondary`: the township's site and the county's certified results refuse automated access.
 - `34/counties/*.yml`: all 21 NJ counties' commissioners, county executives (5 counties) and sheriffs, as of 2026-12-16, including people taking office 2027-01-01. Bootstrapped from household-vehicles@`f75b2fd` (`data/officials/nj_county_officials.json` and its README, which lists the research gaps), then hand-edited. Counties whose rosters couldn't be checked against the county's own site are `basis: secondary`: Atlantic, Mercer, Middlesex, Passaic, Somerset, Warren.
 
 [every week]: ../README.md#weekly-updates
+[NJ.gov terms]: https://www.nj.gov/nj/legal.shtml
+[`specs/done/headshots.md`]: ../specs/done/headshots.md
 [Local development]: ../README.md#local-development
 [`src/terms.ts`]: ../src/terms.ts

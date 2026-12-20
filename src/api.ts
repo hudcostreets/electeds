@@ -13,6 +13,8 @@ interface TermRow {
   term_id: number
   person_id: string
   person_name: string
+  person_last_name: string
+  has_photo: number
   party: string | null
   start_date: string | null
   end_date: string | null
@@ -91,7 +93,8 @@ const SCOPE_CTE: Record<Scope, string> = {
 }
 
 const TERM_COLS = `
-  t.id AS term_id, p.id AS person_id, p.name AS person_name, t.party,
+  t.id AS term_id, p.id AS person_id, p.name AS person_name,
+  p.last_name AS person_last_name, p.photo_url IS NOT NULL AS has_photo, t.party,
   t.start_date, t.end_date, t.observed_on, t.basis, t.notes,
   s.id AS seat_id, s.label AS seat_label, s.members AS seat_members,
   sa.id AS seat_area_id, sa.name AS seat_area_name, sa.path AS seat_area_path,
@@ -106,6 +109,9 @@ const TERM_JOINS = `
   JOIN areas j ON j.id = o.jurisdiction_id
   JOIN people p ON p.id = t.person_id`
 
+/** Served by the site's host, whichever host the API is called on. */
+const headshot = (id: string, hasPhoto: boolean) => hasPhoto ? `https://electeds.hccs.dev/photos/${id}.jpg` : null
+
 // `?at=YYYY-MM-DD` (default: today) or `?at=all` (no date filter).
 function parseAt(at: string | undefined): string | null | Error {
   if (at === undefined) return today()
@@ -118,7 +124,12 @@ function shapeTerm(t: TermRow, roles: RoleRow[]): Term {
   const seat = { id: t.seat_id, label: t.seat_label }
   return {
     id: t.term_id,
-    person: { id: t.person_id, name: t.person_name },
+    person: {
+      id: t.person_id,
+      name: t.person_name,
+      last_name: t.person_last_name,
+      headshot_url: headshot(t.person_id, !!t.has_photo),
+    },
     title: seatTitle(office, seat, t.jurisdiction_name),
     party: t.party,
     start_date: t.start_date,
@@ -216,11 +227,11 @@ export async function getPerson(db: D1Database, id: string): Promise<PersonRespo
       WHERE t.person_id = ?
       ORDER BY ts.term_id, src.id`,
     ).bind(id),
-  ]) as [D1Result<Person>, D1Result<TermRow>, D1Result<RoleRow>, D1Result<{ term_id: number, url: string }>]
+  ]) as [D1Result<Omit<Person, 'headshot_url'>>, D1Result<TermRow>, D1Result<RoleRow>, D1Result<{ term_id: number, url: string }>]
   const person = people.results[0]
   if (!person) return null
   return {
-    person,
+    person: { ...person, headshot_url: headshot(person.id, !!person.photo_url) },
     terms: terms.results.map(t => ({
       ...shapeTerm(t, roles.results),
       sources: sources.results.filter(s => s.term_id === t.term_id).map(s => s.url),

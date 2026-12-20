@@ -11,7 +11,7 @@ Settle the listed differences, and change nothing else. For each one, first deci
 - **The roster is behind**: the seeds already have a dated, sourced start or end that explains the difference. Leave it, and say so in your summary.
 - **The seeds are behind**:
   - *Someone left*: give their term an `end`, the first day they were no longer in office, and a one-sentence `notes` saying why. Keep the term, and add the source for the date. If they left for, or gave up, another office in these files, end that one too.
-  - *Someone joined*: add a term after their predecessor's, with the name spelled as in `tmp/differences.txt`, and `start`, the day they were sworn in. In `data/people.yml`, add their Wikidata id, and for Congress their Bioguide id, if you find an entry that is clearly them. No portrait.
+  - *Someone joined*: add a term after their predecessor's, with the name spelled as in `tmp/differences.txt`, and `start`, the day they were sworn in. In `data/people.yml`, add their Wikidata id, and for Congress their Bioguide id, if you find an entry that is clearly them. If their last name is more than one word ("Watson Coleman"), set `last_name`. No portrait.
   - *A party changed*: update `party`, and give the date in `notes`.
   - *A leadership title changed*: word it as in `tmp/differences.txt`. If a source gives the day the old title ended, give it an `end`; otherwise remove it.
 - If a file's `notes` say something that's no longer true, correct that sentence.

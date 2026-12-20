@@ -23,7 +23,7 @@ D1 is a derived artifact, rebuilt from the seeds on every deploy rather than edi
 | table | one row per |
 |---|---|
 | `areas` | state, county or muni (the id is its Census GEOID), or district or ward (`34-ld-33`, `34-cd-8`, `34017-commissioner-district-5`), with `parent_id`, and `geoid` if the Census has it. A GEOID is unique only within a `kind`: Salem County and Legislative District 33 are both `34033` |
-| `people` | person; external ids (Bioguide, Ballotpedia, Wikidata) and photo when known |
+| `people` | person, with their last name for short labels; external ids (Bioguide, Ballotpedia, Wikidata) and photo (with its source, credit and license) when known |
 | `offices` | elected body or position in a jurisdiction (e.g. Hudson County's Board of County Commissioners); seats in Congress are under their state. `type` is one of the [office types] |
 | `seats` | seat on an office, and the area it represents; interchangeable ones (a board's at-large members, a district's two Assembly members) are one seat with `members` > 1 |
 | `terms` | person × seat × dates, with party, `basis` (`official` \| `secondary`) and notes |
@@ -68,6 +68,12 @@ curl 'https://electeds-api.hccs.dev/people/nick-veliky'
 curl 'https://electeds-api.hccs.dev/changes?area=34017&entity=term'                  # Hudson term edits, newest first
 ```
 
+## Photos
+
+People with a photo have a `headshot_url`, e.g. `https://electeds.hccs.dev/photos/andy-kim.jpg`: a cropped copy, 320×400 or smaller, that other sites can use directly. `/people/:id` also has the original (`photo_url`), and what you need to credit it: `photo_credit`, `photo_source`, `photo_license` and `photo_license_url`. Where the license is CC BY or CC BY-SA, show the credit with a link to the license, and say that it's cropped.
+
+[`data/README.md`][photo rules] says which photos can be used. Most are from [Wikimedia Commons]. The Legislature's own portraits aren't here because its site reserves all rights.
+
 ## Boundaries
 
 Each area but the state has a full-resolution boundary at `https://electeds.hccs.dev/geo/boundaries/<area id>.json` (a GeoJSON Feature, WGS84), listed with bounding boxes in [`/geo/boundaries.json`][boundary index]. To join many points (e.g. crashes), download the ones you need and do it locally rather than calling `/point` for each.
@@ -93,6 +99,7 @@ For New Jersey, including changes already known for January 2027:
 - **Congress**: both senators and all 12 representatives (as of 2026-12-20).
 - **Counties**: all 21 counties' commissioners, executives and sheriffs (as of 2026-12-16).
 - **Towns**: the mayors and councils of Hudson County's 12 towns (as of 2026-12-19).
+- **[Photos](#photos)** of 93 of them: everyone in Congress, the governor and lieutenant governor, 68 of the 120 legislators, and six other county and town officials.
 
 See [`data/README.md`].
 
@@ -158,6 +165,8 @@ Using it for something? Open a pull request to add it here.
 [mapshaper]: https://github.com/mbloch/mapshaper
 [congress-legislators]: https://github.com/unitedstates/congress-legislators
 [office types]: data/README.md#office-types
+[photo rules]: data/README.md#photos
+[Wikimedia Commons]: https://commons.wikimedia.org
 [`data/`]: data
 [`data/README.md`]: data/README.md
 [`electeds/`]: electeds

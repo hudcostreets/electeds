@@ -14,12 +14,16 @@ try:
 except ImportError:  # PyYAML built without libyaml: the same loader, slower
     from yaml import SafeLoader as YamlLoader
 
+from electeds import photos
 from electeds.paths import area_path, slug
 
 BASES = ("official", "secondary")
 ROLES = ("director", "deputy_director", "mayor", "deputy_mayor")
 PEOPLE_FILE = "people.yml"
-PERSON_ATTRS = ("bioguide_id", "ballotpedia", "wikidata", "photo_url", "photo_credit", "notes")
+PERSON_ATTRS = (
+    "last_name", "bioguide_id", "ballotpedia", "wikidata", "photo_url", "photo_source", "photo_credit", "photo_license", "photo_crop",
+    "notes",
+)
 
 FILE_KEYS = {"area", "as_of", "basis", "sources", "notes", "areas", "offices"}
 AREA_KEYS = {"id", "kind", "name", "parent", "geoid", "boundary_url", "boundary_current", "notes"}
@@ -57,11 +61,15 @@ class Area:
 class Person:
     id: str
     name: str
+    last_name: str | None = None  # only if it isn't the last word of `name` (`paths.last_name`)
     bioguide_id: str | None = None
     ballotpedia: str | None = None
     wikidata: str | None = None
     photo_url: str | None = None
+    photo_source: str | None = None
     photo_credit: str | None = None
+    photo_license: str | None = None
+    photo_crop: list[int] | None = None
     notes: str | None = None
 
 
@@ -345,7 +353,11 @@ def load_texts(texts: dict[str, str], people: str | None = None) -> Seeds:
 def load(data_dir: Path) -> Seeds:
     """Load every `*.yml` under `data_dir` (then `people.yml`, if present), and check them."""
     people = data_dir / PEOPLE_FILE
-    return load_texts(
+    seeds = load_texts(
         {str(path): path.read_text() for path in sorted(data_dir.rglob("*.yml"))},
         str(people) if people.exists() else None,
     )
+    errors = photos.problems(seeds.people)  # not in `load_texts`: older commits' photos have no license
+    if errors:
+        raise SeedError(errors)
+    return seeds

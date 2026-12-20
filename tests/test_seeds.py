@@ -1,6 +1,6 @@
 import pytest
 
-from electeds.paths import area_path, slug
+from electeds.paths import area_path, last_name, slug
 from electeds.seeds import Area, Office, Person, Role, Seat, SeedError, Term, load
 from electeds.sql import render
 from fixtures import COUNTY, STATE, write
@@ -14,6 +14,15 @@ from fixtures import COUNTY, STATE, write
 ])
 def test_slug(name, expected):
     assert slug(name) == expected
+
+
+@pytest.mark.parametrize("name, expected", [
+    ("Fanny Cedeño", "Cedeño"),
+    ("Thomas H. Kean, Jr.", "Kean"),
+    ("William B. Sampson IV", "Sampson"),
+])
+def test_last_name(name, expected):
+    assert last_name(name) == expected
 
 
 def test_load(tmp_path):
@@ -180,11 +189,12 @@ def test_render(tmp_path):
         "('34017', -74.2, 40.6, -73.9, 40.9, 'https://example.gov/layer', '2026-02-05');",
         "INSERT INTO overlaps (area_id, district_id, share) VALUES",
         "('34017', '34017-commissioner-district-5', 0.5);",
-        "INSERT INTO people (id, name, bioguide_id, ballotpedia, wikidata, photo_url, photo_credit, notes) VALUES",
-        "('anthony-l-romano', 'Anthony L. Romano', NULL, NULL, NULL, NULL, NULL, NULL),",
-        "('ron-bautista', 'Ron Bautista', NULL, NULL, NULL, NULL, NULL, NULL),",
-        "('fanny-cedeno', 'Fanny Cedeño', NULL, NULL, NULL, NULL, NULL, NULL),",
-        "('james-m-davis', 'James M. Davis', NULL, NULL, NULL, NULL, NULL, NULL);",
+        "INSERT INTO people (id, name, last_name, bioguide_id, ballotpedia, wikidata, "
+        "photo_url, photo_source, photo_credit, photo_license, photo_license_url, notes) VALUES",
+        "('anthony-l-romano', 'Anthony L. Romano', 'Romano', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
+        "('ron-bautista', 'Ron Bautista', 'Bautista', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
+        "('fanny-cedeno', 'Fanny Cedeño', 'Cedeño', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
+        "('james-m-davis', 'James M. Davis', 'Davis', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);",
         "INSERT INTO offices (id, type, name, jurisdiction_id) VALUES",
         "('34017-commissioner', 'county_commissioner', 'Hudson County Board of County Commissioners', '34017'),",
         "('34017-sheriff', 'sheriff', 'Hudson County Sheriff', '34017');",

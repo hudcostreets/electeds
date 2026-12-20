@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { STATE_DISTRICTS } from '../../../src/kinds'
 import { fmtDate, roleTitles, sortTerms, status, termDates } from '../../../src/terms'
-import type { Term } from '../../../src/types'
+import type { Person, Term } from '../../../src/types'
 import { AreaMap } from '../components/AreaMap'
 import { ChangeLog } from '../components/ChangeLog'
 import { Crumbs, Failed, Loading, Party, Section, useTitle } from '../components/bits'
@@ -28,6 +28,20 @@ function TermCard({ term }: { term: Term }) {
         <ul>{term.sources?.map(url => <li key={url}><a href={url} target="_blank" rel="noreferrer">{host(url)}</a> <span className="muted url">{url}</span></li>)}</ul>
       </details>
     </li>
+  )
+}
+
+/** Our cropped copy, with the credit its license asks for. */
+function Headshot({ person }: { person: Person }) {
+  const { photo_credit, photo_license, photo_license_url, photo_source } = person
+  return (
+    <figure className="photo">
+      <img src={`/photos/${person.id}.jpg`} alt={person.name} />
+      <figcaption>
+        Photo: <a href={photo_source!} target="_blank" rel="noreferrer">{photo_credit}</a>
+        {' '}({photo_license_url ? <a href={photo_license_url} target="_blank" rel="noreferrer">{photo_license}</a> : photo_license}), cropped
+      </figcaption>
+    </figure>
   )
 }
 
@@ -63,12 +77,7 @@ export default function PersonPage() {
         <div>
           <Crumbs items={[main.office.jurisdiction, ...(main.seat.area_id === main.office.jurisdiction_id ? [] : [main.seat.area])]} />
           <h1>{person.name} <Party party={main.party} /></h1>
-          {person.photo_url && (
-            <figure className="photo">
-              <img src={person.photo_url} alt={person.name} />
-              {person.photo_credit && <figcaption>{person.photo_credit}</figcaption>}
-            </figure>
-          )}
+          {person.photo_url && <Headshot person={person} />}
           {person.notes && <p>{person.notes}</p>}
           <ul className="terms">{terms.map(t => <TermCard key={t.id} term={t} />)}</ul>
         </div>

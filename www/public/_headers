@@ -1,3 +1,5 @@
-# Other sites can read the boundaries and outlines directly.
+# Other sites can read the boundaries, outlines and headshots directly.
 /geo/*
+  Access-Control-Allow-Origin: *
+/photos/*
   Access-Control-Allow-Origin: *

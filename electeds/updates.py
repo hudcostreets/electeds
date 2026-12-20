@@ -9,7 +9,7 @@ from electeds.rosters import Member, compare
 from electeds.seeds import Seeds
 
 OURS = "hccs.dev"  # the site and API: citing them would be citing the seeds
-PERSON_FIELDS = {"name", "bioguide_id", "ballotpedia", "wikidata"}
+PERSON_FIELDS = {"name", "last_name", "bioguide_id", "ballotpedia", "wikidata"}
 
 
 def _cites_us(url: str) -> bool:

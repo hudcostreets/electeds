@@ -1,5 +1,7 @@
 # Headshots for officials, with license and credit
 
+**Done 2026-12-20**, except for the people listed under "Ask permission". How it ended up is at the end; the first part is the original request.
+
 From the Cars Don't Fit site, 2026-12-20. It reads officials from here, and shows them as small round portraits (initials where there's no photo). Nearly all of them are initials.
 
 ## Coverage now
@@ -38,3 +40,41 @@ Copies served from this site (about 240×300, with CORS like the API) would be s
 ## Also useful
 
 `last_name` on `people`, for short labels: "Van Drew", "Watson Coleman" and "Pintor Marin" can't be derived from the full name.
+
+## What was built
+
+1. **Fields** on people: `last_name`, `photo_url`, `photo_source`, `photo_credit`, `photo_license`, and `photo_crop` (the part to show). `electeds check` fails on a photo without its source, credit and license, or with a license that isn't on the list in [`electeds/photos.py`].
+2. **`electeds photos`** downloads each original once, crops it and writes `www/public/photos/<person id>.jpg` (320×400 at most; smaller originals aren't enlarged). The copies are committed, so deploys don't depend on Commons. They're served with CORS.
+3. **API**: `headshot_url` on every person, wherever they appear; the original, credit and license on `/people/:id`. The person page shows the photo with its credit, a link to the license, and "cropped".
+4. **Photos** of 93 of the 411 current and incoming officials. Every one was looked at, its license read from its source page, and for those Commons got from Flickr, checked against Flickr too.
+
+| office | people | with a photo |
+|---|---|---|
+| U.S. Senate and House | 17 | 17 |
+| Governor and lieutenant governor | 2 | 2 |
+| State Senate | 40 | 25 |
+| General Assembly | 80 | 43 |
+| County officials outside Hudson | 171 | 2 |
+| Hudson County officials | 14 | 0 |
+| Hudson mayors, commissions and councils | 88 | 5 |
+
+(Brian Stack is counted twice: he's a senator and Union City's mayor.)
+
+## Found and not used
+
+- **The Legislature's portraits**, which its site reserves all rights to, uploaded to Commons as public domain or CC0: Christopher DePhillips, John DiMaio, Sterley Stanley.
+- **Doubtful licenses**: Britnee Timberlake (from Facebook), James Kern (from a newspaper).
+- **Bad pictures of them**: Al Barlas, Linda Carter and Eliana Pintor Marin (eyes down or closed), Teresa Ruiz (turned away), Verlina Reynolds-Jackson (sunglasses), Robert Singer (blurry), Shirley Turner (tiny).
+- **Namesakes**: Commons has plenty of photos of other people called Bob Smith, Katie Brennan, Ed Rodriguez, James Kennedy and Kevin Egan. Its Nick Sacco is North Bergen's former mayor, not Commissioner Nick Sacco Jr.
+
+## Ask permission
+
+One yes from any of these would cover everyone it has portraits of:
+
+- **New Jersey Legislature** (Office of Legislative Services; all rights reserved): the 52 legislators without a photo.
+- **Hudson County**: its commissioners, executive and sheriff. Its site doesn't say whether photos can be reused.
+- **Hudson's towns**: Bayonne, East Newark, Guttenberg, North Bergen, Union City and West New York reserve all rights (North Bergen allows personal use only). Harrison, Hoboken, Jersey City, Kearny and Secaucus don't say. Weehawken's site refuses automated requests, so it wasn't checked.
+
+The New Jersey National Guard and the State's military and veterans departments put their photos in the public domain, and often meet with legislators: 56 of the photos here are theirs. More turn up on Commons over time.
+
+[`electeds/photos.py`]: ../../electeds/photos.py
