@@ -55,7 +55,8 @@ jobs:
             --model claude-opus-5-5
             --effort low
             --max-budget-usd 1
-            --tools ""
+            --permission-mode dontAsk
+            --tools Read
 
   compare:
     if: ${{ !inputs.sign_in }}
