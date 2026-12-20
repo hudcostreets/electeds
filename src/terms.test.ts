@@ -1,8 +1,13 @@
 import { expect, test } from 'vitest'
-import { personTitle, roleTitles, seatTitle, sortTerms, status, termDates } from './terms'
+import { personTitle, roleTitles, seatTitle, sortTerms, status, termDates, today } from './terms'
 import type { Role, Term } from './types'
 
 const dates = (start_date: string | null, end_date: string | null, observed_on: string | null = null) => ({ start_date, end_date, observed_on })
+
+test('today: New Jersey’s date, not UTC’s', () => {
+  expect(['2026-12-20T04:59:59Z', '2026-12-20T05:00:00Z', '2026-07-01T04:00:00Z'].map(t => today(new Date(t))))
+    .toEqual(['2026-12-19', '2026-12-20', '2026-07-01'])
+})
 
 test('status: windows are half-open', () => {
   const w = dates('2026-01-01', '2027-01-01')

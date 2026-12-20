@@ -1,15 +1,14 @@
-import { useMemo } from 'react'
+import { Fragment, useMemo } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { stringParam, useUrlState } from 'use-prms'
-import { fmtDate, status, today } from '../../../src/terms'
-import type { Area, AreaResponse, Term } from '../../../src/types'
+import { status, today } from '../../../src/terms'
+import type { Area, AreaResponse, Overlap, Term } from '../../../src/types'
 import { AreaMap, type MapArea } from '../components/AreaMap'
 import { ChangeLog } from '../components/ChangeLog'
+import { DatePicker } from '../components/DatePicker'
 import { groupBy, Officials } from '../components/Officials'
 import { Crumbs, Failed, KIND, KIND_PLURAL, Loading, NotFound, Party, Section, useTitle } from '../components/bits'
-import { useArea, useAreas, useShapes } from '../lib/api'
-
-const YMD_RE = /^\d{4}-\d{2}-\d{2}$/
+import { useArea, useAreas, useShapes, YMD_RE } from '../lib/api'
 
 const isMayor = (t: Term, at: string) =>
   t.office.type === 'mayor' || t.roles.some(r => r.role === 'mayor' && status(r, at) === 'current')
@@ -20,27 +19,6 @@ function lead(terms: Term[], area: Pick<Area, 'id' | 'kind'>, at: string): Term[
   if (area.kind === 'muni') return current.filter(t => t.office.jurisdiction_id === area.id && isMayor(t, at))
   if (area.kind === 'county') return current.filter(t => t.office.jurisdiction_id === area.id && t.office.type === 'county_executive')
   return current.filter(t => t.seat.area_id === area.id)
-}
-
-/** Upcoming dates when someone here takes or leaves office. */
-function nextDates(terms: Term[]): string[] {
-  const now = today()
-  return [...new Set(terms.flatMap(t => [t.start_date, t.end_date]).filter((d): d is string => !!d && d > now))].sort()
-}
-
-function DatePicker({ at, setAt, terms }: { at: string, setAt: (at: string | undefined) => void, terms: Term[] }) {
-  return (
-    <div className="controls">
-      <label>
-        On{' '}
-        <input type="date" value={at} onChange={e => setAt(e.target.value === today() ? undefined : e.target.value || undefined)} />
-      </label>
-      {at !== today() && <button type="button" onClick={() => setAt(undefined)}>Today</button>}
-      {nextDates(terms).filter(d => d !== at).slice(0, 2).map(d => (
-        <button key={d} type="button" onClick={() => setAt(d)}>{fmtDate(d)}</button>
-      ))}
-    </div>
-  )
 }
 
 /** The map beside an area: its parts, or (if it has none) itself among its siblings. */
@@ -78,20 +56,49 @@ function Locator({ data, at }: { data: AreaResponse, at: string }) {
   )
 }
 
+/** A share this big is all of the place: two sources never draw a line quite the same. */
+const WHOLE = 0.98
+
+/** The towns a district is made of, with the wards it takes in of the towns it splits. */
+function Covers({ overlaps }: { overlaps: Overlap[] }) {
+  const wards = overlaps.filter(o => o.kind === 'ward').sort((a, b) => a.path.localeCompare(b.path, 'en', { numeric: true }))
+  const munis = overlaps.filter(o => o.kind === 'muni').sort((a, b) => a.name.localeCompare(b.name))
+  return (
+    <Section title="Covers">
+      <ul className="places detailed">
+        {munis.map(m => {
+          const split = m.share < WHOLE ? wards.filter(w => w.path.startsWith(`${m.path}/`)) : []
+          return (
+            <li key={m.id}>
+              <span><Link to={`/${m.path}`}>{m.name}</Link>{m.share < WHOLE && <span className="muted"> (part)</span>}</span>
+              {split.length > 0 && (
+                <span className="muted">
+                  {split.map((w, i) => (
+                    <Fragment key={w.id}>
+                      {i > 0 && ', '}{w.share < WHOLE && 'part of '}<Link to={`/${w.path}`}>{w.name.replace(`${m.name} `, '')}</Link>
+                    </Fragment>
+                  ))}
+                </span>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </Section>
+  )
+}
+
 function AreaView({ data }: { data: AreaResponse }) {
-  const { area, ancestors, children, terms } = data
+  const { area, ancestors, children, overlaps, terms } = data
   useTitle(area.name)
   const [atParam, setAt] = useUrlState('at', stringParam())
   const at = atParam && YMD_RE.test(atParam) ? atParam : today()
-  const { data: covering } = useArea(area.id, 'covering')
+  const { data: overlapping } = useArea(area.id, 'overlapping')
   // Its own government's officials, or (a ward, a district) those elected from it.
   const own = terms.filter(t => t.office.jurisdiction_id === area.id || t.seat.area_id === area.id)
   const ownIds = new Set(own.map(t => t.id))
-  const above = covering?.terms.filter(t => !ownIds.has(t.id)) ?? []
-  const { data: areas } = useAreas()
-  // Districts that cross town lines: which of them a town or ward is in takes a point, not an area.
-  const districted = ancestors.find(a => a.kind === 'county'
-    && areas?.areas.some(d => d.parent_id === a.id && d.kind === 'commissioner_district'))
+  const above = overlapping?.terms.filter(t => !ownIds.has(t.id)) ?? []
+  const districts = overlaps.filter(o => o.kind === 'commissioner_district')
   const places = children.filter(c => c.kind === 'county' || c.kind === 'muni')
   return (
     <>
@@ -110,13 +117,14 @@ function AreaView({ data }: { data: AreaResponse }) {
       {above.some(t => ['current', 'upcoming'].includes(status(t, at))) && (
         <Section title={`Also representing ${area.name}`}>
           <Officials terms={above} at={at} />
-          {districted && area.kind !== 'commissioner_district' && (
+          {districts.length > 1 && (
             <p className="muted">
-              Plus one or more county commissioners. They’re elected by district, and districts cross town and ward lines: see <Link to={`/${districted.path}?map=commissioner_district`}>{districted.name}’s districts</Link>.
+              {area.name} is split between {districts.length} county commissioner districts. <Link to="/find">Look up an address</Link> to see which one it’s in.
             </p>
           )}
         </Section>
       )}
+      {area.kind === 'commissioner_district' && overlaps.length > 0 && <Covers overlaps={overlaps} />}
       {places.length > 0 && (
         <Section title={KIND_PLURAL[places[0].kind]}>
           <ul className="places detailed">

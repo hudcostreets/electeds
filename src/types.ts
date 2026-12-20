@@ -39,12 +39,36 @@ export interface Term extends Window {
   sources?: string[]
 }
 
+/**
+ * `within`: seats representing the area or anything inside it. `covering`: the area or anything containing it.
+ * `overlapping`: those, and the districts the area is at least partly in.
+ */
+export type Scope = 'within' | 'covering' | 'overlapping'
+
+/** A district and a place that overlap, seen from either one. `share`: of the place's extent that's in the district. */
+export type Overlap = AreaRef & { kind: string, share: number }
+
 export interface AreaResponse {
   area: Area
   ancestors: Area[]
   children: Area[]
+  /** A place's districts, or a district's places; largest share first. */
+  overlaps: Overlap[]
   at: string | null
-  scope: 'within' | 'covering'
+  scope: Scope
+  terms: Term[]
+}
+
+export interface PointResponse {
+  lat: number
+  lon: number
+  at: string | null
+  /** How close a line counts as near, in metres. */
+  margin: number
+  /** The areas the point is in, broadest first. */
+  areas: Area[]
+  /** Areas just across a line from it, nearest first: check which side the point is really on. */
+  near: { area: Area, meters: number }[]
   terms: Term[]
 }
 

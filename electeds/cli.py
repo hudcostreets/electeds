@@ -9,8 +9,9 @@ from pathlib import Path
 
 from click import Path as ClickPath, group, option
 
+from electeds.boundaries import build as build_boundaries
 from electeds.changes import Change, Commit, HistoryError, history
-from electeds.seeds import Seeds, SeedError, load
+from electeds.seeds import Area, Seeds, SeedError, load
 from electeds.shapes import build as build_shapes
 from electeds.sql import render
 
@@ -20,7 +21,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 SCHEMA = ROOT / "schema.sql"
 SEED_SQL = ROOT / "build" / "seed.sql"
-SHAPES = ROOT / "www" / "public" / "geo" / "areas.json"
+GEO = ROOT / "www" / "public" / "geo"
+SHAPES = GEO / "areas.json"
+BOUNDARY_CACHE = ROOT / "build" / "boundaries"
 SHAPES_SRC = ROOT.parent / "household-vehicles" / "www" / "public" / "data"
 
 data_dir_opt = option("-d", "--data-dir", type=ClickPath(exists=True, file_okay=False, path_type=Path), default=DATA, help="Seed-file root")
@@ -52,6 +55,15 @@ def check_cmd(data_dir: Path):
     _load(data_dir)
 
 
+def _boundaries(areas: dict[str, Area]) -> dict:
+    """The committed boundary index, which must cover exactly the seeds' areas."""
+    index = json.loads((GEO / "boundaries.json").read_text())
+    stale, missing = set(index["areas"]) - set(areas), {a.id for a in areas.values() if a.kind != "state"} - set(index["areas"])
+    if stale or missing:
+        sys.exit(f"boundaries are out of date (re-run `electeds boundaries`): gone {sorted(stale)}, missing {sorted(missing)}")
+    return index
+
+
 def _history(data_dir: Path) -> tuple[list[Commit], list[Change]]:
     try:
         commits, changes = history(data_dir)
@@ -69,7 +81,7 @@ def build_cmd(data_dir: Path, no_history: bool, out: Path):
     """Write SQL that rebuilds the DB (tables and rows) from `schema.sql`, the seed files, and their git history."""
     seeds = _load(data_dir)
     commits, changes = ([], []) if no_history else _history(data_dir)
-    sql = render(seeds, SCHEMA.read_text(), commits, changes)
+    sql = render(seeds, SCHEMA.read_text(), commits, changes, _boundaries(seeds.areas))
     if str(out) == "-":
         sys.stdout.write(sql)
         return
@@ -95,13 +107,27 @@ def changes_cmd(data_dir: Path, max_commits: int | None):
             print(f"  {sign} {c.entity} {c.key} {json.dumps(c.fields, ensure_ascii=False)}")
 
 
+@cli.command("boundaries")
+@option("-c", "--cache", type=ClickPath(file_okay=False, path_type=Path), default=BOUNDARY_CACHE, help="Where downloaded layers are kept")
+@data_dir_opt
+@option("-f", "--force", is_flag=True, help="Download the layers again")
+@option("-o", "--out", type=ClickPath(file_okay=False, path_type=Path), default=GEO, help="Output directory")
+def boundaries_cmd(cache: Path, data_dir: Path, force: bool, out: Path):
+    """Write the areas' full-resolution boundaries, for `/point`. Re-run after adding areas or when district lines change."""
+    index, missing = build_boundaries(_load(data_dir).areas, cache, out, force)
+    size = sum(p.stat().st_size for p in (out / "boundaries").glob("*.json"))
+    err(f"wrote {len(index['areas'])} boundaries ({size:,} bytes) and {len(index['overlaps'])} overlaps to {out}")
+    if missing:
+        err(f"no boundary for {len(missing)} areas: {', '.join(missing)}")
+
+
 @cli.command("shapes")
 @data_dir_opt
 @option("-o", "--out", type=ClickPath(dir_okay=False, path_type=Path), default=SHAPES, help="TopoJSON output path")
 @option("-s", "--src", type=ClickPath(exists=True, file_okay=False, path_type=Path), default=SHAPES_SRC, help="household-vehicles' built layers")
 def shapes_cmd(data_dir: Path, out: Path, src: Path):
-    """Write the areas' outlines (for the site's maps and preview cards). Needs `mapshaper`; re-run after adding areas."""
-    missing = build_shapes(_load(data_dir).areas, src, out)
+    """Write the areas' outlines (for the site's maps and preview cards). Needs `mapshaper`; re-run after adding areas, following `electeds boundaries`."""
+    missing = build_shapes(_load(data_dir).areas, src, GEO / "boundaries", out)
     err(f"wrote {out}: {out.stat().st_size:,} bytes")
     if missing:
         err(f"no outline for {len(missing)} areas: {', '.join(missing)}")

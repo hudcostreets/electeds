@@ -1,7 +1,10 @@
 /** Pure helpers over terms, shared by the API, the preview cards and the site. */
 import type { Role, Status, Term, Window } from './types'
 
-export const today = (): string => new Date().toISOString().slice(0, 10)
+const NJ_DATE = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' })  // YYYY-MM-DD
+
+/** Today's date in New Jersey (in UTC, evenings there are already tomorrow). */
+export const today = (now = new Date()): string => NJ_DATE.format(now)
 
 /**
  * Windows are half-open, `[start_date, end_date)`. Without a start, a term counts from the day a

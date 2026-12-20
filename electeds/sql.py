@@ -10,7 +10,9 @@ from electeds.paths import area_path
 from electeds.seeds import Seeds
 
 # Children before parents, so drops don't trip foreign keys.
-TABLES = ("changes", "commits", "term_sources", "roles", "terms", "sources", "seats", "offices", "people", "areas")
+TABLES = (
+    "changes", "commits", "term_sources", "roles", "terms", "sources", "seats", "offices", "people", "overlaps", "boundaries", "areas",
+)
 MAX_STATEMENT = 50_000  # bytes; D1 caps a statement at 100 KB
 
 
@@ -19,7 +21,7 @@ def literal(v) -> str:
         return "NULL"
     if isinstance(v, bool):
         return "1" if v else "0"
-    if isinstance(v, int):
+    if isinstance(v, (int, float)):
         return str(v)
     return "'" + str(v).replace("'", "''") + "'"
 
@@ -56,7 +58,9 @@ def render(
     schema: str,
     commits: Sequence[Commit] = (),
     changes: Sequence[Change] = (),
+    boundaries: dict | None = None,
 ) -> str:
+    """`boundaries`: the index `electeds boundaries` writes."""
     stmts = [f"DROP TABLE IF EXISTS {t};" for t in TABLES]
     stmts.append(schema.rstrip("\n"))
     areas = sorted(seeds.areas.values(), key=lambda a: _depth(seeds, a.id))
@@ -68,6 +72,13 @@ def render(
             for a in areas
         ],
     )
+    if boundaries is not None:
+        stmts += inserts(
+            "boundaries",
+            ("area_id", "west", "south", "east", "north", "source", "edited"),
+            [(id, *b["bbox"], b["source"], b["edited"]) for id, b in boundaries["areas"].items()],
+        )
+        stmts += inserts("overlaps", ("area_id", "district_id", "share"), [tuple(o) for o in boundaries["overlaps"]])
     stmts += inserts(
         "people",
         ("id", "name", "bioguide_id", "ballotpedia", "wikidata", "photo_url", "photo_credit", "notes"),

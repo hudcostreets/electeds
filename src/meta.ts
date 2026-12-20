@@ -23,6 +23,13 @@ export async function pageMeta(path: string, env: Env): Promise<Meta | null> {
       card: 'changes',
     }
   }
+  if (path === 'find') {
+    return {
+      title: `Who represents you · ${site}`,
+      description: 'Enter an address in New Jersey to see the officials elected to represent it: town, ward, county and commissioner district.',
+      card: 'home',
+    }
+  }
   if (path.startsWith('people/')) {
     const p = await getPerson(env.DB, path.slice('people/'.length))
     if (!p) return null

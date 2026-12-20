@@ -1,7 +1,7 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { decodeShapes, SHAPES_PATH } from '../../../src/og/shapes'
 import type {
-  Area, AreaResponse, ChangesResponse, CommitsResponse, PersonResponse, PersonSummary, TurnoverResponse,
+  Area, AreaResponse, ChangesResponse, CommitsResponse, PersonResponse, PersonSummary, PointResponse, Scope, TurnoverResponse,
 } from '../../../src/types'
 
 export class HttpError extends Error {
@@ -15,6 +15,8 @@ async function get<T>(url: string): Promise<T> {
   if (!res.ok) throw new HttpError(res.status, url)
   return res.json()
 }
+
+export const YMD_RE = /^\d{4}-\d{2}-\d{2}$/
 
 type Params = Record<string, string | number | null | undefined>
 
@@ -33,8 +35,13 @@ export const useAreas = () => useApi<{ areas: AreaSummary[] }>('/areas')
 export const usePeople = () => useApi<{ people: PersonSummary[] }>('/people')
 export const usePerson = (id: string) => useApi<PersonResponse>(`/people/${encodeURIComponent(id)}`)
 /** Every term, past and future: pages pick a date client-side. */
-export const useArea = (id: string | null, scope: 'within' | 'covering' = 'within') =>
+export const useArea = (id: string | null, scope: Scope = 'within') =>
   useApi<AreaResponse>(id && `/areas/${id}`, { at: 'all', scope })
+/** Everyone who has represented or will represent a spot. `margin`: how exact it is, in metres. */
+export const usePoint = (p: { lat: string, lon: string, margin?: number } | null) =>
+  useApi<PointResponse>(p && '/point', {
+    lat: p?.lat, lon: p?.lon, at: 'all', margin: p?.margin && Math.round(Math.min(Math.max(p.margin, 30), 1000)),
+  })
 export const useTurnover = (from: string, to: string) => useApi<TurnoverResponse>('/turnover', { from, to })
 
 export interface ChangeFilter {

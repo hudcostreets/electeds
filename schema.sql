@@ -23,6 +23,27 @@ CREATE TABLE areas (
 );
 CREATE INDEX idx_areas_parent ON areas(parent_id);
 
+-- Which areas have a full-resolution boundary, served at `/geo/boundaries/<area id>.json`, and its bounding box
+-- (`electeds boundaries`). States have none: a point is in a state if it's in one of its counties.
+CREATE TABLE boundaries (
+  area_id TEXT PRIMARY KEY REFERENCES areas(id),
+  west REAL NOT NULL,
+  south REAL NOT NULL,
+  east REAL NOT NULL,
+  north REAL NOT NULL,
+  source TEXT NOT NULL,          -- the GIS layer it was built from
+  edited TEXT NOT NULL           -- when that layer's data last changed
+);
+
+-- Districts that cross town lines: each town or ward, and the commissioner districts it's at least partly in.
+CREATE TABLE overlaps (
+  area_id TEXT NOT NULL REFERENCES areas(id),
+  district_id TEXT NOT NULL REFERENCES areas(id),
+  share REAL NOT NULL,           -- of the area's extent (open water included) that's in the district
+  PRIMARY KEY (area_id, district_id)
+);
+CREATE INDEX idx_overlaps_district ON overlaps(district_id);
+
 CREATE TABLE people (
   id TEXT PRIMARY KEY,           -- slug of the name, unless a seed sets `person`
   name TEXT NOT NULL,

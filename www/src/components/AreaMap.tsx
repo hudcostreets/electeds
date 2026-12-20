@@ -16,8 +16,17 @@ export interface MapArea {
 const W = 420
 const H = 460
 
-/** `areas` are clickable; `frame` (outlined) sets the extent; `focus` is the one highlighted. */
-export function AreaMap({ areas, frame, focus }: { areas: MapArea[], frame: string, focus?: string }) {
+interface Props {
+  /** Clickable. */
+  areas: MapArea[]
+  /** Outlined; sets the extent. */
+  frame: string
+  /** The one highlighted. */
+  focus?: string
+  pin?: { lat: number, lon: number }
+}
+
+export function AreaMap({ areas, frame, focus, pin }: Props) {
   const { data: shapes } = useShapes()
   const navigate = useNavigate()
   const [hover, setHover] = useState<MapArea | null>(null)
@@ -28,6 +37,7 @@ export function AreaMap({ areas, frame, focus }: { areas: MapArea[], frame: stri
     if (!shapes || !outer) return null
     const project = projector([outer], { x: 6, y: 6, w: W - 12, h: H - 12 })
     return {
+      project,
       outer: pathD(outer, project),
       areas: areas.flatMap(a => {
         const s: Shape | undefined = shapes.get(a.id)
@@ -62,6 +72,7 @@ export function AreaMap({ areas, frame, focus }: { areas: MapArea[], frame: stri
             <path className={a.id === focus ? 'area focus' : 'area'} d={a.d} />
           </a>
         ))}
+        {pin && <Pin at={drawn.project([pin.lon, pin.lat])} />}
       </svg>
       {hover && (
         <FloatingPortal>
@@ -74,3 +85,11 @@ export function AreaMap({ areas, frame, focus }: { areas: MapArea[], frame: stri
     </figure>
   )
 }
+
+/** A teardrop whose point is the spot. */
+const Pin = ({ at: [x, y] }: { at: [number, number] }) => (
+  <g className="pin" transform={`translate(${x} ${y})`}>
+    <path d="M0 0C-3-9-10-13-10-21a10 10 0 0 1 20 0C10-13 3-9 0 0Z" />
+    <circle cy="-21" r="3.5" />
+  </g>
+)

@@ -5,7 +5,7 @@ from textwrap import dedent
 
 from electeds.changes import Change, Commit, diff, history
 from electeds.seeds import Seeds, load_texts
-from electeds.sql import render
+from electeds.sql import TABLES, render
 from fixtures import COUNTY, STATE, write
 
 # Cedeño leaves on 2026-12-20 and Jane Doe takes her at-large seat; District 5's lines are
@@ -101,7 +101,7 @@ def test_render_changelog():
     commits = [Commit("abc", "2026-12-17T00:00:00Z", "Cedeño leaves")]
     changes = [Change("abc", "changed", "term", "s/fanny-cedeno", "34017", "fanny-cedeno", {"end_date": [None, "2026-12-20"]})]
     lines = render(Seeds(), "", commits, changes).split("\n")
-    assert lines[12:] == [
+    assert lines[len(TABLES) + 2:] == [  # after a header, the drops and the (empty) schema
         "INSERT INTO commits (sha, date, subject) VALUES",
         "('abc', '2026-12-17T00:00:00Z', 'Cedeño leaves');",
         "INSERT INTO changes (id, sha, op, entity, key, area_id, person_id, fields) VALUES",

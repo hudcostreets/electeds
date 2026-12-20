@@ -2,6 +2,7 @@ import { Fragment, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { fmtDate, today } from '../../../src/terms'
 import type { Term } from '../../../src/types'
+import { AddressForm } from '../components/AddressForm'
 import { AreaMap } from '../components/AreaMap'
 import { ChangeLog } from '../components/ChangeLog'
 import { groupBy } from '../components/Officials'
@@ -63,8 +64,9 @@ export default function Home() {
         <div>
           <h1>Who represents New Jersey</h1>
           <p className="lede">
-            Who holds each elected office, the places they represent, and when that changes. Pick a county, or search for a place or a person.
+            Who holds each elected office, the places they represent, and when that changes. Look up your address, or pick a county.
           </p>
+          <AddressForm />
           <ul className="places">
             {counties.map(c => <li key={c.id}><Link to={`/${c.path}`}>{c.name.replace(/ County$/, '')}</Link></li>)}
           </ul>

@@ -2,10 +2,11 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { Env } from './env'
+import { boundaryLoader, boxed, locate } from './locate'
 import { personTitle, seatTitle, status, STATUS_ORDER, today } from './terms'
 import type {
-  Area, AreaRef, AreaResponse, ChangesResponse, CommitsResponse, Entity, Op, Person, PersonResponse, PersonSummary,
-  Role, Term, TurnoverResponse,
+  Area, AreaRef, AreaResponse, ChangesResponse, CommitsResponse, Entity, Op, Overlap, Person, PersonResponse, PersonSummary,
+  PointResponse, Role, Scope, Term, TurnoverResponse,
 } from './types'
 
 interface TermRow {
@@ -59,8 +60,10 @@ interface ChangeRow {
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/
 const ENTITIES = ['area', 'office', 'seat', 'person', 'term', 'role']
 const MAX_LIMIT = 1000
-const SCOPES = ['within', 'covering'] as const
-type Scope = typeof SCOPES[number]
+const SCOPES: Scope[] = ['within', 'covering', 'overlapping']
+// For `/point`, in metres: an address or a phone's location is usually right to within this.
+const MARGIN = 30
+const MAX_MARGIN = 1000
 
 // A term (or role) is in effect on date ?1 when it started on or before it (or,
 // start unknown, was observed on or before it) and hadn't ended: windows are
@@ -71,17 +74,20 @@ const activeAt = (t: string) => `
 
 // `within`: the area and everything under it (a county's district seats too).
 // `covering`: the area and everything above it (who represents a district).
+// `overlapping`: those, and the districts it's at least partly in.
+const COVERING = `
+    WITH RECURSIVE up(id, parent_id) AS (
+      SELECT id, parent_id FROM areas WHERE id = ?2
+      UNION SELECT a.id, a.parent_id FROM areas a JOIN up ON a.id = up.parent_id
+    )`
 const SCOPE_CTE: Record<Scope, string> = {
   within: `
     WITH RECURSIVE scope(id) AS (
       SELECT id FROM areas WHERE id = ?2
       UNION SELECT a.id FROM areas a JOIN scope s ON a.parent_id = s.id
     )`,
-  covering: `
-    WITH RECURSIVE scope(id, parent_id) AS (
-      SELECT id, parent_id FROM areas WHERE id = ?2
-      UNION SELECT a.id, a.parent_id FROM areas a JOIN scope s ON a.id = s.parent_id
-    )`,
+  covering: `${COVERING}, scope(id) AS (SELECT id FROM up)`,
+  overlapping: `${COVERING}, scope(id) AS (SELECT id FROM up UNION SELECT district_id FROM overlaps WHERE area_id = ?2)`,
 }
 
 const TERM_COLS = `
@@ -137,6 +143,26 @@ function shapeTerm(t: TermRow, roles: RoleRow[]): Term {
   }
 }
 
+/** Queries for the terms of seats on areas in `scope` (a CTE over ?2), in effect on `at`, and their holders' roles. */
+function scopedTerms(db: D1Database, scope: string, at: string | null, key: string): D1PreparedStatement[] {
+  // `at` is null for every term, past and future; ?1 is still bound, for numbering.
+  return [
+    db.prepare(`
+      ${scope}
+      SELECT ${TERM_COLS} ${TERM_JOINS}
+      WHERE s.area_id IN (SELECT id FROM scope) ${at ? `AND ${activeAt('t')}` : ''}
+      ORDER BY o.id, s.id, t.start_date, p.name`,
+    ).bind(at, key),
+    db.prepare(`
+      ${scope}
+      SELECT r.* FROM roles r
+      WHERE r.office_id IN (
+        SELECT DISTINCT s.office_id FROM seats s WHERE s.area_id IN (SELECT id FROM scope)
+      ) ${at ? `AND ${activeAt('r')}` : ''}`,
+    ).bind(at, key),
+  ]
+}
+
 /** An area by id (or, `by: 'path'`, by page path), with the terms of the seats in scope. */
 export async function getArea(
   db: D1Database,
@@ -146,8 +172,7 @@ export async function getArea(
   const area = await db.prepare(`SELECT * FROM areas WHERE ${by} = ?`).bind(key).first<Area>()
   if (!area) return null
   const id = area.id
-  // `at` is null for every term, past and future; ?1 is still bound, for numbering.
-  const [ancestors, children, terms, roles] = await db.batch([
+  const [ancestors, children, overlaps, terms, roles] = await db.batch([
     db.prepare(`
       WITH RECURSIVE up(id, parent_id, depth) AS (
         SELECT id, parent_id, 0 FROM areas WHERE id = ?1
@@ -157,23 +182,18 @@ export async function getArea(
     ).bind(id),
     db.prepare(`SELECT * FROM areas WHERE parent_id = ? ORDER BY id`).bind(id),
     db.prepare(`
-      ${SCOPE_CTE[scope]}
-      SELECT ${TERM_COLS} ${TERM_JOINS}
-      WHERE s.area_id IN (SELECT id FROM scope) ${at ? `AND ${activeAt('t')}` : ''}
-      ORDER BY o.id, s.id, t.start_date, p.name`,
-    ).bind(at, id),
-    db.prepare(`
-      ${SCOPE_CTE[scope]}
-      SELECT r.* FROM roles r
-      WHERE r.office_id IN (
-        SELECT DISTINCT s.office_id FROM seats s WHERE s.area_id IN (SELECT id FROM scope)
-      ) ${at ? `AND ${activeAt('r')}` : ''}`,
-    ).bind(at, id),
-  ]) as [D1Result<Area>, D1Result<Area>, D1Result<TermRow>, D1Result<RoleRow>]
+      SELECT a.id, a.kind, a.name, a.path, o.share
+      FROM overlaps o JOIN areas a ON a.id = CASE o.area_id WHEN ?1 THEN o.district_id ELSE o.area_id END
+      WHERE ?1 IN (o.area_id, o.district_id)
+      ORDER BY o.share DESC, a.id`,
+    ).bind(id),
+    ...scopedTerms(db, SCOPE_CTE[scope], at, id),
+  ]) as [D1Result<Area>, D1Result<Area>, D1Result<Overlap>, D1Result<TermRow>, D1Result<RoleRow>]
   return {
     area,
     ancestors: ancestors.results,
     children: children.results,
+    overlaps: overlaps.results,
     at,
     scope,
     terms: terms.results.map(t => shapeTerm(t, roles.results)),
@@ -231,6 +251,43 @@ api.get('/areas/:id', async (c) => {
   if (!SCOPES.includes(scope)) return c.json({ error: `bad scope=${scope}: want ${SCOPES.join(' | ')}` }, 400)
   const area = await getArea(c.env.DB, id, { at, scope })
   return area ? c.json(area) : c.json({ error: 'not found' }, 404)
+})
+
+function coord(v: string | undefined, name: string, limit: number): number | Error {
+  const n = Number(v)
+  return v?.trim() && Math.abs(n) <= limit ? n : new Error(`bad ${name}=${v ?? ''}: want degrees`)
+}
+
+// Who represents a point: the areas it's in and the terms of their seats, plus any areas just across a line from it.
+api.get('/point', async (c) => {
+  const lat = coord(c.req.query('lat'), 'lat', 90)
+  if (lat instanceof Error) return c.json({ error: lat.message }, 400)
+  const lon = coord(c.req.query('lon'), 'lon', 180)
+  if (lon instanceof Error) return c.json({ error: lon.message }, 400)
+  const at = parseAt(c.req.query('at'))
+  if (at instanceof Error) return c.json({ error: at.message }, 400)
+  const margin = Number(c.req.query('margin') ?? MARGIN)
+  if (!(margin >= 0 && margin <= MAX_MARGIN)) return c.json({ error: `bad margin: want 0-${MAX_MARGIN} (metres)` }, 400)
+
+  const point = { lat, lon }
+  const found = await locate(await boxed(c.env.DB, point, margin), point, margin, boundaryLoader(c.env.ASSETS))
+  const ids = JSON.stringify(found.in.map(a => a.id))
+  const scope = `
+    WITH RECURSIVE up(id, parent_id) AS (
+      SELECT id, parent_id FROM areas WHERE id IN (SELECT value FROM json_each(?2))
+      UNION SELECT a.id, a.parent_id FROM areas a JOIN up ON a.id = up.parent_id
+    ), scope(id) AS (SELECT id FROM up)`
+  const [areas, terms, roles] = await c.env.DB.batch([
+    // Adds the state, which has no boundary of its own.
+    c.env.DB.prepare(`${scope.replace('?2', '?1')} SELECT * FROM areas WHERE id IN (SELECT id FROM scope) ORDER BY path`).bind(ids),
+    ...scopedTerms(c.env.DB, scope, at, ids),
+  ]) as [D1Result<Area>, D1Result<TermRow>, D1Result<RoleRow>]
+  return c.json<PointResponse>({
+    lat, lon, at, margin,
+    areas: areas.results,
+    near: found.near,
+    terms: terms.results.map(t => shapeTerm(t, roles.results)),
+  })
 })
 
 // Everyone, with the one seat that best identifies them (for search).

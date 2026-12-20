@@ -5,6 +5,7 @@ import { GitHubIcon, ThemeIcon } from './components/icons'
 import { Search } from './components/Search'
 import AreaPage from './pages/AreaPage'
 import ChangesPage from './pages/ChangesPage'
+import FindPage from './pages/FindPage'
 import Home from './pages/Home'
 import PersonPage from './pages/PersonPage'
 
@@ -35,6 +36,7 @@ export default function App() {
     ({ label, group: 'Go to', defaultBindings: [`g ${key}`], handler: () => navigate(path) })
   useActions({
     'nav:home': go('Home', 'h', '/'),
+    'nav:find': go('Look up an address', 'a', '/find'),
     'nav:nj': go('New Jersey', 'n', '/nj'),
     'nav:hudson': go('Hudson County', 'u', '/nj/hudson'),
     'nav:changes': go('Recent changes', 'c', '/changes'),
@@ -50,6 +52,7 @@ export default function App() {
       <header className="site">
         <Link to="/" className="brand">Electeds</Link>
         <nav>
+          <Link to="/find">Look up</Link>
           <Link to="/nj">New Jersey</Link>
           <Link to="/nj/hudson">Hudson</Link>
           <Link to="/changes">Changes</Link>
@@ -62,6 +65,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/changes" element={<ChangesPage />} />
+          <Route path="/find" element={<FindPage />} />
           <Route path="/people/:id" element={<PersonPage />} />
           <Route path="*" element={<AreaPage />} />
         </Routes>

@@ -127,6 +127,9 @@ section {
   gap: 1rem;
   border-bottom: 1px solid var(--line);
   padding-bottom: .35rem;
+
+  h2 a { color: inherit; }
+  span a + a::before { content: ' · '; }
 }
 
 .split {
@@ -293,6 +296,55 @@ footer.site {
   figcaption { font-size: .8rem; color: var(--muted); }
 }
 
+// ── Address lookup ───────────────────────────────────────────────────────────
+.address {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  input {
+    flex: 1 1 15rem;
+    min-width: 0;
+    padding: .45rem .7rem;
+  }
+  .primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+  button:disabled { opacity: .6; cursor: default; }
+}
+
+.suggestions {
+  z-index: 1000;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / .18);
+  overflow: hidden;
+
+  li {
+    padding: .4rem .7rem;
+    cursor: pointer;
+
+    &:hover, &[aria-selected='true'] { background: var(--accent-soft); }
+  }
+}
+
+.choices li { padding: .2rem 0; }
+
+.notice {
+  border-left: 3px solid var(--soon);
+  padding: .1rem 0 .1rem .8rem;
+
+  ul { list-style: disc; padding-left: 1.2rem; }
+}
+
 // ── Map ──────────────────────────────────────────────────────────────────────
 .area-map svg {
   display: block;
@@ -312,6 +364,14 @@ footer.site {
   }
   a:hover .area, a:focus-visible .area, .focus { fill: var(--accent); }
   a:focus-visible { outline: none; }
+  .pin {
+    pointer-events: none;
+    fill: var(--soon);
+    stroke: var(--surface);
+    stroke-width: 1.5;
+
+    circle { fill: var(--surface); stroke: none; }
+  }
 }
 
 // ── Changelog ────────────────────────────────────────────────────────────────

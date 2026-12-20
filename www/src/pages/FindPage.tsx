@@ -1,0 +1,123 @@
+/** `/find?ll=<lat>,<lon>`: everyone who represents a spot, most local first. */
+import { useMemo } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { stringParam, useUrlState } from 'use-prms'
+import { today } from '../../../src/terms'
+import type { Area, PointResponse } from '../../../src/types'
+import { AddressForm, type FoundState } from '../components/AddressForm'
+import { AreaMap } from '../components/AreaMap'
+import { DatePicker } from '../components/DatePicker'
+import { Officials } from '../components/Officials'
+import { Failed, Loading, Section, useTitle } from '../components/bits'
+import { useAreas, usePoint, YMD_RE } from '../lib/api'
+
+const LL_RE = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/
+
+/** Rounded, in feet: "about 40 feet", "about 500 feet". */
+function feet(m: number): string {
+  const ft = m * 3.28084
+  const step = ft < 100 ? 10 : 50
+  return `about ${Math.max(step, Math.round(ft / step) * step)} feet`
+}
+
+/** Lines close enough that the spot could really be on the other side. */
+function Nearby({ near, accuracy }: { near: PointResponse['near'], accuracy?: number }) {
+  if (!near.length) return null
+  return (
+    <div className="notice">
+      <p>
+        {accuracy && accuracy > 30
+          ? `Your device’s location is only good to ${feet(accuracy)}, and these are within that. If you’re in one of them, someone else represents you:`
+          : 'This spot is close to a line. If you’re really on the other side, someone else represents you:'}
+      </p>
+      <ul>
+        {near.map(({ area, meters }) => (
+          <li key={area.id}><Link to={`/${area.path}`}>{area.name}</Link>, {feet(meters)} away</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/** Where the spot is, among its town's wards (or its county's districts). */
+function Pinned({ areas }: { areas: Area[] }) {
+  const { data } = useAreas()
+  const ward = areas.find(a => a.kind === 'ward')
+  const focus = ward ?? areas.find(a => a.kind === 'muni') ?? areas.find(a => a.kind === 'commissioner_district') ?? areas.find(a => a.kind === 'county')
+  const siblings = useMemo(
+    () => data?.areas.filter(a => a.parent_id === focus?.parent_id && a.kind === focus?.kind) ?? [],
+    [data, focus],
+  )
+  const [ll] = useUrlState('ll', stringParam())
+  const [, lat, lon] = LL_RE.exec(ll ?? '') ?? []
+  if (!focus?.parent_id) return null
+  return <AreaMap areas={siblings} frame={focus.parent_id} focus={focus.id} pin={{ lat: Number(lat), lon: Number(lon) }} />
+}
+
+function Results({ data, label, accuracy }: { data: PointResponse } & FoundState) {
+  const { areas, near, terms } = data
+  const [atParam, setAt] = useUrlState('at', stringParam())
+  const at = atParam && YMD_RE.test(atParam) ? atParam : today()
+  if (!areas.length) {
+    return (
+      <section>
+        <h1>Outside New Jersey</h1>
+        <p>{label ?? 'That spot'} isn’t in any New Jersey county, so there’s nobody here to show.</p>
+      </section>
+    )
+  }
+  // Each government here, most local first, with the parts of it the spot is in.
+  const governments = areas.filter(a => ['state', 'county', 'muni'].includes(a.kind)).reverse()
+    .map(area => ({
+      area,
+      districts: areas.filter(a => a.parent_id === area.id && !['county', 'muni'].includes(a.kind)),
+      terms: terms.filter(t => t.office.jurisdiction_id === area.id),
+    }))
+    .filter(g => g.terms.length > 0)
+  const place = areas.find(a => a.kind === 'ward') ?? areas.find(a => a.kind === 'muni') ?? areas.find(a => a.kind === 'county')!
+  const county = areas.find(a => a.kind === 'county')!
+  return (
+    <>
+      <section className="split">
+        <div>
+          <h1>{label ?? `${data.lat}, ${data.lon}`}</h1>
+          <p className="muted">In <Link to={`/${place.path}`}>{place.name}</Link>{place.kind !== 'county' && <>, {county.name}</>}</p>
+          <DatePicker at={at} setAt={setAt} terms={terms} />
+          <Nearby near={near} accuracy={accuracy} />
+          {!areas.some(a => a.kind === 'muni') && (
+            <p className="notice">Only county officials are shown: we don’t have {county.name}’s town governments yet, just Hudson County’s.</p>
+          )}
+        </div>
+        <Pinned areas={areas} />
+      </section>
+      {governments.map(({ area, districts, terms }) => (
+        <Section
+          key={area.id}
+          title={<Link to={`/${area.path}`}>{area.name}</Link>}
+          aside={<span>{districts.map(d => <Link key={d.id} to={`/${d.path}`}>{d.name.replace(`${area.name} `, '')}</Link>)}</span>}
+        >
+          <Officials terms={terms} at={at} />
+        </Section>
+      ))}
+    </>
+  )
+}
+
+export default function FindPage() {
+  useTitle('Who represents you')
+  const [ll] = useUrlState('ll', stringParam())
+  const { state } = useLocation() as { state: FoundState | null }
+  const [, lat, lon] = LL_RE.exec(ll ?? '') ?? []
+  const { data, error } = usePoint(lat && lon ? { lat, lon, margin: state?.accuracy } : null)
+  return (
+    <>
+      <section>
+        {!lat && <h1>Who represents you</h1>}
+        {!lat && <p className="lede">Enter an address in New Jersey to see the officials elected to represent it: town, ward, county and commissioner district.</p>}
+        <AddressForm key={ll} />
+        {!lat && <p className="muted">Addresses are looked up with the State of New Jersey’s address finder.</p>}
+      </section>
+      {error ? <Failed error={error} what="spot" /> : data ? <Results data={data} {...state} /> : lat && <Loading />}
+    </>
+  )
+}

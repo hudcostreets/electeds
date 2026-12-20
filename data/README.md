@@ -1,6 +1,6 @@
 # Seed files
 
-These YAML files are the source of truth for the electeds DB. `electeds build` checks them and renders `build/seed.sql`, which rebuilds D1 (tables and rows); `pnpm seed:local` / `pnpm seed:remote` build and load it. Edit here, run `electeds check`, rebuild; never edit D1 directly.
+These YAML files are the source of truth for the electeds DB. `electeds build` checks them and renders `build/seed.sql`, which rebuilds D1 (tables and rows); `pnpm seed:local` / `pnpm seed:remote` build and load it. Edit here, run `electeds check`, rebuild; never edit D1 directly. A new area also needs a boundary and an outline: see [Local development].
 
 Layout: one file per jurisdiction, under its state FIPS: `34/state.yml`, `34/counties/017-hudson.yml`, `34/munis/3401736000-jersey-city.yml`, …
 
@@ -76,3 +76,5 @@ A term needs at least one of `start`, `end` or `observed`. Dates are `YYYY-MM-DD
 
 - `34/munis/*.yml`: the mayors and councils (or commissions) of Hudson County's 12 towns, with ward districts where they have them, as of 2026-12-19, including people taking office 2027-01-01. Weehawken, and the four people newly elected in Kearny and Harrison, are `basis: secondary`: the township's site and the county's certified results refuse automated access.
 - `34/counties/*.yml`: all 21 NJ counties' commissioners, county executives (5 counties) and sheriffs, as of 2026-12-16, including people taking office 2027-01-01. Bootstrapped from household-vehicles@`b58a7e8` (`data/officials/nj_county_officials.json` and its README, which lists the research gaps), then hand-edited. Counties whose rosters couldn't be checked against the county's own site are `basis: secondary`: Atlantic, Mercer, Middlesex, Passaic, Somerset, Warren.
+
+[Local development]: ../README.md#local-development

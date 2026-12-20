@@ -1,0 +1,3 @@
+# Other sites can read the boundaries and outlines directly.
+/geo/*
+  Access-Control-Allow-Origin: *
