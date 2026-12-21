@@ -8,7 +8,7 @@ from datetime import date
 from functools import partial
 from pathlib import Path
 
-from click import Path as ClickPath, group, option
+from click import Choice, Path as ClickPath, argument, group, option
 
 from electeds import photos
 from electeds.boundaries import build as build_boundaries
@@ -86,6 +86,34 @@ def vet_cmd(at: str, base: Path, data_dir: Path):
         print(p)
     err(f"{len(problems)} problems")
     sys.exit(DIFFER if problems else 0)
+
+
+@cli.command("agent")
+@option("-a", "--allow", multiple=True, help="Permission rule for what the agent may do, e.g. 'Edit(data/**)' (repeatable); anything else is refused")
+@option("-b", "--budget", type=float, default=10, help="Stop once the run has cost this many US dollars")
+@option("-e", "--effort", type=Choice(["low", "medium", "high", "xhigh", "max"]), default="high", help="Effort level")
+@option("-m", "--model", default="claude-opus-5-5", help="Claude model")
+@option("-s", "--schema", help="JSON schema for the answer, printed as one line of JSON (default: print the answer's text)")
+@option("-t", "--tool", "tools", multiple=True, help="A tool the agent has (repeatable; default: none)")
+@argument("prompt")
+def agent_cmd(allow: tuple[str, ...], budget: float, effort: str, model: str, schema: str | None, tools: tuple[str, ...], prompt: str):
+    """Run a Claude agent here (Claude Agent SDK; needs the `agent` extra). In GitHub Actions it signs in by
+    workload identity federation (`ANTHROPIC_FEDERATION_RULE_ID` etc.); elsewhere, as Claude Code would."""
+    from electeds.agent import AgentError, run
+
+    try:
+        result = run(
+            prompt,
+            allow=list(allow),
+            budget_usd=budget,
+            effort=effort,
+            model=model,
+            schema=json.loads(schema) if schema else None,
+            tools=list(tools),
+        )
+    except AgentError as e:
+        sys.exit(str(e))
+    print(json.dumps(result.structured) if schema else result.text)
 
 
 def _boundaries(areas: dict[str, Area]) -> dict:

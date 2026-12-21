@@ -11,6 +11,11 @@ dependencies = [
     "shapely>=2.2.0",
 ]
 
+[project.optional-dependencies]
+agent = [
+    "claude-agent-sdk>=0.2.200",
+]
+
 [project.scripts]
 electeds = "electeds.cli:cli"
 

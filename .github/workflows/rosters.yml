@@ -10,9 +10,9 @@ name: Rosters
 # read-only token, and their work leaves as a patch. `publish`, which can write, runs only code from
 # `main`, after checking that the patch only edits seed files.
 #
-# The agents sign in to Claude with this run's GitHub identity, not a stored key: the repo variables
-# `ANTHROPIC_*` name a Claude Console federation rule that accepts only scheduled or manual runs of this
-# workflow on `main`, for 10-minute tokens.
+# The agents run on the Claude Agent SDK (`electeds agent`). They sign in to Claude with this run's GitHub
+# identity, not a stored key: the repo variables `ANTHROPIC_*` name a Claude Console federation rule that
+# accepts only scheduled or manual runs of this workflow on `main`, for 10-minute tokens.
 on:
   schedule:
     - cron: '17 14 * * 1'
@@ -31,6 +31,9 @@ concurrency:
 
 env:
   BRANCH: roster-update
+  ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+  ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+  ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
 
 jobs:
   sign-in:
@@ -44,20 +47,8 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: anthropics/claude-code-action@v1
-        with:
-          anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          github_token: ${{ github.token }}
-          prompt: Reply with the word OK.
-          show_full_output: true  # this check is for debugging, and its prompt holds nothing private
-          claude_args: |
-            --model claude-opus-5-5
-            --effort low
-            --max-budget-usd 1
-            --permission-mode dontAsk
-            --tools Read
+      - uses: astral-sh/setup-uv@v7
+      - run: uv run --frozen --extra agent electeds agent -b 1 -e low 'Reply with the word OK.'
 
   compare:
     if: ${{ !inputs.sign_in }}
@@ -107,21 +98,14 @@ jobs:
           DIFFERENCES: ${{ needs.compare.outputs.differences }}
         run: mkdir -p tmp && printf '%s\n' "$DIFFERENCES" > tmp/differences.txt
       - id: agent
-        uses: anthropics/claude-code-action@v1
-        with:
-          anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          github_token: ${{ github.token }}  # this job's, which can only read; by default it's a Claude GitHub App token that can write
-          prompt: Do what `.github/prompts/update.md` says.
-          claude_args: |
-            --model claude-opus-5-5
-            --effort high
-            --max-budget-usd 10
-            --permission-mode dontAsk
-            --tools "Read,Glob,Grep,Edit,Bash,WebFetch,WebSearch"
-            --allowedTools "Edit(data/**),WebFetch,WebSearch,Bash(uv run electeds check),Bash(uv run electeds compare)"
-            --json-schema '{"type":"object","properties":{"title":{"type":"string"},"summary":{"type":"string"}},"required":["title","summary"],"additionalProperties":false}'
+        env:
+          SCHEMA: '{"type":"object","properties":{"title":{"type":"string"},"summary":{"type":"string"}},"required":["title","summary"],"additionalProperties":false}'
+        run: |
+          uv run --frozen --extra agent electeds agent -b 10 -e high -s "$SCHEMA" \
+            -t Read -t Glob -t Grep -t Edit -t Bash -t WebFetch -t WebSearch \
+            -a 'Edit(data/**)' -a WebFetch -a WebSearch -a 'Bash(uv run electeds check)' -a 'Bash(uv run electeds compare)' \
+            'Do what `.github/prompts/update.md` says.' > "$RUNNER_TEMP/result.json"
+          echo "structured_output=$(cat "$RUNNER_TEMP/result.json")" >> "$GITHUB_OUTPUT"
       - id: patch
         env:
           RESULT: ${{ steps.agent.outputs.structured_output }}
@@ -157,22 +141,15 @@ jobs:
       - env:
           DIFFERENCES: ${{ needs.compare.outputs.differences }}
         run: printf '%s\n' "$DIFFERENCES" > tmp/differences.txt
+      - uses: astral-sh/setup-uv@v7
       - id: agent
-        uses: anthropics/claude-code-action@v1
-        with:
-          anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          github_token: ${{ github.token }}
-          prompt: Do what `.github/prompts/review.md` says.
-          claude_args: |
-            --model claude-opus-5-5
-            --effort high
-            --max-budget-usd 10
-            --permission-mode dontAsk
-            --tools "Read,Glob,Grep,WebFetch,WebSearch"
-            --allowedTools "WebFetch,WebSearch"
-            --json-schema '{"type":"object","properties":{"approve":{"type":"boolean"},"findings":{"type":"string"}},"required":["approve","findings"],"additionalProperties":false}'
+        env:
+          SCHEMA: '{"type":"object","properties":{"approve":{"type":"boolean"},"findings":{"type":"string"}},"required":["approve","findings"],"additionalProperties":false}'
+        run: |
+          uv run --frozen --extra agent electeds agent -b 10 -e high -s "$SCHEMA" \
+            -t Read -t Glob -t Grep -t WebFetch -t WebSearch -a WebFetch -a WebSearch \
+            'Do what `.github/prompts/review.md` says.' > "$RUNNER_TEMP/result.json"
+          echo "structured_output=$(cat "$RUNNER_TEMP/result.json")" >> "$GITHUB_OUTPUT"
 
   publish:
     needs: [compare, update, review]

@@ -115,6 +115,8 @@ The update becomes a [pull request][roster PRs] that explains each change. It's 
 
 County and town officials have no roster to compare with, so they're updated as news of them comes up.
 
+The agents run on the Claude Agent SDK (`electeds agent`, which needs `uv sync --extra agent`). They sign in to Claude with the run's GitHub identity rather than an API key: the repo variables `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID` and `ANTHROPIC_SERVICE_ACCOUNT_ID` name a Claude Console [federation rule][Claude WIF] that accepts only scheduled or manual runs of the workflow on `main`. Its subject pattern has to use GitHub's ID-qualified form, `repo:hudcostreets@134862678/electeds@1500862376:ref:refs/heads/main`. To check the sign-in alone, run the workflow by hand with "Only check that the agents can sign in to Claude" ticked.
+
 ## Local development
 
 ```bash
@@ -158,6 +160,7 @@ Using it for something? Open a pull request to add it here.
 [household-vehicles]: https://github.com/hudcostreets/household-vehicles
 [Rosters workflow]: .github/workflows/rosters.yml
 [roster PRs]: https://github.com/hudcostreets/electeds/pulls?q=is%3Apr+head%3Aroster-update
+[Claude WIF]: https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions
 [Hono]: https://hono.dev
 [look up who represents an address]: https://electeds.hccs.dev/find
 [boundary index]: https://electeds.hccs.dev/geo/boundaries.json
