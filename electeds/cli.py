@@ -12,6 +12,7 @@ from click import Choice, Path as ClickPath, argument, group, option
 
 from electeds import photos
 from electeds.boundaries import build as build_boundaries
+from electeds import leg
 from electeds.changes import Change, Commit, HistoryError, history
 from electeds.rosters import compare, fetch
 from electeds.seeds import Area, Seeds, SeedError, load
@@ -30,6 +31,10 @@ SHAPES = GEO / "areas.json"
 BOUNDARY_CACHE = ROOT / "build" / "boundaries"
 PHOTOS = ROOT / "www" / "public" / "photos"
 PHOTO_CACHE = ROOT / "build" / "photos"
+LEG_SCHEMA = ROOT / "schema-leg.sql"
+LEG_SQL = ROOT / "build" / "leg.sql"
+LEG_ARCHIVE = ROOT / "build" / "njleg"
+LEG_MANIFEST = ROOT / "sources" / "njleg.yml"
 DIFFER = 3  # exit status, apart from 1 (an error, e.g. a roster that wouldn't load) and 2 (bad arguments)
 
 data_dir_opt = option("-d", "--data-dir", type=ClickPath(exists=True, file_okay=False, path_type=Path), default=DATA, help="Seed-file root")
@@ -213,3 +218,114 @@ def photos_cmd(cache: Path, data_dir: Path, out: Path):
     err(f"wrote {n} headshots to {out}: {size:,} bytes")
     if removed:
         err(f"removed {len(removed)}: {', '.join(removed)}")
+
+
+archive_opt = option("-a", "--archive", type=ClickPath(file_okay=False, path_type=Path), default=LEG_ARCHIVE, help="Local copy of the mirrored files")
+
+
+@cli.group("leg")
+def leg_cmd():
+    """The Legislature's bills, roll calls and committee seats, from its bulk downloads."""
+
+
+@leg_cmd.command("fetch")
+@archive_opt
+@option("-s", "--session", "sessions", type=int, multiple=True, help="Session: the even year it starts (repeatable; default: the manifest's)")
+def leg_fetch_cmd(archive: Path, sessions: tuple[int, ...]):
+    """Download a session's files where they changed, and update the manifest (`sources/njleg.yml`)."""
+    manifest = leg.read_manifest(LEG_MANIFEST)
+    sessions = sessions or tuple(leg.sessions_of(manifest))
+    if not sessions:
+        sys.exit("no sessions in the manifest yet: pass -s")
+    if odd := [s for s in sessions if s % 2]:
+        sys.exit(f"a session starts in an even year: {odd}")
+    votes = leg.listing("Votes", "/votes")
+    paths = [p for s in sessions for p in leg.session_paths(s, votes, leg.listing("Bill_Tracking", f"/leg-databases/{s}data"))]
+    changed = leg.fetch(paths, archive, manifest, date.today().isoformat())
+    LEG_MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    leg.write_manifest(LEG_MANIFEST, manifest)
+    for path in changed:
+        print(path)
+    err(f"{len(paths)} files, {len(changed)} changed")
+
+
+def _leg_sessions(archive: Path, data_dir: Path) -> list[leg.Session]:
+    seeds = _load(data_dir)
+    keys = leg.roster_keys(seeds)
+    try:
+        files = leg.verified(archive, leg.read_manifest(LEG_MANIFEST))
+        sessions = [leg.load(year, {p: b for p, b in files.items() if leg.sessions_of([p]) == [year]}, keys) for year in leg.sessions_of(files)]
+    except leg.LegError as e:
+        sys.exit(str(e))
+    by_name = sorted({id for s in sessions for id in s.legislators if id in seeds.people} - set(keys.values()))
+    if by_name:  # same name as someone in the seeds, but no Roster Key cited for them: check they're the same person
+        err(f"matched to `people` by name only: {', '.join(by_name)}")
+    for s in sessions:
+        floor = [rc for rc in s.roll_calls if rc.committee is None]
+        err(
+            f"{s.year}: {len(s.legislators)} legislators, {len(s.bills)} bills, {len(s.roll_calls)} roll calls "
+            f"({len(floor)} floor, {sum(rc.history_seq is not None for rc in floor)} matched to a bill-history tally), "
+            f"{sum(len(rc.votes) for rc in s.roll_calls)} votes"
+        )
+    return sessions
+
+
+@leg_cmd.command("build")
+@archive_opt
+@data_dir_opt
+@option("-o", "--out", type=ClickPath(dir_okay=False, path_type=Path), default=LEG_SQL, help="SQL output path")
+def leg_build_cmd(archive: Path, data_dir: Path, out: Path):
+    """Write SQL that rebuilds the `leg_*` tables from the mirrored files (`schema-leg.sql`)."""
+    sql = leg.render(LEG_SCHEMA.read_text(), _leg_sessions(archive, data_dir))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(sql)
+    err(f"wrote {out}: {len(sql):,} bytes")
+
+
+@leg_cmd.command("bill")
+@archive_opt
+@data_dir_opt
+@argument("session", type=int)
+@argument("bill")
+def leg_bill_cmd(archive: Path, data_dir: Path, session: int, bill: str):
+    """Print a bill's history and roll calls, with each member's vote."""
+    s = next((s for s in _leg_sessions(archive, data_dir) if s.year == session), None)
+    if s is None:
+        sys.exit(f"session {session} isn't mirrored")
+    bill = bill.upper()
+    row = next((b for b in s.bills if b[1] == bill), None)
+    if row is None:
+        sys.exit(f"{session} {bill}: no such bill")
+    _, _, version, synopsis, abstract, status, *_, chapter, _, _, identical, _ = row
+    print(f"{session} {version or bill}: {abstract} ({status}{', ' + chapter if chapter else ''}{', identical: ' + identical if identical else ''})")
+    print(f"  {synopsis}")
+    for sp in (sp for sp in s.sponsors if sp[1] == bill):
+        print(f"  sponsor ({sp[4]}): {s.legislators[sp[3]][0]}, {sp[5]}{', withdrawn ' + sp[6] if sp[6] else ''}")
+    for a in (a for a in s.actions if a[1] == bill):
+        print(f"  {a[3]} {a[4] or '-'} #{a[2]} {a[5]}{' ' + a[6] if a[6] else ''}")
+    for rc in (rc for rc in s.roll_calls if rc.bill == bill):
+        tallies = "-".join(str(rc.tally(v)) for v in ("yes", "no", "abstain")) + f", {rc.tally('not voting')} not voting"
+        print(f"  {rc.id}: {tallies}{f' (history #{rc.history_seq})' if rc.history_seq else ''}")
+        for vote in ("no", "abstain", "not voting"):
+            names = sorted(s.legislators[id][1] for id, v in rc.votes.items() if v == vote)
+            if names:
+                print(f"    {vote}: {'; '.join(names)}")
+
+
+@leg_cmd.command("check")
+@archive_opt
+@data_dir_opt
+def leg_check_cmd(archive: Path, data_dir: Path):
+    """List floor roll calls whose counts match no tally in the bill's history that day, with that day's history."""
+    n = 0
+    for s in _leg_sessions(archive, data_dir):
+        history: dict[tuple[str, str], list[tuple]] = {}
+        for a in s.actions:
+            history.setdefault((a[1], a[3]), []).append(a)
+        for rc in s.roll_calls:
+            if rc.committee is None and rc.history_seq is None:
+                n += 1
+                tallies = "-".join(str(rc.tally(v)) for v in ("yes", "no", "abstain"))
+                same_day = "; ".join(f"#{a[2]} {a[5]}{' ' + a[6] if a[6] else ''}" for a in history.get((rc.bill, rc.date), []))
+                print(f"{s.year} {rc.id}: {tallies} | {same_day}")
+    err(f"{n} floor roll calls without a matching tally")

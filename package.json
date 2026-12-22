@@ -13,7 +13,10 @@
     "test": "vitest run",
     "build:seed": "uv run electeds build",
     "seed:local": "pnpm build:seed && wrangler d1 execute electeds --local --file build/seed.sql",
-    "seed:remote": "pnpm build:seed && wrangler d1 execute electeds --remote --yes --file build/seed.sql"
+    "seed:remote": "pnpm build:seed && wrangler d1 execute electeds --remote --yes --file build/seed.sql",
+    "leg:build": "uv run electeds leg build",
+    "leg:local": "pnpm leg:build && wrangler d1 execute electeds --local --file build/leg.sql",
+    "leg:remote": "pnpm leg:build && wrangler d1 execute electeds --remote --yes --file build/leg.sql"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.20",

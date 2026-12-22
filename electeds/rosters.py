@@ -53,7 +53,7 @@ def _page_props(html: str) -> dict:
     return json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)[1])["props"]["pageProps"]
 
 
-def _name(*parts: str | None) -> str:
+def full_name(*parts: str | None) -> str:
     return CREDENTIALS.sub("", " ".join(" ".join(p for p in parts if p).split()))
 
 
@@ -62,12 +62,12 @@ def parse_legislature(roster: str, leadership: str) -> list[Member]:
     titles: dict[tuple[str, int, str], list[str]] = {}
     senate, assembly, _staff = _page_props(leadership)["leadershipData"]
     for m in (*senate, *assembly):
-        key = CHAMBERS[m["Description"]], m["Roster_District"], slug(_name(m["Full_Name"]))
+        key = CHAMBERS[m["Description"]], m["Roster_District"], slug(full_name(m["Full_Name"]))
         titles.setdefault(key, []).append(m["Legislative_Position"])
     members = []
     for m in _page_props(roster)["legrosterData"][0]:
         office, district = CHAMBERS[m["Roster_House"]], m["Roster_District"]
-        name = _name(m["First_Name"], m["Middle_Name"], m["Last_Name"], m["Suffix"])
+        name = full_name(m["First_Name"], m["Middle_Name"], m["Last_Name"], m["Suffix"])
         members.append(Member(f"{office}-district-{district}", name, m["Party"], tuple(titles.pop((office, district, slug(name)), ()))))
     if titles:
         raise ValueError(f"leaders not on the roster: {sorted(titles)}")

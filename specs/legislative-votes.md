@@ -78,6 +78,7 @@ Municipal councils and county boards vote too, starting with Jersey City's counc
 ## Phases
 
 1. Mirror the bulk files; load the 2024–25 and 2026–27 sessions; map legislators to `people`; check the test cases.
+   - Done 2026-12-21: `electeds leg fetch | build | bill | check`, the `leg_*` tables loaded in D1. Left: the R2 mirror (this project's Cloudflare token needs R2 access) and a scheduled refresh.
 2. Back to 1988 for floor votes, 1998 for committee votes, and as far as the bill-tracking files go for the rest.
 3. Endpoints and pages.
 4. Other bodies.

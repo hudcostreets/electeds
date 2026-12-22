@@ -117,6 +117,22 @@ County and town officials have no roster to compare with, so they're updated as 
 
 The agents run on the Claude Agent SDK (`electeds agent`, which needs `uv sync --extra agent`). They sign in to Claude with the run's GitHub identity rather than an API key: the repo variables `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID` and `ANTHROPIC_SERVICE_ACCOUNT_ID` name a Claude Console [federation rule][Claude WIF] that accepts only scheduled or manual runs of the workflow on `main`. Its subject pattern has to use GitHub's ID-qualified form, `repo:hudcostreets@134862678/electeds@1500862376:ref:refs/heads/main`. To check the sign-in alone, run the workflow by hand with "Only check that the agents can sign in to Claude" ticked.
 
+## Legislative records
+
+The Legislature's bills, roll calls and committee seats, from its [bulk downloads][njleg downloads]: for now the 2024–25 and 2026–27 sessions, and next back to 1988. They're in the `legislators` and `leg_*` tables ([`schema-leg.sql`]), with:
+- every member's vote on every roll call, on the floor and in committee;
+- every committee seat;
+- every bill's history and sponsors, with the Legislature's own subject headings.
+
+There are no scores, ratings or picks of "key votes", just the record. Endpoints and pages come next ([the spec][leg spec]).
+
+- `electeds leg fetch -s 2024` mirrors a session's files into `build/njleg/`, and records each file's size, date and SHA-256 in [`sources/njleg.yml`]. Without `-s`, it refreshes the sessions already there.
+- `electeds leg build` writes `build/leg.sql`, which rebuilds those tables; `pnpm leg:local` and `pnpm leg:remote` build and load it. The seed build leaves these tables alone.
+- `electeds leg bill 2024 S4834` prints a bill's history and its roll calls, with every member's vote.
+- `electeds leg check` lists floor roll calls whose counts match no tally in the bill's history. So far that's 22 of 2,543; most are off by a vote or two in the Legislature's own records.
+
+Each legislator is matched to `people` by the Roster Key in the roster page their term cites. The rest get a slug of their name, and the build lists any whose slug matches someone in `people`, so the match can be checked. So far that's only Nellie Pou, now in Congress.
+
 ## Local development
 
 ```bash
@@ -185,3 +201,7 @@ Using it for something? Open a pull request to add it here.
 [`wrangler.toml`]: wrangler.toml
 [`.github/workflows/ci.yml`]: .github/workflows/ci.yml
 [Time Travel]: https://developers.cloudflare.com/d1/reference/time-travel/
+[njleg downloads]: https://www.njleg.state.nj.us/downloads
+[leg spec]: specs/legislative-votes.md
+[`schema-leg.sql`]: schema-leg.sql
+[`sources/njleg.yml`]: sources/njleg.yml
