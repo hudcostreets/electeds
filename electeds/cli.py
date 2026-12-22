@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from datetime import date
 from functools import partial
@@ -329,3 +330,24 @@ def leg_check_cmd(archive: Path, data_dir: Path):
                 same_day = "; ".join(f"#{a[2]} {a[5]}{' ' + a[6] if a[6] else ''}" for a in history.get((rc.bill, rc.date), []))
                 print(f"{s.year} {rc.id}: {tallies} | {same_day}")
     err(f"{n} floor roll calls without a matching tally")
+
+
+@leg_cmd.command("mirror")
+@archive_opt
+@option("-b", "--bucket", default=leg.BUCKET, help="R2 bucket")
+@argument("paths", nargs=-1)
+def leg_mirror_cmd(archive: Path, bucket: str, paths: tuple[str, ...]):
+    """Copy mirrored files (default: every file in the manifest) into R2, as `njleg/<path>/<sha256>`. Needs wrangler."""
+    manifest = leg.read_manifest(LEG_MANIFEST)
+    if unknown := sorted(set(paths) - set(manifest)):
+        sys.exit(f"not in the manifest: {unknown}")
+    try:
+        files = leg.verified(archive, {p: m for p, m in manifest.items() if not paths or p in paths})
+    except leg.LegError as e:
+        sys.exit(str(e))
+    for path in files:
+        key = leg.r2_key(path, manifest[path])
+        cmd = ["pnpm", "exec", "wrangler", "r2", "object", "put", f"{bucket}/{key}", "--remote", "--file", str(archive / path)]
+        if subprocess.run(cmd, cwd=ROOT, stdout=subprocess.DEVNULL).returncode:
+            sys.exit(f"couldn't copy {path} to {bucket}/{key}")
+        err(f"{path} → {bucket}/{key}")

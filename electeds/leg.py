@@ -33,6 +33,7 @@ API = "https://www.njleg.state.nj.us/api/downloads"
 PUB = "https://pub.njleg.gov"
 USER_AGENT = "electeds (NJ legislative records archive; https://github.com/hudcostreets/electeds)"
 ENCODING = "cp1252"
+BUCKET = "electeds-archive"  # R2: every version of every mirrored file
 ROSTER_KEY = re.compile(r"/legislative-roster/(\d+)/")
 TALLY = re.compile(r"(?:^|\()(\d+)-(\d+)(?:-(\d+))?(?:\)|$)")  # '(28-9)', '(52-10-1)', or the whole comment
 FLOOR_VOTES = {"Y": "yes", "N": "no", "A": "abstain", "": "not voting"}
@@ -58,7 +59,7 @@ class Mirrored:
     """One file as last mirrored."""
 
     size: int
-    sha256: str
+    sha256: str  # of the content (`content_sha256`)
     modified: str  # the server's `Last-Modified`, as ISO 8601 UTC
     fetched: str  # the date it was downloaded
 
@@ -84,6 +85,18 @@ def session_paths(session: int, votes: Iterable[str], bill_tracking: Iterable[st
     return paths
 
 
+def content_sha256(path: str, body: bytes) -> str:
+    """SHA-256 of a file's content: for a zip, of its members' names and bytes, so that zipping the same files again
+    (the Legislature rebuilds its zips nightly, with new timestamps) isn't a new version."""
+    if not path.lower().endswith(".zip"):
+        return sha256(body).hexdigest()
+    h = sha256()
+    with zipfile.ZipFile(io.BytesIO(body)) as z:
+        for name in sorted(z.namelist()):
+            h.update(name.encode() + b"\0" + sha256(z.read(name)).digest())
+    return h.hexdigest()
+
+
 def read_manifest(path: Path) -> dict[str, Mirrored]:
     if not path.exists():
         return {}
@@ -93,7 +106,8 @@ def read_manifest(path: Path) -> dict[str, Mirrored]:
 def write_manifest(path: Path, files: dict[str, Mirrored]) -> None:
     head = (
         "# Files from the New Jersey Legislature's bulk downloads (https://pub.njleg.gov/), as `electeds leg fetch` last\n"
-        "# mirrored them: size, SHA-256, the server's Last-Modified, and the date downloaded. Generated; do not edit.\n"
+        "# mirrored them: size, SHA-256 of the content (of a zip: its files' names and bytes), the server's Last-Modified,\n"
+        "# and the date downloaded. Generated; do not edit.\n"
     )
     body = {p: {"size": m.size, "sha256": m.sha256, "modified": m.modified, "fetched": m.fetched} for p, m in sorted(files.items())}
     path.write_text(head + yaml.safe_dump(body, sort_keys=False))
@@ -105,7 +119,7 @@ def fetch(paths: Iterable[str], archive: Path, manifest: dict[str, Mirrored], to
     for path in paths:
         local, old = archive / path, manifest.get(path)
         headers = {}
-        if old is not None and local.exists() and sha256(local.read_bytes()).hexdigest() == old.sha256:
+        if old is not None and local.exists() and content_sha256(path, local.read_bytes()) == old.sha256:
             headers["If-Modified-Since"] = format_datetime(datetime.fromisoformat(old.modified), usegmt=True)
         try:
             with _get(f"{PUB}/{path}", headers) as r:
@@ -116,16 +130,22 @@ def fetch(paths: Iterable[str], archive: Path, manifest: dict[str, Mirrored], to
             raise
         finally:
             time.sleep(0.5)
-        digest = sha256(body).hexdigest()
-        if old is not None and digest == old.sha256 and local.exists():
+        digest = content_sha256(path, body)
+        if not local.exists() or content_sha256(path, local.read_bytes()) != digest:
+            local.parent.mkdir(parents=True, exist_ok=True)
+            tmp = local.with_name(local.name + ".tmp")
+            tmp.write_bytes(body)
+            tmp.replace(local)
+        if old is not None and digest == old.sha256:  # an empty or stale archive, but the same file
             continue
-        local.parent.mkdir(parents=True, exist_ok=True)
-        tmp = local.with_name(local.name + ".tmp")
-        tmp.write_bytes(body)
-        tmp.replace(local)
         manifest[path] = Mirrored(len(body), digest, modified.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), today)
         changed.append(path)
     return changed
+
+
+def r2_key(path: str, m: Mirrored) -> str:
+    """Where a version of a file is kept in the archive bucket: by its path and content."""
+    return f"njleg/{path}/{m.sha256}"
 
 
 def verified(archive: Path, manifest: dict[str, Mirrored]) -> dict[str, bytes]:
@@ -136,7 +156,7 @@ def verified(archive: Path, manifest: dict[str, Mirrored]) -> dict[str, bytes]:
         if not local.exists():
             raise LegError(f"{path}: not in {archive}")
         body = local.read_bytes()
-        if sha256(body).hexdigest() != m.sha256:
+        if content_sha256(path, body) != m.sha256:
             raise LegError(f"{path}: {archive} has a different copy than the manifest's")
         out[path] = body
     return out

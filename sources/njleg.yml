@@ -1,62 +1,63 @@
 # Files from the New Jersey Legislature's bulk downloads (https://pub.njleg.gov/), as `electeds leg fetch` last
-# mirrored them: size, SHA-256, the server's Last-Modified, and the date downloaded. Generated; do not edit.
+# mirrored them: size, SHA-256 of the content (of a zip: its files' names and bytes), the server's Last-Modified,
+# and the date downloaded. Generated; do not edit.
 leg-databases/2024data/DB2024_TEXT.zip:
   size: 1809198
-  sha256: ed4af39eb68b7bdcb358489ec8166bd6df4f778f7115fff449292acf0279accf
+  sha256: 8a54198abce180d8c8e2849032bd4d8bc9ef9bf3b1728ba95a1ef29066dbb01c
   modified: '2026-12-22T00:30:42Z'
   fetched: '2026-12-21'
 leg-databases/2026data/DB2026_TEXT.zip:
-  size: 1531456
-  sha256: c6799de996644e4ba50ef7b9bd7c6a6ce645ad24afebb19180aeff5494bfb875
-  modified: '2026-12-22T01:02:24Z'
+  size: 1531510
+  sha256: 0260c84f1b833485812cce82bdf3d22224fd79e26f83b2bb3bb8305a03ebdafd
+  modified: '2026-12-22T02:02:23Z'
   fetched: '2026-12-21'
 votes/A2024.zip:
   size: 147701
-  sha256: 317063284f6d79ad470579a818b97c627b84ecf0b9f1c2a7a7e850f331efb88e
+  sha256: fa48870f927856815e349b41a848b335d1a5baccb5593cf1792e8d8cf18cb0ea
   modified: '2025-01-07T13:30:06Z'
   fetched: '2026-12-21'
 votes/A2025.zip:
   size: 290705
-  sha256: c31f9aac20fc7917d2123d9c7a6d727d1f3d1dd3e279179c60cb1bdc21cc4ab4
+  sha256: 5878691b28f8d2062f6c21596b66e1b4618f91ee589f6d5251e7ea8ed69a229e
   modified: '2026-01-28T13:30:11Z'
   fetched: '2026-12-21'
 votes/A2026.zip:
   size: 179970
-  sha256: 8d90e43606184203db1d8cc04affc0c37f3f87d0b2eda55f0ddae3a445dfeb7a
+  sha256: c2745ca2791e3038fc59ddfd8502b77e376f328308c527e32929050ee0fe16fb
   modified: '2026-12-21T13:30:08Z'
   fetched: '2026-12-21'
 votes/CA2024-2025.zip:
   size: 166990
-  sha256: 67b6582836f099a4697303910a8d783acb26f6e26ccf0160a73d7cb0e5dbc1df
+  sha256: 904deb807d8ddc354550a733223690dc0ec6417a0de99330efc7798bb682e77b
   modified: '2026-01-28T13:30:12Z'
   fetched: '2026-12-21'
 votes/CA2026-2027.zip:
   size: 87042
-  sha256: b4e5126656f58b80e0e531a98793d9f848adce1f3d258883fe5cc3385dc6f2a9
+  sha256: 1c54e032f1bd28b43b30998f325743f9f3896c9807a8cb0e8fd2663e487c909d
   modified: '2026-12-21T13:30:08Z'
   fetched: '2026-12-21'
 votes/CS2024-2025.zip:
   size: 127343
-  sha256: 028e099b38075f5777515776ddfe65461f1fa2ec74e72484dda9540214c7d842
+  sha256: c662fc6da6a545bd79bd24d420f0d12bcfe663b5ab9e30904a6fdd3565af653d
   modified: '2026-01-28T13:30:12Z'
   fetched: '2026-12-21'
 votes/CS2026-2027.zip:
   size: 58637
-  sha256: 320d4a772c29ef40a29fb5a6ab2f8187ab94c0bc087d57c2b18e1fe4ccd53d98
+  sha256: d8619dbdc060700d3c13d1b8a24de17d9fddddabb1a580567577282eae20f063
   modified: '2026-12-21T13:30:08Z'
   fetched: '2026-12-21'
 votes/S2024.zip:
   size: 61672
-  sha256: 31ec6ddebf8fc4da98e037d54f73bfcfaa9cfab09c204b9277714c85a17369e9
+  sha256: 36cad9b22216c9d948353fd6979ec8638c60667c1fc3cc90fca884c5ff773828
   modified: '2025-01-07T13:30:06Z'
   fetched: '2026-12-21'
 votes/S2025.zip:
   size: 148017
-  sha256: 45c956cc7d22e424e05d4a9fa77719ccf133dd9ab5b150915e398455874156e9
+  sha256: f1c4cfeede5d300b001be1ea0773627506ae03b9c24b674f5d7fad055a6db2c9
   modified: '2026-01-28T13:30:11Z'
   fetched: '2026-12-21'
 votes/S2026.zip:
   size: 72282
-  sha256: 2bce5b7151a7e0a5cd06ef328d31d8e7b46586a7e03c97c5fcfb2446deb6b0cb
+  sha256: f85905aa57242e89f0f64f441134b3078d722d1357d5f86b96a18cca44fe9fb8
   modified: '2026-12-21T13:30:08Z'
   fetched: '2026-12-21'

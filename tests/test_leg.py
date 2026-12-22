@@ -197,3 +197,93 @@ def test_render():
     # The SQL rebuilds the tables, so it can be loaded again.
     db.executescript(leg.render((ROOT / "schema-leg.sql").read_text(), [s]))
     assert db.execute("SELECT COUNT(*) FROM leg_votes").fetchone() == (9,)
+
+
+class Server:
+    """A stand-in for pub.njleg.gov: serves `files`, honoring `If-Modified-Since`; records each request."""
+
+    def __init__(self, files: dict[str, tuple[bytes, str]]):
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        from threading import Thread
+
+        self.files, self.requests = files, []
+        outer = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                body, modified = outer.files[self.path.lstrip("/")]
+                since = self.headers.get("If-Modified-Since")
+                outer.requests.append((self.path, since))
+                if since == modified:
+                    self.send_response(304)
+                    self.end_headers()
+                    return
+                self.send_response(200)
+                self.send_header("Last-Modified", modified)
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *args):
+                pass
+
+        self.http = HTTPServer(("127.0.0.1", 0), Handler)
+        Thread(target=self.http.serve_forever, daemon=True).start()
+        self.url = f"http://127.0.0.1:{self.http.server_port}"
+
+
+def stamped(text: str, when: tuple) -> bytes:
+    """A zip of one file, `A2024.txt`, with this timestamp."""
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as z:
+        z.writestr(zipfile.ZipInfo("A2024.txt", when), text)
+    return out.getvalue()
+
+
+def test_content_sha256():
+    """The Legislature zips its files again nightly: new timestamps, same content."""
+    a, b = stamped("v1", (2026, 12, 21, 19, 30, 0)), stamped("v1", (2026, 12, 22, 19, 30, 0))
+    assert a != b
+    assert leg.content_sha256("votes/A2024.zip", a) == leg.content_sha256("votes/A2024.zip", b)
+    assert leg.content_sha256("votes/A2024.zip", a) != leg.content_sha256("votes/A2024.zip", stamped("v2", (2026, 12, 21, 19, 30, 0)))
+
+
+def test_fetch(tmp_path, monkeypatch):
+    jan, feb, mar = "Tue, 07 Jan 2025 13:30:06 GMT", "Sat, 01 Feb 2025 13:30:06 GMT", "Sat, 01 Mar 2025 13:30:06 GMT"
+    v1_zip = stamped("v1", (2025, 1, 7, 8, 30, 0))
+    server = Server({"votes/A2024.zip": (v1_zip, jan)})
+    monkeypatch.setattr(leg, "PUB", server.url)
+    monkeypatch.setattr(leg.time, "sleep", lambda s: None)
+    archive, manifest = tmp_path / "archive", {}
+    v1 = leg.Mirrored(len(v1_zip), leg.content_sha256("votes/A2024.zip", v1_zip), "2025-01-07T13:30:06Z", "2026-12-21")
+
+    assert leg.fetch(["votes/A2024.zip"], archive, manifest, "2026-12-21") == ["votes/A2024.zip"]
+    assert manifest == {"votes/A2024.zip": v1}
+    assert (archive / "votes/A2024.zip").read_bytes() == v1_zip
+
+    # Unchanged: asked "if modified since", and told it wasn't.
+    assert leg.fetch(["votes/A2024.zip"], archive, manifest, "2026-12-28") == []
+
+    # An empty archive (a new CI runner): downloaded again, but the same file, so no change.
+    (archive / "votes/A2024.zip").unlink()
+    assert leg.fetch(["votes/A2024.zip"], archive, manifest, "2026-12-28") == []
+    assert manifest == {"votes/A2024.zip": v1}
+    assert (archive / "votes/A2024.zip").read_bytes() == v1_zip
+
+    # Zipped again, with a new date: the same content, so no change.
+    server.files["votes/A2024.zip"] = (stamped("v1", (2025, 2, 1, 8, 30, 0)), feb)
+    assert leg.fetch(["votes/A2024.zip"], archive, manifest, "2027-01-04") == []
+    assert manifest == {"votes/A2024.zip": v1}
+
+    # A new version.
+    v2_zip = stamped("v2", (2025, 3, 1, 8, 30, 0))
+    server.files["votes/A2024.zip"] = (v2_zip, mar)
+    assert leg.fetch(["votes/A2024.zip"], archive, manifest, "2027-01-11") == ["votes/A2024.zip"]
+    assert manifest == {"votes/A2024.zip": leg.Mirrored(len(v2_zip), leg.content_sha256("votes/A2024.zip", v2_zip), "2025-03-01T13:30:06Z", "2027-01-11")}
+    assert (archive / "votes/A2024.zip").read_bytes() == v2_zip
+    assert server.requests == [
+        ("/votes/A2024.zip", None),
+        ("/votes/A2024.zip", jan),
+        ("/votes/A2024.zip", None),
+        ("/votes/A2024.zip", jan),
+        ("/votes/A2024.zip", jan),
+    ]
