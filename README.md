@@ -126,8 +126,10 @@ The Legislature's bills, roll calls and committee seats, from its [bulk download
 
 There are no scores, ratings or picks of "key votes", just the record. Endpoints and pages come next ([the spec][leg spec]).
 
-- `electeds leg fetch -s 2024` mirrors a session's files into `build/njleg/`, and records each file's size, date and SHA-256 in [`sources/njleg.yml`]. Without `-s`, it refreshes the sessions already there.
+- `electeds leg fetch -s 2024` mirrors a session's files into `build/njleg/`, and records each file's size, date and content hash in [`sources/njleg.yml`]. Without `-s`, it refreshes the sessions already there.
+- `electeds leg mirror` copies each version of each file into the private R2 bucket `electeds-archive`, as `njleg/<path>/<sha256>`, so a file the Legislature changes or removes is still there.
 - `electeds leg build` writes `build/leg.sql`, which rebuilds those tables; `pnpm leg:local` and `pnpm leg:remote` build and load it. The seed build leaves these tables alone.
+- [`leg.yml`] fetches and mirrors every Tuesday, then rebuilds the tables and commits the manifest. A push that changes `electeds/leg.py` or `schema-leg.sql` rebuilds them too.
 - `electeds leg bill 2024 S4834` prints a bill's history and its roll calls, with every member's vote.
 - `electeds leg check` lists floor roll calls whose counts match no tally in the bill's history. So far that's 22 of 2,543; most are off by a vote or two in the Legislature's own records.
 
@@ -205,3 +207,4 @@ Using it for something? Open a pull request to add it here.
 [leg spec]: specs/legislative-votes.md
 [`schema-leg.sql`]: schema-leg.sql
 [`sources/njleg.yml`]: sources/njleg.yml
+[`leg.yml`]: .github/workflows/leg.yml

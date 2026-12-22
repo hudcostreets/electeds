@@ -1,0 +1,64 @@
+name: Legislative records
+
+# Every Tuesday: download the Legislature's bulk files for the sessions in `sources/njleg.yml` where they changed
+# (`electeds leg fetch`), copy the new versions into the private R2 bucket `electeds-archive` (`electeds leg mirror`),
+# rebuild the `leg_*` tables in D1, and commit the updated manifest. A push that changes how the tables are built, or
+# a manual run, rebuilds them either way (CI's deploy leaves them alone). Runs only this repo's code on the
+# Legislature's files: no agents.
+on:
+  schedule:
+    - cron: '7 15 * * 2'
+  push:
+    branches: [main]
+    paths: [electeds/leg.py, schema-leg.sql]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: leg
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: vars.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write  # commit the manifest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache@v4  # the last run's files, so unchanged ones aren't downloaded again
+        with:
+          path: build/njleg
+          key: njleg-${{ hashFiles('sources/njleg.yml') }}
+          restore-keys: njleg-
+      - id: fetch
+        run: |
+          uv run electeds leg fetch | tee "$RUNNER_TEMP/changed"
+          echo "changed=$(wc -l < "$RUNNER_TEMP/changed")" >> "$GITHUB_OUTPUT"
+      - if: steps.fetch.outputs.changed != '0'
+        run: xargs uv run electeds leg mirror < "$RUNNER_TEMP/changed"
+      - if: steps.fetch.outputs.changed != '0' || github.event_name != 'schedule'
+        run: pnpm leg:remote
+      - if: steps.fetch.outputs.changed != '0'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sources/njleg.yml
+          git commit -m "Legislative records: refresh $(paste -sd, "$RUNNER_TEMP/changed" | sed 's/,/, /g')"
+          git pull --rebase -q
+          git push
