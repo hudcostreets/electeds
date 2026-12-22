@@ -3,13 +3,13 @@
 # and the date downloaded. Generated; do not edit.
 leg-databases/2024data/DB2024_TEXT.zip:
   size: 1809243
-  sha256: 66c802a7a6ee0d1b02f936126454257c7d806de08f09858a3198229f59fb26c3
+  sha256: 3ef251cf84d19429f9f4a75522c8bd9f1eb59c864453f448181647ce2690450b
   modified: '2026-12-22T18:30:43Z'
   fetched: '2026-12-22'
 leg-databases/2026data/DB2026_TEXT.zip:
-  size: 1531596
-  sha256: 37384f8dd422fb50d7892b7015a68a9f9d3dc4b2b2e538ce01ccc8c2b2a6e223
-  modified: '2026-12-22T19:02:28Z'
+  size: 1531610
+  sha256: 95c01d74d54dc378fe5954d918f8d85b19953f9efc5c86571c7b2808bf2a9e9f
+  modified: '2026-12-22T20:02:30Z'
   fetched: '2026-12-22'
 votes/A2024.zip:
   size: 147701
@@ -28,22 +28,22 @@ votes/A2026.zip:
   fetched: '2026-12-21'
 votes/CA2024-2025.zip:
   size: 166990
-  sha256: 904deb807d8ddc354550a733223690dc0ec6417a0de99330efc7798bb682e77b
+  sha256: 3102f5d7c56c104417175ac8199744cc5dbf6499cb0f4f0d9f1e42c32ba8b442
   modified: '2026-01-28T13:30:12Z'
-  fetched: '2026-12-21'
+  fetched: '2026-12-22'
 votes/CA2026-2027.zip:
   size: 87028
-  sha256: 231c205c94031795fa02db363de9ec99adfca258c7eeb9ce91e7acb74df68708
+  sha256: 3294f3c483e98ef1476c13fe3c5d96988420925ab9bca14d6b183c77e2f3b99d
   modified: '2026-12-22T13:30:08Z'
   fetched: '2026-12-22'
 votes/CS2024-2025.zip:
   size: 127343
-  sha256: c662fc6da6a545bd79bd24d420f0d12bcfe663b5ab9e30904a6fdd3565af653d
+  sha256: f9bb3e6224956b6862713ba4a01d0efaef8957f8636053afdd929832067a8bbc
   modified: '2026-01-28T13:30:12Z'
-  fetched: '2026-12-21'
+  fetched: '2026-12-22'
 votes/CS2026-2027.zip:
   size: 58655
-  sha256: b1441862496cc23300524cfcb95abbba193632ae3db9c6811a975be82f562f4a
+  sha256: 87725f3900cbd4e315b826f249b3272d7d020f0ddfb227392dd0992d3e5cee14
   modified: '2026-12-22T13:30:09Z'
   fetched: '2026-12-22'
 votes/S2024.zip:

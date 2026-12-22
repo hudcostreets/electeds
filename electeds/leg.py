@@ -85,15 +85,24 @@ def session_paths(session: int, votes: Iterable[str], bill_tracking: Iterable[st
     return paths
 
 
+FLOOR_VOTES_FILE = re.compile(r"votes/[AS]\d{4}\.zip", re.I)
+
+
 def content_sha256(path: str, body: bytes) -> str:
-    """SHA-256 of a file's content: for a zip, of its members' names and bytes, so that zipping the same files again
-    (the Legislature rebuilds its zips nightly, with new timestamps) isn't a new version."""
+    """SHA-256 of a file's content, so that exporting the same records again isn't a new version. The Legislature
+    zips its files again nightly, with new timestamps, so for a zip this hashes its members' names and contents. Its
+    exports also list a committee roll call's members, and some tables' rows, in a different order each time, so a
+    member's content is its lines in sorted order. Not for the floor votes, whose order is meaningful: each roll call's
+    rows are together, by name (`load`)."""
     if not path.lower().endswith(".zip"):
         return sha256(body).hexdigest()
+    ordered = FLOOR_VOTES_FILE.fullmatch(path) is not None
     h = sha256()
     with zipfile.ZipFile(io.BytesIO(body)) as z:
         for name in sorted(z.namelist()):
-            h.update(name.encode() + b"\0" + sha256(z.read(name)).digest())
+            data = z.read(name)
+            content = data if ordered else b"\n".join(sorted(data.splitlines()))
+            h.update(name.encode() + b"\0" + sha256(content).digest())
     return h.hexdigest()
 
 
@@ -344,10 +353,9 @@ def load(year: int, files: dict[str, bytes], keys: dict[int, str]) -> Session:
         return base if n == 1 else f"{base}-{n}"
 
     for path in sorted(files):
-        m = re.fullmatch(r"votes/([AS])\d{4}\.zip", path, re.I)
-        if not m:
+        if not FLOOR_VOTES_FILE.fullmatch(path):
             continue
-        house = m[1].upper()
+        house = path.split("/")[1][0].upper()
         zf = zipfile.ZipFile(io.BytesIO(files[path]))
         for name in sorted(zf.namelist()):
             rc: RollCall | None = None

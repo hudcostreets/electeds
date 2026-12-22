@@ -231,11 +231,11 @@ class Server:
         self.url = f"http://127.0.0.1:{self.http.server_port}"
 
 
-def stamped(text: str, when: tuple) -> bytes:
-    """A zip of one file, `A2024.txt`, with this timestamp."""
+def stamped(text: str, when: tuple, name: str = "A2024.txt") -> bytes:
+    """A zip of one file, with this timestamp."""
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as z:
-        z.writestr(zipfile.ZipInfo("A2024.txt", when), text)
+        z.writestr(zipfile.ZipInfo(name, when), text)
     return out.getvalue()
 
 
@@ -245,6 +245,15 @@ def test_content_sha256():
     assert a != b
     assert leg.content_sha256("votes/A2024.zip", a) == leg.content_sha256("votes/A2024.zip", b)
     assert leg.content_sha256("votes/A2024.zip", a) != leg.content_sha256("votes/A2024.zip", stamped("v2", (2026, 12, 21, 19, 30, 0)))
+
+
+def test_content_sha256_order():
+    """Committee votes come in a different order each export; floor votes' order is meaningful."""
+    when = (2026, 12, 21, 19, 30, 0)
+    committee = [leg.content_sha256("votes/CA2026-2027.zip", stamped(f"header\n{rows}\n", when, "CA2026-2027.txt")) for rows in ("a\nb", "b\na", "a\nc")]
+    assert committee[0] == committee[1] != committee[2]
+    floor = [leg.content_sha256("votes/A2024.zip", stamped(f"header\n{rows}\n", when)) for rows in ("a\nb", "b\na")]
+    assert floor[0] != floor[1]
 
 
 def test_fetch(tmp_path, monkeypatch):
