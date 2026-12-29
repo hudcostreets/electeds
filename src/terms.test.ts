@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { listed, personTitle, roleTitles, seatTitle, sortTerms, status, tenure, termDates, today } from './terms'
+import { listed, personParty, personTitle, personTitles, roleTitles, seatTitle, sortTerms, status, tenure, termDates, today } from './terms'
 import type { Role, Term } from './types'
 
 const dates = (start_date: string | null, end_date: string | null, observed_on: string | null = null) => ({ start_date, end_date, observed_on })
@@ -89,6 +89,24 @@ const mayor: Role = { role: 'mayor', title: 'Mayor', ...dates('2026-01-01', null
 test('personTitle: a commissioner chosen as mayor, only while in that role', () => {
   const t = term('Zoe', 'municipal_commission', 'At-large', 5, '2023-01-01', [mayor])
   expect(['2025-12-31', '2026-01-01'].map(at => personTitle(t, at))).toEqual(['X Commissioner, At-large', 'Mayor of X'])
+})
+
+test('personTitles: every office held (a board’s mayor as mayor); else the next. personParty: the first to have one', () => {
+  const senator: Term = { ...term('Sen', 'state_senate', 'District 33', 1, '2008-01-08'), title: 'State Senator, District 33', party: 'D' }
+  const mayorOf = term('Com', 'municipal_commission', 'At-large', 5, '2000-07-01', [mayor])
+  const rep: Term = { ...term('Rep', 'us_house', 'District 8', 1, '2027-01-03'), title: 'U.S. Representative, District 8' }
+  expect([
+    personTitles([senator, mayorOf], '2026-12-29'),
+    personTitles([rep], '2026-12-29'),
+    personTitles([senator, mayorOf, rep], '2027-01-04'),
+    personTitles([mayorOf, { ...mayorOf, id: 1 }], '2026-12-29'),
+  ]).toEqual([
+    'Mayor of X and State Senator, District 33',
+    'U.S. Representative, District 8',
+    'Mayor of X; State Senator, District 33; and U.S. Representative, District 8',
+    'Mayor of X',
+  ])
+  expect([personParty([mayorOf, senator], '2026-12-29'), personParty([mayorOf], '2026-12-29')]).toEqual(['D', null])
 })
 
 test('sortTerms: current first; the mayor leads a commission; wards before at-large', () => {

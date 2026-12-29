@@ -75,6 +75,24 @@ export function personTitle(t: Term, at = today()): string {
     : t.title
 }
 
+/**
+ * What to call someone, from every office they hold while `at`: "Mayor of Union City and State Senator, District 33".
+ * Someone holding none goes by their next or last one.
+ */
+export function personTitles(terms: Term[], at = today()): string {
+  const sorted = sortTerms(terms, at)
+  const now = sorted.filter(t => status(t, at) === 'current')
+  const titles = [...new Set((now.length ? now : sorted.slice(0, 1)).map(t => personTitle(t, at)))]
+  if (titles.length < 3) return titles.join(' and ')
+  // Titles with commas in them ("State Senator, District 33") are a list's items only between semicolons.
+  const sep = titles.some(t => t.includes(',')) ? '; ' : ', '
+  return `${titles.slice(0, -1).join(sep)}${sep}and ${titles.at(-1)}`
+}
+
+/** Someone's party: that of their first term (current first) to have one, as town elections are nonpartisan. */
+export const personParty = (terms: Term[], at = today()): string | null =>
+  sortTerms(terms, at).find(t => t.party)?.party ?? null
+
 /** Titles of the officer roles in effect while `at`: "Chair", "Mayor". */
 export function roleTitles(roles: Role[], at = today()): string[] {
   return roles

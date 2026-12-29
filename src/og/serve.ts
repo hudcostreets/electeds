@@ -14,6 +14,7 @@ import { ensureWasm, FONT_FILES, svgToPng } from './render'
 import { bounds, decodeShapes, PAST_SHAPES_PATH, SHAPES_PATH, type Shapes } from './shapes'
 
 export const SITE_DESCRIPTION = 'Who holds each elected office in New Jersey, the places they represent, and when that changes.'
+const HOME_SUBTITLE = 'From town hall to Congress, and since when'
 
 async function asset(env: Env, origin: string, path: string): Promise<Response> {
   const res = await env.ASSETS.fetch(new Request(new URL(path, origin)))
@@ -92,12 +93,17 @@ async function personMap(p: PersonResponse, env: Env, shapes: Shapes, siblings: 
 async function cardSvg(path: string, env: Env, origin: string, shapes: Shapes, o: CardOpts): Promise<string | null> {
   const areas = (where: string, id: string) =>
     env.DB.prepare(`SELECT * FROM areas WHERE ${where} = ?`).bind(id).all<Area>().then(r => r.results)
-  if (path === 'home' || path === 'changes') {
+  if (path === 'home') {
+    // The state's card, under the home page's heading.
+    const r = await getArea(env.DB, '34', { at: null })
+    if (!r) return null
+    const photos = await photosOf(env, origin, cardGroups(r).groups.flatMap(g => g.terms.map(t => t.person)))
+    return areaCard(r, [], shapes, { ...o, photos }, [], { title: 'Who represents New Jersey', subtitle: HOME_SUBTITLE, size: 40 })
+  }
+  if (path === 'changes') {
     const [[nj], parts] = await Promise.all([areas('id', '34'), areas('parent_id', '34')])
     const counties = parts.filter(a => a.kind === 'county')
-    return path === 'home'
-      ? siteCard('Who represents New Jersey', SITE_DESCRIPTION, nj, counties, shapes, o)
-      : siteCard('Recent changes', 'Officials, seats and districts added, removed or corrected', nj, counties, shapes, o)
+    return siteCard('Recent changes', 'Officials, seats and districts added, removed or corrected', nj, counties, shapes, o)
   }
   const siblings = async (area: Area) =>
     area.parent_id ? (await areas('parent_id', area.parent_id)).filter(a => sameMap(a, area)) : []

@@ -4,7 +4,7 @@
  */
 import { shownAt } from '../areas'
 import { KIND, STATE_DISTRICTS } from '../kinds'
-import { fmtDate, listed, officeTitle, personTitle, roleTitles, sortTerms, status, tenure, today } from '../terms'
+import { fmtDate, listed, officeTitle, personParty, personTitles, roleTitles, sortTerms, status, tenure, today } from '../terms'
 import type { Area, AreaResponse, Contact, PersonResponse, Term } from '../types'
 import { around, bounds, pathD, projector, rings, type Bounds, type Box, type Project, type Shape, type Shapes } from './shapes'
 import { ACCENT, BG, EDGE, H, INK, MUTED, PANEL, W, clip, r1, rect, text, textWidth, wrap } from './svg'
@@ -67,7 +67,9 @@ function map(shapes: Shapes, focus: string, siblings: string[], parent: string |
 }
 
 /** A part's name inside its parent's: "Ward E", not "Jersey City Ward E". */
-const partName = (part: Pick<Area, 'name'>, whole: Pick<Area, 'name'>) => part.name.replace(`${whole.name} `, '')
+/** "Ward E" in Jersey City, "Morris" in New Jersey. */
+const partName = (part: Pick<Area, 'name'>, whole: Pick<Area, 'name'>) =>
+  part.name.replace(`${whole.name} `, '').replace(/ County$/, '')
 
 const PAD = 16
 const SMALL = { w: 150, h: 150 }
@@ -479,9 +481,19 @@ export function parts(r: AreaResponse, kind?: string): Pick<Area, 'id' | 'name'>
   return r.overlaps.filter(o => o.kind === 'muni' && !o.end_date)
 }
 
-/** `above`: the terms of the offices covering or overlapping the area, for its "also representing". */
-export function areaCard(r: AreaResponse, siblings: Area[], shapes: Shapes, o: CardOpts, above: Term[] = []): string {
-  const { svg, y: y0 } = heading(r.area.name, areaSubtitle(r))
+/**
+ * `above`: the terms of the offices covering or overlapping the area, for its "also representing". `head`: a title
+ * and subtitle in place of its name and kind (the home page's, on the state's card).
+ */
+export function areaCard(
+  r: AreaResponse,
+  siblings: Area[],
+  shapes: Shapes,
+  o: CardOpts,
+  above: Term[] = [],
+  head: { title: string, subtitle: string, size?: number } = { title: r.area.name, subtitle: areaSubtitle(r) },
+): string {
+  const { svg, y: y0 } = heading(head.title, head.subtitle, { size: head.size })
   const panel = areaMap(r, parts(r), siblings, shapes)
   const { groups, rest } = cardGroups(r, above)
   if (!groups.some(g => g.terms.length)) {
@@ -491,6 +503,9 @@ export function areaCard(r: AreaResponse, siblings: Area[], shapes: Shapes, o: C
   const list = drawGroups(fit.groups, fit.size, r.area.id, shownAt(r.area), y0, o, panel.colors)
   return frame(panel.svg + svg + list, o, fit.cut + rest)
 }
+
+/** A title without the state, on a card for the state's site: "State Senator, District 33", "U.S. Senator". */
+const local = (title: string) => title.replace(/New Jersey /g, '').replace(/ from New Jersey/g, '')
 
 /** A date as a fractional year. */
 const year = (d: string) => {
@@ -517,7 +532,7 @@ export function lanes(terms: Term[], at: string): Lane[] {
       continue
     }
     // The card is New Jersey's: "State Senator, District 33", "U.S. Representative, District 6".
-    const title = t.title.replace(/^New Jersey /, '').replace(/ from New Jersey/, '')
+    const title = local(t.title)
     out.push({ title: [title, ...roleTitles(t.roles, at)].join(' · '), terms: [t], current: status(t, at) !== 'past' })
   }
   return out
@@ -639,11 +654,14 @@ export function personCard(p: PersonResponse, m: PersonMap, shapes: Shapes, o: C
   const terms = sortTerms(p.terms, at)
   const PHOTO = 132
   const top = 48
-  // Town elections are nonpartisan: a mayor who's also a legislator has the legislator's party.
-  const party = terms.find(t => t.party)?.party
-  const partyName = party && (PARTY[party] ?? party)
-  const subtitle = [personTitle(terms[0], at), partyName].filter(Boolean).join(' · ')
-  const { svg, y: hy } = heading(p.person.name, subtitle, { x: X + PHOTO + 24, y: top + 44, width: TEXT_W - PHOTO - 24, size: 44 })
+  const party = personParty(terms, at)
+  const width = TEXT_W - PHOTO - 24
+  const titles = personTitles(terms, at)
+  // Without "New Jersey" if that's what it takes to fit.
+  const subtitle = [titles, local(titles)]
+    .map(t => [t, party && (PARTY[party] ?? party)].filter(Boolean).join(' · '))
+    .find(s => wrap(s, width, 24, 400, 2).join(' ') === s) ?? local(titles)
+  const { svg, y: hy } = heading(p.person.name, subtitle, { x: X + PHOTO + 24, y: top + 44, width, size: 44 })
   const y0 = Math.max(hy, top + PHOTO * 1.25 + 32)
   const all = lanes(terms, at)
   const contact = terms.find(t => listed(t, at) && t.contact)?.contact
@@ -657,7 +675,7 @@ export function personCard(p: PersonResponse, m: PersonMap, shapes: Shapes, o: C
   return frame(panel.svg + portrait(p.person.id, p.person.name, X, top, PHOTO, o.photos) + svg + tl.svg + contactLines(contact, tl.y + 4), o, more)
 }
 
-/** The site's own card: the state and its counties, each in a color. */
+/** A card for a page of the whole site's (recent changes): the state and its counties, each in a color. */
 export function siteCard(title: string, subtitle: string, state: Area, counties: Area[], shapes: Shapes, o: CardOpts): string {
   const { svg } = heading(title, subtitle)
   const f = shapes.get(state.id)

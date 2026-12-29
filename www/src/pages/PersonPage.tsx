@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom'
 import { sameMap } from '../../../src/areas'
 import { STATE_DISTRICTS } from '../../../src/kinds'
-import { fmtDate, listed, officeTitle, roleTitles, sortTerms, status, termDates } from '../../../src/terms'
+import { fmtDate, listed, officeTitle, personParty, roleTitles, sortTerms, status, termDates } from '../../../src/terms'
 import type { Person, Term } from '../../../src/types'
 import { AreaMap } from '../components/AreaMap'
 import { AreaLink } from '../components/Cards'
@@ -122,7 +122,7 @@ export default function PersonPage() {
       <section className="split">
         <div>
           <Crumbs items={[main.office.jurisdiction, ...(main.seat.area_id === main.office.jurisdiction_id ? [] : [main.seat.area])]} />
-          <h1>{person.name} <Party party={main.party} /></h1>
+          <h1>{person.name} <Party party={personParty(terms)} /></h1>
           {person.photo_url && <Headshot person={person} />}
           {person.notes && <p>{person.notes}</p>}
           <ul className="terms">{terms.map(t => <TermCard key={t.id} term={t} />)}</ul>

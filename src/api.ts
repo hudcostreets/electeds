@@ -5,7 +5,7 @@ import type { Env } from './env'
 import { SQL_IN_USE } from './areas'
 import { officialsCsv } from './csv'
 import { boundaryLoader, boxed, locate } from './locate'
-import { personTitle, seatTitle, sortTerms, status, today } from './terms'
+import { personParty, personTitles, seatTitle, sortTerms, status, today } from './terms'
 import type {
   Area, AreaRef, AreaResponse, AreaSummary, ChangesResponse, CommitsResponse, Contact, Entity, Op, Overlap, Person, PersonResponse, PersonSummary,
   PointResponse, Role, Scope, Term, TurnoverResponse,
@@ -388,7 +388,7 @@ api.get('/people', async (c) => {
   }
   const people: PersonSummary[] = [...byPerson.values()].map(terms => {
     const [t] = sortTerms(terms)
-    return { ...t.person, party: t.party, title: personTitle(t), area: t.seat.area, status: status(t) }
+    return { ...t.person, party: personParty(terms), title: personTitles(terms), area: t.seat.area, status: status(t) }
   })
   return c.json({ people })
 })

@@ -4,7 +4,7 @@ import type { Env } from './env'
 import { areaSubtitle, ownTerms, shortTitle } from './og/card'
 import { SITE_DESCRIPTION } from './og/serve'
 import { shownAt } from './areas'
-import { personTitle, roleTitles, sortTerms, status, termDates } from './terms'
+import { personTitles, roleTitles, sortTerms, status, termDates } from './terms'
 
 export interface Meta {
   title: string
@@ -41,10 +41,13 @@ export async function pageMeta(path: string, env: Env): Promise<Meta | null> {
   if (path.startsWith('people/')) {
     const p = await getPerson(env.DB, path.slice('people/'.length))
     if (!p) return null
-    const [main] = sortTerms(p.terms)
+    const terms = sortTerms(p.terms)
+    // Each office they hold; else their next or last.
+    const now = terms.filter(t => status(t) === 'current')
     return {
-      title: `${p.person.name}: ${personTitle(main)} · ${site}`,
-      description: [main.title, ...roleTitles(main.roles), termDates(main)].filter(Boolean).join(' · '),
+      title: `${p.person.name}: ${personTitles(p.terms)} · ${site}`,
+      description: (now.length ? now : terms.slice(0, 1))
+        .map(t => [t.title, ...roleTitles(t.roles), termDates(t)].filter(Boolean).join(' · ')).join('; '),
       card: path,
     }
   }
