@@ -36,10 +36,10 @@ export function useHover(id: string): {
   }), [set, id])
 }
 
-/** A list item (or inline span) standing for area `area`. */
+/** A list item (or inline span, or table row) standing for area `area`. */
 export function Points({ area, as: Tag = 'li', className, children }: {
   area: string
-  as?: 'li' | 'span'
+  as?: 'li' | 'span' | 'tr'
   className?: string
   children: ReactNode
 }) {

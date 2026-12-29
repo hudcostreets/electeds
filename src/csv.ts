@@ -1,28 +1,42 @@
-/** Everyone an area's page lists, as a spreadsheet: one row per official, by office and seat. */
+/** Everyone an area's page lists, one row per official, by office and seat: the site's table, and its CSV. */
 import { listed, officeRank, officeTitle, roleTitles, status, STATUS_ORDER, today } from './terms'
 import type { Term } from './types'
 
 export const SITE = 'https://electeds.hccs.dev'
 
-const COLUMNS = ['level', 'office', 'seat', 'name', 'party', 'role', 'since', 'takes_office', 'leaves', 'page']
+export const LEVELS = ['federal', 'state', 'county', 'municipal'] as const
+export type Level = typeof LEVELS[number]
 
-/** federal | state | county | municipal: a column to filter on. */
-function level(type: string): string {
+export function level(type: string): Level {
   if (type.startsWith('us_')) return 'federal'
   if (type.startsWith('state_') || type === 'governor' || type === 'lieutenant_governor') return 'state'
   if (type.startsWith('county_') || type === 'sheriff') return 'county'
   return 'municipal'
 }
 
-const cell = (v: string) => /[",\r\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v
+export interface OfficialRow {
+  level: Level
+  /** "Hudson County Commissioner" */
+  office: string
+  /** "District 5"; '' for an office with one seat. */
+  seat: string
+  name: string
+  party: string
+  /** "Chair"; several joined with "; ". */
+  role: string
+  /** Start of unbroken service in the office, for those in office. */
+  since: string
+  /** For those about to take office. */
+  takes_office: string
+  leaves: string
+  page: string
+  term: Term
+}
 
-/**
- * Those in office on `at`, and (looking ahead from today) those about to be, each next to the seat's current holder.
- * Starts with a byte-order mark, so that Excel reads names like Cedeño right.
- */
-export function officialsCsv(terms: Term[], at = today(), now = today()): string {
+/** Those in office on `at`, and (looking ahead from today) those about to be, each next to the seat's current holder. */
+export function officialRows(terms: Term[], at = today(), now = today()): OfficialRow[] {
   const byLabel = new Intl.Collator('en', { numeric: true }).compare
-  const rows = terms
+  return terms
     .filter(t => listed(t, at, now))
     .sort((a, b) =>
       officeRank(a.office.type) - officeRank(b.office.type)
@@ -32,18 +46,28 @@ export function officialsCsv(terms: Term[], at = today(), now = today()): string
       || byLabel(a.person.name, b.person.name))
     .map(t => {
       const upcoming = status(t, at) === 'upcoming'
-      return [
-        level(t.office.type),
-        officeTitle(t.office.type, t.office.name, t.office.jurisdiction.name),
-        t.seat.id === t.office.id ? '' : t.seat.label,
-        t.person.name,
-        t.party ?? '',
-        roleTitles(t.roles, upcoming ? t.start_date! : at).join('; '),
-        upcoming ? '' : t.since ?? t.start_date ?? '',
-        upcoming ? t.start_date! : '',
-        t.end_date ?? '',
-        `${SITE}/people/${t.person.id}`,
-      ]
+      return {
+        level: level(t.office.type),
+        office: officeTitle(t.office.type, t.office.name, t.office.jurisdiction.name),
+        seat: t.seat.id === t.office.id ? '' : t.seat.label,
+        name: t.person.name,
+        party: t.party ?? '',
+        role: roleTitles(t.roles, upcoming ? t.start_date! : at).join('; '),
+        since: upcoming ? '' : t.since ?? t.start_date ?? '',
+        takes_office: upcoming ? t.start_date! : '',
+        leaves: t.end_date ?? '',
+        page: `${SITE}/people/${t.person.id}`,
+        term: t,
+      }
     })
+}
+
+const COLUMNS = ['level', 'office', 'seat', 'name', 'party', 'role', 'since', 'takes_office', 'leaves', 'page'] as const
+
+const cell = (v: string) => /[",\r\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v
+
+/** `officialRows` as CSV. Starts with a byte-order mark, so that Excel reads names like Cedeño right. */
+export function officialsCsv(terms: Term[], at = today(), now = today()): string {
+  const rows = officialRows(terms, at, now).map(r => COLUMNS.map(c => r[c]))
   return `\uFEFF${[COLUMNS, ...rows].map(r => r.map(cell).join(',')).join('\r\n')}\r\n`
 }

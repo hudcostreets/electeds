@@ -1,6 +1,7 @@
 /** An area's officials, by office and seat, on a given date. */
 import { Link } from 'react-router-dom'
-import { fmtDate, listed, roleTitles, sortTerms, status } from '../../../src/terms'
+import { fmtDate, listed, sortTerms, status, tenure } from '../../../src/terms'
+import type { Role } from '../../../src/types'
 import type { Term } from '../../../src/types'
 import { Points } from '../lib/hover'
 import { Party } from './bits'
@@ -18,18 +19,43 @@ export function groupBy<T, K>(items: T[], key: (t: T) => K): [K, T[]][] {
   return [...groups]
 }
 
-function Dates({ term, at }: { term: Term, at: string }) {
+/** "18 yrs", with the date it counts from (and the officer roles' dates, if known) in its tip. */
+export function Tenure({ term, at }: { term: Term, at: string }) {
+  const since = term.since ?? term.start_date!
+  const roles = term.roles.filter(r => r.start_date && status(r, at) === 'current')
+  return (
+    <Tooltip
+      content={(
+        <>
+          <div>{term.title} since {fmtDate(since)}</div>
+          {roles.map(r => <div key={r.title ?? r.role}>{r.title ?? r.role} since {fmtDate(r.start_date!)}</div>)}
+        </>
+      )}
+    >
+      <span className="tenure" tabIndex={0}>{tenure(since, at)}</span>
+    </Tooltip>
+  )
+}
+
+/** An officer role ("Chair"), with when it began in its tip, if known. */
+export function RoleBadge({ role }: { role: Role }) {
+  const title = role.title ?? role.role
+  const badge = <span className="role">{title}</span>
+  return role.start_date ? <Tooltip content={`${title} since ${fmtDate(role.start_date)}`}>{badge}</Tooltip> : badge
+}
+
+export function Dates({ term, at }: { term: Term, at: string }) {
   if (status(term, at) === 'upcoming') return <span className="dates soon">takes office {fmtDate(term.start_date!)}</span>
   return (
     <span className="dates">
       {term.since || term.start_date
-        ? `since ${fmtDate(term.since ?? term.start_date!)}`
+        ? <Tenure term={term} at={at} />
         : (
           <Tooltip content="In office on this date; we don’t have the start of the term yet">
             <span className="muted">confirmed {fmtDate(term.observed_on!)}</span>
           </Tooltip>
         )}
-      {term.end_date && <span className="soon"> · leaves {fmtDate(term.end_date)}</span>}
+      {term.end_date && <span className="soon leaves">leaves {fmtDate(term.end_date)}</span>}
     </span>
   )
 }
@@ -45,7 +71,7 @@ function Row({ term, at, seat }: { term: Term, at: string, seat: boolean }) {
       )}
       <span className="who">
         <Link to={`/people/${person.id}`}>{person.name}</Link> <Party party={party} />
-        {roleTitles(roles, at).map(r => <span key={r} className="role">{r}</span>)}
+        {roles.filter(r => status(r, at) === 'current' && (r.title ?? r.role)).map(r => <RoleBadge key={r.title ?? r.role} role={r} />)}
       </span>
       <Dates term={term} at={at} />
     </Points>

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { listed, personTitle, roleTitles, seatTitle, sortTerms, status, termDates, today } from './terms'
+import { listed, personTitle, roleTitles, seatTitle, sortTerms, status, tenure, termDates, today } from './terms'
 import type { Role, Term } from './types'
 
 const dates = (start_date: string | null, end_date: string | null, observed_on: string | null = null) => ({ start_date, end_date, observed_on })
@@ -124,4 +124,17 @@ test('seatTitle: state and federal offices', () => {
     'U.S. Senator from New Jersey',
     'U.S. Representative from New Jersey, District 8',
   ])
+})
+
+test('tenure: whole years, then months, weeks, days', () => {
+  expect([
+    tenure('2008-01-08', '2026-12-28'),
+    tenure('2008-01-08', '2009-01-07'),
+    tenure('2008-01-08', '2009-01-08'),
+    tenure('2026-01-20', '2026-12-28'),
+    tenure('2026-11-28', '2026-12-28'),
+    tenure('2026-12-01', '2026-12-28'),
+    tenure('2026-12-27', '2026-12-28'),
+    tenure('2026-12-28', '2026-12-28'),
+  ]).toEqual(['18 yrs', '11 mos', '1 yr', '11 mos', '1 mo', '3 wks', '1 day', '0 days'])
 })

@@ -9,12 +9,28 @@ import { AreaMap, type MapArea } from '../components/AreaMap'
 import { ChangeLog } from '../components/ChangeLog'
 import { DatePicker } from '../components/DatePicker'
 import { Officials } from '../components/Officials'
+import { OfficialsTable } from '../components/OfficialsTable'
 import { Crumbs, Failed, Loading, NotFound, Party, Section, useTitle } from '../components/bits'
 import { useArea, useAreas, useShapes, YMD_RE } from '../lib/api'
 import { Points } from '../lib/hover'
 
 const isMayor = (t: Term, at: string) =>
   t.office.type === 'mayor' || t.roles.some(r => r.role === 'mayor' && status(r, at) === 'current')
+
+/** A town's council or commission, besides its mayor. */
+function Board({ terms, town, at }: { terms: Term[], town: string, at: string }) {
+  const members = sortTerms(terms, at)
+    .filter(t => t.office.jurisdiction_id === town && t.office.type !== 'mayor' && !isMayor(t, at) && status(t, at) === 'current')
+  if (!members.length) return null
+  return (
+    <span className="muted board">
+      {members[0].office.type === 'municipal_commission' ? 'Commissioners' : 'Council'}{' '}
+      {members.map((t, i) => (
+        <Fragment key={t.id}>{i > 0 && ', '}<Link to={`/people/${t.person.id}`}>{t.person.name}</Link></Fragment>
+      ))}
+    </span>
+  )
+}
 
 /** The name people look for first: a town's mayor, a county's executive, a district's members. */
 function lead(terms: Term[], area: Pick<Area, 'id' | 'kind'>, at: string): Term[] {
@@ -165,6 +181,8 @@ function AreaView({ data }: { data: AreaResponse }) {
   const { area, ancestors, terms } = data
   useTitle(area.name)
   const [atParam, setAt] = useUrlState('at', stringParam())
+  const [view, setView] = useUrlState('view', stringParam())
+  const table = view === 'table'
   // An earlier map's district opens on its map's last day.
   const at = atParam && YMD_RE.test(atParam) ? atParam : shownAt(area)
   // The parts and overlaps of the date shown: earlier maps' districts while they were in use.
@@ -179,6 +197,10 @@ function AreaView({ data }: { data: AreaResponse }) {
   // A state's own page lists its districts' members by district, further down.
   const ownShown = area.kind === 'state' ? own.filter(t => t.seat.area_id === area.id) : own
   const places = children.filter(c => c.kind === 'county' || c.kind === 'muni')
+  const everyone = useMemo(
+    () => [...new Map([...terms, ...overlapping?.terms ?? []].map(t => [t.id, t])).values()],
+    [terms, overlapping],
+  )
   return (
     <>
       <section className="split">
@@ -190,16 +212,26 @@ function AreaView({ data }: { data: AreaResponse }) {
             at={at}
             setAt={setAt}
             terms={[...own, ...above]}
-            extra={<a className="download" href={`/api/areas/${area.id}/officials.csv?at=${at}`} download>Download as CSV</a>}
+            extra={(
+              <span className="views">
+                <span className="tabs" role="group" aria-label="Show officials as">
+                  <button type="button" aria-pressed={!table} onClick={() => setView(undefined)}>List</button>
+                  <button type="button" aria-pressed={table} onClick={() => setView('table')}>Table</button>
+                </span>
+                <a className="download" href={`/api/areas/${area.id}/officials.csv?at=${at}`} download>CSV</a>
+              </span>
+            )}
           />
           {!inUse(area, at) && <p className="notice">This map wasn’t in use on {fmtDate(at)}.</p>}
-          {ownShown.length > 0 || !places.length
+          {table
+            ? <OfficialsTable terms={everyone} at={at} />
+            : ownShown.length > 0 || !places.length
             ? <Officials terms={ownShown} at={at} />
             : <p>No {area.kind}wide offices are loaded yet. Pick a place below.</p>}
         </div>
         <aside><Locator data={data} children={children} at={at} /></aside>
         <div className="rest">
-          {above.some(t => listed(t, at)) && (
+          {!table && above.some(t => listed(t, at)) && (
             <Section title={`Also representing ${area.name}`}>
               <Officials terms={above} at={at} />
               {split && (
@@ -221,6 +253,7 @@ function AreaView({ data }: { data: AreaResponse }) {
                         {p.kind === 'muni' ? 'Mayor' : 'Executive'} <Link to={`/people/${t.person.id}`}>{t.person.name}</Link> <Party party={t.party} />
                       </span>
                     ))}
+                    {p.kind === 'muni' && <Board terms={terms} town={p.id} at={at} />}
                   </Points>
                 ))}
               </ul>

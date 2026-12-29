@@ -195,7 +195,13 @@ footer.site {
   gap: .5rem .75rem;
 
   select { max-width: 16rem; }
-  .download { margin-left: auto; font-size: .9rem; }
+  .views {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .download { font-size: .9rem; }
 }
 
 .tabs {
@@ -261,6 +267,7 @@ footer.site {
   &:not(:has(.seat)) { grid-template-columns: minmax(0, 1fr) auto; }
   .who > a { font-weight: 600; }
   .dates { font-size: .88rem; text-align: right; }
+  .leaves::before { content: ' · '; }
   &.upcoming .who > a { font-weight: 400; }
 
   @media (max-width: 560px) {
@@ -270,6 +277,83 @@ footer.site {
     .dates {
       grid-column: -2 / -1;
       text-align: left;
+    }
+  }
+}
+
+.tenure {
+  cursor: help;
+  text-decoration: underline dotted var(--muted);
+  text-underline-offset: 3px;
+}
+
+.board { font-size: .88rem; }
+
+.officials-table {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+
+  .table-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
+
+    input[type='search'] { flex: 1 1 14rem; }
+    .count { margin-left: auto; font-size: .88rem; }
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  // The column heads stay in view as the table scrolls past.
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--bg);
+    box-shadow: inset 0 -1px var(--line);
+    text-align: left;
+    padding: .35rem .75rem .35rem 0;
+
+    button {
+      all: unset;
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--muted);
+
+      &:focus-visible { outline: 2px solid var(--accent); }
+    }
+    &[aria-sort] button { color: var(--text); }
+  }
+  td {
+    border-top: 1px solid var(--line);
+    padding: .4rem .75rem .4rem 0;
+    vertical-align: top;
+  }
+  tbody tr:first-child td { border-top: none; }
+  tbody tr:hover td { background: var(--surface); }
+  .seat { display: block; font-size: .88rem; }
+  .who > a { font-weight: 600; }
+  tr.upcoming .who > a { font-weight: 400; }
+  .when {
+    text-align: right;
+    padding-right: 0;
+    font-size: .88rem;
+
+    white-space: nowrap;
+
+    .leaves { display: block; }
+  }
+  @media (max-width: 560px) {
+    font-size: .92rem;
+
+    td:first-child { width: 36%; }
+    .when {
+      white-space: normal;
+      width: 6.5rem;
     }
   }
 }

@@ -107,6 +107,18 @@ export function fmtDate(ymd: string): string {
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
 }
 
+/** How long from `since` to `at`, roughly: "18 yrs", "11 mos", "3 wks", "4 days". */
+export function tenure(since: string, at = today()): string {
+  const [y0, m0, d0] = since.split('-').map(Number)
+  const [y1, m1, d1] = at.split('-').map(Number)
+  const months = (y1 - y0) * 12 + (m1 - m0) - (d1 < d0 ? 1 : 0)
+  const n = (k: number, unit: string) => `${k} ${unit}${k === 1 ? '' : 's'}`
+  if (months >= 12) return n(Math.floor(months / 12), 'yr')
+  if (months >= 1) return n(months, 'mo')
+  const days = Math.round((Date.UTC(y1, m1 - 1, d1) - Date.UTC(y0, m0 - 1, d0)) / 864e5)
+  return days >= 7 ? n(Math.floor(days / 7), 'wk') : n(days, 'day')
+}
+
 /** "since Jan 1, 2026", "takes office Jan 1, 2027", "until Jan 1, 2027"; '' when no dates are known. */
 export function termDates(w: Window & { since?: string | null }, at = today()): string {
   const s = status(w, at)
