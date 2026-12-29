@@ -166,6 +166,20 @@ section {
     grid-column: 1;
     gap: 2.5rem;
   }
+  // The table view: the table, and what follows it, across the page, under the map; the table as wide as its columns,
+  // past the page's own width if the window has room.
+  &.tabled {
+    grid-template-rows: none;
+
+    > aside { grid-row: 1; position: static; }
+    > .sheet, > .rest { grid-column: 1 / -1; }
+    > .sheet {
+      justify-self: center;
+      width: max-content;
+      min-width: 100%;
+      max-width: calc(100vw - 2.5rem);
+    }
+  }
   // On a phone the map comes after the top of the page, and scrolls away with it.
   @media (max-width: 760px) {
     grid-template-columns: minmax(0, 1fr);
@@ -358,59 +372,54 @@ footer.site {
     input[type='search'] { flex: 1 1 14rem; }
     .count { margin-left: auto; font-size: .88rem; }
   }
-  table {
-    width: 100%;
-    border-collapse: collapse;
+  // A spreadsheet: cells in a grid, scrolling in its own box, the column heads (the CSV's) in view.
+  .grid {
+    overflow: auto;
+    max-height: min(75vh, 50rem);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+
+    &:focus-visible { outline: 2px solid var(--accent); }
   }
-  // The column heads stay in view as the table scrolls past.
+  table {
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: .88rem;
+  }
+  th, td {
+    padding: .3rem .6rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    white-space: nowrap;
+
+    &:last-child { border-right: none; }
+  }
+  tbody tr:last-child td { border-bottom: none; }
   th {
     position: sticky;
     top: 0;
     z-index: 1;
-    background: var(--bg);
-    box-shadow: inset 0 -1px var(--line);
-    text-align: left;
-    padding: .35rem .75rem .35rem 0;
+    background: var(--surface);
 
     button {
       all: unset;
       cursor: pointer;
-      font-size: .82rem;
-      font-weight: 600;
+      font: 600 .8rem ui-monospace, SFMono-Regular, Menlo, monospace;
       color: var(--muted);
 
       &:focus-visible { outline: 2px solid var(--accent); }
     }
     &[aria-sort] button { color: var(--text); }
+    .arrow { display: inline-block; width: 1em; text-align: right; }
   }
-  td {
-    border-top: 1px solid var(--line);
-    padding: .4rem .75rem .4rem 0;
-    vertical-align: top;
-  }
-  tbody tr:first-child td { border-top: none; }
-  tbody tr:hover td { background: var(--surface); }
-  .seat { display: block; font-size: .88rem; }
-  .who > a { font-weight: 600; }
-  tr.upcoming .who > a { font-weight: 400; }
-  .when {
-    text-align: right;
-    padding-right: 0;
-    font-size: .88rem;
-
-    white-space: nowrap;
-
-    .leaves { display: block; }
-  }
-  @media (max-width: 560px) {
-    font-size: .92rem;
-
-    td:first-child { width: 36%; }
-    .when {
-      white-space: normal;
-      width: 6.5rem;
-    }
-  }
+  tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface) 55%, transparent); }
+  tbody tr:hover td { background: var(--accent-soft); }
+  td.col-name > a { font-weight: 600; }
+  tr.upcoming td.col-name > a { font-weight: 400; }
+  td.date { font-variant-numeric: tabular-nums; }
+  td.col-takes_office, td.col-leaves { color: var(--soon); }
 }
 
 .places {

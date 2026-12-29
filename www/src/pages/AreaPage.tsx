@@ -204,7 +204,7 @@ function AreaView({ data }: { data: AreaResponse }) {
   )
   return (
     <>
-      <section className="split">
+      <section className={table ? 'split tabled' : 'split'}>
         <div>
           <Crumbs items={ancestors} />
           <h1>{area.name}</h1>
@@ -224,13 +224,12 @@ function AreaView({ data }: { data: AreaResponse }) {
             )}
           />
           {!inUse(area, at) && <p className="notice">This map wasn’t in use on {fmtDate(at)}.</p>}
-          {table
-            ? <OfficialsTable terms={everyone} at={at} />
-            : ownShown.length > 0 || !places.length
+          {!table && (ownShown.length > 0 || !places.length
             ? <Officials terms={ownShown} at={at} />
-            : <p>No {area.kind}wide offices are loaded yet. Pick a place below.</p>}
+            : <p>No {area.kind}wide offices are loaded yet. Pick a place below.</p>)}
         </div>
         <aside><Locator data={data} children={children} at={at} /></aside>
+        {table && <div className="sheet"><OfficialsTable terms={everyone} at={at} /></div>}
         <div className="rest">
           {!table && above.some(t => listed(t, at)) && (
             <Section title={`Also representing ${area.name}`}>

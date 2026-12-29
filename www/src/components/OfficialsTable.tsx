@@ -1,16 +1,18 @@
-/** Everyone an area's page lists, in one table, as its CSV has them: searchable, by level, sortable. */
+/**
+ * Everyone an area's page lists, as its CSV has them: a column per CSV column, searchable, by level, sortable by any
+ * column. Names link to their pages (the CSV's `page` column).
+ */
 import { useMemo, useState } from 'react'
 import { stringParam, useUrlState } from 'use-prms'
-import { LEVELS, officialRows, type Level, type OfficialRow } from '../../../src/csv'
+import { COLUMNS, LEVELS, officialRows, type Level, type OfficialRow } from '../../../src/csv'
 import { status } from '../../../src/terms'
 import type { Term } from '../../../src/types'
 import { Points } from '../lib/hover'
-import { Party } from './bits'
 import { AreaLink, PersonLink } from './Cards'
-import { Dates, RoleBadge } from './Officials'
 
-type SortKey = 'office' | 'name' | 'since'
-const LABELS: Record<SortKey, string> = { office: 'Office', name: 'Name', since: 'In office' }
+type Column = Exclude<typeof COLUMNS[number], 'page'>
+const SHOWN = COLUMNS.filter((c): c is Column => c !== 'page')
+const DATES: Column[] = ['since', 'takes_office', 'leaves']
 
 /** Lower case, without accents: "Cedeño" matches "cedeno". */
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -20,13 +22,11 @@ const surname = (name: string) => name.replace(/,? (Jr|Sr|II|III|IV)\.?$/, '').s
 
 const byLabel = new Intl.Collator('en', { numeric: true }).compare
 
-/** Longest-serving first; those about to take office, and those with no start date, last. */
-const sinceKey = (r: OfficialRow) => r.since || (r.takes_office ? `~${r.takes_office}` : '~~')
-
 export function OfficialsTable({ terms, at }: { terms: Term[], at: string }) {
   const [q, setQ] = useUrlState('q', stringParam())
   const [lvl, setLvl] = useUrlState('level', stringParam())
-  const [sort, setSort] = useState<{ key: SortKey, desc: boolean }>({ key: 'office', desc: false })
+  // `null`: the CSV's own order (by office).
+  const [sort, setSort] = useState<{ key: Column, desc: boolean } | null>(null)
   const rows = useMemo(() => officialRows(terms, at), [terms, at])
   const levels = new Set((lvl ?? '').split(',').filter((l): l is Level => LEVELS.includes(l as Level)))
   const counts = Object.fromEntries(LEVELS.map(l => [l, rows.filter(r => r.level === l).length]))
@@ -35,13 +35,15 @@ export function OfficialsTable({ terms, at }: { terms: Term[], at: string }) {
     const matching = rows.filter(r =>
       (!levels.size || levels.has(r.level))
       && words.every(w => fold([r.office, r.seat, r.name, r.party, r.role, r.term.office.jurisdiction.name].join(' ')).includes(w)))
+    if (!sort) return matching
     const order = new Map(rows.map((r, i) => [r, i]))
-    const cmp = {
-      office: (a: OfficialRow, b: OfficialRow) => order.get(a)! - order.get(b)!,
-      name: (a: OfficialRow, b: OfficialRow) => byLabel(surname(a.name), surname(b.name)) || byLabel(a.name, b.name),
-      since: (a: OfficialRow, b: OfficialRow) => sinceKey(a).localeCompare(sinceKey(b)) || order.get(a)! - order.get(b)!,
-    }[sort.key]
-    return matching.sort((a, b) => sort.desc ? cmp(b, a) : cmp(a, b))
+    const value = (r: OfficialRow) => sort.key === 'name' ? `${surname(r.name)} ${r.name}` : r[sort.key]
+    // Blanks last, whichever way; ties in the CSV's order.
+    return matching.sort((a, b) => {
+      const [x, y] = [value(a), value(b)]
+      if (!x !== !y) return x ? -1 : 1
+      return (sort.desc ? byLabel(y, x) : byLabel(x, y)) || order.get(a)! - order.get(b)!
+    })
   }, [rows, lvl, q, sort])  // eslint-disable-line react-hooks/exhaustive-deps
   const toggle = (l: Level) => {
     const next = new Set(levels)
@@ -49,13 +51,13 @@ export function OfficialsTable({ terms, at }: { terms: Term[], at: string }) {
     else next.add(l)
     setLvl(next.size && next.size < LEVELS.length ? LEVELS.filter(x => next.has(x)).join(',') : undefined)
   }
-  const head = (key: SortKey, className?: string) => (
-    <th className={className} aria-sort={sort.key === key ? (sort.desc ? 'descending' : 'ascending') : undefined}>
-      <button type="button" onClick={() => setSort(s => ({ key, desc: s.key === key && !s.desc }))}>
-        {LABELS[key]}{sort.key === key && (sort.desc ? ' ▾' : ' ▴')}
-      </button>
-    </th>
-  )
+  // Ascending, descending, then back to the CSV's order.
+  const resort = (key: Column) => setSort(s => s?.key !== key ? { key, desc: false } : s.desc ? null : { key, desc: true })
+  const cell = (r: OfficialRow, c: Column) => {
+    if (c === 'name') return <PersonLink person={r.term.person} />
+    if (c === 'seat' && r.seat) return <AreaLink area={r.term.seat.area}>{r.seat}</AreaLink>
+    return r[c]
+  }
   return (
     <div className="officials-table">
       <div className="table-tools">
@@ -73,29 +75,30 @@ export function OfficialsTable({ terms, at }: { terms: Term[], at: string }) {
             </button>
           ))}
         </div>
-        <span className="muted count">{shown.length === rows.length ? `${rows.length} officials` : `${shown.length} of ${rows.length}`}</span>
+        <span className="muted count">{shown.length === rows.length ? `${rows.length} rows` : `${shown.length} of ${rows.length} rows`}</span>
       </div>
-      <table>
-        <thead>
-          <tr>{head('office')}{head('name')}{head('since', 'when')}</tr>
-        </thead>
-        <tbody>
-          {shown.map(({ term: t, office, seat }) => (
-            <Points key={t.id} as="tr" area={t.seat.area_id} className={status(t, at)}>
-              <td>
-                {office}
-                {seat && <AreaLink className="seat" area={t.seat.area}>{seat}</AreaLink>}
-              </td>
-              <td className="who">
-                <PersonLink person={t.person} /> <Party party={t.party} />
-                {t.roles.filter(r => status(r, t.start_date && t.start_date > at ? t.start_date : at) === 'current' && (r.title ?? r.role))
-                  .map(r => <RoleBadge key={r.title ?? r.role} role={r} />)}
-              </td>
-              <td className="when"><Dates term={t} at={at} /></td>
-            </Points>
-          ))}
-        </tbody>
-      </table>
+      <div className="grid" tabIndex={0} aria-label="Officials, as in the CSV">
+        <table>
+          <thead>
+            <tr>
+              {SHOWN.map(c => (
+                <th key={c} aria-sort={sort?.key === c ? (sort.desc ? 'descending' : 'ascending') : undefined}>
+                  <button type="button" onClick={() => resort(c)}>
+                    {c}<span className="arrow">{sort?.key === c ? (sort.desc ? '▾' : '▴') : ''}</span>
+                  </button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map(r => (
+              <Points key={r.term.id} as="tr" area={r.term.seat.area_id} className={status(r.term, at)}>
+                {SHOWN.map(c => <td key={c} className={DATES.includes(c) ? `col-${c} date` : `col-${c}`}>{cell(r, c)}</td>)}
+              </Points>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {shown.length === 0 && <p className="muted">No one here matches.</p>}
     </div>
   )

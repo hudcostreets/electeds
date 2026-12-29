@@ -62,7 +62,8 @@ export function officialRows(terms: Term[], at = today(), now = today()): Offici
     })
 }
 
-const COLUMNS = ['level', 'office', 'seat', 'name', 'party', 'role', 'since', 'takes_office', 'leaves', 'page'] as const
+/** The CSV's columns, in order. */
+export const COLUMNS = ['level', 'office', 'seat', 'name', 'party', 'role', 'since', 'takes_office', 'leaves', 'page'] as const
 
 const cell = (v: string) => /[",\r\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v
 
