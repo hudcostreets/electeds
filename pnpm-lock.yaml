@@ -29,6 +29,9 @@ importers:
       react-router-dom:
         specifier: ^7.18.8
         version: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      tk-tooltip:
+        specifier: github:hudcostreets/tk#0b3f6e84f5e5cc0b43be05fd85c2847d8895ae33&path:/js/packages/tk-tooltip
+        version: https://codeload.github.com/hudcostreets/tk/tar.gz/0b3f6e84f5e5cc0b43be05fd85c2847d8895ae33#path:/js/packages/tk-tooltip(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       topojson-client:
         specifier: ^3.1.0
         version: 3.1.0
@@ -1185,6 +1188,13 @@ packages:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
 
+  tk-tooltip@https://codeload.github.com/hudcostreets/tk/tar.gz/0b3f6e84f5e5cc0b43be05fd85c2847d8895ae33#path:/js/packages/tk-tooltip:
+    resolution: {path: /js/packages/tk-tooltip, tarball: https://codeload.github.com/hudcostreets/tk/tar.gz/0b3f6e84f5e5cc0b43be05fd85c2847d8895ae33}
+    version: 0.0.0
+    peerDependencies:
+      react: ^18.2.0 || ^19.0.0
+      react-dom: ^18.2.0 || ^19.0.0
+
   topojson-client@3.1.0:
     resolution: {integrity: sha512-605uxS6bcYxGXw9qi62XyrV6Q3xwbndjachmNxu8HWTtVPxZfEJN9fd/SZS1Q54Sn2y0TMyMxFj/cJINqGHrKw==}
     hasBin: true
@@ -2247,6 +2257,12 @@ snapshots:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
+
+  tk-tooltip@https://codeload.github.com/hudcostreets/tk/tar.gz/0b3f6e84f5e5cc0b43be05fd85c2847d8895ae33#path:/js/packages/tk-tooltip(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+    dependencies:
+      '@floating-ui/react': 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   topojson-client@3.1.0:
     dependencies:

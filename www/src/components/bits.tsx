@@ -2,7 +2,7 @@
 import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { HttpError } from '../lib/api'
-import { Tooltip } from './Tooltip'
+import { Tooltip } from 'tk-tooltip'
 
 const PARTY: Record<string, string> = { D: 'Democrat', R: 'Republican', I: 'Independent' }
 

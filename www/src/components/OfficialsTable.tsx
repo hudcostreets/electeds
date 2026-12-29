@@ -1,12 +1,12 @@
 /** Everyone an area's page lists, in one table, as its CSV has them: searchable, by level, sortable. */
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { stringParam, useUrlState } from 'use-prms'
 import { LEVELS, officialRows, type Level, type OfficialRow } from '../../../src/csv'
 import { status } from '../../../src/terms'
 import type { Term } from '../../../src/types'
 import { Points } from '../lib/hover'
 import { Party } from './bits'
+import { AreaLink, PersonLink } from './Cards'
 import { Dates, RoleBadge } from './Officials'
 
 type SortKey = 'office' | 'name' | 'since'
@@ -84,10 +84,10 @@ export function OfficialsTable({ terms, at }: { terms: Term[], at: string }) {
             <Points key={t.id} as="tr" area={t.seat.area_id} className={status(t, at)}>
               <td>
                 {office}
-                {seat && <Link className="seat" to={`/${t.seat.area.path}`}>{seat}</Link>}
+                {seat && <AreaLink className="seat" area={t.seat.area}>{seat}</AreaLink>}
               </td>
               <td className="who">
-                <Link to={`/people/${t.person.id}`}>{t.person.name}</Link> <Party party={t.party} />
+                <PersonLink person={t.person} /> <Party party={t.party} />
                 {t.roles.filter(r => status(r, t.start_date && t.start_date > at ? t.start_date : at) === 'current' && (r.title ?? r.role))
                   .map(r => <RoleBadge key={r.title ?? r.role} role={r} />)}
               </td>

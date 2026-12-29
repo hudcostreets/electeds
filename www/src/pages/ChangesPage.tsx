@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
 import { stringParam, useUrlState } from 'use-prms'
+import { PersonLink } from '../components/Cards'
 import { ChangeLog } from '../components/ChangeLog'
 import { useTitle } from '../components/bits'
 import { inUse } from '../../../src/areas'
@@ -43,7 +43,7 @@ export default function ChangesPage() {
         </label>
         {person && (
           <span>
-            about {who ? <Link to={`/people/${who.id}`}>{who.name}</Link> : person}
+            about {who ? <PersonLink person={who} /> : person}
             {' '}<button type="button" onClick={() => setPerson(undefined)}>Clear</button>
           </span>
         )}

@@ -1,23 +1,12 @@
 /** An area's officials, by office and seat, on a given date. */
-import { Link } from 'react-router-dom'
 import { fmtDate, listed, sortTerms, status, tenure } from '../../../src/terms'
 import type { Role } from '../../../src/types'
 import type { Term } from '../../../src/types'
+import { groupBy } from '../lib/group'
 import { Points } from '../lib/hover'
 import { Party } from './bits'
-import { Tooltip } from './Tooltip'
-
-/** Group in order of first appearance. */
-export function groupBy<T, K>(items: T[], key: (t: T) => K): [K, T[]][] {
-  const groups = new Map<K, T[]>()
-  for (const item of items) {
-    const k = key(item)
-    const group = groups.get(k)
-    if (group) group.push(item)
-    else groups.set(k, [item])
-  }
-  return [...groups]
-}
+import { Tooltip } from 'tk-tooltip'
+import { AreaLink, PersonLink } from './Cards'
 
 /** "18 yrs", with the date it counts from (and the officer roles' dates, if known) in its tip. */
 export function Tenure({ term, at }: { term: Term, at: string }) {
@@ -67,10 +56,10 @@ function Row({ term, at, seat }: { term: Term, at: string, seat: boolean }) {
       {seat && (
         term.seat.area_id === office.jurisdiction_id
           ? <span className="seat">{term.seat.label}</span>
-          : <Link className="seat" to={`/${term.seat.area.path}`}>{term.seat.label}</Link>
+          : <AreaLink className="seat" area={term.seat.area}>{term.seat.label}</AreaLink>
       )}
       <span className="who">
-        <Link to={`/people/${person.id}`}>{person.name}</Link> <Party party={party} />
+        <PersonLink person={person} /> <Party party={party} />
         {roles.filter(r => status(r, at) === 'current' && (r.title ?? r.role)).map(r => <RoleBadge key={r.title ?? r.role} role={r} />)}
       </span>
       <Dates term={term} at={at} />

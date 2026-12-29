@@ -26,6 +26,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
+    "tk-tooltip": "github:hudcostreets/tk#0b3f6e84f5e5cc0b43be05fd85c2847d8895ae33&path:/js/packages/tk-tooltip",
     "topojson-client": "^3.1.0",
     "use-kbd": "^0.12.0",
     "use-prms": "^0.5.0"

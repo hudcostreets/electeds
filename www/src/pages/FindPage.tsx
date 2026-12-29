@@ -7,6 +7,7 @@ import { isFederal, today } from '../../../src/terms'
 import type { Area, PointResponse } from '../../../src/types'
 import { AddressForm, type FoundState } from '../components/AddressForm'
 import { AreaMap } from '../components/AreaMap'
+import { AreaLink } from '../components/Cards'
 import { DatePicker } from '../components/DatePicker'
 import { Officials } from '../components/Officials'
 import { Failed, Loading, Section, useTitle } from '../components/bits'
@@ -33,7 +34,7 @@ function Nearby({ near, accuracy }: { near: PointResponse['near'], accuracy?: nu
       </p>
       <ul>
         {near.map(({ area, meters }) => (
-          <li key={area.id}><Link to={`/${area.path}`}>{area.name}</Link>, {feet(meters)} away</li>
+          <li key={area.id}><AreaLink area={area} />, {feet(meters)} away</li>
         ))}
       </ul>
     </div>
@@ -89,7 +90,7 @@ function Results({ data, label, accuracy }: { data: PointResponse } & FoundState
       <section className="split">
         <div>
           <h1>{label ?? `${data.lat}, ${data.lon}`}</h1>
-          <p className="muted">In <Link to={`/${place.path}`}>{place.name}</Link>{place.kind !== 'county' && <>, {county.name}</>}</p>
+          <p className="muted">In <AreaLink area={place} />{place.kind !== 'county' && <>, {county.name}</>}</p>
           <DatePicker at={at} setAt={setAt} terms={terms} />
           <Nearby near={near} accuracy={accuracy} />
           {!areas.some(a => a.kind === 'muni') && (
@@ -102,7 +103,7 @@ function Results({ data, label, accuracy }: { data: PointResponse } & FoundState
         <Section
           key={name}
           title={<Link to={`/${area.path}`}>{name}</Link>}
-          aside={<span>{districts.map(d => <Link key={d.id} to={`/${d.path}`}>{d.name.replace(`${area.name} `, '')}</Link>)}</span>}
+          aside={<span>{districts.map(d => <AreaLink key={d.id} area={d}>{d.name.replace(`${area.name} `, '')}</AreaLink>)}</span>}
         >
           <Officials terms={terms} at={at} />
         </Section>

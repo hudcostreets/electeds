@@ -5,9 +5,10 @@ import type { Term } from '../../../src/types'
 import { AddressForm } from '../components/AddressForm'
 import { AreaMap } from '../components/AreaMap'
 import { ChangeLog } from '../components/ChangeLog'
-import { groupBy } from '../components/Officials'
 import { Failed, Loading, Party, Section, useTitle } from '../components/bits'
+import { AreaLink, PersonLink } from '../components/Cards'
 import { useAreas, useTurnover } from '../lib/api'
+import { groupBy } from '../lib/group'
 
 /** Who's taking office and leaving in the next 90 days, by date and then place. */
 function Turnover() {
@@ -23,7 +24,7 @@ function Turnover() {
   if (!events.length) return <p className="muted">Nobody on record is due to take or leave office in the next 90 days.</p>
   const names = (terms: Term[]) => terms.map((t, i) => (
     <Fragment key={t.id}>
-      <Link to={`/people/${t.person.id}`}>{t.person.name}</Link>
+      <PersonLink person={t.person} />
       <span className="nowrap"> <Party party={t.party} />{i < terms.length - 1 && ','}</span>{' '}
     </Fragment>
   ))
@@ -41,7 +42,7 @@ function Turnover() {
             const outs = es.filter(e => !e.arrives && !staying.has(e.term.person.id)).map(e => e.term)
             return (
               <li key={seat}>
-                <Link className="seat" to={`/${term.seat.area.path}`}>{term.title}</Link>
+                <AreaLink className="seat" area={term.seat.area}>{term.title}</AreaLink>
                 <span>
                   {ins.length > 0 && names(ins)}
                   {outs.length > 0 && <span className="muted">{ins.length ? 'replacing ' : 'Leaving: '}{names(outs)}</span>}
@@ -68,7 +69,7 @@ export default function Home() {
           </p>
           <AddressForm />
           <ul className="places">
-            {counties.map(c => <li key={c.id}><Link to={`/${c.path}`}>{c.name.replace(/ County$/, '')}</Link></li>)}
+            {counties.map(c => <li key={c.id}><AreaLink area={c}>{c.name.replace(/ County$/, '')}</AreaLink></li>)}
           </ul>
           <p><Link to="/nj">All of New Jersey</Link>: the governor, the Legislature and members of Congress</p>
         </div>

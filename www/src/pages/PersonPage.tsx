@@ -1,9 +1,10 @@
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { sameMap } from '../../../src/areas'
 import { STATE_DISTRICTS } from '../../../src/kinds'
 import { fmtDate, roleTitles, sortTerms, status, termDates } from '../../../src/terms'
 import type { Person, Term } from '../../../src/types'
 import { AreaMap } from '../components/AreaMap'
+import { AreaLink } from '../components/Cards'
 import { ChangeLog } from '../components/ChangeLog'
 import { Crumbs, Failed, Loading, Party, Section, useTitle } from '../components/bits'
 import { useArea, useAreas, usePerson } from '../lib/api'
@@ -16,7 +17,7 @@ function TermCard({ term }: { term: Term }) {
   const roles = roleTitles(term.roles)
   return (
     <Points area={term.seat.area_id} className={`term ${s}`}>
-      <h3><Link to={`/${term.seat.area.path}`}>{term.title}</Link></h3>
+      <h3><AreaLink area={term.seat.area}>{term.title}</AreaLink></h3>
       <p>
         {roles.map(r => <span key={r} className="role">{r}</span>)}
         {termDates(term) || `In office; start date not confirmed yet (last checked ${fmtDate(term.observed_on!)})`}

@@ -1,12 +1,12 @@
 /** The changelog: commits to the seed files, each expandable into what it changed. */
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { fmtDate, termDates } from '../../../src/terms'
 import type { Change, CommitsResponse } from '../../../src/types'
 import { useCommitChanges, useCommits, type ChangeFilter } from '../lib/api'
 import { ENTITY_PLURAL, fieldChanges, summarize, tidy, total } from '../lib/changes'
+import { groupBy } from '../lib/group'
 import { Failed, Loading, Party } from './bits'
-import { groupBy } from './Officials'
+import { AreaLink, PersonLink } from './Cards'
 
 const str = (v: unknown) => typeof v === 'string' ? v : null
 
@@ -23,9 +23,9 @@ function Detail({ change: c }: { change: Change }) {
 }
 
 function Entry({ change: c }: { change: Change }) {
-  const person = c.person_id && (c.person ? <Link to={`/people/${c.person.id}`}>{c.person.name}</Link> : c.person_id)
+  const person = c.person_id && (c.person ? <PersonLink person={c.person} /> : c.person_id)
   const name = str(c.fields.name) ?? c.key
-  const area = c.area ? <Link to={`/${c.area.path}`}>{c.area.name}</Link> : c.area_id
+  const area = c.area ? <AreaLink area={c.area} /> : c.area_id
   const role = c.entity === 'role' && (str(c.fields.title) ?? c.key.split('/')[2])
   return (
     <li data-op={c.op}>

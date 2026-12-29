@@ -6,6 +6,7 @@ import { byKind, DISTRICTS, KIND, KIND_PLURAL, STATE_DISTRICTS } from '../../../
 import { fmtDate, listed, sortTerms, status } from '../../../src/terms'
 import type { Area, AreaResponse, Overlap, Term } from '../../../src/types'
 import { AreaMap, type MapArea } from '../components/AreaMap'
+import { AreaLink, PersonLink } from '../components/Cards'
 import { ChangeLog } from '../components/ChangeLog'
 import { DatePicker } from '../components/DatePicker'
 import { Officials } from '../components/Officials'
@@ -26,7 +27,7 @@ function Board({ terms, town, at }: { terms: Term[], town: string, at: string })
     <span className="muted board">
       {members[0].office.type === 'municipal_commission' ? 'Commissioners' : 'Council'}{' '}
       {members.map((t, i) => (
-        <Fragment key={t.id}>{i > 0 && ', '}<Link to={`/people/${t.person.id}`}>{t.person.name}</Link></Fragment>
+        <Fragment key={t.id}>{i > 0 && ', '}<PersonLink person={t.person} /></Fragment>
       ))}
     </span>
   )
@@ -96,7 +97,7 @@ function Covers({ overlaps }: { overlaps: Overlap[] }) {
         <p>
           {counties.map((c, i) => (
             <Fragment key={c.id}>
-              {i > 0 && ', '}{isPart(c) && 'part of '}<Points as="span" area={c.id}><Link to={`/${c.path}`}>{c.name}</Link></Points>
+              {i > 0 && ', '}{isPart(c) && 'part of '}<Points as="span" area={c.id}><AreaLink area={c} /></Points>
             </Fragment>
           ))}
         </p>
@@ -106,12 +107,12 @@ function Covers({ overlaps }: { overlaps: Overlap[] }) {
           const split = isPart(m) ? wards.filter(w => w.path.startsWith(`${m.path}/`)) : []
           return (
             <Points key={m.id} area={m.id}>
-              <span><Link to={`/${m.path}`}>{m.name}</Link>{isPart(m) && <span className="muted"> (part)</span>}</span>
+              <span><AreaLink area={m} />{isPart(m) && <span className="muted"> (part)</span>}</span>
               {split.length > 0 && (
                 <span className="muted">
                   {split.map((w, i) => (
                     <Fragment key={w.id}>
-                      {i > 0 && ', '}{isPart(w) && 'part of '}<Points as="span" area={w.id}><Link to={`/${w.path}`}>{w.name.replace(`${m.name} `, '')}</Link></Points>
+                      {i > 0 && ', '}{isPart(w) && 'part of '}<Points as="span" area={w.id}><AreaLink area={w}>{w.name.replace(`${m.name} `, '')}</AreaLink></Points>
                     </Fragment>
                   ))}
                 </span>
@@ -138,12 +139,12 @@ function Districts({ kind, areas, terms, at }: { kind: string, areas: Area[], te
       <ul className="places detailed">
         {numbered.map(d => (
           <Points key={d.id} area={d.id}>
-            <Link to={`/${d.path}`}>{d.name.replace(/^.* (?=District )/, '')}</Link>
+            <AreaLink area={d}>{d.name.replace(/^.* (?=District )/, '')}</AreaLink>
             {sortTerms(terms.filter(t => t.seat.area_id === d.id), at)
               .filter(t => listed(t, at))
               .map(t => (
                 <span key={t.id} className="muted">
-                  {chamber(t, at)} <Link to={`/people/${t.person.id}`}>{t.person.name}</Link> <Party party={t.party} />
+                  {chamber(t, at)} <PersonLink person={t.person} /> <Party party={t.party} />
                   {status(t, at) === 'upcoming' && <span className="soon"> from {fmtDate(t.start_date!)}</span>}
                   {t.end_date && status(t, at) === 'current' && <span className="soon"> until {fmtDate(t.end_date)}</span>}
                 </span>
@@ -247,10 +248,10 @@ function AreaView({ data }: { data: AreaResponse }) {
               <ul className="places detailed">
                 {places.map(p => (
                   <Points key={p.id} area={p.id}>
-                    <Link to={`/${p.path}`}>{p.name}</Link>
+                    <AreaLink area={p} />
                     {lead(terms, p, at).map(t => (
                       <span key={t.id} className="muted">
-                        {p.kind === 'muni' ? 'Mayor' : 'Executive'} <Link to={`/people/${t.person.id}`}>{t.person.name}</Link> <Party party={t.party} />
+                        {p.kind === 'muni' ? 'Mayor' : 'Executive'} <PersonLink person={t.person} /> <Party party={t.party} />
                       </span>
                     ))}
                     {p.kind === 'muni' && <Board terms={terms} town={p.id} at={at} />}

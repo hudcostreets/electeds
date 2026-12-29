@@ -22,8 +22,7 @@ What's next, roughly in order. Agents keep this current: whoever finishes an ite
 
 ## Site and API
 
-- **Hover cards** over people's and places' links (photo, office, time in office; a small map), on `tk-tooltip`'s `HoverCard` once tk has it ([tk spec][hover-card]).
-- **Which part a district covers**: on a county or town page, the towns each overlapping district takes in ("District 29: East Newark, Harrison"), so a senator who represents a sliver of the county isn't a mystery.
+- **Which part a district covers**, on the page itself: a county or town page's list of overlapping districts could say which of its towns each takes in ("District 29: East Newark, Harrison"), as each district's hover card does, so a senator who represents a sliver of the county isn't a mystery.
 - **A county filter on the statewide table** (`/nj?view=table`, 413 rows): pick a county to get its page's table, everyone who represents any of it.
 - A missing `/photos/<id>.jpg` returns the site's HTML with a 200, not a 404.
 
@@ -32,4 +31,3 @@ What's next, roughly in order. Agents keep this current: whoever finishes an ite
 [leg spec]: specs/legislative-votes.md
 [photo gaps]: specs/done/headshots-second-pass.md
 [workflow]: .github/workflows/rosters.yml
-[hover-card]: https://github.com/hudcostreets/tk/blob/main/specs/hover-card.md

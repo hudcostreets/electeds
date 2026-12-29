@@ -22,6 +22,15 @@
   --kbd-kbd-border: var(--line);
   --kbd-kbd-text: var(--text);
 
+  // tk-tooltip: tips dark on light (and light on dark), as the map's; cards like the page's panels.
+  --tk-tip-bg: var(--text);
+  --tk-tip-fg: var(--bg);
+  --tk-tip-border: transparent;
+  --tk-tip-font-size: .85rem;
+  --tk-card-bg: var(--surface);
+  --tk-card-fg: var(--text);
+  --tk-card-border: var(--line);
+
   scrollbar-gutter: stable;  // pages of different heights keep the same width
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
@@ -227,6 +236,52 @@ footer.site {
   pointer-events: none;
 }
 
+// ── Cards over links (`components/Cards`) ──────────────────────────────────
+.tk-card {
+  .name { font-weight: 600; font-size: 1rem; }
+  .error, p { margin: .3rem 0 0; }
+  .elsewhere { margin-top: .4rem; font-size: .82rem; }
+}
+
+.person-card {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+
+  .headshot {
+    flex: none;
+    width: 64px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: var(--line);
+  }
+  .term { margin-top: .35rem; }
+  .role { font-size: .75rem; }
+  .more { margin-top: .3rem; font-size: .82rem; }
+}
+
+.area-card {
+  .mini-map {
+    display: block;
+    width: 100%;
+    aspect-ratio: 320 / 180;
+    margin: .4rem 0;
+    .sibling { fill: none; stroke: var(--line); stroke-width: 1; }
+    .frame { fill: none; stroke: var(--muted); stroke-width: 1.25; }
+    .own { fill: var(--accent); fill-opacity: .75; stroke: var(--accent); stroke-width: 1.25; }
+  }
+}
+
+.holders {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .15rem .6rem;
+  margin: .3rem 0 0;
+
+  dd { margin: 0; }
+}
+
 // ── Officials ────────────────────────────────────────────────────────────────
 .party {
   display: inline-block;
@@ -241,7 +296,7 @@ footer.site {
 
   &[data-party='D'] { color: light-dark(#2456a6, #8db5f0); }
   &[data-party='R'] { color: light-dark(#ab3030, #f09a9a); }
-  .tooltip & { color: inherit; }
+  .tooltip &, .tk-tip & { color: inherit; }
 }
 
 .role {
