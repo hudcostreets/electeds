@@ -607,3 +607,39 @@ footer.site {
   font-size: .92rem;
   overflow-wrap: anywhere;
 }
+
+// ── Preview cards (`/cards`) ────────────────────────────────────────────────
+.cards-page {
+  .card-path {
+    display: flex;
+    gap: .5rem;
+    margin: 1rem 0;
+
+    input { flex: 1 1 auto; max-width: 28rem; }
+  }
+}
+
+.card-set {
+  // Wider than the page's column, as the window allows: the cards are for looking at.
+  width: min(calc(100vw - 2.5rem), 1500px);
+  margin-inline: calc((100% - min(calc(100vw - 2.5rem), 1500px)) / 2);
+
+  h2 { font-size: 1.1rem; }
+  h2 code { font-size: .8rem; font-weight: 400; margin-left: .5rem; }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 32rem), 1fr));
+  gap: 1rem;
+
+  figure { margin: 0; }
+  figcaption { font-size: .85rem; margin-top: .3rem; }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+}

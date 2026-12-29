@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { Area, AreaResponse, Role, Term } from '../types'
-import { ownTerms, shortTitle } from './card'
+import { ownTerms, parts, shortTitle } from './card'
 
 const area = (id: string, name: string, kind: string): Area => ({
   id, kind, name, path: id, parent_id: null, geoid: null, boundary_url: null, boundary_current: null, start_date: null, end_date: null, notes: null,
@@ -35,4 +35,16 @@ test('ownTerms: a state’s statewide officials, then how many more there are', 
   expect(names(ownTerms(response(nj), 4))).toEqual([['Governor', 'Senator'], 2])
   expect(names(ownTerms(response(nj), 2))).toEqual([['Governor'], 3])
   expect(names(ownTerms(response(ld(33)), 4))).toEqual([['Ld33'], 0])
+})
+
+test('parts: what a close-up outlines, by the kind of area', () => {
+  const county = area('34017', 'Hudson County', 'county')
+  const muni = (id: string, name: string) => ({ ...area(id, name, 'muni'), parent_id: '34017' })
+  const ward = { ...area('w', 'Jersey City Ward E', 'ward'), parent_id: 'jc' }
+  const old = { ...muni('gone', 'Gone'), end_date: '2000-01-01' }
+  const r = (a: Area, children: Area[], overlaps: AreaResponse['overlaps'] = []): AreaResponse =>
+    ({ area: a, at: '2026-12-20', scope: 'within', ancestors: [], children, overlaps, terms: [] })
+  const ids = (as: { id: string }[]) => as.map(a => a.id)
+  expect(ids(parts(r(county, [muni('jc', 'Jersey City'), muni('hob', 'Hoboken'), old, area('cd1', 'District 1', 'commissioner_district')])))).toEqual(['jc', 'hob'])
+  expect(ids(parts(r(muni('jc', 'Jersey City'), [ward])))).toEqual(['w'])
 })

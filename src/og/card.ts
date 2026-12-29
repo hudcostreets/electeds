@@ -3,13 +3,20 @@ import { shownAt } from '../areas'
 import { KIND, STATE_DISTRICTS } from '../kinds'
 import { fmtDate, officeTitle, personTitle, roleTitles, sortTerms, status, termDates } from '../terms'
 import type { Area, AreaResponse, PersonResponse, Term } from '../types'
-import { around, bounds, pathD, projector, type Shape, type Shapes } from './shapes'
-import { ACCENT, BG, EDGE, H, INK, MUTED, PANEL, W, clip, rect, text, textWidth, wrap } from './svg'
+import { around, bounds, pathD, projector, rings, type Box, type Project, type Shape, type Shapes } from './shapes'
+import type { Variant } from './variants'
+import { ACCENT, BG, EDGE, H, INK, MUTED, PANEL, W, clip, r1, rect, text, textWidth, wrap } from './svg'
 
 export interface CardOpts {
   site: string
   host: string
+  variant?: Variant
+  /** Person id → their photo, as a `data:` URL. */
+  photos?: Map<string, string>
 }
+
+const faces = (o: CardOpts) => o.variant === 'faces' || o.variant === 'both'
+const inset = (o: CardOpts) => o.variant === 'inset' || o.variant === 'both'
 
 const MAP = { x: 40, y: 40, w: 500, h: 550 }
 const X = 584
@@ -46,6 +53,169 @@ function locator(shapes: Shapes, { area, ancestors }: Pick<AreaResponse, 'area' 
     ?? (parent && map(shapes, parent.id, [], grandparent?.id ?? null))
     ?? ''
 }
+
+/** A part's name inside its parent's: "Ward E", not "Jersey City Ward E". */
+const partName = (part: Pick<Area, 'name'>, whole: Pick<Area, 'name'>) => part.name.replace(`${whole.name} `, '')
+
+const PAD = 16
+const SMALL = { w: 150, h: 150 }
+
+/** The share of `box` that `f` covers, sampled on a grid of 8×8 points. */
+function cover(f: Shape, project: Project, box: Box): number {
+  const polys = rings(f.geometry).map(r => r.map(project))
+  let hit = 0
+  for (let i = 0.5; i < 8; i++) {
+    for (let j = 0.5; j < 8; j++) {
+      const [x, y] = [box.x + box.w * i / 8, box.y + box.h * j / 8]
+      let inside = false
+      for (const ring of polys) {
+        for (let a = 0, b = ring.length - 1; a < ring.length; b = a++) {
+          const [[xa, ya], [xb, yb]] = [ring[a], ring[b]]
+          if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) inside = !inside
+        }
+      }
+      if (inside) hit++
+    }
+  }
+  return hit / 64
+}
+
+/** The panel's corners, for the small map. */
+const CORNERS: Box[] = [[0, 1], [0, 0], [1, 0], [1, 1]].map(([right, bottom]) => ({
+  x: right ? MAP.x + MAP.w - PAD - SMALL.w : MAP.x + PAD,
+  y: bottom ? MAP.y + MAP.h - PAD - SMALL.h : MAP.y + PAD,
+  ...SMALL,
+}))
+
+/**
+ * Where the close-up goes, and the small map: in the corner the area covers least; if it covers some of each, beside
+ * it, bottom left: the close-up narrowed (if it is tall) or shortened to make room.
+ */
+function layout(f: Shape): { project: Project, small: Box } {
+  const whole = projector(bounds(f), BOX)
+  const [best] = CORNERS.map(c => ({ c, share: cover(f, whole, c) })).sort((a, b) => a.share - b.share)
+  if (best.share < 0.03) return { project: whole, small: best.c }
+  const side = SMALL.w + PAD
+  const [w, s, e, n] = bounds(f)
+  const tall = (n - s) / (e - w) > BOX.h / BOX.w
+  const box = tall ? { ...BOX, x: BOX.x + side, w: BOX.w - side } : { ...BOX, h: BOX.h - SMALL.h - PAD }
+  return { project: projector(bounds(f), box), small: CORNERS[0] }
+}
+
+/**
+ * The area filling the panel, its `parts` (towns, wards) outlined within it and named where there's room; in a
+ * corner, where it is in `parent` among `siblings`. Null if it has no outline.
+ */
+function closeUp(shapes: Shapes, area: Area, parts: Pick<Area, 'id' | 'name'>[], parent: Area | null, siblings: string[]): string | null {
+  const f = shapes.get(area.id)
+  if (!f) return null
+  const { project, small: corner } = layout(f)
+  const own = pathD(f, project)
+  const drawn = parts.flatMap(a => {
+    const s = shapes.get(a.id)
+    return s && a.id !== area.id ? [{ a, s }] : []
+  })
+  const labels = drawn.flatMap(({ a, s }) => {
+    const [w, south, e, n] = bounds(s)
+    const [x0, y0] = project([w, n])
+    const [x1, y1] = project([e, south])
+    const name = partName(a, area)
+    const size = [15, 12].find(z => x1 - x0 >= textWidth(name, z, 600) + 6 && y1 - y0 >= z * 1.6)
+    if (!size) return []
+    return [text((x0 + x1) / 2, (y0 + y1) / 2 + size / 3, name, size, { fill: INK, weight: 600, anchor: 'middle' })]
+  })
+  const out = [
+    `<clipPath id="map">${rect(MAP.x, MAP.y, MAP.w, MAP.h, PANEL, 14)}</clipPath>`,
+    `<clipPath id="own"><path d="${own}"/></clipPath>`,
+    rect(MAP.x, MAP.y, MAP.w, MAP.h, PANEL, 14),
+    '<g clip-path="url(#map)">',
+    `<path d="${own}" fill="${ACCENT}" fill-opacity="0.22"/>`,
+    `<path d="${drawn.map(({ s }) => pathD(s, project)).join('')}" fill="none" stroke="${ACCENT}" stroke-opacity="0.7" stroke-width="1.25" stroke-linejoin="round" clip-path="url(#own)"/>`,
+    `<path d="${own}" fill="none" stroke="${ACCENT}" stroke-width="2.5" stroke-linejoin="round"/>`,
+    ...labels,
+    '</g>',
+  ]
+  const p = parent && shapes.get(parent.id)
+  if (p) {
+    const box = { x: corner.x + 8, y: corner.y + 8, w: corner.w - 16, h: corner.h - 16 }
+    const small = projector(bounds(p), box)
+    const others = siblings.map(id => shapes.get(id)).filter((s): s is Shape => !!s && s.id !== area.id)
+    out.push(
+      `<rect x="${corner.x}" y="${corner.y}" width="${corner.w}" height="${corner.h}" rx="8" fill="${BG}" stroke="${EDGE}"/>`,
+      `<path d="${pathD(p, small)}" fill="#27313a" stroke="#6b7883" stroke-width="1" stroke-linejoin="round"/>`,
+      `<path d="${others.map(s => pathD(s, small)).join('')}" fill="none" stroke="${EDGE}" stroke-width="0.75" stroke-linejoin="round"/>`,
+      `<path d="${pathD(f, small)}" fill="${ACCENT}" stroke="${ACCENT}" stroke-width="1" stroke-linejoin="round"/>`,
+    )
+  }
+  return out.join('')
+}
+
+/** A photo in a circle, or their initials. */
+function avatar(id: string, name: string, cx: number, cy: number, r: number, photos: Map<string, string> | undefined, n: number): string {
+  const photo = photos?.get(id)
+  if (!photo) {
+    const initials = name.replace(/"[^"]*"|\b(Jr|Sr|II|III|IV)\b\.?/g, '').split(/\s+/).filter(w => /^\p{Lu}/u.test(w))
+    const letters = `${initials[0]?.[0] ?? ''}${initials.at(-1)?.[0] ?? ''}`
+    return `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r}" fill="${EDGE}"/>` + text(cx, cy + r * 0.3, letters, r * 0.8, { fill: INK, weight: 600, anchor: 'middle' })
+  }
+  // Photos are 4 wide to 5 high, the face in the top square.
+  return `<clipPath id="av${n}"><circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r}"/></clipPath>`
+    + `<image href="${photo}" x="${r1(cx - r)}" y="${r1(cy - r)}" width="${2 * r}" height="${2.5 * r}" clip-path="url(#av${n})" preserveAspectRatio="xMidYMin slice"/>`
+}
+
+/** A photo filling the map's panel, cropped from the top. */
+function portrait(photo: string): string {
+  return [
+    `<clipPath id="map">${rect(MAP.x, MAP.y, MAP.w, MAP.h, PANEL, 14)}</clipPath>`,
+    rect(MAP.x, MAP.y, MAP.w, MAP.h, PANEL, 14),
+    `<image href="${photo}" x="${MAP.x}" y="${MAP.y}" width="${MAP.w}" height="${MAP.h}" clip-path="url(#map)" preserveAspectRatio="xMidYMin slice"/>`,
+  ].join('')
+}
+
+/** Where `area` is within `parent`, small, in the panel's corner (over a portrait). */
+function corner(shapes: Shapes, area: Area, parent: Area | null, siblings: string[]): string {
+  const f = shapes.get(area.id)
+  const p = parent && shapes.get(parent.id)
+  if (!f || !p) return ''
+  const x = MAP.x + PAD
+  const y = MAP.y + MAP.h - PAD - SMALL.h
+  const box = { x: x + 8, y: y + 8, w: SMALL.w - 16, h: SMALL.h - 16 }
+  const project = projector(STATE_DISTRICTS.includes(area.kind) ? around(bounds(f), bounds(p), 0.3, box) : bounds(p), box)
+  const others = siblings.map(id => shapes.get(id)).filter((s): s is Shape => !!s && s.id !== area.id)
+  return [
+    `<clipPath id="corner"><rect x="${x}" y="${y}" width="${SMALL.w}" height="${SMALL.h}" rx="8"/></clipPath>`,
+    `<rect x="${x}" y="${y}" width="${SMALL.w}" height="${SMALL.h}" rx="8" fill="${BG}" fill-opacity="0.9" stroke="${EDGE}"/>`,
+    '<g clip-path="url(#corner)">',
+    `<path d="${pathD(p, project)}" fill="#27313a" stroke="#6b7883" stroke-width="1" stroke-linejoin="round"/>`,
+    `<path d="${others.map(s => pathD(s, project)).join('')}" fill="none" stroke="${EDGE}" stroke-width="0.75" stroke-linejoin="round"/>`,
+    `<path d="${pathD(f, project)}" fill="${ACCENT}" stroke="${ACCENT}" stroke-width="1" stroke-linejoin="round"/>`,
+    '</g>',
+  ].join('')
+}
+
+const ROW = 50
+const AVATAR = 20
+
+/** Two columns, down then across, of photo, name and short title. */
+function faceList(terms: Term[], here: string, at: string, y0: number, o: CardOpts): string {
+  const colW = TEXT_W / 2
+  const rows = Math.ceil(terms.length / 2)
+  return terms.map((t, i) => {
+    const col = Math.floor(i / rows)
+    const cx = X + col * colW + AVATAR
+    const cy = y0 + (i % rows) * ROW
+    const tx = cx + AVATAR + 12
+    const w = colW - (tx - X - col * colW) - 12
+    const soon = status(t, at) === 'upcoming'
+    const title = shortTitle(t, here)
+    return avatar(t.person.id, t.person.name, cx, cy, AVATAR, o.photos, i)
+      + text(tx, cy - 3, clip(t.person.name, w, 19, 600), 19, { weight: 600 })
+      + text(tx, cy + 17, clip(soon ? `${title}, from ${fmtDate(t.start_date!)}` : title, w, 15), 15, { fill: soon ? ACCENT : MUTED })
+  }).join('')
+}
+
+/** How many `faceList` fits from `y`. */
+export const faceRoom = (y: number) => 2 * Math.floor((H - 84 - y) / ROW)
 
 function frame(body: string, { site, host }: CardOpts): string {
   return [
@@ -112,8 +282,31 @@ export function ownTerms(r: AreaResponse, room: number): { shown: Term[], more: 
 
 const LINE = 38
 
+/** What `inset` outlines within an area: a county's towns, a town's wards, a district's towns, the state's counties. */
+export function parts(r: AreaResponse): Pick<Area, 'id' | 'name'>[] {
+  const kids = (kind: string) => r.children.filter(c => c.kind === kind && !c.end_date)
+  if (r.area.kind === 'state') return kids('county')
+  if (r.area.kind === 'county') return kids('muni').length ? kids('muni') : kids('commissioner_district')
+  if (r.area.kind === 'muni') return kids('ward')
+  return r.overlaps.filter(o => o.kind === 'muni' && !o.end_date)
+}
+
+/** The map panel, as the variant has it. */
+function areaMap(r: AreaResponse, siblings: Area[], shapes: Shapes, o: CardOpts): string {
+  if (!inset(o)) return locator(shapes, r, siblings)
+  const parent = r.ancestors.at(-1) ?? null
+  return closeUp(shapes, r.area, parts(r), parent, siblings.map(a => a.id)) ?? locator(shapes, r, siblings)
+}
+
 export function areaCard(r: AreaResponse, siblings: Area[], shapes: Shapes, o: CardOpts): string {
   const { svg, y: y0 } = heading(r.area.name, areaSubtitle(r))
+  if (faces(o)) {
+    const room = faceRoom(y0 + 6)
+    const { shown, more } = ownTerms(r, room)
+    const list = faceList(shown, r.area.id, shownAt(r.area), y0 + 6, o)
+    const tail = more ? text(X + TEXT_W, H - 44, `+ ${more} more`, 20, { fill: ACCENT, weight: 600, anchor: 'end' }) : ''
+    return frame(areaMap(r, siblings, shapes, o) + svg + list + tail, o)
+  }
   const { shown, more } = ownTerms(r, Math.floor((H - 96 - y0) / LINE) + 1)
   let y = y0
   const lines = shown.map(t => {
@@ -128,7 +321,7 @@ export function areaCard(r: AreaResponse, siblings: Area[], shapes: Shapes, o: C
   })
   if (more) lines.push(text(X, y, `+ ${more} more`, 22, { fill: ACCENT, weight: 600 }))
   if (!shown.length) lines.push(text(X, y, 'Who represents it, and since when', 24, { fill: INK }))
-  return frame(locator(shapes, r, siblings) + svg + lines.join(''), o)
+  return frame(areaMap(r, siblings, shapes, o) + svg + lines.join(''), o)
 }
 
 /** `seat`: the area their main (first, by `sortTerms`) seat represents, and its siblings. */
@@ -150,7 +343,11 @@ export function personCard(p: PersonResponse, seat: AreaResponse, siblings: Area
   for (const t of terms.slice(1, 4)) {
     add(`${{ current: 'Also', upcoming: 'Next', unconfirmed: 'Also', past: 'Formerly' }[status(t)]}: ${t.title}`, 20, MUTED)
   }
-  return frame(locator(shapes, seat, siblings) + svg + lines.join(''), o)
+  const photo = faces(o) ? o.photos?.get(p.person.id) : undefined
+  const panel = photo
+    ? portrait(photo) + corner(shapes, seat.area, seat.ancestors.at(-1) ?? null, siblings.map(a => a.id))
+    : areaMap(seat, siblings, shapes, o)
+  return frame(panel + svg + lines.join(''), o)
 }
 
 /** The site's own card: the state and its counties. */

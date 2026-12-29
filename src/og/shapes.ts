@@ -21,7 +21,7 @@ export function decodeShapes(topo: unknown): Shapes {
 export interface Box { x: number, y: number, w: number, h: number }
 export type Project = (p: Position) => [number, number]
 
-function rings(g: Geometry): Position[][] {
+export function rings(g: Geometry): Position[][] {
   if (g.type === 'Polygon') return g.coordinates
   if (g.type === 'MultiPolygon') return g.coordinates.flat()
   return []

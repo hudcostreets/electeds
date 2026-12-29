@@ -4,6 +4,7 @@ import { LookupModal, Omnibar, ShortcutsModal, SpeedDial, useActions, useHotkeys
 import { GitHubIcon, ThemeIcon } from './components/icons'
 import { Search } from './components/Search'
 import AreaPage from './pages/AreaPage'
+import CardsPage from './pages/CardsPage'
 import ChangesPage from './pages/ChangesPage'
 import FindPage from './pages/FindPage'
 import Home from './pages/Home'
@@ -64,6 +65,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/cards" element={<CardsPage />} />
           <Route path="/changes" element={<ChangesPage />} />
           <Route path="/find" element={<FindPage />} />
           <Route path="/people/:id" element={<PersonPage />} />
