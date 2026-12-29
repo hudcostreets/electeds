@@ -96,7 +96,7 @@ function Results({ data, label, accuracy }: { data: PointResponse } & FoundState
             <p className="notice">Town officials aren’t shown: we don’t have {county.name}’s town governments yet, just Hudson County’s.</p>
           )}
         </div>
-        <Pinned areas={areas} at={at} />
+        <aside><Pinned areas={areas} at={at} /></aside>
       </section>
       {governments.map(({ name, area, districts, terms }) => (
         <Section

@@ -1,9 +1,15 @@
-/** A locator map: outlines you can hover and click through, no basemap. */
+/**
+ * A locator map: outlines you can hover and click through, no basemap. An area a row on the page points at (see
+ * `lib/hover`) lights up if it's on the map, or is drawn over it: filled where it meets the frame, outlined beyond,
+ * among the outlines of its siblings.
+ */
 import { FloatingPortal, flip, offset, shift, useFloating } from '@floating-ui/react'
-import { useMemo, useState, type PointerEvent, type ReactNode } from 'react'
+import { useId, useMemo, useState, type PointerEvent, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { sameMap } from '../../../src/areas'
 import { around, bounds, pathD, projector, type Shape } from '../../../src/og/shapes'
-import { useShapes } from '../lib/api'
+import { useAreas, useShapes } from '../lib/api'
+import { useHovered } from '../lib/hover'
 
 export interface MapArea {
   id: string
@@ -35,7 +41,11 @@ const BOX = { x: 6, y: 6, w: W - 12, h: H - 12 }
 const ZOOM = 0.25
 
 export function AreaMap({ areas, frame, focus, zoom = false, pin }: Props) {
-  const { data: shapes } = useShapes(areas.some(a => a.end_date))
+  const pointed = useHovered()
+  const { data: index } = useAreas()
+  const hot = pointed ? index?.areas.find(a => a.id === pointed) : undefined
+  const { data: shapes } = useShapes(areas.some(a => a.end_date) || !!hot?.end_date)
+  const clip = `frame${useId().replace(/\W/g, '')}`
   const navigate = useNavigate()
   const [hover, setHover] = useState<MapArea | null>(null)
   const { refs, floatingStyles } = useFloating({ placement: 'top', middleware: [offset(12), flip(), shift({ padding: 8 })] })
@@ -58,7 +68,18 @@ export function AreaMap({ areas, frame, focus, zoom = false, pin }: Props) {
     }
   }, [shapes, areas, frame, focus, zoom])
 
+  const overlay = useMemo(() => {
+    if (!drawn || !shapes || !index || !hot || drawn.areas.some(a => a.id === hot.id)) return null
+    const d = (id: string) => {
+      const s = shapes.get(id)
+      return s ? [pathD(s, drawn.project)] : []
+    }
+    const [own] = d(hot.id)
+    return own ? { d: own, siblings: index.areas.filter(a => a.id !== hot.id && sameMap(a, hot)).flatMap(a => d(a.id)) } : null
+  }, [drawn, shapes, index, hot])
+
   if (!drawn) return null
+  const lit = drawn.areas.some(a => a.id === hot?.id)
   const track = (a: MapArea) => ({ clientX: x, clientY: y, pointerType }: PointerEvent) => {
     if (pointerType === 'touch') return  // a tap opens the page
     setHover(a)
@@ -66,7 +87,12 @@ export function AreaMap({ areas, frame, focus, zoom = false, pin }: Props) {
   }
   return (
     <figure className="area-map">
-      <svg className={drawn.zoomed ? 'zoomed' : undefined} viewBox={`0 0 ${W} ${H}`} onPointerLeave={() => setHover(null)}>
+      <svg
+        className={[drawn.zoomed && 'zoomed', lit && 'pointing', overlay && 'overlaid'].filter(Boolean).join(' ') || undefined}
+        viewBox={`0 0 ${W} ${H}`}
+        onPointerLeave={() => setHover(null)}
+      >
+        <defs><clipPath id={clip}><path d={drawn.outer} /></clipPath></defs>
         <path className="outer" d={drawn.outer} />
         {drawn.areas.map(a => (
           <a
@@ -81,9 +107,16 @@ export function AreaMap({ areas, frame, focus, zoom = false, pin }: Props) {
             onPointerMove={track(a)}
             onPointerLeave={() => setHover(null)}
           >
-            <path className={a.id === focus ? 'area focus' : 'area'} d={a.d} />
+            <path className={['area', a.id === focus && 'focus', a.id === hot?.id && 'hot'].filter(Boolean).join(' ')} d={a.d} />
           </a>
         ))}
+        {overlay && (
+          <g className="pointed">
+            {overlay.siblings.map(d => <path key={d} className="sibling" d={d} />)}
+            <path className="hot-fill" d={overlay.d} clipPath={`url(#${clip})`} />
+            <path className="hot-edge" d={overlay.d} />
+          </g>
+        )}
         {pin && <Pin at={drawn.project([pin.lon, pin.lat])} />}
       </svg>
       {hover && (

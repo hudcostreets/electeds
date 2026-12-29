@@ -6,6 +6,7 @@ import { HotkeysProvider } from 'use-kbd'
 import 'use-kbd/styles.css'
 import App from './App'
 import { HttpError } from './lib/api'
+import { HoverProvider } from './lib/hover'
 import './App.scss'
 
 const client = new QueryClient({
@@ -23,7 +24,9 @@ createRoot(document.getElementById('root')!).render(
     <QueryClientProvider client={client}>
       <BrowserRouter>
         <HotkeysProvider config={{ storageKey: 'electeds' }}>
-          <App />
+          <HoverProvider>
+            <App />
+          </HoverProvider>
         </HotkeysProvider>
       </BrowserRouter>
     </QueryClientProvider>

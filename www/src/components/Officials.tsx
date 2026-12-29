@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom'
 import { fmtDate, listed, roleTitles, sortTerms, status } from '../../../src/terms'
 import type { Term } from '../../../src/types'
+import { Points } from '../lib/hover'
 import { Party } from './bits'
 import { Tooltip } from './Tooltip'
 
@@ -36,7 +37,7 @@ function Dates({ term, at }: { term: Term, at: string }) {
 function Row({ term, at, seat }: { term: Term, at: string, seat: boolean }) {
   const { person, party, roles, office } = term
   return (
-    <li className={status(term, at)}>
+    <Points area={term.seat.area_id} className={status(term, at)}>
       {seat && (
         term.seat.area_id === office.jurisdiction_id
           ? <span className="seat">{term.seat.label}</span>
@@ -47,7 +48,7 @@ function Row({ term, at, seat }: { term: Term, at: string, seat: boolean }) {
         {roleTitles(roles, at).map(r => <span key={r} className="role">{r}</span>)}
       </span>
       <Dates term={term} at={at} />
-    </li>
+    </Points>
   )
 }
 

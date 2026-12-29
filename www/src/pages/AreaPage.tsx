@@ -11,6 +11,7 @@ import { DatePicker } from '../components/DatePicker'
 import { Officials } from '../components/Officials'
 import { Crumbs, Failed, Loading, NotFound, Party, Section, useTitle } from '../components/bits'
 import { useArea, useAreas, useShapes, YMD_RE } from '../lib/api'
+import { Points } from '../lib/hover'
 
 const isMayor = (t: Term, at: string) =>
   t.office.type === 'mayor' || t.roles.some(r => r.role === 'mayor' && status(r, at) === 'current')
@@ -79,7 +80,7 @@ function Covers({ overlaps }: { overlaps: Overlap[] }) {
         <p>
           {counties.map((c, i) => (
             <Fragment key={c.id}>
-              {i > 0 && ', '}{isPart(c) && 'part of '}<Link to={`/${c.path}`}>{c.name}</Link>
+              {i > 0 && ', '}{isPart(c) && 'part of '}<Points as="span" area={c.id}><Link to={`/${c.path}`}>{c.name}</Link></Points>
             </Fragment>
           ))}
         </p>
@@ -88,18 +89,18 @@ function Covers({ overlaps }: { overlaps: Overlap[] }) {
         {munis.map(m => {
           const split = isPart(m) ? wards.filter(w => w.path.startsWith(`${m.path}/`)) : []
           return (
-            <li key={m.id}>
+            <Points key={m.id} area={m.id}>
               <span><Link to={`/${m.path}`}>{m.name}</Link>{isPart(m) && <span className="muted"> (part)</span>}</span>
               {split.length > 0 && (
                 <span className="muted">
                   {split.map((w, i) => (
                     <Fragment key={w.id}>
-                      {i > 0 && ', '}{isPart(w) && 'part of '}<Link to={`/${w.path}`}>{w.name.replace(`${m.name} `, '')}</Link>
+                      {i > 0 && ', '}{isPart(w) && 'part of '}<Points as="span" area={w.id}><Link to={`/${w.path}`}>{w.name.replace(`${m.name} `, '')}</Link></Points>
                     </Fragment>
                   ))}
                 </span>
               )}
-            </li>
+            </Points>
           )
         })}
       </ul>
@@ -120,7 +121,7 @@ function Districts({ kind, areas, terms, at }: { kind: string, areas: Area[], te
     <Section title={KIND_PLURAL[kind]}>
       <ul className="places detailed">
         {numbered.map(d => (
-          <li key={d.id}>
+          <Points key={d.id} area={d.id}>
             <Link to={`/${d.path}`}>{d.name.replace(/^.* (?=District )/, '')}</Link>
             {sortTerms(terms.filter(t => t.seat.area_id === d.id), at)
               .filter(t => listed(t, at))
@@ -131,7 +132,7 @@ function Districts({ kind, areas, terms, at }: { kind: string, areas: Area[], te
                   {t.end_date && status(t, at) === 'current' && <span className="soon"> until {fmtDate(t.end_date)}</span>}
                 </span>
               ))}
-          </li>
+          </Points>
         ))}
       </ul>
     </Section>
@@ -191,41 +192,43 @@ function AreaView({ data }: { data: AreaResponse }) {
             ? <Officials terms={ownShown} at={at} />
             : <p>No {area.kind}wide offices are loaded yet. Pick a place below.</p>}
         </div>
-        <Locator data={data} children={children} at={at} />
-      </section>
-      {above.some(t => listed(t, at)) && (
-        <Section title={`Also representing ${area.name}`}>
-          <Officials terms={above} at={at} />
-          {split && (
-            <p className="muted">
-              {area.name} is split between {split}. <Link to="/find">Look up an address</Link> to see which it’s in.
-            </p>
+        <aside><Locator data={data} children={children} at={at} /></aside>
+        <div className="rest">
+          {above.some(t => listed(t, at)) && (
+            <Section title={`Also representing ${area.name}`}>
+              <Officials terms={above} at={at} />
+              {split && (
+                <p className="muted">
+                  {area.name} is split between {split}. <Link to="/find">Look up an address</Link> to see which it’s in.
+                </p>
+              )}
+            </Section>
           )}
-        </Section>
-      )}
-      {DISTRICTS.includes(area.kind) && overlaps.length > 0 && <Covers overlaps={overlaps} />}
-      {places.length > 0 && (
-        <Section title={KIND_PLURAL[places[0].kind]}>
-          <ul className="places detailed">
-            {places.map(p => (
-              <li key={p.id}>
-                <Link to={`/${p.path}`}>{p.name}</Link>
-                {lead(terms, p, at).map(t => (
-                  <span key={t.id} className="muted">
-                    {p.kind === 'muni' ? 'Mayor' : 'Executive'} <Link to={`/people/${t.person.id}`}>{t.person.name}</Link> <Party party={t.party} />
-                  </span>
+          {DISTRICTS.includes(area.kind) && overlaps.length > 0 && <Covers overlaps={overlaps} />}
+          {places.length > 0 && (
+            <Section title={KIND_PLURAL[places[0].kind]}>
+              <ul className="places detailed">
+                {places.map(p => (
+                  <Points key={p.id} area={p.id}>
+                    <Link to={`/${p.path}`}>{p.name}</Link>
+                    {lead(terms, p, at).map(t => (
+                      <span key={t.id} className="muted">
+                        {p.kind === 'muni' ? 'Mayor' : 'Executive'} <Link to={`/people/${t.person.id}`}>{t.person.name}</Link> <Party party={t.party} />
+                      </span>
+                    ))}
+                  </Points>
                 ))}
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-      {area.kind === 'state' && STATE_DISTRICTS.map(kind => (
-        <Districts key={kind} kind={kind} areas={children.filter(c => c.kind === kind)} terms={terms} at={at} />
-      ))}
-      <Section title="Recent changes here" aside={<Link to={`/changes?area=${area.id}`}>All changes</Link>}>
-        <ChangeLog filter={{ area: area.id }} max={5} />
-      </Section>
+              </ul>
+            </Section>
+          )}
+          {area.kind === 'state' && STATE_DISTRICTS.map(kind => (
+            <Districts key={kind} kind={kind} areas={children.filter(c => c.kind === kind)} terms={terms} at={at} />
+          ))}
+          <Section title="Recent changes here" aside={<Link to={`/changes?area=${area.id}`}>All changes</Link>}>
+            <ChangeLog filter={{ area: area.id }} max={5} />
+          </Section>
+        </div>
+      </section>
     </>
   )
 }

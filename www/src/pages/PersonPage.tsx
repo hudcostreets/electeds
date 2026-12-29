@@ -7,6 +7,7 @@ import { AreaMap } from '../components/AreaMap'
 import { ChangeLog } from '../components/ChangeLog'
 import { Crumbs, Failed, Loading, Party, Section, useTitle } from '../components/bits'
 import { useArea, useAreas, usePerson } from '../lib/api'
+import { Points } from '../lib/hover'
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 
@@ -14,7 +15,7 @@ function TermCard({ term }: { term: Term }) {
   const s = status(term)
   const roles = roleTitles(term.roles)
   return (
-    <li className={`term ${s}`}>
+    <Points area={term.seat.area_id} className={`term ${s}`}>
       <h3><Link to={`/${term.seat.area.path}`}>{term.title}</Link></h3>
       <p>
         {roles.map(r => <span key={r} className="role">{r}</span>)}
@@ -28,7 +29,7 @@ function TermCard({ term }: { term: Term }) {
         </summary>
         <ul>{term.sources?.map(url => <li key={url}><a href={url} target="_blank" rel="noreferrer">{host(url)}</a> <span className="muted url">{url}</span></li>)}</ul>
       </details>
-    </li>
+    </Points>
   )
 }
 
@@ -99,7 +100,7 @@ export default function PersonPage() {
           <ul className="terms">{terms.map(t => <TermCard key={t.id} term={t} />)}</ul>
           <Elsewhere person={person} />
         </div>
-        <SeatMap term={main} />
+        <aside><SeatMap term={main} /></aside>
       </section>
       <Section title="Changes to this record"><ChangeLog filter={{ person: person.id }} /></Section>
     </>

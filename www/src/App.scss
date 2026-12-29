@@ -138,14 +138,35 @@ section {
   gap: 2rem;
   align-items: start;
 
+  grid-template-rows: auto 1fr;
+
   > div {
     display: flex;
     flex-direction: column;
     gap: .8rem;
     min-width: 0;
   }
+  // The map, beside the top of the page and whatever follows (`.rest`), stays in view as the page scrolls past.
+  > aside {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 1rem;
+  }
+  > .rest {
+    grid-column: 1;
+    gap: 2.5rem;
+  }
+  // On a phone the map comes after the top of the page, and scrolls away with it.
   @media (max-width: 760px) {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+
+    > aside {
+      grid-column: auto;
+      grid-row: auto;
+      position: static;
+    }
   }
 }
 
@@ -370,6 +391,23 @@ footer.site {
   }
   a:hover .area, a:focus-visible .area, .focus { fill: var(--accent); }
   a:focus-visible { outline: none; }
+  // An area pointed at from the page: lit if it's on the map, else drawn over it.
+  &.pointing .focus { fill: var(--accent-soft); }
+  &.pointing .hot { fill: var(--accent); }
+  &.overlaid .area { fill-opacity: .45; }
+  .pointed path { pointer-events: none; }
+  .sibling {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1;
+    stroke-dasharray: 4 3;
+  }
+  .hot-fill { fill: var(--accent); fill-opacity: .8; }
+  .hot-edge {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.75;
+  }
   .pin {
     pointer-events: none;
     fill: var(--soon);
