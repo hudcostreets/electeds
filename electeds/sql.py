@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Sequence
+from dataclasses import asdict
 
 from electeds.changes import Change, Commit
 from electeds.paths import area_path, last_name
@@ -12,9 +13,14 @@ from electeds.seeds import Seeds
 
 # Children before parents, so drops don't trip foreign keys.
 TABLES = (
-    "changes", "commits", "term_sources", "roles", "terms", "sources", "seats", "offices", "people", "overlaps", "boundaries", "areas",
+    "changes", "commits", "contacts", "term_sources", "roles", "terms", "sources", "seats", "offices", "people", "overlaps", "boundaries",
+    "areas",
 )
 MAX_STATEMENT = 50_000  # bytes; D1 caps a statement at 100 KB
+
+
+def _json(v) -> str:
+    return json.dumps(v, ensure_ascii=False, separators=(",", ":"))
 
 
 def literal(v) -> str:
@@ -126,6 +132,17 @@ def render(
         ("person_id", "office_id", "role", "title", "start_date", "end_date", "observed_on"),
         [(r.person_id, r.office_id, r.role, r.title, r.start, r.end, r.observed) for r in seeds.roles],
     )
+    stmts += inserts(
+        "contacts",
+        ("office_id", "person_id", "web", "email", "form", "locations", "sources", "checked", "notes"),
+        [
+            (
+                c.office_id, c.person_id, c.web, c.email, c.form, _json([asdict(loc) for loc in c.locations]), _json(c.sources),
+                c.checked, c.notes,
+            )
+            for c in seeds.contacts
+        ],
+    )
     stmts += inserts("sources", ("id", "url"), [(i, url) for url, i in source_ids.items()])
     stmts += inserts("term_sources", ("term_id", "source_id"), sorted(set(term_sources)))
     stmts += inserts("commits", ("sha", "date", "subject"), [(c.sha, c.date, c.subject) for c in commits])
@@ -133,7 +150,7 @@ def render(
         "changes",
         ("id", "sha", "op", "entity", "key", "area_id", "person_id", "fields"),
         [
-            (i, c.sha, c.op, c.entity, c.key, c.area_id, c.person_id, json.dumps(c.fields, ensure_ascii=False, separators=(",", ":")))
+            (i, c.sha, c.op, c.entity, c.key, c.area_id, c.person_id, _json(c.fields))
             for i, c in enumerate(changes, 1)
         ],
     )

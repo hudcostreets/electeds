@@ -9,6 +9,7 @@ import { status } from '../../../src/terms'
 import type { Term } from '../../../src/types'
 import { Points } from '../lib/hover'
 import { AreaLink, PersonLink } from './Cards'
+import { Phone } from './Contact'
 
 type Column = Exclude<typeof COLUMNS[number], 'page'>
 const SHOWN = COLUMNS.filter((c): c is Column => c !== 'page')
@@ -56,6 +57,9 @@ export function OfficialsTable({ terms, at }: { terms: Term[], at: string }) {
   const cell = (r: OfficialRow, c: Column) => {
     if (c === 'name') return <PersonLink person={r.term.person} />
     if (c === 'seat' && r.seat) return <AreaLink area={r.term.seat.area}>{r.seat}</AreaLink>
+    if (c === 'email' && r.email) return <a href={`mailto:${r.email}`}>{r.email}</a>
+    if (c === 'phone' && r.phone) return <Phone phone={r.phone} />
+    if ((c === 'website' || c === 'contact_form') && r[c]) return <a href={r[c]} target="_blank" rel="noreferrer">{r[c]}</a>
     return r[c]
   }
   return (

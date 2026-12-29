@@ -14,6 +14,7 @@ NJLEG = "https://www.njleg.state.nj.us"
 ROSTER = f"{NJLEG}/legislative-roster"
 LEADERSHIP = f"{NJLEG}/leadership"
 CONGRESS = "https://unitedstates.github.io/congress-legislators/legislators-current.json"  # CC0
+USER_AGENT = "electeds (NJ elected officials database; https://github.com/hudcostreets/electeds)"
 
 CHAMBERS = {"Senate": "34-state-senate", "Assembly": "34-state-assembly", "General Assembly": "34-state-assembly"}
 OFFICES = ("34-state-senate", "34-state-assembly", "34-us-senate", "34-us-house")
@@ -43,8 +44,8 @@ class Difference:
         return f"{self.seat_id}: {self.text}"
 
 
-def _get(url: str) -> str:
-    with urlopen(Request(url, headers={"User-Agent": "electeds (roster check)"}), timeout=60) as r:
+def fetch_page(url: str) -> str:
+    with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=120) as r:
         return r.read().decode()
 
 
@@ -87,7 +88,7 @@ def parse_congress(legislators: str) -> list[Member]:
 
 
 def fetch() -> list[Member]:
-    return parse_legislature(_get(ROSTER), _get(LEADERSHIP)) + parse_congress(_get(CONGRESS))
+    return parse_legislature(fetch_page(ROSTER), fetch_page(LEADERSHIP)) + parse_congress(fetch_page(CONGRESS))
 
 
 def compare(seeds: Seeds, members: list[Member], at: str) -> list[Difference]:

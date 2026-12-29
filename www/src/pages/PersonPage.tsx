@@ -1,11 +1,12 @@
 import { useParams } from 'react-router-dom'
 import { sameMap } from '../../../src/areas'
 import { STATE_DISTRICTS } from '../../../src/kinds'
-import { fmtDate, roleTitles, sortTerms, status, termDates } from '../../../src/terms'
+import { fmtDate, listed, officeTitle, roleTitles, sortTerms, status, termDates } from '../../../src/terms'
 import type { Person, Term } from '../../../src/types'
 import { AreaMap } from '../components/AreaMap'
 import { AreaLink } from '../components/Cards'
 import { ChangeLog } from '../components/ChangeLog'
+import { ContactDetails } from '../components/Contact'
 import { Crumbs, Failed, Loading, Party, Section, useTitle } from '../components/bits'
 import { useArea, useAreas, usePerson } from '../lib/api'
 import { Points } from '../lib/hover'
@@ -64,6 +65,32 @@ function Elsewhere({ person }: { person: Person }) {
   )
 }
 
+/**
+ * How to reach them in each office they hold or are about to: their own contact details, then the office's (its clerk).
+ * Named by office only if there are several.
+ */
+function Contacts({ terms }: { terms: Term[] }) {
+  const offices = [...new Map(terms.filter(t => listed(t)).map(t => [t.office.id, t])).values()]
+    .filter(t => t.contact || t.office.contact)
+  if (!offices.length) return null
+  return (
+    <Section title="Contact">
+      {offices.map(t => (
+        <div key={t.office.id} className="contacts">
+          {offices.length > 1 && <h3>{officeTitle(t.office.type, t.office.name, t.office.jurisdiction.name)}</h3>}
+          {t.contact && <ContactDetails contact={t.contact} />}
+          {t.office.contact && (
+            <>
+              <h4>{t.office.name}</h4>
+              <ContactDetails contact={t.office.contact} />
+            </>
+          )}
+        </div>
+      ))}
+    </Section>
+  )
+}
+
 /** The area their main seat represents, among its siblings. */
 function SeatMap({ term }: { term: Term }) {
   const { data: areas } = useAreas()
@@ -99,6 +126,7 @@ export default function PersonPage() {
           {person.photo_url && <Headshot person={person} />}
           {person.notes && <p>{person.notes}</p>}
           <ul className="terms">{terms.map(t => <TermCard key={t.id} term={t} />)}</ul>
+          <Contacts terms={terms} />
           <Elsewhere person={person} />
         </div>
         <aside><SeatMap term={main} /></aside>

@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from datetime import date
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import yaml
 
@@ -32,6 +32,13 @@ SEAT_KEYS = {"id", "label", "area", "members"}
 TERM_KEYS = {"name", "person", "seat", "party", "start", "end", "observed", "basis", "roles", "sources", "notes"}
 ROLE_KEYS = {"role", "title", "start", "end", "observed"}
 YMD_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+CONTACTS_DIR = "contacts"  # files in a directory of this name hold contact details (`load_contacts`)
+CONTACTS_FILE_KEYS = {"checked", "sources", "notes", "contacts"}
+CONTACT_KEYS = {"office", "person", "web", "email", "form", "locations", "sources", "notes"}
+LOCATION_KEYS = {"label", "address", "phone", "fax"}
+PHONE_RE = re.compile(r"^\(\d{3}\) \d{3}-\d{4}(?: ext\. \d+)?$")  # '(201) 795-6000', '(201) 795-6001 ext. 6008'
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", re.I)
+URL_RE = re.compile(r"^https?://[^\s]+$")
 # Terms in one office this close together are unbroken service: a Congress's term ends on Jan 3, and until the 1980s
 # the next was sometimes sworn in as late as the 15th.
 CONTINUOUS_DAYS = 31
@@ -133,6 +140,29 @@ class Term:
 
 
 @dataclass
+class Location:
+    """An office (in the other sense): where to write or call."""
+    label: str | None = None  # 'District office', 'Washington office', 'Clerk of the Board'
+    address: str | None = None
+    phone: str | None = None
+    fax: str | None = None
+
+
+@dataclass
+class Contact:
+    """Public contact details: an office's own (`person_id` None: its page, its clerk), or its holder's while in it."""
+    office_id: str
+    person_id: str | None
+    checked: str  # when last checked against `sources`
+    sources: list[str]
+    web: str | None = None  # their page on the government's site, or the office's
+    email: str | None = None
+    form: str | None = None  # a web contact form
+    locations: list[Location] = field(default_factory=list)
+    notes: str | None = None
+
+
+@dataclass
 class Seeds:
     areas: dict[str, Area] = field(default_factory=dict)
     people: dict[str, Person] = field(default_factory=dict)
@@ -140,6 +170,7 @@ class Seeds:
     seats: dict[str, Seat] = field(default_factory=dict)
     terms: list[Term] = field(default_factory=list)
     roles: list[Role] = field(default_factory=list)
+    contacts: list[Contact] = field(default_factory=list)
 
 
 def _ymd(v, where: str, errors: list[str]) -> str | None:
@@ -332,6 +363,59 @@ def load_people(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
                 setattr(person, k, attrs[k])
 
 
+def is_contacts(path: str) -> bool:
+    return PurePosixPath(path).parent.name == CONTACTS_DIR
+
+
+def load_contacts(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
+    """A contacts file (format: `data/README.md`). Each entry's office must exist, and its person must have held it."""
+    _check_keys(doc, CONTACTS_FILE_KEYS, path, errors)
+    if doc.get("checked") is None:
+        errors.append(f"{path}: needs `checked`")
+    checked = _ymd(doc.get("checked"), f"{path}: checked", errors)
+    file_sources = doc.get("sources") or []
+    held = {(t.person_id, seeds.seats[t.seat_id].office_id) for t in seeds.terms if t.seat_id in seeds.seats}
+    seen = {(c.office_id, c.person_id) for c in seeds.contacts}
+    for i, d in enumerate(doc.get("contacts") or []):
+        office, person = d.get("office"), d.get("person")
+        where = f"{path}: contacts[{i}] ({office}{f' / {person}' if person else ''})"
+        _check_keys(d, CONTACT_KEYS, where, errors)
+        if office not in seeds.offices:
+            errors.append(f"{where}: no office {office!r}")
+            continue
+        if person is not None and (person, office) not in held:
+            errors.append(f"{where}: {person!r} has no term in {office!r}")
+        if (office, person) in seen:
+            errors.append(f"{where}: listed twice")
+        seen.add((office, person))
+        locations = []
+        for j, loc in enumerate(d.get("locations") or []):
+            at = f"{where}: locations[{j}]"
+            _check_keys(loc, LOCATION_KEYS, at, errors)
+            if not (loc.get("address") or loc.get("phone")):
+                errors.append(f"{at}: needs an address or a phone")
+            for k in ("phone", "fax"):
+                if loc.get(k) is not None and not PHONE_RE.match(str(loc[k])):
+                    errors.append(f"{at}: bad {k} {loc[k]!r} (want '(201) 795-6000')")
+            locations.append(Location(**{k: loc.get(k) for k in LOCATION_KEYS}))
+        for k in ("web", "form"):
+            if d.get(k) is not None and not URL_RE.match(d[k]):
+                errors.append(f"{where}: bad {k} {d[k]!r}")
+        if d.get("email") is not None and not EMAIL_RE.match(d["email"]):
+            errors.append(f"{where}: bad email {d['email']!r}")
+        if not (d.get("web") or d.get("email") or d.get("form") or locations):
+            errors.append(f"{where}: no contact details")
+        sources = d.get("sources") or file_sources
+        if not sources:
+            errors.append(f"{where}: no sources, here or for the file")
+        for url in sources:
+            if not URL_RE.match(url):
+                errors.append(f"{where}: bad source {url!r}")
+        seeds.contacts.append(Contact(
+            office, person, checked or "", list(sources), d.get("web"), d.get("email"), d.get("form"), locations, d.get("notes"),
+        ))
+
+
 def check(seeds: Seeds, errors: list[str]) -> None:
     for a in seeds.areas.values():
         if a.parent_id is not None and a.parent_id not in seeds.areas:
@@ -392,11 +476,15 @@ def load_texts(texts: dict[str, str], people: str | None = None) -> Seeds:
     errors: list[str] = []
     docs = {path: yaml.load(text, YamlLoader) or {} for path, text in texts.items()}
     attrs = docs.pop(people) if people is not None else {}
+    contacts = {path: docs.pop(path) for path in list(docs) if is_contacts(path)}
     for path, doc in sorted(docs.items(), key=lambda item: (_refers(item[1]), _extends(item[1]))):  # stable: otherwise as given
         load_file(path, doc, seeds, errors)
     if people is not None:
         load_people(people, attrs, seeds, errors)
     check(seeds, errors)
+    if not errors:  # contacts refer to terms
+        for path, doc in contacts.items():
+            load_contacts(path, doc, seeds, errors)
     if errors:
         raise SeedError(errors)
     _since(seeds)

@@ -29,6 +29,13 @@ export interface OfficialRow {
   /** For those about to take office. */
   takes_office: string
   leaves: string
+  /** The holder's own contact details: their email, their first phone and address, their page on the government's
+   * site, and a contact form. */
+  email: string
+  phone: string
+  address: string
+  website: string
+  contact_form: string
   page: string
   term: Term
 }
@@ -46,6 +53,7 @@ export function officialRows(terms: Term[], at = today(), now = today()): Offici
       || byLabel(a.person.name, b.person.name))
     .map(t => {
       const upcoming = status(t, at) === 'upcoming'
+      const c = t.contact
       return {
         level: level(t.office.type),
         office: officeTitle(t.office.type, t.office.name, t.office.jurisdiction.name),
@@ -56,6 +64,11 @@ export function officialRows(terms: Term[], at = today(), now = today()): Offici
         since: upcoming ? '' : t.since ?? t.start_date ?? '',
         takes_office: upcoming ? t.start_date! : '',
         leaves: t.end_date ?? '',
+        email: c?.email ?? '',
+        phone: c?.locations.find(l => l.phone)?.phone ?? '',
+        address: c?.locations.find(l => l.address)?.address ?? '',
+        website: c?.web ?? '',
+        contact_form: c?.form ?? '',
         page: `${SITE}/people/${t.person.id}`,
         term: t,
       }
@@ -63,7 +76,9 @@ export function officialRows(terms: Term[], at = today(), now = today()): Offici
 }
 
 /** The CSV's columns, in order. */
-export const COLUMNS = ['level', 'office', 'seat', 'name', 'party', 'role', 'since', 'takes_office', 'leaves', 'page'] as const
+export const COLUMNS = [
+  'level', 'office', 'seat', 'name', 'party', 'role', 'since', 'takes_office', 'leaves', 'email', 'phone', 'address', 'website', 'contact_form', 'page',
+] as const
 
 const cell = (v: string) => /[",\r\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v
 

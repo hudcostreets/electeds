@@ -7,7 +7,7 @@ import { officialsCsv } from './csv'
 import { boundaryLoader, boxed, locate } from './locate'
 import { personTitle, seatTitle, sortTerms, status, today } from './terms'
 import type {
-  Area, AreaRef, AreaResponse, AreaSummary, ChangesResponse, CommitsResponse, Entity, Op, Overlap, Person, PersonResponse, PersonSummary,
+  Area, AreaRef, AreaResponse, AreaSummary, ChangesResponse, CommitsResponse, Contact, Entity, Op, Overlap, Person, PersonResponse, PersonSummary,
   PointResponse, Role, Scope, Term, TurnoverResponse,
 } from './types'
 
@@ -38,6 +38,20 @@ interface TermRow {
   jurisdiction_id: string
   jurisdiction_name: string
   jurisdiction_path: string
+  c_web: string | null
+  c_email: string | null
+  c_form: string | null
+  c_locations: string | null
+  c_sources: string | null
+  c_checked: string | null
+  c_notes: string | null
+  oc_web: string | null
+  oc_email: string | null
+  oc_form: string | null
+  oc_locations: string | null
+  oc_sources: string | null
+  oc_checked: string | null
+  oc_notes: string | null
 }
 
 type RoleRow = Role & { person_id: string, office_id: string }
@@ -99,6 +113,8 @@ const SCOPE_CTE: Record<Scope, string> = {
   overlapping: `${COVERING}, scope(id) AS (SELECT id FROM up UNION SELECT district_id FROM overlaps WHERE area_id = ?2)`,
 }
 
+const CONTACT_COLS = ['web', 'email', 'form', 'locations', 'sources', 'checked', 'notes'] as const
+
 const TERM_COLS = `
   t.id AS term_id, p.id AS person_id, p.name AS person_name,
   p.last_name AS person_last_name, p.photo_url IS NOT NULL AS has_photo,
@@ -107,7 +123,8 @@ const TERM_COLS = `
   s.id AS seat_id, s.label AS seat_label, s.members AS seat_members,
   sa.id AS seat_area_id, sa.name AS seat_area_name, sa.path AS seat_area_path,
   o.id AS office_id, o.type AS office_type, o.name AS office_name,
-  j.id AS jurisdiction_id, j.name AS jurisdiction_name, j.path AS jurisdiction_path`
+  j.id AS jurisdiction_id, j.name AS jurisdiction_name, j.path AS jurisdiction_path,
+  ${['c', 'oc'].flatMap(c => CONTACT_COLS.map(col => `${c}.${col} AS ${c}_${col}`)).join(', ')}`
 
 const TERM_JOINS = `
   FROM terms t
@@ -115,7 +132,9 @@ const TERM_JOINS = `
   JOIN areas sa ON sa.id = s.area_id
   JOIN offices o ON o.id = s.office_id
   JOIN areas j ON j.id = o.jurisdiction_id
-  JOIN people p ON p.id = t.person_id`
+  JOIN people p ON p.id = t.person_id
+  LEFT JOIN contacts c ON c.office_id = o.id AND c.person_id = p.id
+  LEFT JOIN contacts oc ON oc.office_id = o.id AND oc.person_id IS NULL`
 
 /** Served by the site's host, whichever host the API is called on. */
 const headshot = (id: string, hasPhoto: boolean) => hasPhoto ? `https://electeds.hccs.dev/photos/${id}.jpg` : null
@@ -127,6 +146,21 @@ function parseAt(at: string | undefined): string | null | Error {
   if (at === undefined) return today()
   if (at === 'all') return null
   return YMD_RE.test(at) ? at : new Error(`bad at=${at}: want YYYY-MM-DD or 'all'`)
+}
+
+/** The `c_` (holder's) or `oc_` (office's own) columns of a term row, if it has a contact. */
+function contactOf(t: TermRow, c: 'c' | 'oc'): Contact | null {
+  const checked = t[`${c}_checked`]
+  if (!checked) return null
+  return {
+    web: t[`${c}_web`],
+    email: t[`${c}_email`],
+    form: t[`${c}_form`],
+    locations: JSON.parse(t[`${c}_locations`] ?? '[]'),
+    sources: JSON.parse(t[`${c}_sources`] ?? '[]'),
+    checked,
+    notes: t[`${c}_notes`],
+  }
 }
 
 function shapeTerm(t: TermRow, roles: RoleRow[]): Term {
@@ -154,6 +188,7 @@ function shapeTerm(t: TermRow, roles: RoleRow[]): Term {
       ...office,
       jurisdiction_id: t.jurisdiction_id,
       jurisdiction: { id: t.jurisdiction_id, name: t.jurisdiction_name, path: t.jurisdiction_path },
+      contact: contactOf(t, 'oc'),
     },
     seat: {
       ...seat,
@@ -164,6 +199,7 @@ function shapeTerm(t: TermRow, roles: RoleRow[]): Term {
     roles: roles
       .filter(r => r.person_id === t.person_id && r.office_id === t.office_id)
       .map(({ role, title, start_date, end_date, observed_on }) => ({ role, title, start_date, end_date, observed_on })),
+    contact: contactOf(t, 'c'),
   }
 }
 

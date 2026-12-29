@@ -112,6 +112,21 @@ CREATE TABLE roles (
 );
 CREATE INDEX idx_roles_person ON roles(person_id);
 
+-- Public contact details (`data/34/contacts/`): an office's own (person_id NULL: its page, its clerk), or an
+-- officeholder's, while they hold it.
+CREATE TABLE contacts (
+  office_id TEXT NOT NULL REFERENCES offices(id),
+  person_id TEXT REFERENCES people(id),
+  web TEXT,                      -- their page on the government's site, or the office's
+  email TEXT,
+  form TEXT,                     -- a web contact form
+  locations TEXT NOT NULL,       -- JSON: [{label, address, phone, fax}], each possibly null; phones as '(201) 795-6000'
+  sources TEXT NOT NULL,         -- JSON: [url]
+  checked TEXT NOT NULL,         -- when last checked against its sources
+  notes TEXT
+);
+CREATE UNIQUE INDEX idx_contacts ON contacts(office_id, COALESCE(person_id, ''));
+
 CREATE TABLE sources (
   id INTEGER PRIMARY KEY,
   url TEXT NOT NULL UNIQUE

@@ -41,6 +41,30 @@ export interface PersonRef {
   ballotpedia_url: string | null
 }
 
+/** Where to write or call: an office, in the other sense. Phones look like '(201) 795-6001 ext. 6008'. */
+export interface Location {
+  /** 'District office', 'Washington office', 'Mobile', 'Clerk of the Board'; null when it's just their number. */
+  label: string | null
+  address: string | null
+  phone: string | null
+  fax: string | null
+}
+
+/** Public contact details, as the government (or Congress's data) publishes them for reaching an official or office. */
+export interface Contact {
+  /** Their page on the government's site, or the office's. */
+  web: string | null
+  email: string | null
+  /** A web contact form. */
+  form: string | null
+  locations: Location[]
+  /** Where these were read. */
+  sources: string[]
+  /** When they were last checked against `sources`. */
+  checked: string
+  notes: string | null
+}
+
 /** When a term (or role) is in effect; `observed_on` stands in for an unknown start. */
 export type Window = Pick<Role, 'start_date' | 'end_date' | 'observed_on'>
 
@@ -57,9 +81,12 @@ export interface Term extends Window {
   since: string | null
   basis: string
   notes: string | null
-  office: { id: string, type: string, name: string, jurisdiction_id: string, jurisdiction: AreaRef }
+  /** `contact`: the body's own (its page, its clerk). */
+  office: { id: string, type: string, name: string, jurisdiction_id: string, jurisdiction: AreaRef, contact: Contact | null }
   seat: { id: string, label: string, members: number, area_id: string, area: AreaRef }
   roles: Role[]
+  /** The holder's, in this office (the same for each of their terms in it). */
+  contact: Contact | null
   sources?: string[]
 }
 

@@ -120,6 +120,38 @@ Before adding one:
 - **Check the license at its source.** Commons pages are sometimes wrong: some call the Legislature's own portraits public domain, and its site says all rights reserved.
 - **Use one that's fair to them**: their face is visible, eyes open, and recent if there's a choice. Prefer an official portrait. No photo is better than a bad one.
 
+## Contacts
+
+`34/contacts/` holds public contact details: one file per county, for its officials and its towns' (`017-hudson.yml`), and two generated files, `legislature.yml` (`electeds contacts legislature`: district offices from the Legislature's bulk export, bio pages and contact forms from its roster page) and `congress.yml` (`electeds contacts congress`, from [congress-legislators]). Don't edit the generated ones by hand.
+
+```yaml
+checked: 2026-12-29        # when these were last checked against their sources
+sources:                   # for entries that list none
+- https://www.hcnj.us/directory/
+contacts:
+- office: 34017-commissioner      # the body's own: its page, its clerk
+  web: https://www.hcnj.us/countycommissioners/
+  locations:
+  - label: Clerk of the Board
+    address: 567 Pavonia Avenue, First Floor, Jersey City, NJ 07306
+    phone: (201) 795-6001
+- office: 34017-commissioner
+  person: kenneth-kopacz           # someone's, while they hold the office
+  web: https://www.hcnj.us/countycommissioners/bio-kenneth-kopacz/
+  email: kkopacz@hcnj.us
+  form: …                          # a web contact form
+  locations:                       # label, address, phone, fax: any of them, but an address or a phone
+  - phone: (201) 795-6001 ext. 6008
+  sources:
+  - https://www.hcnj.us/countycommissioners/bio-kenneth-kopacz/
+```
+
+- **Only what the government publishes** (or Congress's data) for reaching the official or office: their page on its site, an official email, a contact form, office addresses and phones. If a town's site lists a council member's mobile or personal email for reaching them, that counts, with a comment saying so. Nothing from campaign sites, social media or directories, and no guessed addresses (`first.last@town.gov` because a colleague's looks like that).
+- **Each value has a source**: the entry's `sources`, else the file's.
+- A number shared by everyone (the town hall's main line) goes on the body's entry, not on each person's.
+- Phones are written `(201) 795-6001`, with any extension as ` ext. 6008`.
+- Contacts are keyed by office and person, so they follow someone across seats and drop out of the site when they leave. The loader checks that the office exists and that the person has held it.
+
 ## History
 
 `34/history/` holds past holders of offices, on the districts as drawn when they served. Don't edit it by hand: change the generator and rerun it.
@@ -130,7 +162,7 @@ Before adding one:
 
 ## Checks
 
-`electeds check` (also run by `build`) fails on: unknown keys, bad dates, duplicate ids, a photo without its source, credit and license, two areas of a kind with the same GEOID, dangling area / seat references, a person id used with two different names, and any seat holding more people than its `members` on a date when one of its terms takes effect.
+`electeds check` (also run by `build`) fails on: unknown keys, bad dates, duplicate ids, contacts without a source or with a malformed phone, email or link, or for someone who never held the office, a photo without its source, credit and license, two areas of a kind with the same GEOID, dangling area / seat references, a person id used with two different names, and any seat holding more people than its `members` on a date when one of its terms takes effect.
 
 `electeds compare` checks the Legislature and Congress against their published rosters. It runs [every week], and agents settle any differences it finds.
 
@@ -141,6 +173,7 @@ Before adding one:
 - `34/congress.yml`: the 12 congressional districts, and New Jersey's senators and representatives, as of 2026-12-20, including the three taking office 2027-01-03.
 - `people.yml`: Wikidata ids for all of those but one and for 13 of Hudson's county and town officials, Bioguide ids for Congress, and photos of 96 people (everyone in Congress, the governor and lieutenant governor, 69 of the 120 legislators, and eight other county and town officials). [`specs/done/headshots.md`] lists who's missing, and why.
 - `34/munis/*.yml`: the mayors and councils (or commissions) of Hudson County's 12 towns, with ward districts where they have them, as of 2026-12-19, including people taking office 2027-01-01. Weehawken, and the four people newly elected in Kearny and Harrison, are `basis: secondary`: the township's site and the county's certified results refuse automated access.
+- `34/contacts/`: contact details for the Legislature and Congress (generated, 2026-12-29), and for Hudson County's officials and its towns' (2026-12-29): 90 of the 102 county and town officials in office or about to be, and each town's council or commission (its clerk). Missing: Weehawken (its site refuses automated access), the seven taking office 2027-01-01, and the Governor and Lieutenant Governor (the Governor's contact page refuses automated access).
 - `34/counties/*.yml`: all 21 NJ counties' commissioners, county executives (5 counties) and sheriffs, as of 2026-12-16, including people taking office 2027-01-01. Bootstrapped from household-vehicles@`f75b2fd` (`data/officials/nj_county_officials.json` and its README, which lists the research gaps), then hand-edited. Counties whose rosters couldn't be checked against the county's own site are `basis: secondary`: Atlantic, Mercer, Middlesex, Passaic, Somerset, Warren.
 
 [every week]: ../README.md#weekly-updates

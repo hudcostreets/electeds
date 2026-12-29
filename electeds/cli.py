@@ -15,10 +15,10 @@ import yaml
 
 from electeds import people, photos, wikidata
 from electeds.boundaries import build as build_boundaries
-from electeds import leg
+from electeds import contacts, leg
 from electeds.changes import Change, Commit, HistoryError, history
 from electeds.history import congress as congress_history, fetch_legislators
-from electeds.rosters import compare, fetch
+from electeds.rosters import ROSTER, compare, fetch, fetch_page
 from electeds.seeds import Area, Seeds, SeedError, load, load_texts
 from electeds.shapes import build as build_shapes, past_path as past_shapes_path
 from electeds.sql import render
@@ -359,6 +359,50 @@ def history_congress_cmd(data_dir: Path, source: Path | None):
     names = {seeds.people[pid].name: start for pid, start in out.current.items()}
     changed = set_starts(data_dir / "34" / "congress.yml", "34-us-house", names)
     err(f"wrote {len(out.files)} files; {len(out.people)} people's ids; moved {len(changed)} House terms' starts to today's map: {', '.join(changed)}")
+    _load(data_dir)
+
+
+@cli.group("contacts")
+def contacts_cmd():
+    """Generate the contact files that come from published rosters (`data/34/contacts/`)."""
+
+
+@contacts_cmd.command("legislature")
+@archive_opt
+@data_dir_opt
+def contacts_legislature_cmd(archive: Path, data_dir: Path):
+    """Legislators' district offices (the latest session's bulk export, as mirrored by `electeds leg fetch`), and
+    their bio pages and contact forms (the roster page)."""
+    seeds = _load(data_dir)
+    manifest = leg.read_manifest(LEG_MANIFEST)
+    year = max(leg.sessions_of(manifest))
+    path = f"leg-databases/{year}data/DB{year}_TEXT.zip"
+    try:
+        export = leg.verified(archive, {path: manifest[path]})[path]
+        text = contacts.legislature(year, export, fetch_page(ROSTER), leg.roster_keys(seeds), seeds, date.today().isoformat())
+    except (leg.LegError, contacts.ContactsError) as e:
+        sys.exit(str(e))
+    out = data_dir / "34" / "contacts" / "legislature.yml"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text)
+    err(f"wrote {out}")
+    _load(data_dir)
+
+
+@contacts_cmd.command("congress")
+@data_dir_opt
+def contacts_congress_cmd(data_dir: Path):
+    """Members of Congress's web sites, contact forms and offices, from congress-legislators."""
+    seeds = _load(data_dir)
+    current, offices = (json.loads(fetch_page(url)) for url in (contacts.CONGRESS_CURRENT, contacts.CONGRESS_OFFICES))
+    try:
+        text = contacts.congress(current, offices, seeds, date.today().isoformat())
+    except contacts.ContactsError as e:
+        sys.exit(str(e))
+    out = data_dir / "34" / "contacts" / "congress.yml"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text)
+    err(f"wrote {out}")
     _load(data_dir)
 
 

@@ -4,7 +4,7 @@ What's next, roughly in order. Agents keep this current: whoever finishes an ite
 
 ## Data
 
-- **Contact details**: office addresses, phones, emails and contact forms. Congress from [congress-legislators], legislators' district offices from the Legislature's `LEGBIO` export, county and town officials from their own sites. A flyer's "contact your officials" section needs these more than anything else here.
+- **Contact details** ([spec][contacts spec]): the Governor's and Lieutenant Governor's, and Weehawken's officials' (both sites refuse automated access: a person reads them); Hudson's seven new officials after they take office on 2027-01-01; then phase 3, the other 20 counties' executives, commissioners and sheriffs. The weekly roster check could regenerate the Legislature's and Congress's.
 - **Past positions** ([spec][history spec]), phases 3–5:
   - 3: the Legislature since the 1991 map (the 1991, 2001 and 2011 maps' districts and shapes, rosters since 1996, Wikipedia and Wikidata before that). Today's legislators' `start` moves to 2024-01-09, as the House's did.
   - 4: Hudson's county commissioners (freeholders) before the 2022 map.
@@ -26,7 +26,7 @@ What's next, roughly in order. Agents keep this current: whoever finishes an ite
 - **A county filter on the statewide table** (`/nj?view=table`, 413 rows): pick a county to get its page's table, everyone who represents any of it.
 - A missing `/photos/<id>.jpg` returns the site's HTML with a 200, not a 404.
 
-[congress-legislators]: https://github.com/unitedstates/congress-legislators
+[contacts spec]: specs/contacts.md
 [history spec]: specs/person-links-and-history.md
 [leg spec]: specs/legislative-votes.md
 [photo gaps]: specs/done/headshots-second-pass.md

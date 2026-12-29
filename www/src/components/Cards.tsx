@@ -15,6 +15,7 @@ import type { AreaRef, AreaResponse, Overlap, PersonRef, Term } from '../../../s
 import { areaQuery, personQuery, useArea, useAreas, usePerson, useShapes } from '../lib/api'
 import { groupBy } from '../lib/group'
 import { Party } from './bits'
+import { ContactLine } from './Contact'
 
 /** What a link to someone knows of them; the card fetches the rest. */
 type Who = Pick<PersonRef, 'id' | 'name'> & Partial<PersonRef>
@@ -92,6 +93,8 @@ function PersonCard({ person: ref }: { person: Who }) {
   const now = terms?.filter(t => status(t) === 'current' || status(t) === 'upcoming')
   const shown = now?.length ? now : terms?.slice(0, 1)
   const earlier = terms && shown ? terms.length - shown.length : 0
+  // How to reach them in their first office that says.
+  const reach = now?.find(t => t.contact)?.contact
   return (
     <div className="person-card">
       {person.headshot_url && <img className="headshot" src={`/photos/${person.id}.jpg`} alt="" width={64} height={80} />}
@@ -102,6 +105,7 @@ function PersonCard({ person: ref }: { person: Who }) {
           : shown
             ? shown.map(t => <TermLine key={t.id} term={t} />)
             : <p className="muted">Loading…</p>}
+        {reach && <ContactLine contact={reach} />}
         {earlier > 0 && <div className="muted more">and {earlier} earlier {earlier === 1 ? 'term' : 'terms'}</div>}
         <Elsewhere person={person} />
       </div>
