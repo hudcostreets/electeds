@@ -54,7 +54,7 @@ Ryan chose an area per map, and history as far back as public sources go: "that'
 
 1. **Done.** The model: dated areas, `@` ids, `at` on `/point` and `/areas`, past terms on area and person pages.
 2. **Done, back to 1973.** Congress since the 1972 map: every House term on the 1972, 1982, 1984, 1992, 2002 and 2012 maps, and the Senate since 1973. Shapes for the 1992, 2002 and 2012 maps; the three before have districts but no boundary yet (phase 5).
-3. The Legislature since the 1991 map: the rosters since 1996, Wikipedia and Wikidata before that, Senate terms from the 2-4-4 cycle.
+3. The Legislature since the 1991 map: the rosters since 1996, Wikipedia and Wikidata before that, Senate terms from the 2-4-4 cycle. Keep what consumers already rely on: earlier maps' ids match `\d{2}-(ld|cd)-(\d+)@(\d{4})` (`34-ld-13@2011`), `since` joins a person's terms in one office into unbroken runs, and `history/` files have no `as_of`. Today's legislators' `start` will move to their first day on today's map (2024-01-09), as the House's did.
 4. Hudson's county commissioners (freeholders) before the 2022 map: the county precinct layer's `FH_Dist` has the old districts.
 5. Earlier maps and members, town by town and Congress by Congress.
 
