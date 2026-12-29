@@ -63,10 +63,13 @@ export interface TextOpts {
     fill?: string
     weight?: Weight
     anchor?: 'start' | 'middle' | 'end'
+    /** An outline behind the letters, in this color, to read over a map. */
+    halo?: string
 }
 
-export function text(x: number, y: number, s: string, size: number, { fill = INK, weight = 400, anchor = 'start' }: TextOpts = {}): string {
-    return `<text x="${r1(x)}" y="${r1(y)}" font-family="Inter" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(s)}</text>`
+export function text(x: number, y: number, s: string, size: number, { fill = INK, weight = 400, anchor = 'start', halo }: TextOpts = {}): string {
+    const outline = halo ? ` stroke="${halo}" stroke-width="${r1(size / 4)}" stroke-linejoin="round" paint-order="stroke"` : ''
+    return `<text x="${r1(x)}" y="${r1(y)}" font-family="Inter" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}"${outline}>${esc(s)}</text>`
 }
 
 export function rect(x: number, y: number, w: number, h: number, fill: string, rx = 0): string {

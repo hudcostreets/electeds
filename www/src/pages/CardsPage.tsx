@@ -1,7 +1,6 @@
-/** Preview cards (`/og/…png`) for a few kinds of page, in each layout being tried out, side by side. */
+/** Preview cards (`/og/…png`) for a few kinds of page, side by side. */
 import { useState } from 'react'
 import { stringParam, useUrlState } from 'use-prms'
-import { VARIANTS, type Variant } from '../../../src/og/variants'
 import { useTitle } from '../components/bits'
 
 const SAMPLES: [string, string][] = [
@@ -12,17 +11,13 @@ const SAMPLES: [string, string][] = [
   ['Legislative District 33', 'nj/legislative-district-33'],
   ['Congressional District 8', 'nj/congressional-district-8'],
   ['New Jersey', 'nj'],
-  ['M. Teresa Ruiz', 'people/m-teresa-ruiz'],
-  ['Craig Guy (no photo)', 'people/craig-guy'],
+  ['Brian P. Stack: a town and a district', 'people/brian-p-stack'],
+  ['Tiffanie Fisher: a ward', 'people/tiffanie-fisher'],
+  ['Frank Pallone Jr.: one seat, several maps', 'people/frank-pallone-jr'],
+  ['Cory A. Booker: statewide', 'people/cory-a-booker'],
+  ['Craig Guy: no photo', 'people/craig-guy'],
   ['Home', 'home'],
 ]
-
-const ABOUT: Record<Variant, string> = {
-  classic: 'As now',
-  faces: 'Photos, two columns of names',
-  inset: 'Close up, with its parts; where it is, in a corner',
-  both: 'Photos and the close-up',
-}
 
 export default function CardsPage() {
   useTitle('Preview cards')
@@ -32,10 +27,7 @@ export default function CardsPage() {
   return (
     <section className="cards-page">
       <h1>Preview cards</h1>
-      <p className="lede">
-        The image a link to a page shows when it’s shared, in each layout being tried out. Each opens full size; add <code>?v=</code> and
-        a layout to any card’s address to see it in that one.
-      </p>
+      <p className="lede">The image a link to a page shows when it’s shared. Each opens full size.</p>
       <form
         className="card-path"
         onSubmit={e => {
@@ -46,24 +38,19 @@ export default function CardsPage() {
         <input value={draft} onChange={e => setDraft(e.target.value)} placeholder="Another page: nj/hudson/hoboken, people/…" aria-label="Page path" />
         <button type="submit">Show</button>
       </form>
-      {rows.map(([label, card]) => (
-        <section key={card} className="card-set">
-          <h2>{label} <code className="muted">{card}</code></h2>
-          <div className="card-grid">
-            {VARIANTS.map(v => {
-              const src = `/og/${card}.png${v === 'classic' ? '' : `?v=${v}`}`
-              return (
-                <figure key={v}>
-                  <a href={src} target="_blank" rel="noreferrer">
-                    <img src={src} alt={`${label}, ${v}`} loading="lazy" width={1200} height={630} />
-                  </a>
-                  <figcaption><code>{v}</code> <span className="muted">{ABOUT[v]}</span></figcaption>
-                </figure>
-              )
-            })}
-          </div>
-        </section>
-      ))}
+      <div className="card-set card-grid">
+        {rows.map(([label, card]) => {
+          const src = `/og/${card}.png`
+          return (
+            <figure key={card}>
+              <a href={src} target="_blank" rel="noreferrer">
+                <img src={src} alt={label} loading="lazy" width={1200} height={630} />
+              </a>
+              <figcaption>{label} <a className="muted" href={card === 'home' ? '/' : `/${card}`}><code>/{card === 'home' ? '' : card}</code></a></figcaption>
+            </figure>
+          )
+        })}
+      </div>
     </section>
   )
 }

@@ -34,7 +34,7 @@ export async function pageMeta(path: string, env: Env): Promise<Meta | null> {
   if (path === 'cards') {
     return {
       title: `Preview cards · ${site}`,
-      description: 'The images a link to each page shows, in each layout being tried out.',
+      description: 'The images a link to each page shows when it’s shared.',
       card: 'home',
     }
   }

@@ -1,18 +1,17 @@
 /**
- * Preview cards, drawn on request: `/og/home.png`, `/og/changes.png`, `/og/<area path>.png`, `/og/people/<id>.png`;
- * `?v=` picks a layout being tried out (`VARIANTS`, shown side by side at `/cards`). Cached at the edge per deploy,
- * data version (the newest changelog commit), day and layout.
+ * Preview cards, drawn on request: `/og/home.png`, `/og/changes.png`, `/og/<area path>.png`, `/og/people/<id>.png`
+ * (a few are shown together at `/cards`). Cached at the edge per deploy, data version (the newest changelog commit) and
+ * day.
  */
 import RESVG from '@resvg/resvg-wasm/index_bg.wasm'
 import { getArea, getPerson } from '../api'
 import type { Env } from '../env'
-import { sameMap } from '../areas'
-import { sortTerms } from '../terms'
-import type { Area } from '../types'
-import { areaCard, ownTerms, personCard, siteCard, type CardOpts } from './card'
+import { sameMap, shownAt } from '../areas'
+import { listed, sortTerms, today } from '../terms'
+import type { Area, PersonResponse } from '../types'
+import { areaCard, cardGroups, personCard, siteCard, type CardOpts, type PersonMap } from './card'
 import { ensureWasm, FONT_FILES, svgToPng } from './render'
-import { decodeShapes, PAST_SHAPES_PATH, SHAPES_PATH, type Shapes } from './shapes'
-import { VARIANTS, type Variant } from './variants'
+import { bounds, decodeShapes, PAST_SHAPES_PATH, SHAPES_PATH, type Shapes } from './shapes'
 
 export const SITE_DESCRIPTION = 'Who holds each elected office in New Jersey, the places they represent, and when that changes.'
 
@@ -51,8 +50,44 @@ async function photoUrl(env: Env, origin: string, id: string): Promise<[string, 
   }
 }
 
-const photosOf = async (env: Env, origin: string, people: { id: string, headshot_url: string | null }[]) =>
-  new Map((await Promise.all(people.filter(p => p.headshot_url).map(p => photoUrl(env, origin, p.id)))).filter(x => x !== null))
+/** Photos of the first `max` of `people` who have one. */
+const photosOf = async (env: Env, origin: string, people: { id: string, headshot_url: string | null }[], max = 30) => {
+  const ids = [...new Set(people.filter(p => p.headshot_url).map(p => p.id))].slice(0, max)
+  return new Map((await Promise.all(ids.map(id => photoUrl(env, origin, id)))).filter(x => x !== null))
+}
+
+/** Parts of a town or county that officials are elected from; a person card maps the whole, with theirs lit. */
+const DIVISIONS = ['ward', 'commissioner_district']
+
+/**
+ * What a person's card maps: the biggest area they're elected from now (or were last), any smaller ones lit within it;
+ * a ward or commissioner district within its town or county, among the others.
+ */
+async function personMap(p: PersonResponse, env: Env, shapes: Shapes, siblings: (a: Area) => Promise<Area[]>): Promise<PersonMap | null> {
+  const at = today()
+  const terms = sortTerms(p.terms, at)
+  const now = terms.filter(t => listed(t, at))
+  const ids = [...new Set((now.length ? now : terms.slice(0, 1)).map(t => t.seat.area_id))]
+  const seats = (await env.DB.prepare(`SELECT * FROM areas WHERE id IN (${ids.map(() => '?').join(', ')})`).bind(...ids).all<Area>()).results
+  const part = seats.find(a => DIVISIONS.includes(a.kind) && a.parent_id)
+  const size = (a: Area) => {
+    const s = shapes.get(a.id)
+    if (!s) return -1
+    const [w, south, e, n] = bounds(s)
+    return (e - w) * (n - south)
+  }
+  const [biggest] = [...seats].sort((a, b) => size(b) - size(a))
+  const center = part ? part.parent_id! : biggest?.id
+  if (!center) return null
+  const area = await getArea(env.DB, center)
+  if (!area) return null
+  return {
+    area,
+    siblings: await siblings(area.area),
+    kind: part?.kind,
+    lit: part ? seats.filter(a => a.kind === part.kind && a.parent_id === center).map(a => a.id) : seats.filter(a => a.id !== center).map(a => a.id),
+  }
+}
 
 async function cardSvg(path: string, env: Env, origin: string, shapes: Shapes, o: CardOpts): Promise<string | null> {
   const areas = (where: string, id: string) =>
@@ -68,35 +103,31 @@ async function cardSvg(path: string, env: Env, origin: string, shapes: Shapes, o
     area.parent_id ? (await areas('parent_id', area.parent_id)).filter(a => sameMap(a, area)) : []
   if (path.startsWith('people/')) {
     const p = await getPerson(env.DB, path.slice('people/'.length))
-    const seat = p && await getArea(env.DB, sortTerms(p.terms)[0].seat.area_id)
-    if (!p || !seat) return null
-    const photos = o.variant === 'faces' || o.variant === 'both' ? await photosOf(env, origin, [p.person]) : undefined
-    return personCard(p, seat, await siblings(seat.area), shapes, { ...o, photos })
+    const m = p && await personMap(p, env, shapes, siblings)
+    if (!p || !m) return null
+    return personCard(p, m, shapes, { ...o, photos: await photosOf(env, origin, [p.person]) })
   }
   const r = await getArea(env.DB, path, { by: 'path', at: null })
   if (!r) return null
-  // At most as many as a card lists.
-  const photos = o.variant === 'faces' || o.variant === 'both'
-    ? await photosOf(env, origin, ownTerms(r, 16).shown.map(t => t.person))
-    : undefined
-  return areaCard(r, await siblings(r.area), shapes, { ...o, photos })
+  const above = r.area.kind === 'state' ? null : await getArea(env.DB, r.area.id, { scope: 'overlapping', at: shownAt(r.area) })
+  const { groups } = cardGroups(r, above?.terms)
+  const photos = await photosOf(env, origin, groups.flatMap(g => g.terms.map(t => t.person)))
+  return areaCard(r, await siblings(r.area), shapes, { ...o, photos }, above?.terms)
 }
 
 export async function serveCard(url: URL, env: Env, ctx: ExecutionContext): Promise<Response> {
   const path = decodeURIComponent(url.pathname).replace(/^\/og\//, '').replace(/\.png$/, '')
-  const v = url.searchParams.get('v') ?? 'classic'
-  if (!VARIANTS.includes(v as Variant)) return new Response(`v: one of ${VARIANTS.join(', ')}`, { status: 400 })
-  const variant = v as Variant
   try {
     const data = await env.DB.prepare(`SELECT sha FROM commits ORDER BY date DESC LIMIT 1`).first<string>('sha')
     const key = new URL(url.pathname, url.origin)
     key.search = new URLSearchParams({
-      v: env.CF_VERSION_METADATA?.id ?? 'dev', data: data ?? '', day: new Date().toISOString().slice(0, 10), variant,
+      v: env.CF_VERSION_METADATA?.id ?? 'dev', data: data ?? '', day: new Date().toISOString().slice(0, 10),
     }).toString()
     const hit = await caches.default.match(key)
     if (hit) return hit
     const [shapes, fonts] = await Promise.all([loadShapes(env, url.origin), loadFonts(env, url.origin), ensureWasm(RESVG)])
-    const svg = await cardSvg(path, env, url.origin, shapes, { site: env.SITE_NAME, host: url.host, variant })
+    const page = path === 'home' ? '' : `/${path}`
+    const svg = await cardSvg(path, env, url.origin, shapes, { url: `${url.host}${page}` })
     if (!svg) return new Response('No such card', { status: 404 })
     const res = new Response(svgToPng(svg, fonts), {
       headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=3600' },
