@@ -1,5 +1,13 @@
 # Headshots, second pass: 3 photos, 13 Wikidata ids, and who to ask
 
+**Done 2026-12-28.** How it ended up:
+- **Photos**: all three added. I read each license and caption on Commons first. The Guard photos' Flickr licenses are confirmed by Commons' Flickr review ("Public Domain Mark"); for Zur's, that review is on the uncropped original, `211111-Z-AL508-1175`. Brennan's crop differs from the one proposed: `[120, 0, 552, 690]` stops above the "Katie for Assembly" button on her jacket and leaves room above her hair.
+- **Wikidata**: 13 added. `michael-o-griffin`'s item is an Indiana state senator, a namesake, so it's left out. The others match on office and place, as follows:
+  - Davis's item is the former Bayonne mayor, who left to become sheriff (`bayonne.yml`).
+  - Ramos's is the former Assemblyman, whose article says he's Hoboken's 4th-ward councilman.
+  - Ephros's has only a Ballotpedia id. It's the only Ephros person on Wikidata, created a month after he took his seat; Ballotpedia's page answered automated requests with a challenge, so it wasn't read.
+- **Ask permission**: [`headshots.md`][first]'s list is corrected.
+
 From the Cars Don't Fit site, 2026-12-23. A second search covered the 149 Hudson officials and legislators still without a photo (the [first pass][first] left 320 people with none). It found one usable photo among them, plus two county commissioners elsewhere, a few doubtful ones, Wikidata ids for 13 Hudson officials, and what each town's site says about reuse. Nothing for Jersey City's council or anyone else in Hudson County.
 
 ## 1. Add three photos
@@ -90,8 +98,8 @@ Bayonne, East Newark, Guttenberg, Union City and West New York reserve all right
 - **Commons search**: searching for the name together with the town found photos that the first pass's `"Name" "New Jersey"` searches missed. If the action API answers `cirrussearch-too-busy-error`, wait and try again later rather than switching to another search endpoint.
 - New uploads keep arriving: Brennan's photo appeared after the first pass. Re-running the Commons search now and then is cheap.
 
-[first]: done/headshots.md
-[links]: person-links-and-history.md
+[first]: headshots.md
+[links]: ../person-links-and-history.md
 [jc-privacy]: https://www.jerseycitynj.gov/jobs/privacypolicy
 [hc-privacy]: https://www.hcnj.us/privacy-policy/
 [hc-flickr]: https://www.flickr.com/photos/hudsoncountyexec/albums/

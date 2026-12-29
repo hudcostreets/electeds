@@ -69,12 +69,20 @@ Copies served from this site (about 240×300, with CORS like the API) would be s
 
 ## Ask permission
 
-One yes from any of these would cover everyone it has portraits of:
+One yes from any of these would cover everyone it has portraits of. Corrected 2026-12-28 from the [second pass][second pass], which read each site's terms:
 
-- **New Jersey Legislature** (Office of Legislative Services; all rights reserved): the 52 legislators without a photo.
-- **Hudson County**: its commissioners, executive and sheriff. Its site doesn't say whether photos can be reused.
-- **Hudson's towns**: Bayonne, East Newark, Guttenberg, North Bergen, Union City and West New York reserve all rights (North Bergen allows personal use only). Harrison, Hoboken, Jersey City, Kearny and Secaucus don't say. Weehawken's site refuses automated requests, so it wasn't checked.
+- **New Jersey Legislature** (Office of Legislative Services; all rights reserved): the legislators without a photo.
+- **Hudson County**: its commissioners, executive and sheriff. Its site has only a privacy policy, silent on reuse. It links an official Flickr account, `hudsoncountyexec`, whose licenses someone should check by hand.
+- **Hudson's towns**:
+  - Jersey City and Hoboken: no terms at all. Jersey City's only legal page is a privacy policy; its footer's terms links go nowhere.
+  - Kearny: only a copyright line, so all rights reserved by default.
+  - Harrison: all rights reserved, per its copyright page.
+  - Secaucus and North Bergen: personal use only. Secaucus also links an official Flickr account, `secaucusnj`, to check by hand.
+  - Bayonne, East Newark, Guttenberg, Union City and West New York reserve all rights in their footers.
+  - Weehawken's site refuses automated requests, so it wasn't checked.
+- **New Jersey Department of Veterans Affairs**: its Flickr license varies by album. Most of its 2026 albums are public domain, but the Kearny Soldier's Circle album, with Mayor Doyle, reserves all rights.
 
-The New Jersey National Guard and the State's military and veterans departments put their photos in the public domain, and often meet with legislators: 56 of the photos here are theirs. More turn up on Commons over time.
+The New Jersey National Guard puts its photos in the public domain, and often meets with legislators and county officials: 58 of the 96 photos here are the Guard's or the State's military and veterans departments'. More turn up on Commons over time; searching for a name together with its town finds some that `"Name" "New Jersey"` misses. Flickr's robots.txt forbids automated access, so find Commons copies of an account's photos (the Commons API's `list=exturlusage`, given the account's URL) or look at the account by hand.
 
 [`electeds/photos.py`]: ../../electeds/photos.py
+[second pass]: headshots-second-pass.md

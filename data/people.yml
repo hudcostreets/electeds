@@ -10,6 +10,8 @@ al-abdelaziz:
   wikidata: Q132175168
 al-barlas:
   wikidata: Q124254920
+albert-j-cifelli:
+  wikidata: Q102496863
 albio-sires:
   photo_url: https://upload.wikimedia.org/wikipedia/commons/3/3e/Albio_Sires_113th_Congress.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Albio_Sires_113th_Congress.jpg
@@ -159,6 +161,8 @@ brian-p-stack:
   photo_crop: [0, 57, 816, 1020]
 britnee-n-timberlake:
   wikidata: Q47517332
+caridad-rodriguez:
+  wikidata: Q5039538
 carmen-f-amato-jr:
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Carmen_Amato_%28March_5%2C_2025%29.jpg/960px-Carmen_Amato_%28March_5%2C_2025%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Carmen_Amato_(March_5,_2025).jpg
@@ -179,6 +183,8 @@ carol-a-murphy:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 0, 960, 1200]
+carol-jean-doyle:
+  wikidata: Q131459777
 chigozie-u-onyema:
   wikidata: Q136735547
 chris-tully:
@@ -226,6 +232,8 @@ cory-a-booker:
   photo_credit: U.S. Senate
   photo_license: public domain
   photo_crop: [68, 0, 840, 1050]
+craig-guy:
+  wikidata: Q136746418
 craig-j-coughlin:
   wikidata: Q5180849
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/ESGR_recognizes_N.J._Assembly_Speaker_%28cropped%29.jpg/960px-ESGR_recognizes_N.J._Assembly_Speaker_%28cropped%29.jpg
@@ -248,6 +256,8 @@ dawn-fantasia:
   wikidata: Q124248995
 declan-j-oscanlon-jr:
   wikidata: Q5249386
+dina-m-grilo:
+  wikidata: Q131673266
 donald-a-guardian:
   wikidata: Q16185367
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Don_Guardian_%28cropped%29.jpg/960px-Don_Guardian_%28cropped%29.jpg
@@ -283,6 +293,8 @@ ellen-j-park:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 80, 960, 1200]
+emily-b-jabbour:
+  wikidata: Q137192517
 erik-k-simonsen:
   wikidata: Q76434816
 erik-peterson:
@@ -361,6 +373,10 @@ holly-t-schepisi:
   photo_credit: Holly Schepisi
   photo_license: CC BY-SA 4.0
   photo_crop: [21, 0, 792, 990]
+jake-ephros:
+  wikidata: Q138079444
+james-a-fife:
+  wikidata: Q131674942
 james-beach:
   wikidata: Q6129513
 james-j-kennedy:
@@ -371,6 +387,8 @@ james-j-tedesco-iii:
   photo_credit: Erik Topp
   photo_license: CC BY-SA 3.0
   photo_crop: [160, 156, 708, 885]
+james-m-davis:
+  wikidata: Q131426028
 james-s-solomon:
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/James-Solomon-2025-01_%28cropped%29.jpg/960px-James-Solomon-2025-01_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:James-Solomon-2025-01_(cropped).jpg
@@ -450,6 +468,13 @@ josh-gottheimer:
   photo_crop: [208, 289, 584, 730]
 katie-brennan:
   wikidata: Q136913888
+  photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Katie_Brennan_at_No_Kings_Rally%2C_2025_%28cropped%29.jpg/960px-Katie_Brennan_at_No_Kings_Rally%2C_2025_%28cropped%29.jpg
+  photo_source: https://commons.wikimedia.org/wiki/File:Katie_Brennan_at_No_Kings_Rally,_2025_(cropped).jpg
+  photo_credit: MustardPizza
+  photo_license: CC0
+  photo_crop: [120, 0, 552, 690]  # above the campaign button on her jacket
+kenneth-kopacz:
+  wikidata: Q102490655
 kenyatta-stewart:
   wikidata: Q136735541
 kevin-p-egan:
@@ -535,6 +560,8 @@ melinda-kane:
   photo_crop: [32, 0, 600, 750]
 melissa-godesky-rodriguez:
   last_name: Godesky Rodriguez
+michael-gonnelli:
+  wikidata: Q131604289
 michael-inganamort:
   wikidata: Q124252654
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/%2811-18-2024%29_Asm_Mike_Inganamort_%28cropped%29.jpg/960px-%2811-18-2024%29_Asm_Mike_Inganamort_%28cropped%29.jpg
@@ -645,6 +672,8 @@ renee-c-burgess:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 11, 960, 1200]
+richard-f-turner:
+  wikidata: Q131681375
 rob-menendez:
   bioguide_id: M001226
   ballotpedia: Rob_Menendez_(New_Jersey)
@@ -691,6 +720,8 @@ roy-freiman:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 0, 960, 1200]
+ruben-ramos-jr:
+  wikidata: Q7375976
 sean-t-kean:
   wikidata: Q7441471
 shama-a-haider:
@@ -731,6 +762,18 @@ thomas-h-kean-jr:
   photo_credit: Office of Congressman Tom Kean
   photo_license: public domain
   photo_crop: [0, 9, 960, 1200]
+tom-pullion:
+  photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/211111-Z-AL508-1179_%2851673491588%29.jpg/960px-211111-Z-AL508-1179_%2851673491588%29.jpg
+  photo_source: https://commons.wikimedia.org/wiki/File:211111-Z-AL508-1179_(51673491588).jpg
+  photo_credit: Mark C. Olsen, New Jersey Department of Military and Veterans Affairs
+  photo_license: public domain
+  photo_crop: [321, 80, 248, 310]
+tracy-silna-zur:
+  photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Tracy_Silna_Zur_%2851672445692%29_%281%29.jpg/960px-Tracy_Silna_Zur_%2851672445692%29_%281%29.jpg
+  photo_source: https://commons.wikimedia.org/wiki/File:Tracy_Silna_Zur_(51672445692)_(1).jpg
+  photo_credit: Mark C. Olsen, New Jersey Department of Military and Veterans Affairs
+  photo_license: public domain
+  photo_crop: [120, 40, 720, 900]
 troy-singleton:
   wikidata: Q7846954
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Troy_Singleton.jpg/960px-Troy_Singleton.jpg
