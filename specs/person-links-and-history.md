@@ -31,6 +31,36 @@ Terms are current and incoming only, so a page can't say that Declan O'Scanlon w
 
 **Areas change.** Legislative districts were redrawn after each census (the current map was first used in the 2023 elections, the one before in 2011), congressional districts for 2012 and 2022, and Hudson's commissioner districts in 2022. O'Scanlon's Assembly years may span two different maps. A past term should point at the district as it was drawn then. Some options: area ids per map (`34-ld-13@2011`), or areas with validity dates and a boundary per version. The Census publishes each map's districts in TIGER (by year); Cars Don't Fit, which already makes these shapes for `electeds shapes`, can add the 2011-map legislative and congressional shapes if you pick a scheme that uses them.
 
+### Decisions (2026-12-28)
+
+Ryan chose an area per map, and history as far back as public sources go: "that's almost more reason to put together the best harmonized union of public sources we can". Nobody publishes New Jersey's officials joined to the districts as drawn when they served; that's the niche.
+
+- **An area per map.** A redrawn district is a different place, so each map's districts are their own areas, with their own boundary and town overlaps. The current map keeps today's ids (`34-ld-13`); older ones are `<id>@<year of the map's first election>` (`34-ld-13@2011`, `34-cd-8@2012`), named "…, 2011 map". Areas get optional `start` and `end`: the day officials elected on that map took office, and the day the next map's did. `/point` and `/areas` take `at` as terms do, defaulting to today, so today's answers don't change.
+- **Seats** on old areas get the same suffix (`34-state-senate-district-13@2011`); past terms point at them.
+- **Terms** stay one per term of office, with `start`, `end` and sources.
+
+### Sources
+
+| What | From | Coverage |
+|---|---|---|
+| Members of Congress | [unitedstates/congress-legislators] (CC0; Bioguide and Wikidata ids, party, district) | every New Jersey term since 1789 |
+| Congressional districts | Census: [cd103–cd110 shapefiles][prevgenz] (1992 and 2002 maps); TIGERweb's 111th and 113th/116th layers (2002 and 2012 maps) | 1992 on |
+| Legislative districts | Census: [`su34_d00`][prevgenz] (1991 map); TIGERweb's 2010 (2001 map) and 2012/2018 (2011 map) upper-house layers | 1991 on |
+| Legislators | The Legislature's `DB<year>_TEXT.zip` `ROSTER` and `LEGBIO` (district, house, party, status; district offices and phones) | sessions since 1996–97 |
+| Earlier legislators | Wikipedia's per-Legislature pages, Wikidata P39 | further back |
+| Earlier maps | Congress: UCLA's district shapefiles (check the license). Legislature: districts are unions of whole towns (Newark and Jersey City aside), so the 1973 and 1981 maps can be rebuilt from the apportionment lists and town boundaries | before 1991 |
+
+### Phases
+
+1. The model: dated areas, `@` ids, `at` on `/point` and `/areas`, past terms on area and person pages.
+2. Congress since the 1992 map: three old maps' districts and shapes, every House term since 1993, Senate terms since then.
+3. The Legislature since the 1991 map: the rosters since 1996, Wikipedia and Wikidata before that, Senate terms from the 2-4-4 cycle.
+4. Hudson's county commissioners (freeholders) before the 2022 map: the county precinct layer's `FH_Dist` has the old districts.
+5. Earlier maps and members, town by town and Congress by Congress.
+
+[unitedstates/congress-legislators]: https://github.com/unitedstates/congress-legislators
+[prevgenz]: https://www2.census.gov/geo/tiger/PREVGENZ/
+
 ## What Cars Don't Fit will do with them
 
 - Links to the person's Wikipedia, Ballotpedia and electeds.hccs.dev pages.
