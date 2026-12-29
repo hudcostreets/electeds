@@ -288,7 +288,7 @@ def wikidata_search_cmd(everyone: bool, data_dir: Path, log: Path):
             print(f"  {c.qid} {c.label}: {c.description}")
             for pos in c.positions:
                 print(f"    {pos}")
-    today = date.today().isoformat()
+    today = date.today()
     searched.update({pid: today for pid in todo})
     log.parent.mkdir(parents=True, exist_ok=True)
     log.write_text(

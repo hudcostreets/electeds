@@ -17,6 +17,9 @@ albert-j-cifelli:
   ballotpedia: Albert_Cifelli
   wikidata: Q102496863
 albio-sires:
+  ballotpedia: Albio_Sires
+  wikidata: Q527509
+  wikipedia: Albio Sires
   photo_url: https://upload.wikimedia.org/wikipedia/commons/3/3e/Albio_Sires_113th_Congress.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Albio_Sires_113th_Congress.jpg
   photo_credit: U.S. Congress
@@ -107,6 +110,9 @@ anthony-angelozzi:
   photo_credit: Aangelozzi8
   photo_license: CC0
   photo_crop: [108, 3, 756, 945]
+anthony-l-romano:
+  ballotpedia: Anthony_Romano
+  wikidata: Q102494898
 anthony-m-bucco:
   ballotpedia: Anthony_M._Bucco
   wikidata: Q7821974
@@ -206,6 +212,8 @@ caridad-rodriguez:
   wikidata: Q5039538
   wikipedia: Caridad Rodriguez
 carmen-f-amato-jr:
+  wikidata: Q124362521
+  wikipedia: Carmen Amato (politician)
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Carmen_Amato_%28March_5%2C_2025%29.jpg/960px-Carmen_Amato_%28March_5%2C_2025%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Carmen_Amato_(March_5,_2025).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -309,6 +317,10 @@ dan-hutchison:
   ballotpedia: Dan_Hutchison
   wikidata: Q124001884
   wikipedia: Dan Hutchison
+daniel-r-benson:
+  ballotpedia: Daniel_Benson
+  wikidata: Q5218512
+  wikipedia: Daniel R. Benson
 david-bailey-jr:
   wikidata: Q124166426
   wikipedia: David Bailey (New Jersey politician)
@@ -324,6 +336,8 @@ declan-j-oscanlon-jr:
   ballotpedia: 'Declan_O''Scanlon,_Jr.'
   wikidata: Q5249386
   wikipedia: Declan O'Scanlon
+dennis-levinson:
+  wikidata: Q5258646
 dina-m-grilo:
   wikidata: Q131673266
 donald-a-guardian:
@@ -484,6 +498,7 @@ james-j-kennedy:
   wikidata: Q16185415
   wikipedia: James J. Kennedy
 james-j-tedesco-iii:
+  wikidata: Q17029713
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/JimTedesco.jpg/960px-JimTedesco.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:JimTedesco.jpg
   photo_credit: Erik Topp
@@ -492,6 +507,8 @@ james-j-tedesco-iii:
 james-m-davis:
   wikidata: Q131426028
 james-s-solomon:
+  wikidata: Q137427286
+  wikipedia: James Solomon (politician)
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/James-Solomon-2025-01_%28cropped%29.jpg/960px-James-Solomon-2025-01_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:James-Solomon-2025-01_(cropped).jpg
   photo_credit: DutchTreat
@@ -525,11 +542,15 @@ jerry-walker:
   photo_license: public domain
   photo_crop: [2, 37, 892, 1115]
 joan-m-voss:
+  wikidata: Q6205524
+  wikipedia: Joan Voss
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/JoanVoss.jpg/960px-JoanVoss.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:JoanVoss.jpg
   photo_credit: Erik Topp
   photo_license: CC BY-SA 3.0
   photo_crop: [170, 99, 716, 895]
+joann-gattinelli:
+  wikidata: Q111585810
 joe-danielsen:
   ballotpedia: Joseph_Danielsen
   wikidata: Q18392777
@@ -571,6 +592,9 @@ joseph-f-vitale:
   photo_credit: New Jersey Department of Veterans Affairs
   photo_license: public domain
   photo_crop: [4, 66, 956, 1195]
+joseph-n-divincenzo-jr:
+  wikidata: Q16934968
+  wikipedia: Joseph N. DiVincenzo Jr.
 joseph-p-cryan:
   ballotpedia: Joseph_Cryan
   wikidata: Q6282358
@@ -584,6 +608,8 @@ joseph-pennacchio:
   ballotpedia: Joseph_Pennacchio
   wikidata: Q6286171
   wikipedia: Joseph Pennacchio
+joseph-signorello-iii:
+  wikidata: Q131675278
 josh-gottheimer:
   bioguide_id: G000583
   ballotpedia: Josh_Gottheimer
@@ -695,6 +721,7 @@ marisa-sweeney:
 marytrine-de-castro:
   last_name: De Castro
 maryury-a-martinetti:
+  wikidata: Q111575433
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/5.18.10MaryuryMartinettiByLuigiNovi1.jpg/960px-5.18.10MaryuryMartinettiByLuigiNovi1.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:5.18.10MaryuryMartinettiByLuigiNovi1.jpg
   photo_credit: Luigi Novi
@@ -891,6 +918,8 @@ robert-j-karabinchak:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 39, 960, 1200]
+robert-s-arace:
+  wikidata: Q131453395
 robert-w-singer:
   ballotpedia: Robert_Singer
   wikidata: Q7349815
@@ -1022,6 +1051,8 @@ wayne-p-deangelo:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 57, 960, 1200]
+wayne-zitt:
+  wikidata: Q131696730
 william-b-sampson-iv:
   ballotpedia: William_Sampson
   wikidata: Q110552309
@@ -1035,6 +1066,9 @@ william-f-moen-jr:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 79, 960, 1200]
+william-odea:
+  ballotpedia: William_O’Dea
+  wikidata: Q8016236
 william-w-spearman:
   ballotpedia: William_Spearman
   wikidata: Q55356944

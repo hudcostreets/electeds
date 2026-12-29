@@ -10,6 +10,17 @@ From the Cars Don't Fit site, 2026-12-23. Each official there has a page ("What 
 - **Then people without a QID** (most county and town officials): search Wikidata for them, matching by office and place (position held, P39, or the jurisdiction), not by name alone; the headshot pass found plenty of namesakes. Coverage will be thin: Wikipedia has articles for legislators, members of Congress, statewide officials and some mayors, few council members or commissioners. Ballotpedia covers every state legislator and member of Congress, and local officials only in the cities it covers (check whether that includes Jersey City and Newark). "No page" is a fine answer; record that it was looked up, so it isn't redone.
 - **API**: `wikipedia_url` and `ballotpedia_url` on people wherever they appear, like `headshot_url`.
 
+**Done 2026-12-28.** Of 413 people, 167 have a Wikidata item, 148 a `wikipedia` and 105 a `ballotpedia`; the API and person pages have both links.
+
+- `electeds links` fills both from each item's `enwiki` sitelink and P2390, keeping (and listing) any value already in `people.yml` that differs. It found none.
+- `electeds wikidata-search` searched for all 261 people without an item (name variants: middle initials and suffixes dropped, nicknames swapped in) and printed the humans found, with their positions held; `sources/wikidata-search.yml` records who and when. 90 had candidates, and 15 matched:
+  - By office and place in the item: Amato (Senate, District 9), DiVincenzo (Essex executive), Levinson (Atlantic executive), O'Dea and Romano (Hudson commissioner districts 2 and 5), Solomon (Jersey City mayor), Tedesco (Bergen executive), Voss (Bergen freeholder), Zitt (Guttenberg mayor).
+  - By place, with another office, confirmed elsewhere: Benson (Assembly District 14; Wikipedia's lead says he's Mercer County Executive) and Sires (Congress and Assembly; mayor of West New York since 2023, per Wikipedia). Gattinelli, Signorello and Arace were mayors of Washington Township, Roselle Park and Manchester, as their county commissioner pages say.
+  - Martinetti's item has only a Commons category, filed under "People of Union City, New Jersey" and linking her Union City page.
+  - The rest were namesakes (Lucio Fernandez's item is a Cuban-born singer), or items with nothing to match on.
+- **Ballotpedia** covers Hudson's county commissioners (it has a category for the current board) and Hudson's municipal elections. Page names for people whose item lacks P2390, or who have no item, have to be read from Ballotpedia by a person: it answers automated requests with an empty 202.
+- A lead for headshots: Martinetti's Commons category has Luigi Novi's photos of Union City events, 2010–2014, including a cropped portrait.
+
 ## 2. Past positions
 
 Terms are current and incoming only, so a page can't say that Declan O'Scanlon was in the General Assembly for about ten years before he joined the Senate on 2018-01-09. Add earlier elected terms, in New Jersey, for the people who hold office now:
