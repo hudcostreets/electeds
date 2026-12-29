@@ -588,8 +588,10 @@ offices:
     start: 2008-01-08
     roles:
     - title: Senate Majority Leader
+      start: 2022-01-11
     sources:
     - https://www.njleg.state.nj.us/legislative-roster/287/senator-ruiz
+    - https://en.wikipedia.org/wiki/Teresa_Ruiz_(politician)
   - name: Robert W. Singer
     seat: district-30
     party: R
