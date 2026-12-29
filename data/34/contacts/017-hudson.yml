@@ -819,7 +819,46 @@ contacts:
   sources:
   - https://www.ucnj.com/Directory
 
-# Weehawken: www.weehawken-nj.us answers automated requests with 403 Access Denied; needs a person.
+# Weehawken: read in a browser (the site answers automated requests with 403). The clerk's page lists each council member's email; (201) 319-6005, in every page's footer, is the town hall's.
+
+- office: 3401777930-council
+  web: https://www.weehawken-nj.us/government/mayor-and-council
+  form: https://www.weehawken-nj.us/departments/administration/contact-us
+  locations:
+  - label: Township Clerk
+    address: 400 Park Avenue, 2nd Floor, Weehawken, NJ 07086
+    phone: (201) 319-6022
+  - label: Town Hall
+    address: 400 Park Avenue, Weehawken, NJ 07086
+    phone: (201) 319-6005
+  sources:
+  - https://www.weehawken-nj.us/departments/township-clerk
+  - https://www.weehawken-nj.us/departments/administration
+- office: 3401777930-council
+  person: richard-f-turner
+  email: rturner@weehawken-nj.us
+  sources:
+  - https://www.weehawken-nj.us/departments/township-clerk
+- office: 3401777930-council
+  person: carmela-silvestri-ehret
+  email: cehret@weehawken-nj.us
+  sources:
+  - https://www.weehawken-nj.us/departments/township-clerk
+- office: 3401777930-council
+  person: robert-j-sosa
+  email: rsosa@weehawken-nj.us
+  sources:
+  - https://www.weehawken-nj.us/departments/township-clerk
+- office: 3401777930-council
+  person: susan-morales-jennings
+  email: Smorales.jennings@weehawken-nj.us
+  sources:
+  - https://www.weehawken-nj.us/departments/township-clerk
+- office: 3401777930-council
+  person: david-j-curtis
+  email: dcurtis@weehawken-nj.us
+  sources:
+  - https://www.weehawken-nj.us/departments/township-clerk
 
 # West New York: each official's page gives a phone and an email; the phones are their departments' (each commissioner directs one).
 

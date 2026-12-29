@@ -4,7 +4,7 @@ What's next, roughly in order. Agents keep this current: whoever finishes an ite
 
 ## Data
 
-- **Contact details** ([spec][contacts spec]): the Governor's and Lieutenant Governor's, and Weehawken's officials' (both sites refuse automated access: a person reads them); Hudson's seven new officials after they take office on 2027-01-01; then phase 3, the other 20 counties' executives, commissioners and sheriffs. The weekly roster check could regenerate the Legislature's and Congress's.
+- **Contact details** ([spec][contacts spec]): Hudson's seven new officials after they take office on 2027-01-01; then phase 3, the other 20 counties' executives, commissioners and sheriffs. The weekly roster check could regenerate the Legislature's and Congress's.
 - **Past positions** ([spec][history spec]), phases 3–5:
   - 3: the Legislature since the 1991 map (the 1991, 2001 and 2011 maps' districts and shapes, rosters since 1996, Wikipedia and Wikidata before that). Today's legislators' `start` moves to 2024-01-09, as the House's did.
   - 4: Hudson's county commissioners (freeholders) before the 2022 map.

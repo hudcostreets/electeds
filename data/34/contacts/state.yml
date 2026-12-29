@@ -1,0 +1,23 @@
+# The governor's and lieutenant governor's offices. Read in a browser: nj.gov's governor pages answer some automated requests with a bot check.
+checked: 2026-12-29
+contacts:
+- office: 34-governor
+  person: mikie-sherrill
+  web: https://www.nj.gov/governor/
+  form: https://www-njlib.nj.gov/GOV_TRANS_APPLICANTS/BTCustomServlet  # where the site's "Contact Us" links; it lists no phone or email
+  locations:
+  - label: Office of the Governor
+    address: PO Box 001, Trenton, NJ 08625
+  sources:
+  - https://www.nj.gov/governor/
+- office: 34-lieutenant-governor
+  person: shirley-u-emehelu
+  web: https://www.nj.gov/governor/admin/ltgovernor/
+  locations:
+  - label: Office of the Secretary of State
+    address: P.O. Box 300, Trenton, NJ 08625
+    phone: (609) 777-2581
+  notes: The lieutenant governor is also secretary of state; this is that office, at 225 West State Street, 5th floor, Trenton.
+  sources:
+  - https://www.nj.gov/governor/admin/ltgovernor/
+  - https://www.nj.gov/state/dos-directory.shtml

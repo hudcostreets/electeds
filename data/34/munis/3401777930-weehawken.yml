@@ -3,9 +3,11 @@ area:
   kind: muni
   name: Weehawken
   parent: '34017'
-as_of: 2026-12-19
-basis: secondary
+as_of: 2026-12-29
+basis: official
 sources:
+- https://www.weehawken-nj.us/government/mayor-and-council
+- https://www.weehawken-nj.us/departments/township-clerk
 - https://hudsontv.com/weehawken-holds-inauguration-ceremony/
 - https://hudsontv.com/only-one-contested-race-in-may-12th-weehawken-municipal-election/
 - https://newjerseyglobe.com/campaigns/turner-wins-again-in-weehawken-morales-jennings-snags-2nd-ward-seat/
@@ -13,9 +15,7 @@ sources:
 notes: |-
   Form of government: Faulkner Act council-manager. No directly elected mayor: the five-member Township Council (three wards, two at-large) picks the mayor and deputy mayor from its own members at its July reorganization after each election. Nonpartisan May elections, so `party` is omitted. All five seats are elected together for four years: last elected May 12, 2026, sworn in July 1, 2026, terms end 2030-06-30; next up May 2030. Nobody here takes or leaves office on 2027-01-01.
 
-  `basis` is secondary because the township's site (weehawken-nj.us) refuses automated access (403). Web-search excerpts of its Mayor and Council and Township Clerk pages, not opened directly, match this roster seat for seat and supply the name spellings. Those excerpts already show Morales-Jennings, so they postdate July 1, 2026.
-
-  Deputy mayor, sources conflict: the township-site excerpts and the county precinct layer say Carmela Silvestri-Ehret (first chosen July 2022, per Hudson TV); Wikipedia says Robert Sosa. Silvestri-Ehret is used, because Wikipedia cites that same township page, as accessed in 2024, and Sosa held the post in an earlier term. No report of the July 2026 vote was found. Worth a look at the township page by hand.
+  The township's site (weehawken-nj.us) answers automated requests with 403, so its Mayor and Council and Township Clerk pages were read in a browser on 2026-12-29. They match this roster seat for seat, and give Carmela Silvestri-Ehret as deputy mayor (Wikipedia says Robert Sosa, who held the post in an earlier term; it cites the same township page, as accessed in 2024).
 
   Sosa and Curtis have traded seats: at the July 2022 swearing-in Sosa was Ward 3 and Curtis at-large; in 2026 they ran for, and were sworn in to, at-large (Sosa) and Ward 3 (Curtis). Hudson TV's pre-election article already calls Curtis the current 3rd Ward councilman, so the switch may predate July 2026, and `start` is omitted for both.
 
@@ -62,6 +62,7 @@ offices:
   - name: Robert J. Sosa
     seat: at-large
     sources:
+    - https://www.weehawken-nj.us/government/mayor-and-council
     - https://hudsontv.com/weehawken-holds-inauguration-ceremony/
     - https://hudsontv.com/only-one-contested-race-in-may-12th-weehawken-municipal-election/
     - https://hudsontv.com/mayor-turner-weehawken-township-council-sworn-in-for-4-more-years/
@@ -73,11 +74,12 @@ offices:
     - role: deputy_mayor
       title: Deputy Mayor
     sources:
+    - https://www.weehawken-nj.us/government/mayor-and-council
     - https://hudsontv.com/weehawken-holds-inauguration-ceremony/
     - https://hudsontv.com/only-one-contested-race-in-may-12th-weehawken-municipal-election/
     - https://hudsontv.com/mayor-turner-weehawken-township-council-sworn-in-for-4-more-years/
     - https://en.wikipedia.org/wiki/Weehawken,_New_Jersey
-    notes: Wikipedia gives the deputy mayor as Sosa; see the file's notes
+    notes: Wikipedia gives the deputy mayor as Sosa; the township's page says Silvestri-Ehret
   - name: Susan Morales-Jennings
     seat: ward-2
     start: 2026-07-01
@@ -85,6 +87,7 @@ offices:
   - name: David J. Curtis
     seat: ward-3
     sources:
+    - https://www.weehawken-nj.us/government/mayor-and-council
     - https://hudsontv.com/weehawken-holds-inauguration-ceremony/
     - https://hudsontv.com/only-one-contested-race-in-may-12th-weehawken-municipal-election/
     - https://hudsontv.com/mayor-turner-weehawken-township-council-sworn-in-for-4-more-years/
