@@ -33,6 +33,7 @@ def test_diff():
         }),
         Change("abc", "added", "person", "jane-doe", None, "jane-doe", {
             "name": "Jane Doe", "last_name": None, "bioguide_id": None, "ballotpedia": None, "wikidata": None,
+            "wikipedia": None,
             "photo_url": None, "photo_source": None, "photo_credit": None, "photo_license": None, "notes": None,
         }),
         Change("abc", "changed", "term", "34017-commissioner-at-large/fanny-cedeno", "34017", "fanny-cedeno", {

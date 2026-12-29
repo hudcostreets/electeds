@@ -62,6 +62,7 @@ def seat_fields(s: Seat) -> dict:
 def person_fields(p: Person) -> dict:
     return {
         "name": p.name, "last_name": p.last_name, "bioguide_id": p.bioguide_id, "ballotpedia": p.ballotpedia, "wikidata": p.wikidata,
+        "wikipedia": p.wikipedia,
         "photo_url": p.photo_url, "photo_source": p.photo_source, "photo_credit": p.photo_credit, "photo_license": p.photo_license,
         "notes": p.notes,
     }
