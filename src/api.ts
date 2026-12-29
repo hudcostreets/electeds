@@ -3,6 +3,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { Env } from './env'
 import { SQL_IN_USE } from './areas'
+import { officialsCsv } from './csv'
 import { boundaryLoader, boxed, locate } from './locate'
 import { personTitle, seatTitle, sortTerms, status, today } from './terms'
 import type {
@@ -283,6 +284,21 @@ api.get('/areas/:id', async (c) => {
   if (!SCOPES.includes(scope)) return c.json({ error: `bad scope=${scope}: want ${SCOPES.join(' | ')}` }, 400)
   const area = await getArea(c.env.DB, id, { at, scope })
   return area ? c.json(area) : c.json({ error: 'not found' }, 404)
+})
+
+// Everyone the area's page lists, as CSV: the seats within it, and those covering or overlapping it.
+api.get('/areas/:id/officials.csv', async (c) => {
+  const id = c.req.param('id')
+  const at = c.req.query('at') ?? today()
+  if (!YMD_RE.test(at)) return c.json({ error: `bad at=${at}: want YYYY-MM-DD` }, 400)
+  const [within, overlapping] = await Promise.all(
+    (['within', 'overlapping'] as const).map(scope => getArea(c.env.DB, id, { at: null, scope })),
+  )
+  if (!within || !overlapping) return c.json({ error: 'not found' }, 404)
+  const terms = [...new Map([...within.terms, ...overlapping.terms].map(t => [t.id, t])).values()]
+  c.header('Content-Type', 'text/csv; charset=utf-8')
+  c.header('Content-Disposition', `attachment; filename="${within.area.path.replaceAll('/', '-')}-officials-${at}.csv"`)
+  return c.body(officialsCsv(terms, at))
 })
 
 function coord(v: string | undefined, name: string, limit: number): number | Error {

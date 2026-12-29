@@ -1,4 +1,5 @@
 /** The date officials are shown for, with shortcuts to the next changeovers. */
+import type { ReactNode } from 'react'
 import { fmtDate, today } from '../../../src/terms'
 import type { Term } from '../../../src/types'
 
@@ -8,7 +9,13 @@ function nextDates(terms: Term[]): string[] {
   return [...new Set(terms.flatMap(t => [t.start_date, t.end_date]).filter((d): d is string => !!d && d > now))].sort()
 }
 
-export function DatePicker({ at, setAt, terms }: { at: string, setAt: (at: string | undefined) => void, terms: Term[] }) {
+export function DatePicker({ at, setAt, terms, extra }: {
+  at: string
+  setAt: (at: string | undefined) => void
+  terms: Term[]
+  /** After the buttons, e.g. a download link. */
+  extra?: ReactNode
+}) {
   return (
     <div className="controls">
       <label>
@@ -19,6 +26,7 @@ export function DatePicker({ at, setAt, terms }: { at: string, setAt: (at: strin
       {nextDates(terms).filter(d => d !== at).slice(0, 2).map(d => (
         <button key={d} type="button" onClick={() => setAt(d)}>{fmtDate(d)}</button>
       ))}
+      {extra}
     </div>
   )
 }

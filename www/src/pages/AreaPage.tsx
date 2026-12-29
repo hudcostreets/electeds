@@ -186,7 +186,12 @@ function AreaView({ data }: { data: AreaResponse }) {
           <Crumbs items={ancestors} />
           <h1>{area.name}</h1>
           <p className="muted">{KIND[area.kind] ?? area.kind}<MapDates area={area} />{area.notes && ` · ${area.notes}`}</p>
-          <DatePicker at={at} setAt={setAt} terms={[...own, ...above]} />
+          <DatePicker
+            at={at}
+            setAt={setAt}
+            terms={[...own, ...above]}
+            extra={<a className="download" href={`/api/areas/${area.id}/officials.csv?at=${at}`} download>Download as CSV</a>}
+          />
           {!inUse(area, at) && <p className="notice">This map wasn’t in use on {fmtDate(at)}.</p>}
           {ownShown.length > 0 || !places.length
             ? <Officials terms={ownShown} at={at} />

@@ -42,6 +42,7 @@ Dates are `YYYY-MM-DD`; windows are half-open, `[start_date, end_date)`. A term 
 | `/health` | liveness |
 | `/areas` | every area in use on `at` (default: today; `all` for every area, earlier maps' included): id, kind, name, parent, page path, and the dates of its map |
 | `/areas/:id` | the area, its ancestors, its children and overlaps (those in use on `at`), and the terms of seats in scope, with their officer roles |
+| `/areas/:id/officials.csv` | everyone the area's page lists, as a spreadsheet: those in office on `at` (default: today) and, looking ahead, those about to take office, by office and seat, with a `level` column (federal, state, county, municipal). The site links it from each area's page |
 | `/point?lat=…&lon=…` | who represents a point: the areas it's in (broadest first), the terms of their seats, and `near`, areas just across a line from it |
 | `/people` | everyone, each with the seat that best identifies them (current, else next, else last) |
 | `/people/:id` | a person, with all their terms (and each term's sources) and roles |
@@ -66,6 +67,7 @@ curl 'https://electeds-api.hccs.dev/areas/34?at=all'                            
 curl 'https://electeds-api.hccs.dev/areas/34-ld-33?scope=covering'                   # who represents Legislative District 33
 curl 'https://electeds-api.hccs.dev/point?lat=40.744&lon=-74.0324&at=2005-06-01'      # who represented a spot in Hoboken in 2005
 curl 'https://electeds-api.hccs.dev/areas/34-cd-13@2002?at=all'                      # everyone elected from District 13 as drawn in 2002
+curl -OJ 'https://electeds-api.hccs.dev/areas/34017/officials.csv'                  # everyone representing Hudson County, as CSV
 curl 'https://electeds-api.hccs.dev/people/nick-veliky'
 curl 'https://electeds-api.hccs.dev/changes?area=34017&entity=term'                  # Hudson term edits, newest first
 ```
