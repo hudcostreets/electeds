@@ -2,6 +2,7 @@
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useOmnibarEndpoint, type EndpointPagination, type OmnibarEntry } from 'use-kbd'
+import { inUse } from '../../../src/areas'
 import { KIND } from '../../../src/kinds'
 import { useAreas, usePeople } from '../lib/api'
 
@@ -30,7 +31,7 @@ export function Search() {
   const { data: people } = usePeople()
   const places = useMemo(() => {
     const byId = new Map(areas?.areas.map(a => [a.id, a]))
-    return matcher((areas?.areas ?? []).map(a => ({
+    return matcher((areas?.areas ?? []).filter(a => inUse(a)).map(a => ({
       id: `area:${a.id}`,
       label: a.name,
       description: [KIND[a.kind] ?? a.kind, a.parent_id && byId.get(a.parent_id)?.name].filter(Boolean).join(' · '),

@@ -3,7 +3,8 @@ import { getArea, getPerson } from './api'
 import type { Env } from './env'
 import { areaSubtitle, ownTerms, shortTitle } from './og/card'
 import { SITE_DESCRIPTION } from './og/serve'
-import { personTitle, roleTitles, sortTerms, termDates } from './terms'
+import { shownAt } from './areas'
+import { personTitle, roleTitles, sortTerms, status, termDates } from './terms'
 
 export interface Meta {
   title: string
@@ -40,9 +41,11 @@ export async function pageMeta(path: string, env: Env): Promise<Meta | null> {
       card: path,
     }
   }
-  const r = await getArea(env.DB, path, { by: 'path' })
-  if (!r) return null
-  const { shown, more } = ownTerms(r, 9)  // `getArea` defaults to today's
+  const all = await getArea(env.DB, path, { by: 'path', at: null })
+  if (!all) return null
+  // Those in office today, or on an earlier map's district's last day.
+  const r = { ...all, terms: all.terms.filter(t => status(t, shownAt(all.area)) === 'current') }
+  const { shown, more } = ownTerms(r, 9)
   return {
     title: `${r.area.name} elected officials · ${site}`,
     description: shown.length

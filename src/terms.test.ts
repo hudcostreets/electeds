@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { personTitle, roleTitles, seatTitle, sortTerms, status, termDates, today } from './terms'
+import { listed, personTitle, roleTitles, seatTitle, sortTerms, status, termDates, today } from './terms'
 import type { Role, Term } from './types'
 
 const dates = (start_date: string | null, end_date: string | null, observed_on: string | null = null) => ({ start_date, end_date, observed_on })
@@ -21,6 +21,20 @@ test('status: an unknown start counts from the day it was confirmed', () => {
   expect(at.map(d => status(dates(null, '2027-01-01'), d))).toEqual(['unconfirmed', 'unconfirmed', 'past'])
 })
 
+test('listed: in office on the date shown, or about to be, looking ahead from today', () => {
+  const now = '2026-12-28'
+  const [kim, booker, bautista, romano] = [dates('2024-12-09', null), dates('2013-10-31', null), dates('2027-01-01', null), dates(null, '2027-01-01', '2026-12-16')]
+  expect([
+    [kim, booker, bautista, romano].map(w => listed(w, now, now)),
+    [kim, booker, bautista, romano].map(w => listed(w, '2013-01-02', now)),
+    [kim, booker, bautista, romano].map(w => listed(w, '2027-01-01', now)),
+  ]).toEqual([
+    [true, true, true, true],
+    [false, false, false, false],
+    [true, true, true, false],
+  ])
+})
+
 test('termDates', () => {
   const at = '2026-12-19'
   expect([
@@ -29,6 +43,18 @@ test('termDates', () => {
   ].map(w => termDates(w, at))).toEqual([
     'since Jan 1, 2026', 'takes office Jan 1, 2027', 'leaves Jan 1, 2027',
     'Jan 1, 2022 – Jan 1, 2026', 'until Jan 1, 2026', '',
+  ])
+})
+
+test('termDates: `since` is when unbroken service in the office began, on an earlier map', () => {
+  const at = '2026-12-19'
+  expect([
+    { ...dates('2023-01-03', null), since: '1981-01-05' },
+    { ...dates('2023-01-03', '2027-01-03'), since: '2019-01-03' },
+    { ...dates('2027-01-03', null), since: '2027-01-03' },
+    { ...dates('1993-01-05', '2003-01-03'), since: '1981-01-05' },
+  ].map(w => termDates(w, at))).toEqual([
+    'since Jan 5, 1981', 'since Jan 3, 2019, leaves Jan 3, 2027', 'takes office Jan 3, 2027', 'Jan 5, 1993 – Jan 3, 2003',
   ])
 })
 
@@ -74,6 +100,14 @@ test('sortTerms: current first; the mayor leads a commission; wards before at-la
     term('Aaron', 'municipal_commission', 'At-large', 5, '2026-01-01'),
     term('Zoe', 'municipal_commission', 'At-large', 5, '2026-01-01', [mayor]),
   ], '2026-12-19').map(t => t.person.name)).toEqual(['Ward 2', 'Ward 10', 'At-large', 'Zoe', 'Aaron', 'Next'])
+})
+
+test('sortTerms: past terms, latest first', () => {
+  const ended = (name: string, start: string, end: string): Term => ({ ...term(name, 'us_house', 'District 4', 1, start), end_date: end })
+  expect(sortTerms([
+    ended('1972 map', '1981-01-05', '1983-01-03'), ended('2012 map', '2013-01-03', '2023-01-03'),
+    term('Today', 'us_house', 'District 4', 1, '2023-01-03'), ended('1992 map', '1993-01-05', '2003-01-03'),
+  ], '2026-12-19').map(t => t.person.name)).toEqual(['Today', '2012 map', '1992 map', '1972 map'])
 })
 
 test('seatTitle: state and federal offices', () => {

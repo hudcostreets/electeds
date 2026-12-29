@@ -20,6 +20,8 @@ CREATE TABLE areas (
   geoid TEXT,                    -- Census GEOID, unique only within a kind (Salem County and LD 33 are both '34033'); NULL: not a Census area
   boundary_url TEXT,             -- where a district's polygons come from
   boundary_current INTEGER,      -- 1: that source has the lines in effect; 0: it is stale; NULL: unknown
+  start_date TEXT,               -- an old map's districts ('34-ld-13@2011'): the day officials elected on it took office
+  end_date TEXT,                 -- and the day the next map's did; NULL for areas in use now
   notes TEXT
 );
 CREATE INDEX idx_areas_parent ON areas(parent_id);
@@ -33,7 +35,7 @@ CREATE TABLE boundaries (
   east REAL NOT NULL,
   north REAL NOT NULL,
   source TEXT NOT NULL,          -- the GIS layer it was built from
-  edited TEXT NOT NULL           -- when that layer's data last changed
+  edited TEXT                    -- when that layer's data last changed; NULL: it doesn't say (the Census's archived maps)
 );
 
 -- Districts that cross county or town lines: each county, town or ward, and the districts it's at least partly in.
@@ -91,6 +93,7 @@ CREATE TABLE terms (
   start_date TEXT,               -- NULL: unknown
   end_date TEXT,                 -- exclusive; NULL: open-ended
   observed_on TEXT,              -- a date a source confirmed the term was in effect
+  since TEXT,                    -- derived: the start of the holder's unbroken service in the office, across its seats (old maps' districts, say); NULL: unknown
   basis TEXT NOT NULL,           -- official: checked against the government's own roster / results; secondary: news, Wikipedia, …
   notes TEXT
 );

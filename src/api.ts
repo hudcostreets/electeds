@@ -2,6 +2,7 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { Env } from './env'
+import { SQL_IN_USE } from './areas'
 import { boundaryLoader, boxed, locate } from './locate'
 import { personTitle, seatTitle, sortTerms, status, today } from './terms'
 import type {
@@ -21,6 +22,7 @@ interface TermRow {
   start_date: string | null
   end_date: string | null
   observed_on: string | null
+  since: string | null
   basis: string
   notes: string | null
   seat_id: string
@@ -100,7 +102,7 @@ const TERM_COLS = `
   t.id AS term_id, p.id AS person_id, p.name AS person_name,
   p.last_name AS person_last_name, p.photo_url IS NOT NULL AS has_photo,
   p.wikipedia AS person_wikipedia, p.ballotpedia AS person_ballotpedia, t.party,
-  t.start_date, t.end_date, t.observed_on, t.basis, t.notes,
+  t.start_date, t.end_date, t.observed_on, t.since, t.basis, t.notes,
   s.id AS seat_id, s.label AS seat_label, s.members AS seat_members,
   sa.id AS seat_area_id, sa.name AS seat_area_name, sa.path AS seat_area_path,
   o.id AS office_id, o.type AS office_type, o.name AS office_name,
@@ -144,6 +146,7 @@ function shapeTerm(t: TermRow, roles: RoleRow[]): Term {
     start_date: t.start_date,
     end_date: t.end_date,
     observed_on: t.observed_on,
+    since: t.since,
     basis: t.basis,
     notes: t.notes,
     office: {
@@ -200,13 +203,14 @@ export async function getArea(
       )
       SELECT a.* FROM areas a JOIN up ON up.id = a.id WHERE up.depth > 0 ORDER BY up.depth DESC`,
     ).bind(id),
-    db.prepare(`SELECT * FROM areas WHERE parent_id = ? ORDER BY id`).bind(id),
+    // An earlier map's districts are only children and overlaps while it was in use (or, `at` null, always).
+    db.prepare(`SELECT * FROM areas a WHERE parent_id = ?2 AND (?1 IS NULL OR ${SQL_IN_USE('a', '?1')}) ORDER BY id`).bind(at, id),
     db.prepare(`
-      SELECT a.id, a.kind, a.name, a.path, o.share
-      FROM overlaps o JOIN areas a ON a.id = CASE o.area_id WHEN ?1 THEN o.district_id ELSE o.area_id END
-      WHERE ?1 IN (o.area_id, o.district_id)
+      SELECT a.id, a.kind, a.name, a.path, a.start_date, a.end_date, o.share
+      FROM overlaps o JOIN areas a ON a.id = CASE o.area_id WHEN ?2 THEN o.district_id ELSE o.area_id END
+      WHERE ?2 IN (o.area_id, o.district_id) AND (?1 IS NULL OR ${SQL_IN_USE('a', '?1')})
       ORDER BY o.share DESC, a.id`,
-    ).bind(id),
+    ).bind(at, id),
     ...scopedTerms(db, SCOPE_CTE[scope], at, id),
   ]) as [D1Result<Area>, D1Result<Area>, D1Result<Overlap>, D1Result<TermRow>, D1Result<RoleRow>]
   return {
@@ -259,12 +263,15 @@ api.use('*', cors({ origin: '*', allowMethods: ['GET'] }))
 
 api.get('/health', (c) => c.json({ ok: true }))
 
-// Every area, parents before children.
+// Every area in use on `at` (default today; `all`: earlier maps' districts too), parents before children.
 api.get('/areas', async (c) => {
+  const at = parseAt(c.req.query('at'))
+  if (at instanceof Error) return c.json({ error: at.message }, 400)
   const areas = await c.env.DB.prepare(
-    `SELECT id, kind, name, parent_id, path, geoid FROM areas ORDER BY path`,
-  ).all<AreaSummary>()
-  return c.json({ areas: areas.results })
+    `SELECT id, kind, name, parent_id, path, geoid, start_date, end_date FROM areas a
+     WHERE ?1 IS NULL OR ${SQL_IN_USE('a', '?1')} ORDER BY path`,
+  ).bind(at).all<AreaSummary>()
+  return c.json({ at, areas: areas.results })
 })
 
 // An area, its ancestors (broadest first) and children, and the terms of the seats in scope.
@@ -295,7 +302,7 @@ api.get('/point', async (c) => {
   if (!(margin >= 0 && margin <= MAX_MARGIN)) return c.json({ error: `bad margin: want 0-${MAX_MARGIN} (metres)` }, 400)
 
   const point = { lat, lon }
-  const found = await locate(await boxed(c.env.DB, point, margin), point, margin, boundaryLoader(c.env.ASSETS))
+  const found = await locate(await boxed(c.env.DB, point, margin, at), point, margin, boundaryLoader(c.env.ASSETS))
   const ids = JSON.stringify(found.in.map(a => a.id))
   const scope = `
     WITH RECURSIVE up(id, parent_id) AS (

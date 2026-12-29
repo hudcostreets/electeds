@@ -1,26 +1,30 @@
 """Full-resolution area boundaries: which area a point is in, and which districts each town or ward overlaps.
 
-Built from the State's and Hudson County's GIS layers into `www/public/geo/`: one GeoJSON Feature per area
+Built from the State's, Hudson County's and the Census Bureau's GIS layers into `www/public/geo/`: one GeoJSON Feature per area
 (`boundaries/<area id>.json`) and an index (`boundaries.json`) of their bounding boxes, sources and overlaps, which
 `electeds build` loads into D1. The site's maps use `electeds shapes`' simplified, shore-clipped outlines instead.
 """
 
 from __future__ import annotations
 
+import io
 import json
+import zipfile
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from math import cos, radians
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+import shapefile
 from shapely import make_valid, set_precision, transform
 from shapely.geometry import MultiPolygon, Polygon, shape
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 
+from electeds.history import PREVGENZ, TIGERWEB, USER_AGENT
 from electeds.seeds import Area
 
 NJ = "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services"
@@ -53,12 +57,21 @@ def atlantic_district(town: str, voting_district: str | None) -> int:
 
 @dataclass(frozen=True)
 class Layer:
-    """An ArcGIS layer; each area is the union of the features `areas` assigns to it."""
+    """An ArcGIS layer, or a zipped shapefile; each area is the union of the features `areas` assigns to it."""
     name: str
     url: str
     fields: tuple[str, ...]
     areas: Callable[[dict], tuple[str, ...]]  # a feature's attributes → the ids of the areas it's part of
     where: str = "1=1"
+    overlap: tuple[float, float] | None = None  # its districts' (inset, min area) for `overlaps`; None: the State's
+
+
+# The Census Bureau's lines and the State's county and town lines are up to a few hundred metres apart in open water
+# (Great Bay, the Delaware). After a 200 m inset, the biggest false overlap left is Atlantic County in the 1992 map's
+# District 3 (0.27 km², in Great Bay); the smallest real one kept, Bayonne's Ward 3 in the 2002 map's District 10
+# (0.37 km²; TIGERweb puts the spot in Bayonne and District 10). Smaller real ones are missed: Kearny's Ward 4 in the 2012
+# map's District 9 (0.20 km²) and Jersey City's Ward D in the 2002 map's District 13 (0.05 km²).
+CENSUS_OVERLAP = (200, 300_000)
 
 
 def _hudson_ward(p: dict, munis: dict[str, str]) -> str:
@@ -98,6 +111,19 @@ def layers(areas: dict[str, Area]) -> tuple[Layer, ...]:
             lambda p: (f"34001-commissioner-district-{atlantic_district(p['MUN_NAME'], p['ELECD_CODE'])}",),
             where="COUNTY='Atlantic'",
         ),
+        # Earlier maps (`data/34/history/`), from the Census Bureau. The 1992 map's file has two unnumbered slivers.
+        Layer(
+            "nj-congressional-districts-1992", f"{PREVGENZ}/cd/cd106shp/cd34_106_shp.zip", ("CD",),
+            lambda p: (f"34-cd-{int(p['CD'])}@1992",) if p["CD"].strip() else (), overlap=CENSUS_OVERLAP,
+        ),
+        Layer(
+            "nj-congressional-districts-2002", f"{TIGERWEB}/tigerWMS_Census2010/MapServer/62", ("BASENAME",),
+            lambda p: (f"34-cd-{int(p['BASENAME'])}@2002",), where="STATE='34'", overlap=CENSUS_OVERLAP,
+        ),
+        Layer(
+            "nj-congressional-districts-2012", f"{TIGERWEB}/tigerWMS_ACS2019/MapServer/52", ("BASENAME",),
+            lambda p: (f"34-cd-{int(p['BASENAME'])}@2012",), where="STATE='34'", overlap=CENSUS_OVERLAP,
+        ),
     )
 
 
@@ -107,7 +133,7 @@ PAGE = 200
 
 
 def _get(url: str, **params) -> dict:
-    req = Request(f"{url}?{urlencode({**params})}", headers={"User-Agent": "electeds (boundary build)"})
+    req = Request(f"{url}?{urlencode({**params})}", headers={"User-Agent": USER_AGENT})
     with urlopen(req, timeout=180) as r:
         res = json.load(r)
     if "error" in res:
@@ -115,22 +141,46 @@ def _get(url: str, **params) -> dict:
     return res
 
 
+def _shapefile(url: str, fields: tuple[str, ...]) -> tuple[list[dict], str]:
+    """A zipped shapefile's features, and the date its files were written. Its coordinates must be degrees (NAD83,
+    which is WGS84 to within a metre or so here): it has no projection to convert from."""
+    with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=180) as r:
+        z = zipfile.ZipFile(io.BytesIO(r.read()))
+    (shp,) = (n for n in z.namelist() if n.endswith(".shp"))
+    base = shp.removesuffix(".shp")
+    reader = shapefile.Reader(**{ext: io.BytesIO(z.read(f"{base}.{ext}")) for ext in ("shp", "shx", "dbf")})
+    west, south, east, north = reader.bbox
+    if not (-180 <= west <= east <= 180 and -90 <= south <= north <= 90):
+        raise ValueError(f"{url}: bounding box {reader.bbox} isn't in degrees")
+    features = [
+        {"type": "Feature", "properties": {k: sr.record.as_dict()[k] for k in fields}, "geometry": sr.shape.__geo_interface__}
+        for sr in reader.iterShapeRecords()
+    ]
+    written = date(*z.getinfo(shp).date_time[:3]).isoformat()
+    return features, written
+
+
 def download(layer: Layer, cache: Path, force: bool) -> dict:
     """The layer's features (WGS84) and last edit date, from `cache` if it's there."""
     path = cache / f"{layer.name}.json"
     if path.exists() and not force:
         return json.loads(path.read_text())
-    edited_ms = _get(layer.url, f="json")["editingInfo"]["dataLastEditDate"]
-    features: list[dict] = []
-    while True:
-        page = _get(
-            f"{layer.url}/query", where=layer.where, outFields=",".join(layer.fields), outSR=4326, f="geojson",
-            geometryPrecision=7, resultOffset=len(features), resultRecordCount=PAGE,
-        )["features"]
-        features += page
-        if len(page) < PAGE:
-            break
-    res = {"edited": datetime.fromtimestamp(edited_ms / 1000, timezone.utc).date().isoformat(), "features": features}
+    if layer.url.endswith(".zip"):
+        features, edited = _shapefile(layer.url, layer.fields)
+    else:
+        # The Census's TIGERweb layers say nothing of when they changed: they're of a fixed vintage.
+        edited_ms = _get(layer.url, f="json").get("editingInfo", {}).get("dataLastEditDate")
+        edited = edited_ms and datetime.fromtimestamp(edited_ms / 1000, timezone.utc).date().isoformat()
+        features = []
+        while True:
+            page = _get(
+                f"{layer.url}/query", where=layer.where, outFields=",".join(layer.fields), outSR=4326, f="geojson",
+                geometryPrecision=7, resultOffset=len(features), resultRecordCount=PAGE,
+            )["features"]
+            features += page
+            if len(page) < PAGE:
+                break
+    res = {"edited": edited, "features": features}
     cache.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(res))
     return res
@@ -191,9 +241,15 @@ def _ancestors(areas: dict[str, Area], id: str) -> list[str]:
     return out
 
 
-def overlaps(areas: dict[str, Area], shapes: dict[str, BaseGeometry]) -> list[tuple[str, str, float]]:
+def overlaps(
+    areas: dict[str, Area],
+    shapes: dict[str, BaseGeometry],
+    tolerances: dict[str, tuple[float, float]] | None = None,
+) -> list[tuple[str, str, float]]:
     """Places (counties, towns, wards) × the districts they're at least partly in: (place, district, share of the place's
-    area, open water included). Only districts of a jurisdiction the place is in: a town and its own county's or state's."""
+    area, open water included). Only districts of a jurisdiction the place is in: a town and its own county's or state's.
+    `tolerances`: districts' own (inset, min area), in place of `OVERLAP_INSET` and `MIN_OVERLAP`."""
+    tolerances = tolerances or {}
     out = []
     for id, g in shapes.items():
         if areas[id].kind in DISTRICTS:
@@ -203,7 +259,8 @@ def overlaps(areas: dict[str, Area], shapes: dict[str, BaseGeometry]) -> list[tu
             if areas[d].kind not in DISTRICTS or areas[d].parent_id not in up or not g.intersects(shapes[d]):
                 continue
             both = g.intersection(shapes[d])
-            if both.buffer(-OVERLAP_INSET).area >= MIN_OVERLAP:
+            inset, min_area = tolerances.get(d, (OVERLAP_INSET, MIN_OVERLAP))
+            if both.buffer(-inset).area >= min_area:
                 out.append((id, d, round(both.area / g.area, 4)))
     return out
 
@@ -214,6 +271,7 @@ def build(areas: dict[str, Area], cache: Path, out: Path, force: bool = False) -
     """Write `out/boundaries/*.json` and `out/boundaries.json`; return the index and the ids of areas with no boundary."""
     shapes: dict[str, MultiPolygon] = {}
     meta: dict[str, dict] = {}
+    tolerances: dict[str, tuple[float, float]] = {}
     for layer in layers(areas):
         src = download(layer, cache, force)
         parts: dict[str, list[BaseGeometry]] = {}
@@ -224,11 +282,13 @@ def build(areas: dict[str, Area], cache: Path, out: Path, force: bool = False) -
         for id, gs in parts.items():
             shapes[id] = merge(gs)
             meta[id] = {"source": layer.url, "edited": src["edited"]}
+            if layer.overlap:
+                tolerances[id] = layer.overlap
     shapes = {id: shapes[id] for id in sorted(shapes)}
 
     dir = out / "boundaries"
     dir.mkdir(parents=True, exist_ok=True)
-    index: dict = {"areas": {}, "overlaps": overlaps(areas, shapes)}
+    index: dict = {"areas": {}, "overlaps": overlaps(areas, shapes, tolerances)}
     for id, g in shapes.items():
         deg = set_precision(to_deg(g), 1e-6)  # ~0.1 m
         coords = [[[[round(x, 6), round(y, 6)] for x, y in ring.coords] for ring in (p.exterior, *p.interiors)] for p in polygons(deg)]

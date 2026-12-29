@@ -9,6 +9,8 @@ export interface MapArea {
   id: string
   name: string
   path: string
+  /** Set for an earlier map's districts, whose outlines are loaded only when one is shown. */
+  end_date?: string | null
   /** Extra tooltip lines, e.g. who represents it. */
   detail?: ReactNode
 }
@@ -33,7 +35,7 @@ const BOX = { x: 6, y: 6, w: W - 12, h: H - 12 }
 const ZOOM = 0.25
 
 export function AreaMap({ areas, frame, focus, zoom = false, pin }: Props) {
-  const { data: shapes } = useShapes()
+  const { data: shapes } = useShapes(areas.some(a => a.end_date))
   const navigate = useNavigate()
   const [hover, setHover] = useState<MapArea | null>(null)
   const { refs, floatingStyles } = useFloating({ placement: 'top', middleware: [offset(12), flip(), shift({ padding: 8 })] })

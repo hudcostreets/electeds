@@ -1,8 +1,9 @@
 import { Fragment, useMemo } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { stringParam, useUrlState } from 'use-prms'
+import { inUse, sameMap, shownAt } from '../../../src/areas'
 import { byKind, DISTRICTS, KIND, KIND_PLURAL, STATE_DISTRICTS } from '../../../src/kinds'
-import { fmtDate, sortTerms, status, today } from '../../../src/terms'
+import { fmtDate, listed, sortTerms, status } from '../../../src/terms'
 import type { Area, AreaResponse, Overlap, Term } from '../../../src/types'
 import { AreaMap, type MapArea } from '../components/AreaMap'
 import { ChangeLog } from '../components/ChangeLog'
@@ -22,11 +23,11 @@ function lead(terms: Term[], area: Pick<Area, 'id' | 'kind'>, at: string): Term[
   return current.filter(t => t.seat.area_id === area.id)
 }
 
-/** The map beside an area: its parts, or (if it has none) itself among its siblings. */
-function Locator({ data, at }: { data: AreaResponse, at: string }) {
-  const { area, ancestors, children, terms } = data
+/** The map beside an area: its parts, or (if it has none) itself among its siblings (on the same map). */
+function Locator({ data, children, at }: { data: AreaResponse, children: Area[], at: string }) {
+  const { area, ancestors, terms } = data
   const { data: areas } = useAreas()
-  const { data: shapes } = useShapes()
+  const { data: shapes } = useShapes(children.some(c => c.end_date))
   const kinds = useMemo(
     () => [...new Set(children.filter(c => shapes?.has(c.id)).map(c => c.kind))].sort(byKind),
     [children, shapes],
@@ -38,7 +39,7 @@ function Locator({ data, at }: { data: AreaResponse, at: string }) {
       lead(terms, a, at).map(t => <div key={t.id}>{t.person.name} <Party party={t.party} /></div>)
     return kind
       ? children.filter(c => c.kind === kind).map(c => ({ ...c, detail: detail(c) }))
-      : areas?.areas.filter(a => a.parent_id === area.parent_id && a.kind === area.kind) ?? []
+      : areas?.areas.filter(a => sameMap(a, area)) ?? []
   }, [kind, children, terms, at, areas, area])
   const parent = ancestors[ancestors.length - 1]
   return (
@@ -122,7 +123,7 @@ function Districts({ kind, areas, terms, at }: { kind: string, areas: Area[], te
           <li key={d.id}>
             <Link to={`/${d.path}`}>{d.name.replace(/^.* (?=District )/, '')}</Link>
             {sortTerms(terms.filter(t => t.seat.area_id === d.id), at)
-              .filter(t => ['current', 'upcoming'].includes(status(t, at)))
+              .filter(t => listed(t, at))
               .map(t => (
                 <span key={t.id} className="muted">
                   {chamber(t, at)} <Link to={`/people/${t.person.id}`}>{t.person.name}</Link> <Party party={t.party} />
@@ -146,11 +147,28 @@ function splits(overlaps: Overlap[]): string {
     .join(', ').replace(/, ([^,]+)$/, ' and $1')
 }
 
+/** "Map in use Jan 3, 1993 – Jan 3, 2003", or "since Jan 3, 2023", for districts redrawn over time. */
+function MapDates({ area }: { area: Area }) {
+  if (!area.start_date && !area.end_date) return null
+  return (
+    <>
+      {' · '}map in use{' '}
+      {area.end_date
+        ? `${area.start_date ? `${fmtDate(area.start_date)} – ` : 'until '}${fmtDate(area.end_date)}`
+        : `since ${fmtDate(area.start_date!)}`}
+    </>
+  )
+}
+
 function AreaView({ data }: { data: AreaResponse }) {
-  const { area, ancestors, children, overlaps, terms } = data
+  const { area, ancestors, terms } = data
   useTitle(area.name)
   const [atParam, setAt] = useUrlState('at', stringParam())
-  const at = atParam && YMD_RE.test(atParam) ? atParam : today()
+  // An earlier map's district opens on its map's last day.
+  const at = atParam && YMD_RE.test(atParam) ? atParam : shownAt(area)
+  // The parts and overlaps of the date shown: earlier maps' districts while they were in use.
+  const children = data.children.filter(c => inUse(c, at))
+  const overlaps = data.overlaps.filter(o => inUse(o, at))
   const { data: overlapping } = useArea(area.id, 'overlapping')
   // Its own government's officials, or (a ward, a district) those elected from it.
   const own = terms.filter(t => t.office.jurisdiction_id === area.id || t.seat.area_id === area.id)
@@ -158,7 +176,7 @@ function AreaView({ data }: { data: AreaResponse }) {
   const above = overlapping?.terms.filter(t => !ownIds.has(t.id)) ?? []
   const split = DISTRICTS.includes(area.kind) ? '' : splits(overlaps)
   // A state's own page lists its districts' members by district, further down.
-  const listed = area.kind === 'state' ? own.filter(t => t.seat.area_id === area.id) : own
+  const ownShown = area.kind === 'state' ? own.filter(t => t.seat.area_id === area.id) : own
   const places = children.filter(c => c.kind === 'county' || c.kind === 'muni')
   return (
     <>
@@ -166,15 +184,16 @@ function AreaView({ data }: { data: AreaResponse }) {
         <div>
           <Crumbs items={ancestors} />
           <h1>{area.name}</h1>
-          <p className="muted">{KIND[area.kind] ?? area.kind}{area.notes && ` · ${area.notes}`}</p>
+          <p className="muted">{KIND[area.kind] ?? area.kind}<MapDates area={area} />{area.notes && ` · ${area.notes}`}</p>
           <DatePicker at={at} setAt={setAt} terms={[...own, ...above]} />
-          {listed.length > 0 || !places.length
-            ? <Officials terms={listed} at={at} />
+          {!inUse(area, at) && <p className="notice">This map wasn’t in use on {fmtDate(at)}.</p>}
+          {ownShown.length > 0 || !places.length
+            ? <Officials terms={ownShown} at={at} />
             : <p>No {area.kind}wide offices are loaded yet. Pick a place below.</p>}
         </div>
-        <Locator data={data} at={at} />
+        <Locator data={data} children={children} at={at} />
       </section>
-      {above.some(t => ['current', 'upcoming'].includes(status(t, at))) && (
+      {above.some(t => listed(t, at)) && (
         <Section title={`Also representing ${area.name}`}>
           <Officials terms={above} at={at} />
           {split && (

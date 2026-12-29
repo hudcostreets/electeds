@@ -11,11 +11,15 @@ export interface Area {
   geoid: string | null
   boundary_url: string | null
   boundary_current: number | null
+  /** When it came into use (an earlier map's district: the day members elected on that map took office); null: always. */
+  start_date: string | null
+  /** When the next map's members took office; null: in use. */
+  end_date: string | null
   notes: string | null
 }
 
 export type AreaRef = Pick<Area, 'id' | 'name' | 'path'>
-export type AreaSummary = Pick<Area, 'id' | 'kind' | 'name' | 'parent_id' | 'path' | 'geoid'>
+export type AreaSummary = Pick<Area, 'id' | 'kind' | 'name' | 'parent_id' | 'path' | 'geoid' | 'start_date' | 'end_date'>
 
 export interface Role {
   role: string | null
@@ -46,6 +50,11 @@ export interface Term extends Window {
   /** "Hudson County Commissioner, District 5" */
   title: string
   party: string | null
+  /**
+   * When the holder's unbroken service in the office began, across its seats: a House member's districts as redrawn
+   * each decade, say, where `start_date` is when this term (on this map) began. Null if unknown.
+   */
+  since: string | null
   basis: string
   notes: string | null
   office: { id: string, type: string, name: string, jurisdiction_id: string, jurisdiction: AreaRef }
@@ -61,7 +70,7 @@ export interface Term extends Window {
 export type Scope = 'within' | 'covering' | 'overlapping'
 
 /** A district and a place that overlap, seen from either one. `share`: of the place's extent that's in the district. */
-export type Overlap = AreaRef & { kind: string, share: number }
+export type Overlap = AreaRef & Pick<Area, 'kind' | 'start_date' | 'end_date'> & { share: number }
 
 export interface AreaResponse {
   area: Area

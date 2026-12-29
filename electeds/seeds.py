@@ -26,12 +26,15 @@ PERSON_ATTRS = (
 )
 
 FILE_KEYS = {"area", "as_of", "basis", "sources", "notes", "areas", "offices"}
-AREA_KEYS = {"id", "kind", "name", "parent", "geoid", "boundary_url", "boundary_current", "notes"}
+AREA_KEYS = {"id", "kind", "name", "parent", "geoid", "boundary_url", "boundary_current", "start", "end", "notes"}
 OFFICE_KEYS = {"id", "type", "name", "members", "seats", "terms"}
 SEAT_KEYS = {"id", "label", "area", "members"}
 TERM_KEYS = {"name", "person", "seat", "party", "start", "end", "observed", "basis", "roles", "sources", "notes"}
 ROLE_KEYS = {"role", "title", "start", "end", "observed"}
 YMD_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# Terms in one office this close together are unbroken service: a Congress's term ends on Jan 3, and until the 1980s
+# the next was sometimes sworn in as late as the 15th.
+CONTINUOUS_DAYS = 31
 
 
 class SeedError(Exception):
@@ -49,7 +52,12 @@ class Area:
     geoid: str | None = None
     boundary_url: str | None = None
     boundary_current: bool | None = None
+    start: str | None = None  # an old map's districts: the day officials elected on it took office
+    end: str | None = None  # the day the next map's did
     notes: str | None = None
+
+    def active(self, at: str) -> bool:
+        return (self.start is None or self.start <= at) and (self.end is None or at < self.end)
 
     @property
     def census_geoid(self) -> str | None:
@@ -113,6 +121,7 @@ class Term:
     basis: str
     notes: str | None = None
     sources: list[str] = field(default_factory=list)
+    since: str | None = None  # derived on load: see `_since`
 
     @property
     def from_date(self) -> str | None:
@@ -162,6 +171,10 @@ def _area(d: dict, default_parent: str | None, where: str, errors: list[str]) ->
     if missing:
         errors.append(f"{where}: missing {missing}")
         return None
+    start = _ymd(d.get("start"), f"{where}: start", errors)
+    end = _ymd(d.get("end"), f"{where}: end", errors)
+    if start and end and not start < end:
+        errors.append(f"{where}: start {start} is not before end {end}")
     return Area(
         id=str(d["id"]),
         kind=d["kind"],
@@ -170,6 +183,8 @@ def _area(d: dict, default_parent: str | None, where: str, errors: list[str]) ->
         geoid=str(d["geoid"]) if d.get("geoid") else None,
         boundary_url=d.get("boundary_url"),
         boundary_current=d.get("boundary_current"),
+        start=start,
+        end=end,
         notes=d.get("notes"),
     )
 
@@ -177,6 +192,11 @@ def _area(d: dict, default_parent: str | None, where: str, errors: list[str]) ->
 def _refers(doc: dict) -> bool:
     """Whether a file's `area` is just the id of one that another file defines."""
     return isinstance(doc.get("area"), (str, int))
+
+
+def _extends(doc: dict) -> bool:
+    """Whether a file adds seats or terms to an office another file defines (one listed by `id` alone)."""
+    return any("type" not in o for o in doc.get("offices") or [])
 
 
 def load_file(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
@@ -204,8 +224,16 @@ def load_file(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
     for o in doc.get("offices") or []:
         ow = f"{where}: office {o.get('id')!r}"
         _check_keys(o, OFFICE_KEYS, ow, errors)
-        office = Office(id=o["id"], type=o["type"], name=o["name"], jurisdiction_id=area.id)
-        _add(seeds.offices, office.id, office, ow, errors)
+        if "type" in o:
+            office = Office(id=o["id"], type=o["type"], name=o["name"], jurisdiction_id=area.id)
+            _add(seeds.offices, office.id, office, ow, errors)
+        else:  # more seats or terms for an office defined in another file
+            office = seeds.offices.get(o["id"])
+            if office is None:
+                errors.append(f"{ow}: not defined in another file")
+                continue
+            if "name" in o or "members" in o:
+                errors.append(f"{ow}: set `name` and `members` where the office is defined")
         local_seats: dict[str, Seat] = {}
         for s in o.get("seats") or []:
             _check_keys(s, SEAT_KEYS, f"{ow} seat {s.get('id')!r}", errors)
@@ -218,7 +246,10 @@ def load_file(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
             )
             local_seats[s["id"]] = seat
             _add(seeds.seats, seat.id, seat, ow, errors)
-        if not local_seats:
+        if not local_seats and "type" not in o:  # its seats, unless it has the one, which terms don't name
+            existing = {s.id.removeprefix(f"{office.id}-"): s for s in seeds.seats.values() if s.office_id == office.id}
+            local_seats = {} if list(existing) == [office.id] else existing
+        elif not local_seats:
             seat = Seat(id=office.id, office_id=office.id, area_id=area.id, label=area.name, members=o.get("members", 1))
             _add(seeds.seats, seat.id, seat, ow, errors)
         elif "members" in o:
@@ -312,14 +343,20 @@ def check(seeds: Seeds, errors: list[str]) -> None:
             other = by_path.setdefault(path, a.id)
             if other != a.id:
                 errors.append(f"areas {other!r} and {a.id!r} share the path {path!r}")
-    by_geoid: dict[tuple[str, str], str] = {}
-    for a in seeds.areas.values():  # unique within a kind: a county and a legislative district can have the same one
-        other = by_geoid.setdefault((a.kind, a.census_geoid), a.id) if a.census_geoid else a.id
+    by_geoid: dict[tuple[str, str | None, str], str] = {}
+    for a in seeds.areas.values():  # unique within a kind and map: a county and a legislative district can share one
+        other = by_geoid.setdefault((a.kind, a.start, a.census_geoid), a.id) if a.census_geoid else a.id
         if other != a.id:
             errors.append(f"areas {other!r} and {a.id!r} share the GEOID {a.census_geoid!r}")
     for s in seeds.seats.values():
         if s.area_id not in seeds.areas:
             errors.append(f"seat {s.id!r}: area {s.area_id!r} not defined")
+    for t in seeds.terms:  # a seat on an old map's district can only be held while that map was in use
+        seat = seeds.seats.get(t.seat_id)
+        a = seat and seeds.areas.get(seat.area_id)
+        if a:
+            if a.start and t.from_date and t.from_date < a.start or a.end and (t.end is None or t.end > a.end):
+                errors.append(f"term {t.person_id} @ {t.seat_id}: {t.from_date}–{t.end or ''} is outside {a.id}'s {a.start or ''}–{a.end or ''}")
     for t in seeds.terms:
         if t.from_date is None and t.end is None:
             errors.append(f"term {t.person_id} @ {t.seat_id}: needs start, end or observed")
@@ -335,19 +372,34 @@ def check(seeds: Seeds, errors: list[str]) -> None:
                 errors.append(f"seat {seat_id!r} on {at}: {len(holders)} holders > {members} members: {holders}")
 
 
+def _since(seeds: Seeds) -> None:
+    """Set each term's `since`: the start of its holder's unbroken service in the office, through terms in any of its
+    seats (an old map's districts, say) up to `CONTINUOUS_DAYS` apart. Unknown when that service's first start is."""
+    chains: dict[tuple[str, str], list[Term]] = {}
+    for t in seeds.terms:
+        chains.setdefault((t.person_id, seeds.seats[t.seat_id].office_id), []).append(t)
+    for terms in chains.values():
+        since, end = None, None
+        for t in sorted(terms, key=lambda t: t.from_date or t.end or ""):
+            if not (end and t.start and (date.fromisoformat(t.start) - date.fromisoformat(end)).days <= CONTINUOUS_DAYS):
+                since = t.start
+            t.since, end = since, t.end
+
+
 def load_texts(texts: dict[str, str], people: str | None = None) -> Seeds:
     """Load seed files given as {path: YAML text}, in order, then `people` (one of those paths), and check them."""
     seeds = Seeds()
     errors: list[str] = []
     docs = {path: yaml.load(text, YamlLoader) or {} for path, text in texts.items()}
     attrs = docs.pop(people) if people is not None else {}
-    for path, doc in sorted(docs.items(), key=lambda item: _refers(item[1])):  # a stable sort: otherwise as given
+    for path, doc in sorted(docs.items(), key=lambda item: (_refers(item[1]), _extends(item[1]))):  # stable: otherwise as given
         load_file(path, doc, seeds, errors)
     if people is not None:
         load_people(people, attrs, seeds, errors)
     check(seeds, errors)
     if errors:
         raise SeedError(errors)
+    _since(seeds)
     return seeds
 
 

@@ -22,11 +22,11 @@ D1 is a derived artifact, rebuilt from the seeds on every deploy rather than edi
 
 | table | one row per |
 |---|---|
-| `areas` | state, county or muni (the id is its Census GEOID), or district or ward (`34-ld-33`, `34-cd-8`, `34017-commissioner-district-5`), with `parent_id`, and `geoid` if the Census has it. A GEOID is unique only within a `kind`: Salem County and Legislative District 33 are both `34033` |
+| `areas` | state, county or muni (the id is its Census GEOID), or district or ward (`34-ld-33`, `34-cd-8`, `34017-commissioner-district-5`), with `parent_id`, and `geoid` if the Census has it. A GEOID is unique only within a `kind`: Salem County and Legislative District 33 are both `34033`. Districts that have been redrawn have `start_date` (the day officials elected on that map took office) and, for earlier maps, `end_date`; an earlier map's district is its own area, its id ending in the year of the map's first election (`34-cd-4@1992`) |
 | `people` | person, with their last name for short labels; external ids (Bioguide, Ballotpedia, Wikidata) and photo (with its source, credit and license) when known |
 | `offices` | elected body or position in a jurisdiction (e.g. Hudson County's Board of County Commissioners); seats in Congress are under their state. `type` is one of the [office types] |
 | `seats` | seat on an office, and the area it represents; interchangeable ones (a board's at-large members, a district's two Assembly members) are one seat with `members` > 1 |
-| `terms` | person × seat × dates, with party, `basis` (`official` \| `secondary`) and notes |
+| `terms` | person × seat × dates, with party, `basis` (`official` \| `secondary`) and notes, and `since`: the start of their unbroken service in the office, across redrawn districts, re-elections and changes of party (terms up to 31 days apart count as unbroken) |
 | `roles` | officer role on a body (Director, Chair, Senate President, …) for a period |
 | `sources`, `term_sources` | URLs backing each term |
 | `boundaries` | bounding box of each area's full-resolution boundary (the polygons are static files, below), its source layer, and when that was last edited |
@@ -40,8 +40,8 @@ Dates are `YYYY-MM-DD`; windows are half-open, `[start_date, end_date)`. A term 
 | path | returns |
 |---|---|
 | `/health` | liveness |
-| `/areas` | every area: id, kind, name, parent, page path |
-| `/areas/:id` | the area, its ancestors and children, and the terms of seats in scope, with their officer roles |
+| `/areas` | every area in use on `at` (default: today; `all` for every area, earlier maps' included): id, kind, name, parent, page path, and the dates of its map |
+| `/areas/:id` | the area, its ancestors, its children and overlaps (those in use on `at`), and the terms of seats in scope, with their officer roles |
 | `/point?lat=…&lon=…` | who represents a point: the areas it's in (broadest first), the terms of their seats, and `near`, areas just across a line from it |
 | `/people` | everyone, each with the seat that best identifies them (current, else next, else last) |
 | `/people/:id` | a person, with all their terms (and each term's sources) and roles |
@@ -64,6 +64,8 @@ curl 'https://electeds-api.hccs.dev/areas/34017-commissioner-district-5?scope=co
 curl 'https://electeds-api.hccs.dev/point?lat=40.71775&lon=-74.04312'                 # who represents Jersey City's City Hall
 curl 'https://electeds-api.hccs.dev/areas/34?at=all'                                  # everyone in the DB, past and future
 curl 'https://electeds-api.hccs.dev/areas/34-ld-33?scope=covering'                   # who represents Legislative District 33
+curl 'https://electeds-api.hccs.dev/point?lat=40.744&lon=-74.0324&at=2005-06-01'      # who represented a spot in Hoboken in 2005
+curl 'https://electeds-api.hccs.dev/areas/34-cd-13@2002?at=all'                      # everyone elected from District 13 as drawn in 2002
 curl 'https://electeds-api.hccs.dev/people/nick-veliky'
 curl 'https://electeds-api.hccs.dev/changes?area=34017&entity=term'                  # Hudson term edits, newest first
 ```
@@ -78,7 +80,7 @@ People also have a `wikipedia_url` and a `ballotpedia_url` where their Wikidata 
 
 ## Boundaries
 
-Each area but the state has a full-resolution boundary at `https://electeds.hccs.dev/geo/boundaries/<area id>.json` (a GeoJSON Feature, WGS84), listed with bounding boxes in [`/geo/boundaries.json`][boundary index]. To join many points (e.g. crashes), download the ones you need and do it locally rather than calling `/point` for each.
+Each area but the state (and the congressional districts of the 1972–1984 maps, below) has a full-resolution boundary at `https://electeds.hccs.dev/geo/boundaries/<area id>.json` (a GeoJSON Feature, WGS84), listed with bounding boxes in [`/geo/boundaries.json`][boundary index]. To join many points (e.g. crashes), download the ones you need and do it locally rather than calling `/point` for each.
 
 [`electeds/boundaries.py`] builds them from the State's municipal boundaries, voting districts, and legislative and congressional districts, and Hudson County's ward and commissioner-district layers. `/point` finds candidates by bounding box in D1, then tests the polygons in the Worker ([`src/locate.ts`]). The commissioner districts were checked against the Nov 2026 ballots, which list the race each voting district voted in:
 
@@ -91,6 +93,8 @@ And the state's districts against the official lists of towns in each:
 - **Legislative**: every town and county matches the Legislature's own list. Only Newark and Jersey City are split.
 - **Congressional**: every town matches the official Nov 2026 results but Seaside Heights. They list 343 of its votes under District 2; the State's map, the Census's, and the 2024 results have all of it in District 4, as here.
 
+Earlier maps' congressional districts come from the Census: its archived 106th-Congress shapefile for the 1992 map, and TIGERweb's 111th- and 116th-Congress layers for the 2002 and 2012 maps. Their lines don't quite meet today's town lines, so an overlap with one counts only if it's more than 0.3 km² 200 m inside the district (Kearny Ward 4 and part of Jersey City Ward D fall under that). There are no public boundaries here yet for the 1972, 1982 and 1984 maps. The site's outlines of earlier maps are in [`/geo/areas-past.json`][past outlines], loaded only on pages that show them.
+
 Towns and wards outside Hudson aren't in the DB, so a point there gets county, state and federal officials only. The site's [address lookup][look up who represents an address] geocodes with the State's [address finder], called from the visitor's browser: addresses don't pass through our server, and the page's URL has only the coordinates.
 
 ## Data
@@ -98,7 +102,7 @@ Towns and wards outside Hudson aren't in the DB, so a point there gets county, s
 For New Jersey, including changes already known for January 2027:
 
 - **State**: the governor, lieutenant governor, and all 120 legislators, with their leadership titles (as of 2026-12-20).
-- **Congress**: both senators and all 12 representatives (as of 2026-12-20).
+- **Congress**: both senators and all 12 representatives (as of 2026-12-20), and everyone who has held those seats since 1973, on the districts as drawn at the time, from [congress-legislators] (CC0).
 - **Counties**: all 21 counties' commissioners, executives and sheriffs (as of 2026-12-16).
 - **Towns**: the mayors and councils of Hudson County's 12 towns (as of 2026-12-19).
 - **[Photos](#photos)** of 93 of them: everyone in Congress, the governor and lieutenant governor, 68 of the 120 legislators, and six other county and town officials.
@@ -200,6 +204,7 @@ Using it for something? Open a pull request to add it here.
 [`src/og/`]: src/og
 [`www/`]: www
 [`www/public/geo/areas.json`]: www/public/geo/areas.json
+[past outlines]: www/public/geo/areas-past.json
 [`www/public/geo/boundaries/`]: www/public/geo/boundaries
 [`schema.sql`]: schema.sql
 [`wrangler.toml`]: wrangler.toml

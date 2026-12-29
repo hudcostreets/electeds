@@ -1,5 +1,6 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import { decodeShapes, SHAPES_PATH } from '../../../src/og/shapes'
+import { useMemo } from 'react'
+import { decodeShapes, PAST_SHAPES_PATH, SHAPES_PATH, type Shapes } from '../../../src/og/shapes'
 import type {
   AreaResponse, AreaSummary, ChangesResponse, CommitsResponse, PersonResponse, PersonSummary, PointResponse, Scope, TurnoverResponse,
 } from '../../../src/types'
@@ -29,7 +30,8 @@ function useApi<T>(path: string | null, params: Params = {}) {
   return useQuery({ queryKey: [url], queryFn: () => get<T>(url), enabled: path !== null })
 }
 
-export const useAreas = () => useApi<{ areas: AreaSummary[] }>('/areas')
+/** Every area, earlier maps' districts too: pages pick those in use on their date (`inUse`). */
+export const useAreas = () => useApi<{ areas: AreaSummary[] }>('/areas', { at: 'all' })
 export const usePeople = () => useApi<{ people: PersonSummary[] }>('/people')
 export const usePerson = (id: string) => useApi<PersonResponse>(`/people/${encodeURIComponent(id)}`)
 /** Every term, past and future: pages pick a date client-side. */
@@ -66,9 +68,18 @@ export function useCommitChanges(sha: string, filter: ChangeFilter, enabled: boo
   })
 }
 
-/** Area outlines; they only change with a deploy. */
-export const useShapes = () => useQuery({
-  queryKey: [SHAPES_PATH],
-  queryFn: async () => decodeShapes(await get(SHAPES_PATH)),
+/** Outlines; they only change with a deploy. */
+const useOutlines = (path: string, enabled: boolean) => useQuery({
+  queryKey: [path],
+  queryFn: async () => decodeShapes(await get(path)),
   staleTime: Infinity,
+  enabled,
 })
+
+/** Area outlines: those in use today, and with `past`, earlier maps' districts' too (fetched only then). */
+export function useShapes(past = false): { data: Shapes | undefined } {
+  const { data: now } = useOutlines(SHAPES_PATH, true)
+  const { data: then } = useOutlines(PAST_SHAPES_PATH, past)
+  const data = useMemo(() => past ? now && then && new Map([...now, ...then]) : now, [past, now, then])
+  return { data }
+}

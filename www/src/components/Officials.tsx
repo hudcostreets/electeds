@@ -1,6 +1,6 @@
 /** An area's officials, by office and seat, on a given date. */
 import { Link } from 'react-router-dom'
-import { fmtDate, roleTitles, sortTerms, status } from '../../../src/terms'
+import { fmtDate, listed, roleTitles, sortTerms, status } from '../../../src/terms'
 import type { Term } from '../../../src/types'
 import { Party } from './bits'
 import { Tooltip } from './Tooltip'
@@ -21,8 +21,8 @@ function Dates({ term, at }: { term: Term, at: string }) {
   if (status(term, at) === 'upcoming') return <span className="dates soon">takes office {fmtDate(term.start_date!)}</span>
   return (
     <span className="dates">
-      {term.start_date
-        ? `since ${fmtDate(term.start_date)}`
+      {term.since || term.start_date
+        ? `since ${fmtDate(term.since ?? term.start_date!)}`
         : (
           <Tooltip content="In office on this date; we don’t have the start of the term yet">
             <span className="muted">confirmed {fmtDate(term.observed_on!)}</span>
@@ -53,7 +53,7 @@ function Row({ term, at, seat }: { term: Term, at: string, seat: boolean }) {
 
 /** Each office's current holders at `at`, each seat's incoming ones right after it. */
 export function Officials({ terms, at }: { terms: Term[], at: string }) {
-  const shown = sortTerms(terms, at).filter(t => ['current', 'upcoming'].includes(status(t, at)))
+  const shown = sortTerms(terms, at).filter(t => listed(t, at))
   const unconfirmed = terms.filter(t => status(t, at) === 'unconfirmed').length
   const offices = groupBy(shown, t => t.office.id).map(([id, ts]) => {
     const multi = ts.some(t => t.seat.id !== id)

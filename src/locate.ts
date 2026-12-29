@@ -1,6 +1,7 @@
 /** Which areas a point is in, and which others are just across a line from it. */
 import type { MultiPolygon } from 'geojson'
 import { degrees, inside, lineDistance, type Point } from './geo'
+import { SQL_IN_USE } from './areas'
 import type { Area } from './types'
 
 /**
@@ -19,15 +20,19 @@ export interface Located {
   near: { area: Area, meters: number }[]
 }
 
-/** Candidates: areas whose bounding box the point is in, or within `margin` of. */
-export async function boxed(db: D1Database, { lat, lon }: Point, margin: number): Promise<Candidate[]> {
+/**
+ * Candidates: areas whose bounding box the point is in, or within `margin` of, in use on `at` (null: earlier maps'
+ * districts too).
+ */
+export async function boxed(db: D1Database, { lat, lon }: Point, margin: number, at: string | null): Promise<Candidate[]> {
   const pad = degrees(Math.max(margin, GAP_M), lat)
   const { results } = await db.prepare(`
     SELECT a.*, EXISTS (SELECT 1 FROM boundaries p WHERE p.area_id = a.parent_id) AS nested
     FROM boundaries b JOIN areas a ON a.id = b.area_id
     WHERE b.west - ?3 <= ?1 AND ?1 <= b.east + ?3 AND b.south - ?4 <= ?2 AND ?2 <= b.north + ?4
+      AND (?5 IS NULL OR ${SQL_IN_USE('a', '?5')})
     ORDER BY a.id`,
-  ).bind(lon, lat, pad.lon, pad.lat).all<Candidate>()
+  ).bind(lon, lat, pad.lon, pad.lat, at).all<Candidate>()
   return results
 }
 
@@ -42,7 +47,7 @@ export async function locate(candidates: Candidate[], point: Point, margin: numb
     }))
     const groups = new Map<string, typeof measured>()
     for (const m of measured) {
-      const key = `${m.area.parent_id}/${m.area.kind}`
+      const key = `${m.area.parent_id}/${m.area.kind}/${m.area.start_date}`  // each map's districts apart
       groups.set(key, [...groups.get(key) ?? [], m])
     }
     const found = new Set<string>()

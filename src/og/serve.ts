@@ -5,11 +5,12 @@
 import RESVG from '@resvg/resvg-wasm/index_bg.wasm'
 import { getArea, getPerson } from '../api'
 import type { Env } from '../env'
+import { sameMap } from '../areas'
 import { sortTerms } from '../terms'
 import type { Area } from '../types'
 import { areaCard, personCard, siteCard, type CardOpts } from './card'
 import { ensureWasm, FONT_FILES, svgToPng } from './render'
-import { decodeShapes, SHAPES_PATH, type Shapes } from './shapes'
+import { decodeShapes, PAST_SHAPES_PATH, SHAPES_PATH, type Shapes } from './shapes'
 
 export const SITE_DESCRIPTION = 'Who holds each elected office in New Jersey, the places they represent, and when that changes.'
 
@@ -29,7 +30,10 @@ function once<T>(load: (env: Env, origin: string) => Promise<T>) {
   })
 }
 
-const loadShapes = once<Shapes>(async (env, origin) => decodeShapes(await (await asset(env, origin, SHAPES_PATH)).json()))
+const loadShapes = once<Shapes>(async (env, origin) => {
+  const [now, past] = await Promise.all([SHAPES_PATH, PAST_SHAPES_PATH].map(async p => decodeShapes(await (await asset(env, origin, p)).json())))
+  return new Map([...now, ...past])
+})
 const loadFonts = once<Uint8Array[]>((env, origin) =>
   Promise.all(FONT_FILES.map(async f => new Uint8Array(await (await asset(env, origin, f)).arrayBuffer()))))
 
@@ -43,8 +47,8 @@ async function cardSvg(path: string, env: Env, shapes: Shapes, o: CardOpts): Pro
       ? siteCard('Who represents New Jersey', SITE_DESCRIPTION, nj, counties, shapes, o)
       : siteCard('Recent changes', 'Officials, seats and districts added, removed or corrected', nj, counties, shapes, o)
   }
-  const siblings = async ({ parent_id, kind }: Area) =>
-    parent_id ? (await areas('parent_id', parent_id)).filter(a => a.kind === kind) : []
+  const siblings = async (area: Area) =>
+    area.parent_id ? (await areas('parent_id', area.parent_id)).filter(a => sameMap(a, area)) : []
   if (path.startsWith('people/')) {
     const p = await getPerson(env.DB, path.slice('people/'.length))
     const seat = p && await getArea(env.DB, sortTerms(p.terms)[0].seat.area_id)

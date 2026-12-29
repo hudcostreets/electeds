@@ -1,4 +1,5 @@
 /** Preview cards (1200×630 SVG): a locator map beside an area's officials, or one official's seats. */
+import { shownAt } from '../areas'
 import { KIND, STATE_DISTRICTS } from '../kinds'
 import { fmtDate, officeTitle, personTitle, roleTitles, sortTerms, status, termDates } from '../terms'
 import type { Area, AreaResponse, PersonResponse, Term } from '../types'
@@ -87,20 +88,23 @@ export function shortTitle(t: Term, here: string): string {
   return roles.length && t.seat.area_id === t.office.jurisdiction_id ? roles.join(', ') : [own, ...roles].join(', ')
 }
 
-/** "Ward · Jersey City, Hudson County" */
+/** "Ward · Jersey City, Hudson County"; "Congressional district · New Jersey · 1993–2003" */
 export function areaSubtitle(r: AreaResponse): string {
   const up = r.ancestors.filter(a => a.kind !== 'state').reverse().map(a => a.name)
-  return [KIND[r.area.kind] ?? r.area.kind.replace(/_/g, ' '), up.join(', ') || (r.area.kind !== 'state' && 'New Jersey')]
+  const years = r.area.end_date && `${r.area.start_date?.slice(0, 4) ?? ''}–${r.area.end_date.slice(0, 4)}`
+  return [KIND[r.area.kind] ?? r.area.kind.replace(/_/g, ' '), up.join(', ') || (r.area.kind !== 'state' && 'New Jersey'), years]
     .filter(Boolean).join(' · ')
 }
 
 /**
  * The area's own officials (its jurisdiction's, or a ward's or district's), current then upcoming: the first `room` (or
  * one fewer, to leave room for saying there are more), and how many more there are. A state's are just the statewide ones.
+ * An earlier map's district's are those of its map's last day.
  */
 export function ownTerms(r: AreaResponse, room: number): { shown: Term[], more: number } {
+  const at = shownAt(r.area)
   const own = sortTerms(r.terms.filter(t =>
-    (t.office.jurisdiction_id === r.area.id || t.seat.area_id === r.area.id) && status(t) !== 'past'))
+    (t.office.jurisdiction_id === r.area.id || t.seat.area_id === r.area.id) && status(t, at) !== 'past'), at)
   const lead = r.area.kind === 'state' ? own.filter(t => t.seat.area_id === r.area.id) : own
   const shown = lead.slice(0, own.length > Math.min(room, lead.length) ? room - 1 : room)
   return { shown, more: own.length - shown.length }
@@ -115,7 +119,7 @@ export function areaCard(r: AreaResponse, siblings: Area[], shapes: Shapes, o: C
   const lines = shown.map(t => {
     const name = clip(t.person.name, TEXT_W * 0.6, 24, 600)
     const w = textWidth(name, 24, 600) + 14
-    const soon = status(t) === 'upcoming'
+    const soon = status(t, shownAt(r.area)) === 'upcoming'
     const title = shortTitle(t, r.area.id)
     const note = soon ? `${title}, from ${fmtDate(t.start_date!)}` : title
     const line = text(X, y, name, 24, { weight: 600 }) + text(X + w, y, clip(note, TEXT_W - w, 20), 20, { fill: soon ? ACCENT : MUTED })

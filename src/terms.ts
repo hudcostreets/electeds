@@ -17,6 +17,12 @@ export function status(w: Window, at = today()): Status {
   return 'current'
 }
 
+/** Whether a page showing `at` lists a term: in office then, or, from today on, about to be. */
+export function listed(w: Window, at = today(), now = today()): boolean {
+  const s = status(w, at)
+  return s === 'current' || (s === 'upcoming' && at >= now)
+}
+
 /** Display order of offices within a jurisdiction; unlisted types go last. */
 const OFFICE_ORDER = [
   'county_executive', 'county_commissioner', 'sheriff',
@@ -79,12 +85,14 @@ export function roleTitles(roles: Role[], at = today()): string[] {
 
 export const STATUS_ORDER: Record<Status, number> = { current: 0, upcoming: 1, unconfirmed: 2, past: 3 }
 
-/** Current first, then upcoming, then past; by office, seat and name within each. */
+/** Current first, then upcoming, then past (latest first); by office, seat and name within each. */
 export function sortTerms(terms: Term[], at = today()): Term[] {
   const byLabel = new Intl.Collator('en', { numeric: true }).compare
   const presides = (t: Term) => t.roles.some(r => r.role === 'mayor' && status(r, at) === 'current') ? 0 : 1
+  const ended = (t: Term) => status(t, at) === 'past' ? t.end_date! : ''
   return [...terms].sort((a, b) =>
     STATUS_ORDER[status(a, at)] - STATUS_ORDER[status(b, at)]
+    || ended(b).localeCompare(ended(a))
     || officeRank(a.office.type) - officeRank(b.office.type)
     || byLabel(a.office.id, b.office.id)
     || presides(a) - presides(b)
@@ -100,10 +108,11 @@ export function fmtDate(ymd: string): string {
 }
 
 /** "since Jan 1, 2026", "takes office Jan 1, 2027", "until Jan 1, 2027"; '' when no dates are known. */
-export function termDates(w: Window, at = today()): string {
+export function termDates(w: Window & { since?: string | null }, at = today()): string {
   const s = status(w, at)
   if (s === 'past') return `${w.start_date ? `${fmtDate(w.start_date)} – ` : 'until '}${fmtDate(w.end_date!)}`
-  const start = w.start_date && (s === 'upcoming' ? `takes office ${fmtDate(w.start_date)}` : `since ${fmtDate(w.start_date)}`)
+  const since = w.since ?? w.start_date
+  const start = s === 'upcoming' ? `takes office ${fmtDate(w.start_date!)}` : since && `since ${fmtDate(since)}`
   const end = w.end_date && `leaves ${fmtDate(w.end_date)}`
   return [start, end].filter(Boolean).join(', ')
 }

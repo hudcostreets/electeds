@@ -17,6 +17,7 @@ albert-j-cifelli:
   ballotpedia: Albert_Cifelli
   wikidata: Q102496863
 albio-sires:
+  bioguide_id: S001165
   ballotpedia: Albio_Sires
   wikidata: Q527509
   wikipedia: Albio Sires
@@ -166,6 +167,21 @@ benjie-e-wimberly:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 115, 784, 980]
+bernard-j-dwyer:
+  bioguide_id: D000586
+  wikidata: Q594335
+bill-bradley:
+  bioguide_id: B001225
+  wikidata: Q504025
+bill-pascrell-jr:
+  bioguide_id: P000096
+  wikidata: Q529090
+bob-franks:
+  bioguide_id: F000349
+  wikidata: Q887929
+bob-menendez:
+  bioguide_id: M000639
+  wikidata: Q888132
 bob-smith:
   ballotpedia: Bob_Smith_(New_Jersey)
   wikidata: Q1173492
@@ -238,6 +254,9 @@ carol-a-murphy:
   photo_crop: [0, 0, 960, 1200]
 carol-jean-doyle:
   wikidata: Q131459777
+charles-w-sandman-jr:
+  bioguide_id: S000045
+  wikidata: Q1066364
 chigozie-u-onyema:
   wikidata: Q136735547
   wikipedia: Chigozie Onyema
@@ -268,6 +287,9 @@ cleopatra-g-tucker:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [75, 4, 436, 545]
+clifford-p-case:
+  bioguide_id: C000220
+  wikidata: Q1101305
 clinton-calabrese:
   ballotpedia: Clinton_Calabrese
   wikidata: Q48387785
@@ -332,6 +354,9 @@ david-bailey-jr:
 dawn-fantasia:
   wikidata: Q124248995
   wikipedia: Dawn Fantasia
+dean-a-gallo:
+  bioguide_id: G000025
+  wikidata: Q1181077
 declan-j-oscanlon-jr:
   ballotpedia: 'Declan_O''Scanlon,_Jr.'
   wikidata: Q5249386
@@ -340,6 +365,9 @@ dennis-levinson:
   wikidata: Q5258646
 dina-m-grilo:
   wikidata: Q131673266
+dominick-v-daniels:
+  bioguide_id: D000041
+  wikidata: Q1237700
 donald-a-guardian:
   ballotpedia: Don_Guardian
   wikidata: Q16185367
@@ -349,6 +377,12 @@ donald-a-guardian:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [20, 66, 940, 1175]
+donald-m-payne:
+  bioguide_id: P000149
+  wikidata: Q1240103
+donald-m-payne-jr:
+  bioguide_id: P000604
+  wikidata: Q1240224
 donald-norcross:
   bioguide_id: N000188
   ballotpedia: Donald_Norcross
@@ -370,6 +404,12 @@ douglas-j-steinhardt:
 ed-rodriguez:
   wikidata: Q136892471
   wikipedia: Ed Rodriguez (New Jersey politician)
+edward-j-patten:
+  bioguide_id: P000106
+  wikidata: Q268677
+edwin-b-forsythe:
+  bioguide_id: F000286
+  wikidata: Q928043
 eliana-pintor-marin:
   last_name: Pintor Marin
   ballotpedia: Eliana_Pintor_Marin
@@ -400,6 +440,12 @@ erik-peterson:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 54, 764, 955]
+frank-a-lobiondo:
+  bioguide_id: L000554
+  wikidata: Q616850
+frank-j-guarini-jr:
+  bioguide_id: G000511
+  wikidata: Q1306225
 frank-pallone-jr:
   bioguide_id: P000034
   ballotpedia: Frank_Pallone
@@ -410,6 +456,12 @@ frank-pallone-jr:
   photo_credit: U.S. House of Representatives
   photo_license: public domain
   photo_crop: [13, 19, 312, 390]
+frank-r-lautenberg:
+  bioguide_id: L000123
+  wikidata: Q508752
+frank-thompson-jr:
+  bioguide_id: T000200
+  wikidata: Q913444
 gabriel-rodriguez:
   wikidata: Q124249722
   wikipedia: Gabe Rodriguez
@@ -427,6 +479,12 @@ gary-s-schaer:
   photo_credit: New Jersey National Guard
   photo_license: public domain
   photo_crop: [0, 0, 960, 1200]
+gene-a-maguire:
+  bioguide_id: M000058
+  wikidata: Q506125
+george-s-helmy:
+  bioguide_id: H001097
+  wikidata: Q129127964
 gerry-scharfenberger:
   ballotpedia: Gerard_Scharfenberger
   wikidata: Q73789620
@@ -457,6 +515,12 @@ gregory-p-mcguckin:
   ballotpedia: Gregory_McGuckin
   wikidata: Q5607098
   wikipedia: Gregory P. McGuckin
+harold-c-hollenbeck:
+  bioguide_id: H000722
+  wikidata: Q1585779
+harrison-a-williams-jr:
+  bioguide_id: W000502
+  wikidata: Q1586255
 heather-simmons:
   wikidata: Q124166790
   wikipedia: Heather Simmons (politician)
@@ -465,6 +529,12 @@ heather-simmons:
   photo_credit: New Jersey National Guard
   photo_license: public domain
   photo_crop: [0, 81, 960, 1200]
+helen-s-meyner:
+  bioguide_id: M000685
+  wikidata: Q1601865
+henry-helstoski:
+  bioguide_id: H000465
+  wikidata: Q1606845
 herbert-c-conaway-jr:
   bioguide_id: C001136
   ballotpedia: Herbert_Conaway_Jr.
@@ -475,6 +545,9 @@ herbert-c-conaway-jr:
   photo_credit: Ike Hayman, House Creative Services
   photo_license: public domain
   photo_crop: [200, 0, 424, 530]
+herbert-c-klein:
+  bioguide_id: K000262
+  wikidata: Q1608617
 holly-t-schepisi:
   ballotpedia: Holly_Schepisi
   wikidata: Q5882249
@@ -487,12 +560,21 @@ holly-t-schepisi:
 jake-ephros:
   ballotpedia: Jake_Ephros
   wikidata: Q138079444
+james-a-courter:
+  bioguide_id: C000809
+  wikidata: Q1621829
 james-a-fife:
   wikidata: Q131674942
 james-beach:
   ballotpedia: James_Beach
   wikidata: Q6129513
   wikipedia: James Beach
+james-j-florio:
+  bioguide_id: F000215
+  wikidata: Q885569
+james-j-howard:
+  bioguide_id: H000840
+  wikidata: Q1680620
 james-j-kennedy:
   ballotpedia: James_J._Kennedy
   wikidata: Q16185415
@@ -522,6 +604,9 @@ jay-webber:
   ballotpedia: Jay_Webber
   wikidata: Q6167317
   wikipedia: Jay Webber
+jeff-chiesa:
+  bioguide_id: C001100
+  wikidata: Q13420124
 jefferson-van-drew:
   last_name: Van Drew
   bioguide_id: V000133
@@ -541,6 +626,9 @@ jerry-walker:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [2, 37, 892, 1115]
+jim-saxton:
+  bioguide_id: S000097
+  wikidata: Q1335684
 joan-m-voss:
   wikidata: Q6205524
   wikipedia: Joan Voss
@@ -559,10 +647,16 @@ john-dimaio:
   ballotpedia: John_DiMaio
   wikidata: Q6229327
   wikipedia: John DiMaio
+john-e-hunt:
+  bioguide_id: H000972
+  wikidata: Q1699887
 john-f-mckeon:
   ballotpedia: John_McKeon
   wikidata: Q6232458
   wikipedia: John F. McKeon
+john-h-adler:
+  bioguide_id: A000364
+  wikidata: Q976160
 john-j-burzichelli:
   ballotpedia: John_Burzichelli
   wikidata: Q6240965
@@ -579,10 +673,19 @@ jon-m-bramnick:
   ballotpedia: Jon_Bramnick
   wikidata: Q6270434
   wikipedia: Jon Bramnick
+jon-runyan:
+  bioguide_id: R000594
+  wikidata: Q1702841
+jon-s-corzine:
+  bioguide_id: C001042
+  wikidata: Q380570
 joseph-a-lagana:
   ballotpedia: Joseph_Lagana
   wikidata: Q16203012
   wikipedia: Joseph Lagana
+joseph-a-lefante:
+  bioguide_id: L000561
+  wikidata: Q960792
 joseph-f-vitale:
   ballotpedia: Joseph_Vitale
   wikidata: Q6287620
@@ -592,6 +695,12 @@ joseph-f-vitale:
   photo_credit: New Jersey Department of Veterans Affairs
   photo_license: public domain
   photo_crop: [4, 66, 956, 1195]
+joseph-g-minish:
+  bioguide_id: M000796
+  wikidata: Q1707644
+joseph-j-maraziti:
+  bioguide_id: M000121
+  wikidata: Q1398461
 joseph-n-divincenzo-jr:
   wikidata: Q16934968
   wikipedia: Joseph N. DiVincenzo Jr.
@@ -667,6 +776,9 @@ latham-tiver:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 30, 720, 900]
+leonard-lance:
+  bioguide_id: L000567
+  wikidata: Q1819021
 linda-r-greenstein:
   ballotpedia: Linda_Greenstein
   wikidata: Q6551906
@@ -707,6 +819,9 @@ m-teresa-ruiz:
   ballotpedia: Teresa_Ruiz_(New_Jersey)
   wikidata: Q7702213
   wikipedia: Teresa Ruiz (politician)
+marge-roukema:
+  bioguide_id: R000465
+  wikidata: Q509273
 margie-donlon:
   wikidata: Q123480211
   wikipedia: Margie Donlon
@@ -727,6 +842,9 @@ maryury-a-martinetti:
   photo_credit: Luigi Novi
   photo_license: CC BY 3.0
   photo_crop: [193, 93, 660, 825]
+matthew-j-rinaldo:
+  bioguide_id: R000262
+  wikidata: Q1544099
 maureen-rowan:
   wikidata: Q136800656
   wikipedia: Maureen Rowan
@@ -750,6 +868,9 @@ michael-inganamort:
   photo_credit: Alex Cadavid, U.S. Air National Guard
   photo_license: public domain
   photo_crop: [30, 0, 872, 1090]
+michael-j-pappas:
+  bioguide_id: P000049
+  wikidata: Q1927997
 michael-l-testa-jr:
   ballotpedia: Mike_Testa_Jr.
   wikidata: Q73807624
@@ -762,6 +883,9 @@ michael-l-testa-jr:
 michael-venezia:
   wikidata: Q124286102
   wikipedia: Michael Venezia (politician)
+mike-ferguson:
+  bioguide_id: F000443
+  wikidata: Q543078
 mikie-sherrill:
   bioguide_id: S001207
   ballotpedia: Mikie_Sherrill
@@ -772,6 +896,9 @@ mikie-sherrill:
   photo_credit: Office of the Governor
   photo_license: NJ.gov
   photo_crop: [64, 0, 2024, 2530]
+millicent-h-fenwick:
+  bioguide_id: F000078
+  wikidata: Q529663
 mitchelle-drulis:
   wikidata: Q124225151
   wikipedia: Mitchelle Drulis
@@ -790,6 +917,9 @@ nellie-pou:
   photo_credit: Ike Hayman, House Creative Services
   photo_license: public domain
   photo_crop: [82, 115, 816, 1020]
+nicholas-f-brady:
+  bioguide_id: B000756
+  wikidata: Q723444
 nicholas-p-scutari:
   ballotpedia: Nicholas_Scutari
   wikidata: Q7026187
@@ -845,6 +975,12 @@ paul-d-moriarty:
 paul-kanitra:
   wikidata: Q124288617
   wikipedia: Paul Kanitra
+peter-h-b-frelinghuysen-jr:
+  bioguide_id: F000371
+  wikidata: Q612300
+peter-w-rodino-jr:
+  bioguide_id: R000374
+  wikidata: Q2078864
 raj-mukherji:
   ballotpedia: Raj_Mukherji
   wikidata: Q7285326
@@ -881,6 +1017,12 @@ renee-c-burgess:
   photo_crop: [0, 11, 960, 1200]
 richard-f-turner:
   wikidata: Q131681375
+richard-zimmer:
+  bioguide_id: Z000008
+  wikidata: Q1209858
+rob-andrews:
+  bioguide_id: A000210
+  wikidata: Q980649
 rob-menendez:
   bioguide_id: M001226
   ballotpedia: Rob_Menendez_(New_Jersey)
@@ -891,6 +1033,9 @@ rob-menendez:
   photo_credit: U.S. House of Representatives
   photo_license: public domain
   photo_crop: [62, 50, 696, 870]
+robert-a-roe:
+  bioguide_id: R000383
+  wikidata: Q540874
 robert-auth:
   ballotpedia: Robert_Auth
   wikidata: Q16146785
@@ -920,10 +1065,16 @@ robert-j-karabinchak:
   photo_crop: [0, 39, 960, 1200]
 robert-s-arace:
   wikidata: Q131453395
+robert-torricelli:
+  bioguide_id: T000317
+  wikidata: Q326316
 robert-w-singer:
   ballotpedia: Robert_Singer
   wikidata: Q7349815
   wikipedia: Robert Singer (American politician)
+rodney-p-frelinghuysen:
+  bioguide_id: F000372
+  wikidata: Q338190
 rosaura-bagolie:
   wikidata: Q124228428
   wikipedia: Rosy Bagolie
@@ -944,6 +1095,12 @@ roy-freiman:
 ruben-ramos-jr:
   wikidata: Q7375976
   wikipedia: Ruben Ramos (politician)
+rush-holt:
+  bioguide_id: H001032
+  wikidata: Q528359
+scott-garrett:
+  bioguide_id: G000548
+  wikidata: Q981424
 sean-t-kean:
   ballotpedia: Sean_Kean
   wikidata: Q7441471
@@ -979,6 +1136,9 @@ sterley-s-stanley:
   ballotpedia: Sterley_Stanley
   wikidata: Q106705009
   wikipedia: Sterley Stanley
+steven-r-rothman:
+  bioguide_id: R000462
+  wikidata: Q1286695
 tennille-r-mccoy:
   wikidata: Q124225195
   wikipedia: Tennille McCoy
@@ -997,6 +1157,12 @@ thomas-h-kean-jr:
   photo_credit: Office of Congressman Tom Kean
   photo_license: public domain
   photo_crop: [0, 9, 960, 1200]
+thomas-macarthur:
+  bioguide_id: M001193
+  wikidata: Q18631218
+tom-malinowski:
+  bioguide_id: M001203
+  wikidata: Q23772336
 tom-pullion:
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/211111-Z-AL508-1179_%2851673491588%29.jpg/960px-211111-Z-AL508-1179_%2851673491588%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:211111-Z-AL508-1179_(51673491588).jpg
@@ -1057,6 +1223,9 @@ william-b-sampson-iv:
   ballotpedia: William_Sampson
   wikidata: Q110552309
   wikipedia: William Sampson (politician)
+william-b-widnall:
+  bioguide_id: W000445
+  wikidata: Q2577938
 william-f-moen-jr:
   ballotpedia: William_Moen_Jr.
   wikidata: Q82094298
@@ -1066,6 +1235,12 @@ william-f-moen-jr:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 79, 960, 1200]
+william-j-hughes:
+  bioguide_id: H000930
+  wikidata: Q1230827
+william-j-martini:
+  bioguide_id: M000207
+  wikidata: Q1416536
 william-odea:
   ballotpedia: William_O’Dea
   wikidata: Q8016236

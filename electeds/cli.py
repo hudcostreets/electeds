@@ -17,9 +17,10 @@ from electeds import people, photos, wikidata
 from electeds.boundaries import build as build_boundaries
 from electeds import leg
 from electeds.changes import Change, Commit, HistoryError, history
+from electeds.history import congress as congress_history, fetch_legislators
 from electeds.rosters import compare, fetch
-from electeds.seeds import Area, Seeds, SeedError, load
-from electeds.shapes import build as build_shapes
+from electeds.seeds import Area, Seeds, SeedError, load, load_texts
+from electeds.shapes import build as build_shapes, past_path as past_shapes_path
 from electeds.sql import render
 from electeds.updates import vet
 
@@ -125,9 +126,11 @@ def agent_cmd(allow: tuple[str, ...], budget: float, effort: str, model: str, sc
 
 
 def _boundaries(areas: dict[str, Area]) -> dict:
-    """The committed boundary index, which must cover exactly the seeds' areas."""
+    """The committed boundary index, which must cover exactly the seeds' areas: every one but the state, and those of
+    earlier maps with no public boundary."""
     index = json.loads((GEO / "boundaries.json").read_text())
-    stale, missing = set(index["areas"]) - set(areas), {a.id for a in areas.values() if a.kind != "state"} - set(index["areas"])
+    needed = {a.id for a in areas.values() if a.kind != "state" and (a.end is None or a.boundary_url)}
+    stale, missing = set(index["areas"]) - set(areas), needed - set(index["areas"])
     if stale or missing:
         sys.exit(f"boundaries are out of date (re-run `electeds boundaries`): gone {sorted(stale)}, missing {sorted(missing)}")
     return index
@@ -205,7 +208,8 @@ def boundaries_cmd(cache: Path, data_dir: Path, force: bool, out: Path):
 def shapes_cmd(data_dir: Path, out: Path, src: Path):
     """Write the areas' outlines (for the site's maps and preview cards). Needs `mapshaper`; re-run after adding areas, following `electeds boundaries`."""
     missing = build_shapes(_load(data_dir).areas, src, GEO / "boundaries", out)
-    err(f"wrote {out}: {out.stat().st_size:,} bytes")
+    past = past_shapes_path(out)
+    err(f"wrote {out}: {out.stat().st_size:,} bytes, and {past}: {past.stat().st_size:,} bytes")
     if missing:
         err(f"no outline for {len(missing)} areas: {', '.join(missing)}")
 
@@ -299,6 +303,63 @@ def wikidata_search_cmd(everyone: bool, data_dir: Path, log: Path):
 
 
 archive_opt = option("-a", "--archive", type=ClickPath(file_okay=False, path_type=Path), default=LEG_ARCHIVE, help="Local copy of the mirrored files")
+
+
+@cli.group("history")
+def history_cmd():
+    """Past terms, on the districts as drawn when they were served (`data/34/history/`)."""
+
+
+def set_starts(path: Path, office: str, starts: dict[str, str]) -> list[str]:
+    """Set the `start` of the terms of `office` in a seed file by holder's name; returns the names changed."""
+    lines = path.read_text().splitlines(keepends=True)
+    in_office, name, changed = False, None, []
+    for i, line in enumerate(lines):
+        if line.startswith("- id: "):
+            in_office = line.strip() == f"- id: {office}"
+        elif in_office and (m := re.match(r"  - name: (.+)$", line)):
+            name = yaml.safe_load(m[1])
+        elif in_office and name in starts and (m := re.match(r"    start: (\S+)$", line)):
+            if m[1] != starts[name]:
+                lines[i] = f"    start: {starts[name]}\n"
+                changed.append(name)
+    path.write_text("".join(lines))
+    return changed
+
+
+@history_cmd.command("congress")
+@data_dir_opt
+@option("-s", "--source", type=ClickPath(exists=True, file_okay=False, path_type=Path), help="A congress-legislators clone, instead of its published JSON")
+def history_congress_cmd(data_dir: Path, source: Path | None):
+    """New Jersey's members of Congress since the 1972 map, from congress-legislators: one file per map, and the
+    Senate's. Also starts today's House members' terms on today's map, and adds new people's ids to `people.yml`."""
+    if source:
+        def dates(o):
+            if isinstance(o, dict):
+                return {k: dates(v) for k, v in o.items()}
+            if isinstance(o, list):
+                return [dates(v) for v in o]
+            return o.isoformat() if isinstance(o, date) else o
+        legislators = [dates(p) for f in ("legislators-historical.yaml", "legislators-current.yaml") for p in yaml.safe_load((source / f).read_text())]
+    else:
+        legislators = fetch_legislators()
+    # The seeds without the files this writes, and the ids `people.yml` has for those people.
+    texts = {str(f): f.read_text() for f in sorted(data_dir.rglob("*.yml")) if (data_dir / "34" / "history") not in f.parents and f.name != "people.yml"}
+    seeds = load_texts(texts)
+    for pid, attrs in (yaml.safe_load((data_dir / "people.yml").read_text()) or {}).items():
+        if pid in seeds.people:
+            seeds.people[pid].bioguide_id = attrs.get("bioguide_id")
+            seeds.people[pid].wikidata = attrs.get("wikidata")
+    out = congress_history(legislators, seeds, date.today().isoformat())
+    for rel, text in out.files.items():
+        path = data_dir / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+    people.update(data_dir / "people.yml", out.people)
+    names = {seeds.people[pid].name: start for pid, start in out.current.items()}
+    changed = set_starts(data_dir / "34" / "congress.yml", "34-us-house", names)
+    err(f"wrote {len(out.files)} files; {len(out.people)} people's ids; moved {len(changed)} House terms' starts to today's map: {', '.join(changed)}")
+    _load(data_dir)
 
 
 @cli.group("leg")

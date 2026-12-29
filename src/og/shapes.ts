@@ -1,4 +1,7 @@
-/** Area outlines (`www/public/geo/areas.json`, from `electeds shapes`) → SVG paths. Shared with the site's maps. */
+/**
+ * Area outlines (`www/public/geo/areas.json`, and earlier maps' districts' in `areas-past.json`, from `electeds shapes`)
+ * → SVG paths. Shared with the site's maps.
+ */
 import type { Feature, FeatureCollection, Geometry, Position } from 'geojson'
 import { feature } from 'topojson-client'
 
@@ -6,6 +9,7 @@ export type Shape = Feature<Geometry> & { id: string }
 export type Shapes = Map<string, Shape>
 
 export const SHAPES_PATH = '/geo/areas.json'
+export const PAST_SHAPES_PATH = '/geo/areas-past.json'
 
 export function decodeShapes(topo: unknown): Shapes {
   const t = topo as { objects: Record<string, unknown> }

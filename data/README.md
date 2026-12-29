@@ -2,7 +2,7 @@
 
 These YAML files are the source of truth for the electeds DB. `electeds build` checks them and renders `build/seed.sql`, which rebuilds D1 (tables and rows); `pnpm seed:local` / `pnpm seed:remote` build and load it. Edit here, run `electeds check`, rebuild; never edit D1 directly. A new area also needs a boundary and an outline: see [Local development].
 
-Layout: one file per jurisdiction (three for the state), under its state FIPS: `34/state.yml`, `34/legislature.yml`, `34/congress.yml`, `34/counties/017-hudson.yml`, `34/munis/3401736000-jersey-city.yml`, …
+Layout: one file per jurisdiction (three for the state), under its state FIPS: `34/state.yml`, `34/legislature.yml`, `34/congress.yml`, `34/counties/017-hudson.yml`, `34/munis/3401736000-jersey-city.yml`, … Past holders of offices are in `34/history/`, generated (see [History](#history)).
 
 ## Format
 
@@ -25,6 +25,8 @@ areas:                    # non-Census areas that seats are elected from; `paren
   geoid: '…'              # Census GEOID, for a district that has one (a state, county or town's is its id)
   boundary_url: https://…/FeatureServer/4
   boundary_current: true  # true: the source has the lines in effect; false: stale; omit if unknown
+  start: 2023-01-03       # for districts that get redrawn: the day officials elected on this map took office; an
+                          # earlier map's districts also have `end`, the day the next map's took office
 offices:
 - id: 34017-commissioner
   type: county_commissioner
@@ -56,7 +58,11 @@ Other term keys:
 - `observed`: a date the term was confirmed in effect. Defaults to `as_of` when there's no `start` and the term hadn't ended by then.
 - `basis`, `sources`, `notes`: override the file's.
 
-A term needs at least one of `start`, `end` or `observed`. Dates are `YYYY-MM-DD`, and windows are half-open: `[start, end)`.
+A term needs at least one of `start`, `end` or `observed`. Dates are `YYYY-MM-DD`, and windows are half-open: `[start, end)`. A term on a district with dates must fall within them.
+
+An office entry with no `type` adds seats and terms to an office another file defines, by its `id`.
+
+The DB derives each term's `since`, the start of unbroken service in the office: terms in the same office up to 31 days apart join up, across seats and parties.
 
 ### Office types
 
@@ -76,6 +82,7 @@ A new type needs a title and a place in the order, in [`src/terms.ts`].
 - Each legislative district elects one senator and two Assembly members (one seat, `members: 2`).
 - Leadership titles are `roles`, worded as on the Legislature's roster; the Senate President and Assembly Speaker are `role: director`, and their Pro Tempores `role: deputy_director`.
 - A member of Congress's `name` is the one they run under.
+- Districts are redrawn after each census. An earlier map's district is its own area, its id and seat ending in the year of that map's first election (`34-cd-4@1992`, seat `district-4@1992`), with `start` and `end`. Today's districts have `start`, and today's members' terms start no earlier than it: their service on earlier maps is in `history/`.
 
 ### Towns
 
@@ -113,6 +120,14 @@ Before adding one:
 - **Check the license at its source.** Commons pages are sometimes wrong: some call the Legislature's own portraits public domain, and its site says all rights reserved.
 - **Use one that's fair to them**: their face is visible, eyes open, and recent if there's a choice. Prefer an official portrait. No photo is better than a bad one.
 
+## History
+
+`34/history/` holds past holders of offices, on the districts as drawn when they served. Don't edit it by hand: change the generator and rerun it.
+
+- `congress-<year>.yml`, one per map of New Jersey's congressional districts since 1972: the map's districts (with boundary sources, for 1992 on) and everyone elected on it; `congress-2022.yml` has only those on today's map who have left. `us-senate.yml`: the state's senators since 1973, but for those in office.
+- `electeds history congress` writes them from [congress-legislators] (CC0), with corrections in [`electeds/history.py`] where it's wrong (each cited in the file's notes). It also adds Bioguide and Wikidata ids to `people.yml`, and moves today's House members' `start` in `congress.yml` to their first day on today's map.
+- The Legislature since 1991, and Hudson County's commissioners, are next.
+
 ## Checks
 
 `electeds check` (also run by `build`) fails on: unknown keys, bad dates, duplicate ids, a photo without its source, credit and license, two areas of a kind with the same GEOID, dangling area / seat references, a person id used with two different names, and any seat holding more people than its `members` on a date when one of its terms takes effect.
@@ -129,6 +144,8 @@ Before adding one:
 - `34/counties/*.yml`: all 21 NJ counties' commissioners, county executives (5 counties) and sheriffs, as of 2026-12-16, including people taking office 2027-01-01. Bootstrapped from household-vehicles@`f75b2fd` (`data/officials/nj_county_officials.json` and its README, which lists the research gaps), then hand-edited. Counties whose rosters couldn't be checked against the county's own site are `basis: secondary`: Atlantic, Mercer, Middlesex, Passaic, Somerset, Warren.
 
 [every week]: ../README.md#weekly-updates
+[congress-legislators]: https://github.com/unitedstates/congress-legislators
+[`electeds/history.py`]: ../electeds/history.py
 [NJ.gov terms]: https://www.nj.gov/nj/legal.shtml
 [`specs/done/headshots.md`]: ../specs/done/headshots.md
 [Local development]: ../README.md#local-development

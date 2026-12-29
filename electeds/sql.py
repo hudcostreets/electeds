@@ -67,11 +67,11 @@ def render(
     areas = sorted(seeds.areas.values(), key=lambda a: _depth(seeds, a.id))
     stmts += inserts(
         "areas",
-        ("id", "kind", "name", "parent_id", "path", "geoid", "boundary_url", "boundary_current", "notes"),
+        ("id", "kind", "name", "parent_id", "path", "geoid", "boundary_url", "boundary_current", "start_date", "end_date", "notes"),
         [
             (
                 a.id, a.kind, a.name, a.parent_id, area_path(seeds.areas, a.id), a.census_geoid,
-                a.boundary_url, a.boundary_current, a.notes,
+                a.boundary_url, a.boundary_current, a.start, a.end, a.notes,
             )
             for a in areas
         ],
@@ -115,9 +115,9 @@ def render(
             term_sources.append((term_id, source_id))
     stmts += inserts(
         "terms",
-        ("id", "person_id", "seat_id", "party", "start_date", "end_date", "observed_on", "basis", "notes"),
+        ("id", "person_id", "seat_id", "party", "start_date", "end_date", "observed_on", "since", "basis", "notes"),
         [
-            (i, t.person_id, t.seat_id, t.party, t.start, t.end, t.observed, t.basis, t.notes)
+            (i, t.person_id, t.seat_id, t.party, t.start, t.end, t.observed, t.since, t.basis, t.notes)
             for i, t in enumerate(seeds.terms, 1)
         ],
     )

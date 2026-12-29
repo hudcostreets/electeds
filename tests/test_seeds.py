@@ -58,9 +58,12 @@ def test_load(tmp_path):
     # No `start`: observed on the file's `as_of`. Sources default to the file's.
     assert seeds.terms == [
         Term("anthony-l-romano", "34017-commissioner-district-5", "D", None, "2027-01-01", "2026-12-16", "official", sources=board),
-        Term("ron-bautista", "34017-commissioner-district-5", "D", "2027-01-01", None, None, "official", sources=["https://example.gov/results"]),
-        Term("fanny-cedeno", "34017-commissioner-at-large", "D", None, None, "2026-12-16", "secondary", sources=board),
-        Term("james-m-davis", "34017-sheriff", "D", "2026-01-01", None, None, "official", sources=board),
+        Term(
+            "ron-bautista", "34017-commissioner-district-5", "D", "2027-01-01", None, None, "official",
+            sources=["https://example.gov/results"], since="2027-01-01",
+        ),
+        Term("fanny-cedeno", "34017-commissioner-at-large", "D", None, None, "2026-12-16", "secondary", sources=board),  # since: unknown
+        Term("james-m-davis", "34017-sheriff", "D", "2026-01-01", None, None, "official", sources=board, since="2026-01-01"),
     ]
     assert seeds.roles == [
         Role("anthony-l-romano", "34017-commissioner", "director", "Chair", None, "2027-01-01", "2026-12-16"),
@@ -181,10 +184,10 @@ def test_render(tmp_path):
         "DROP TABLE IF EXISTS areas;",
         "CREATE TABLE areas (…);",
         "CREATE TABLE people (…);",
-        "INSERT INTO areas (id, kind, name, parent_id, path, geoid, boundary_url, boundary_current, notes) VALUES",
-        "('34', 'state', 'New Jersey', NULL, 'nj', '34', NULL, NULL, NULL),",
-        "('34017', 'county', 'Hudson County', '34', 'nj/hudson', '34017', NULL, NULL, NULL),",
-        "('34017-commissioner-district-5', 'commissioner_district', 'Hudson County Commissioner District 5', '34017', 'nj/hudson/commissioner-district-5', NULL, NULL, 1, NULL);",
+        "INSERT INTO areas (id, kind, name, parent_id, path, geoid, boundary_url, boundary_current, start_date, end_date, notes) VALUES",
+        "('34', 'state', 'New Jersey', NULL, 'nj', '34', NULL, NULL, NULL, NULL, NULL),",
+        "('34017', 'county', 'Hudson County', '34', 'nj/hudson', '34017', NULL, NULL, NULL, NULL, NULL),",
+        "('34017-commissioner-district-5', 'commissioner_district', 'Hudson County Commissioner District 5', '34017', 'nj/hudson/commissioner-district-5', NULL, NULL, 1, NULL, NULL, NULL);",
         "INSERT INTO boundaries (area_id, west, south, east, north, source, edited) VALUES",
         "('34017', -74.2, 40.6, -73.9, 40.9, 'https://example.gov/layer', '2026-02-05');",
         "INSERT INTO overlaps (area_id, district_id, share) VALUES",
@@ -202,11 +205,11 @@ def test_render(tmp_path):
         "('34017-commissioner-district-5', '34017-commissioner', '34017-commissioner-district-5', 'District 5', 1),",
         "('34017-commissioner-at-large', '34017-commissioner', '34017', 'At-large', 2),",
         "('34017-sheriff', '34017-sheriff', '34017', 'Hudson County', 1);",
-        "INSERT INTO terms (id, person_id, seat_id, party, start_date, end_date, observed_on, basis, notes) VALUES",
-        "(1, 'anthony-l-romano', '34017-commissioner-district-5', 'D', NULL, '2027-01-01', '2026-12-16', 'official', NULL),",
-        "(2, 'ron-bautista', '34017-commissioner-district-5', 'D', '2027-01-01', NULL, NULL, 'official', NULL),",
-        "(3, 'fanny-cedeno', '34017-commissioner-at-large', 'D', NULL, NULL, '2026-12-16', 'secondary', NULL),",
-        "(4, 'james-m-davis', '34017-sheriff', 'D', '2026-01-01', NULL, NULL, 'official', NULL);",
+        "INSERT INTO terms (id, person_id, seat_id, party, start_date, end_date, observed_on, since, basis, notes) VALUES",
+        "(1, 'anthony-l-romano', '34017-commissioner-district-5', 'D', NULL, '2027-01-01', '2026-12-16', NULL, 'official', NULL),",
+        "(2, 'ron-bautista', '34017-commissioner-district-5', 'D', '2027-01-01', NULL, NULL, '2027-01-01', 'official', NULL),",
+        "(3, 'fanny-cedeno', '34017-commissioner-at-large', 'D', NULL, NULL, '2026-12-16', NULL, 'secondary', NULL),",
+        "(4, 'james-m-davis', '34017-sheriff', 'D', '2026-01-01', NULL, NULL, '2026-01-01', 'official', NULL);",
         "INSERT INTO roles (person_id, office_id, role, title, start_date, end_date, observed_on) VALUES",
         "('anthony-l-romano', '34017-commissioner', 'director', 'Chair', NULL, '2027-01-01', '2026-12-16');",
         "INSERT INTO sources (id, url) VALUES",
@@ -219,3 +222,79 @@ def test_render(tmp_path):
         "(4, 1);",
         "",
     ]
+
+
+HISTORY = """\
+    area: '34'
+    areas:
+    - id: 34-ld-17@2011
+      kind: legislative_district
+      name: New Jersey Legislative District 17, 2011 map
+      geoid: '34017'
+      start: 2012-01-10
+      end: 2024-01-09
+    offices:
+    - id: 34-us-senate
+      terms:
+      - {name: Frank R. Lautenberg, party: D, start: 2003-01-03, end: 2013-06-03}
+    - id: 34-state-senate
+      seats:
+      - {id: district-17@2011, label: District 17, area: 34-ld-17@2011}
+      terms:
+      - {name: Bob Smith, seat: district-17@2011, party: D, start: 2012-01-10, end: 2024-01-09}
+"""
+STATE_SENATE = SENATE.replace("""    offices:
+""", """    offices:
+    - id: 34-state-senate
+      type: state_senate
+      name: New Jersey Senate
+      seats:
+      - {id: district-17, label: District 17, area: 34-ld-17}
+      terms:
+      - {name: Bob Smith, seat: district-17, party: D, start: 2024-01-09}
+""")
+
+
+def test_history(tmp_path):
+    """A file can add an old map's districts, seats on them, and past terms to offices defined in another file."""
+    seeds = load(write(tmp_path, {"34/history.yml": HISTORY, "34/congress.yml": STATE_SENATE, "34/state.yml": STATE}))
+    assert seeds.areas["34-ld-17@2011"] == Area(
+        id="34-ld-17@2011", kind="legislative_district", name="New Jersey Legislative District 17, 2011 map", parent_id="34",
+        geoid="34017", start="2012-01-10", end="2024-01-09",
+    )
+    assert [(a.id, a.active("2023-06-01"), a.active("2024-06-01")) for a in seeds.areas.values() if a.kind == "legislative_district"] == [
+        ("34-ld-17", True, True),  # no dates: in effect whenever terms say
+        ("34-ld-17@2011", True, False),
+    ]
+    assert sorted(seeds.seats) == ["34-state-senate-district-17", "34-state-senate-district-17@2011", "34-us-senate"]
+    assert [(t.person_id, t.seat_id, t.start, t.end, t.since) for t in seeds.terms] == [
+        ("bob-smith", "34-state-senate-district-17", "2024-01-09", None, "2012-01-10"),  # in the Senate since the old map
+        ("andy-kim", "34-us-senate", "2024-12-09", None, "2024-12-09"),
+        ("cory-a-booker", "34-us-senate", "2013-10-31", None, "2013-10-31"),
+        ("frank-r-lautenberg", "34-us-senate", "2003-01-03", "2013-06-03", "2003-01-03"),
+        ("bob-smith", "34-state-senate-district-17@2011", "2012-01-10", "2024-01-09", "2012-01-10"),
+    ]
+
+
+@pytest.mark.parametrize("old, since", [
+    ("party: R, start: 2012-01-10, end: 2024-01-09", "2012-01-10"),  # a change of party isn't a break in service
+    ("party: D, start: 2012-01-10, end: 2023-12-09", "2012-01-10"),  # 31 days apart: still unbroken
+    ("party: D, start: 2012-01-10, end: 2023-12-08", "2024-01-09"),  # 32: a new start
+])
+def test_since(tmp_path, old, since):
+    history = HISTORY.replace("party: D, start: 2012-01-10, end: 2024-01-09", old)
+    seeds = load(write(tmp_path, {"34/history.yml": history, "34/congress.yml": STATE_SENATE, "34/state.yml": STATE}))
+    assert [t.since for t in seeds.terms if t.seat_id == "34-state-senate-district-17"] == [since]
+
+
+def test_history_errors(tmp_path):
+    history = HISTORY.replace("start: 2012-01-10, end: 2024-01-09}", "start: 2008-01-08, end: 2012-01-10}").replace(
+        "    - id: 34-us-senate\n", "    - id: 34-us-house\n",
+    )
+    with pytest.raises(SeedError) as e:
+        load(write(tmp_path, {"34/history.yml": history, "34/congress.yml": STATE_SENATE, "34/state.yml": STATE}))
+    assert e.value.errors == [
+        f"{tmp_path}/34/history.yml: office '34-us-house': not defined in another file",
+        "term bob-smith @ 34-state-senate-district-17@2011: 2008-01-08–2012-01-10 is outside 34-ld-17@2011's 2012-01-10–2024-01-09",
+    ]
+

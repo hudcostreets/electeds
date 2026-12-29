@@ -32,6 +32,7 @@ LAYERS = (
 )
 QUANTIZATION = 20_000
 TOLERANCE = 60       # m, for outlines made from full-resolution boundaries; about what household-vehicles' have
+OLD_TOLERANCE = 200  # m, for earlier maps' districts: every page loads the outlines, and only past dates draw these
 MIN_PART = 20_000    # m²: smaller pieces are the two shorelines disagreeing
 
 
@@ -43,18 +44,33 @@ def _feature(id: str, geometry: dict) -> dict:
     return {"type": "Feature", "properties": {"id": id}, "geometry": geometry}
 
 
-def _from_boundaries(ids: list[str], parent: dict, boundaries: Path) -> dict[str, dict]:
-    """Outlines for siblings (simplified together, so they still meet), within their parent's outline."""
+def _from_boundaries(ids: list[str], parent: dict, boundaries: Path, tolerance: float, coast: float = 0) -> dict[str, dict]:
+    """Outlines for siblings (simplified together, so they still meet), within their parent's outline (simplified by
+    `coast` metres, if given)."""
     full = [to_m(shape(json.loads((boundaries / f"{id}.json").read_text())["geometry"])) for id in ids]
-    land = to_m(shape(parent["geometry"])).buffer(0)
+    land = to_m(shape(parent["geometry"])).simplify(coast).buffer(0)
     return {
         id: mapping(to_deg(MultiPolygon([p for p in polygons(g.buffer(0).intersection(land)) if p.area >= MIN_PART])))
-        for id, g in zip(ids, coverage_simplify(full, TOLERANCE))
+        for id, g in zip(ids, coverage_simplify(full, tolerance))
     }
 
 
+def _topojson(features: list[dict], tmp: Path, out: Path) -> None:
+    merged = tmp / "areas.json"
+    merged.write_text(json.dumps({"type": "FeatureCollection", "features": features}))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    _mapshaper(str(merged), "-o", "format=topojson", "id-field=id", f"quantization={QUANTIZATION}", "force", str(out))
+
+
+def past_path(out: Path) -> Path:
+    """Where earlier maps' districts' outlines go, beside today's: in one file, their lines would split today's arcs into
+    many pieces, and every page would load them."""
+    return out.with_name(f"{out.stem}-past{out.suffix}")
+
+
 def build(areas: dict[str, Area], src: Path, boundaries: Path, out: Path) -> list[str]:
-    """Write `out`; return the ids of areas with no polygon in `src` or `boundaries`."""
+    """Write `out` (areas in use today) and `past_path(out)` (earlier maps' districts); return the ids of areas with no
+    polygon in `src` or `boundaries`."""
     features: dict[str, dict] = {}
     with TemporaryDirectory() as tmp:
         for name, layer, area_id, interval in LAYERS:
@@ -65,15 +81,15 @@ def build(areas: dict[str, Area], src: Path, boundaries: Path, out: Path) -> lis
                 id = area_id(str(f.get("id") or f["properties"]["GEOID"]))
                 if id in areas:
                     features[id] = _feature(id, f["geometry"])
-        siblings: dict[str, list[str]] = {}
+        siblings: dict[tuple[str, str | None], list[str]] = {}  # (parent, map): an earlier map's districts overlap today's
         for a in areas.values():
             if a.id not in features and a.parent_id in features and (boundaries / f"{a.id}.json").exists():
-                siblings.setdefault(a.parent_id, []).append(a.id)
-        for parent_id, ids in siblings.items():
-            for id, geometry in _from_boundaries(ids, features[parent_id], boundaries).items():
+                siblings.setdefault((a.parent_id, a.start), []).append(a.id)
+        for (parent_id, _), ids in siblings.items():
+            old = areas[ids[0]].end is not None
+            tolerance = OLD_TOLERANCE if old else TOLERANCE
+            for id, geometry in _from_boundaries(ids, features[parent_id], boundaries, tolerance, OLD_TOLERANCE if old else 0).items():
                 features[id] = _feature(id, geometry)
-        merged = Path(tmp) / "areas.json"
-        merged.write_text(json.dumps({"type": "FeatureCollection", "features": [features[id] for id in sorted(features)]}))
-        out.parent.mkdir(parents=True, exist_ok=True)
-        _mapshaper(str(merged), "-o", "format=topojson", "id-field=id", f"quantization={QUANTIZATION}", "force", str(out))
+        _topojson([features[id] for id in sorted(features) if areas[id].end is None], Path(tmp), out)
+        _topojson([features[id] for id in sorted(features) if areas[id].end is not None], Path(tmp), past_path(out))
     return [id for id in areas if id not in features]

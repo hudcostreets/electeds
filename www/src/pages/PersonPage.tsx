@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import { sameMap } from '../../../src/areas'
 import { STATE_DISTRICTS } from '../../../src/kinds'
 import { fmtDate, roleTitles, sortTerms, status, termDates } from '../../../src/terms'
 import type { Person, Term } from '../../../src/types'
@@ -70,7 +71,7 @@ function SeatMap({ term }: { term: Term }) {
   const parent = ancestors[ancestors.length - 1] ?? area
   return (
     <AreaMap
-      areas={areas.areas.filter(a => a.parent_id === area.parent_id && a.kind === area.kind)}
+      areas={areas.areas.filter(a => sameMap(a, area))}
       frame={parent.id}
       focus={area.id}
       zoom={STATE_DISTRICTS.includes(area.kind)}

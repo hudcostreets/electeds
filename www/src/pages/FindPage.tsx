@@ -2,6 +2,7 @@
 import { useMemo } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { stringParam, useUrlState } from 'use-prms'
+import { inUse, sameMap } from '../../../src/areas'
 import { isFederal, today } from '../../../src/terms'
 import type { Area, PointResponse } from '../../../src/types'
 import { AddressForm, type FoundState } from '../components/AddressForm'
@@ -40,13 +41,13 @@ function Nearby({ near, accuracy }: { near: PointResponse['near'], accuracy?: nu
 }
 
 /** Where the spot is, among its town's wards (or its county's districts). */
-function Pinned({ areas }: { areas: Area[] }) {
+function Pinned({ areas, at }: { areas: Area[], at: string }) {
   const { data } = useAreas()
   const ward = areas.find(a => a.kind === 'ward')
   const focus = ward ?? areas.find(a => a.kind === 'muni') ?? areas.find(a => a.kind === 'commissioner_district') ?? areas.find(a => a.kind === 'county')
   const siblings = useMemo(
-    () => data?.areas.filter(a => a.parent_id === focus?.parent_id && a.kind === focus?.kind) ?? [],
-    [data, focus],
+    () => data?.areas.filter(a => focus && sameMap(a, focus) && inUse(a, at)) ?? [],
+    [data, focus, at],
   )
   const [ll] = useUrlState('ll', stringParam())
   const [, lat, lon] = LL_RE.exec(ll ?? '') ?? []
@@ -55,9 +56,12 @@ function Pinned({ areas }: { areas: Area[] }) {
 }
 
 function Results({ data, label, accuracy }: { data: PointResponse } & FoundState) {
-  const { areas, near, terms } = data
   const [atParam, setAt] = useUrlState('at', stringParam())
   const at = atParam && YMD_RE.test(atParam) ? atParam : today()
+  // The spot's districts on that date: earlier maps' too, when it's in the past.
+  const areas = data.areas.filter(a => inUse(a, at))
+  const near = data.near.filter(n => inUse(n.area, at))
+  const { terms } = data
   if (!areas.length) {
     return (
       <section>
@@ -92,7 +96,7 @@ function Results({ data, label, accuracy }: { data: PointResponse } & FoundState
             <p className="notice">Town officials aren’t shown: we don’t have {county.name}’s town governments yet, just Hudson County’s.</p>
           )}
         </div>
-        <Pinned areas={areas} />
+        <Pinned areas={areas} at={at} />
       </section>
       {governments.map(({ name, area, districts, terms }) => (
         <Section
