@@ -178,10 +178,9 @@ Projects that use this data. Being listed isn't an endorsement, and what they pu
 
 Using it for something? Open a pull request to add it here.
 
-## Open questions
+## To do
 
-- **Redistricting**: a district whose lines change is probably a new area (e.g. with a vintage suffix), with seats moving to it; not needed until historical districts are loaded.
-- **Term starts**: most county and some town terms have only `observed_on`; backfill `start` from election results / swearing-in records.
+See [`TODO.md`].
 
 [household-vehicles]: https://github.com/hudcostreets/household-vehicles
 [Rosters workflow]: .github/workflows/rosters.yml
@@ -198,6 +197,7 @@ Using it for something? Open a pull request to add it here.
 [Wikimedia Commons]: https://commons.wikimedia.org
 [`data/`]: data
 [`data/README.md`]: data/README.md
+[`TODO.md`]: TODO.md
 [`electeds/`]: electeds
 [`electeds/boundaries.py`]: electeds/boundaries.py
 [`src/index.ts`]: src/index.ts
