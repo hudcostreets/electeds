@@ -1,0 +1,874 @@
+checked: 2026-12-29
+sources:
+- https://www.hcnj.us/directory/
+- https://www.hcnj.us/countycommissioners/
+- https://www.hcsonj.org/telephone-directory
+- https://www.bayonnenj.org/Directory
+- https://www.boroughofeastnewark.com/Directory
+- https://www.guttenbergnj.org/Directory
+- https://www.townofharrison.com/184/Mayor-City-Council
+- https://www.hobokennj.gov/city-directory
+- https://www.jerseycitynj.gov/cityhall/CityCouncil
+- https://www.kearnynj.org/department-directory/
+- https://www.northbergen.org/Directory
+- https://secaucusnj.gov/government/directory
+- https://www.ucnj.com/Directory
+- https://www.westnewyorknj.org/officials/
+contacts:
+
+# Hudson County
+
+- office: 34017-commissioner
+  web: https://www.hcnj.us/countycommissioners/
+  email: cdoyle@hcnj.us  # the Clerk of the Board's
+  locations:
+  - label: Clerk of the Board
+    address: 567 Pavonia Avenue, First Floor, Jersey City, NJ 07306
+    phone: (201) 795-6001
+  sources:
+  - https://www.hcnj.us/countycommissioners/2026-meeting-dates-and-agendas/
+  - https://www.hcnj.us/directory/
+- office: 34017-commissioner
+  person: kenneth-kopacz
+  web: https://www.hcnj.us/countycommissioners/bio-kenneth-kopacz/
+  email: kkopacz@hcnj.us
+  locations:
+  - phone: (201) 795-6001 ext. 6008
+  sources:
+  - https://www.hcnj.us/countycommissioners/bio-kenneth-kopacz/
+- office: 34017-commissioner
+  person: william-odea
+  web: https://www.hcnj.us/countycommissioners/bio-william-odea/
+  email: wodea@hcnj.us
+  locations:
+  - phone: (201) 795-6001 ext. 6004
+  - phone: (908) 289-0262  # second number on the county's bio page, unlabeled
+  sources:
+  - https://www.hcnj.us/countycommissioners/bio-william-odea/
+- office: 34017-commissioner
+  person: celeste-williams
+  web: https://www.hcnj.us/countycommissioners/celeste-williams/
+  locations:
+  - phone: (201) 795-6001 ext. 6013
+  sources:
+  - https://www.hcnj.us/countycommissioners/celeste-williams/
+- office: 34017-commissioner
+  person: yraida-aponte-lipski
+  web: https://www.hcnj.us/countycommissioners/bio-yraida-aponte-lipski/
+  email: yapontelipski@hcnj.us
+  locations:
+  - phone: (201) 795-6001 ext. 6010
+  - phone: (551) 247-0533  # second number on the county's bio page, unlabeled
+  sources:
+  - https://www.hcnj.us/countycommissioners/bio-yraida-aponte-lipski/
+- office: 34017-commissioner
+  person: anthony-l-romano
+  web: https://www.hcnj.us/countycommissioners/bio-anthony-l-romano-jr/
+  email: aromano@hcnj.us
+  locations:
+  - phone: (201) 795-6001 ext. 6009
+  sources:
+  - https://www.hcnj.us/countycommissioners/bio-anthony-l-romano-jr/
+- office: 34017-commissioner
+  person: fanny-cedeno
+  web: https://www.hcnj.us/countycommissioners/bio-fanny-j-cedeno/
+  email: fcedeno@hcnj.us
+  locations:
+  - phone: (201) 795-6001 ext. 6005
+  sources:
+  - https://www.hcnj.us/countycommissioners/bio-fanny-j-cedeno/
+- office: 34017-commissioner
+  person: caridad-rodriguez
+  web: https://www.hcnj.us/countycommissioners/bio-caridad-rodriguez/
+  email: caryrodriguez@hcnj.us
+  locations:
+  - phone: (201) 795-6001 ext. 6006
+  sources:
+  - https://www.hcnj.us/countycommissioners/bio-caridad-rodriguez/
+- office: 34017-commissioner
+  person: robert-baselice  # his bio page gives no email or phone
+  web: https://www.hcnj.us/countycommissioners/bio-robert-p-baselice/
+  sources:
+  - https://www.hcnj.us/countycommissioners/bio-robert-p-baselice/
+- office: 34017-commissioner
+  person: albert-j-cifelli
+  web: https://www.hcnj.us/countycommissioners/bio-albert-j-cifelli/
+  email: acifelli@hcnj.us
+  locations:
+  - phone: (201) 795-6001 ext. 6011
+  - phone: (973) 482-1180  # second number on the county's bio page, unlabeled
+  sources:
+  - https://www.hcnj.us/countycommissioners/bio-albert-j-cifelli/
+- office: 34017-executive
+  person: craig-guy
+  web: https://www.hcnj.us/county-executive/
+  email: hcexecoffice@hcnj.us  # the Office of the County Executive's
+  locations:
+  - label: Office of the County Executive
+    address: 583 Newark Avenue, Jersey City, NJ 07306
+    phone: (201) 795-6200
+  sources:
+  - https://www.hcnj.us/county-executive/
+  - https://www.hcnj.us/directory/?staff-page-no=8
+- office: 34017-sheriff
+  person: james-m-davis
+  web: https://www.hcsonj.org/
+  form: https://www.hcsonj.org/contact-us
+  locations:
+  - phone: (201) 795-6300  # the telephone directory's number for the Sheriff, also the county directory's
+  - phone: (201) 915-1300  # non-emergency; the homepage: "feel free to contact me at 201-915-1300"
+  sources:
+  - https://www.hcsonj.org/
+  - https://www.hcsonj.org/contact-us
+  - https://www.hcsonj.org/telephone-directory
+  - https://www.hcnj.us/directory/?staff-page-no=8
+
+# Bayonne
+
+- office: 3401703580-council
+  email: mmedina@baynj.org  # the City Clerk's
+  locations:
+  - label: City Clerk
+    address: 630 Avenue C, Bayonne, NJ 07002
+    phone: (201) 858-6029
+  sources:
+  - https://www.bayonnenj.org/Directory
+  - https://www.bayonnenj.org/Departments/city-clerk
+- office: 3401703580-council
+  person: mariam-salama
+  web: https://www.bayonnenj.org/Officials/Bio/council-member-at-large-mariam-salama
+  email: msalama@BayNJ.org
+  locations:
+  - phone: (201) 858-6087
+  sources:
+  - https://www.bayonnenj.org/Directory
+- office: 3401703580-council
+  person: mark-bottino
+  web: https://www.bayonnenj.org/Officials/Bio/council-member-at-large-mark-bottino
+  email: mbottino@BayNJ.org
+  locations:
+  - phone: (201) 858-6018
+  sources:
+  - https://www.bayonnenj.org/Directory
+- office: 3401703580-council
+  person: gene-perry
+  web: https://www.bayonnenj.org/Officials/Bio/1st-ward-council-member-gene-perry
+  email: gperry@BayNJ.org
+  locations:
+  - phone: (201) 858-6003
+  sources:
+  - https://www.bayonnenj.org/Directory
+- office: 3401703580-council
+  person: melissa-godesky-rodriguez
+  web: https://www.bayonnenj.org/Officials/Bio/city-council-president-and-2nd-ward-council-member-melissa-godesky-rodriguez
+  email: MGRodriguez@BayNJ.org
+  locations:
+  - phone: (201) 858-6053
+  sources:
+  - https://www.bayonnenj.org/Directory
+- office: 3401703580-council
+  person: tommy-gillen
+  web: https://www.bayonnenj.org/Officials/Bio/3rd-ward-council-member-tommy-gillen
+  email: tgillen@BayNJ.org
+  locations:
+  - phone: (201) 858-6019
+  sources:
+  - https://www.bayonnenj.org/Directory
+- office: 3401703580-mayor
+  person: sharon-ashe-nadrowski
+  web: https://www.bayonnenj.org/Officials/Bio/mayor-sharon-ashe-nadrowski
+  email: mayors.office@baynj.org
+  locations:
+  - phone: (201) 858-6010
+  sources:
+  - https://www.bayonnenj.org/Directory
+
+# East Newark: the directory gives each council member the borough hall's main number, (973) 481-2902, so only the Mayor's extension is kept.
+
+- office: 3401719360-council
+  email: clerk@boroughofeastnewark.com
+  locations:
+  - label: Borough Clerk
+    address: 34 Sherman Avenue, East Newark, NJ 07029
+    phone: (973) 481-2902 ext. 237
+  sources:
+  - https://www.boroughofeastnewark.com/Directory
+  - https://www.boroughofeastnewark.com/Departments/clerk-s-office
+- office: 3401719360-council
+  person: acacio-deoliveira
+  web: https://www.boroughofeastnewark.com/Officials/Bio/councilmember-acacio-deoliveira
+  email: adeoliveira@boroughofeastnewark.com
+  sources:
+  - https://www.boroughofeastnewark.com/Directory
+- office: 3401719360-council
+  person: jeanne-zincavage
+  web: https://www.boroughofeastnewark.com/Officials/Bio/councilmember-jeanne-zincavage
+  email: jzincavage@boroughofeastnewark.com
+  sources:
+  - https://www.boroughofeastnewark.com/Directory
+- office: 3401719360-council
+  person: jeffrey-pinto
+  web: https://www.boroughofeastnewark.com/Officials/Bio/councilmember-jeffrey-pinto
+  email: jpinto@boroughofeastnewark.com
+  sources:
+  - https://www.boroughofeastnewark.com/Directory
+- office: 3401719360-council
+  person: kenneth-j-graham
+  web: https://www.boroughofeastnewark.com/Officials/Bio/councilmember-kenneth-j-graham
+  email: kgraham@boroughofeastnewark.com
+  sources:
+  - https://www.boroughofeastnewark.com/Directory
+- office: 3401719360-council
+  person: raymond-graham
+  web: https://www.boroughofeastnewark.com/Officials/Bio/councilmember-raymond-graham
+  email: rgraham@boroughofeastnewark.com
+  sources:
+  - https://www.boroughofeastnewark.com/Directory
+- office: 3401719360-council
+  person: rose-m-evaristo
+  web: https://www.boroughofeastnewark.com/Officials/Bio/councilmember-rose-m-evaristo
+  email: revaristo@boroughofeastnewark.com
+  sources:
+  - https://www.boroughofeastnewark.com/Directory
+- office: 3401719360-mayor
+  person: dina-m-grilo
+  web: https://www.boroughofeastnewark.com/Officials/Bio/mayor-dina-m-grilo
+  email: DGrilo@boroughofeastnewark.com
+  locations:
+  - phone: (973) 481-2902 ext. 226
+  sources:
+  - https://www.boroughofeastnewark.com/Directory
+
+# Guttenberg: the directory gives everyone, Mayor included, the town hall's main number, (201) 868-2315, so no one has a phone of their own here.
+
+- office: 3401728650-council
+  email: townclerk@myguttenberg.com
+  locations:
+  - label: Town Clerk
+    address: 6808 Park Avenue, Guttenberg, NJ 07093
+    phone: (201) 868-2315 ext. 136
+  sources:
+  - https://www.guttenbergnj.org/Directory
+  - https://www.guttenbergnj.org/Departments/clerks-office
+- office: 3401728650-council
+  person: john-d-habermann
+  web: https://www.guttenbergnj.org/Officials/Bio/councilman-john-d-habermann
+  email: john.habermann@myguttenberg.com
+  sources:
+  - https://www.guttenbergnj.org/Directory
+- office: 3401728650-council
+  person: juana-malave
+  web: https://www.guttenbergnj.org/Officials/Bio/councilwoman-juana-malave
+  email: jmalave@myguttenberg.com
+  sources:
+  - https://www.guttenbergnj.org/Directory
+- office: 3401728650-council
+  person: monica-fundora
+  web: https://www.guttenbergnj.org/Officials/Bio/councilwoman-monica-fundora
+  email: monica.fundora@myguttenberg.com
+  sources:
+  - https://www.guttenbergnj.org/Directory
+- office: 3401728650-council
+  person: richard-delafuente
+  web: https://www.guttenbergnj.org/Officials/Bio/councilman-richard-delafuente
+  email: rdelafuente@myguttenberg.com
+  sources:
+  - https://www.guttenbergnj.org/Directory
+- office: 3401728650-council
+  person: william-hokien
+  web: https://www.guttenbergnj.org/Officials/Bio/councilman-william-hokien
+  email: whokien@myguttenberg.com
+  sources:
+  - https://www.guttenbergnj.org/Directory
+- office: 3401728650-mayor
+  person: wayne-zitt
+  web: https://www.guttenbergnj.org/Officials/Bio/mayor-wayne-zitt
+  email: wzitt@myguttenberg.com
+  sources:
+  - https://www.guttenbergnj.org/Directory
+
+# Harrison: each council member's directory entry gives only the shared City Council & Mayor's Office number, (973) 268-2444, kept on the council's entry and the Mayor's.
+
+- office: 3401730210-council
+  web: https://www.townofharrison.com/184/Mayor-City-Council
+  locations:
+  - label: City Council & Mayor's Office
+    phone: (973) 268-2444
+  - label: Town Clerk
+    address: 318 Harrison Avenue, Harrison, NJ 07029
+    phone: (973) 268-2425
+  sources:
+  - https://www.townofharrison.com/184/Mayor-City-Council
+  - https://www.townofharrison.com/m/directory/department?did=19
+  - https://www.townofharrison.com/181/Town-Clerk
+- office: 3401730210-council
+  person: jesus-huaranga
+  web: https://www.townofharrison.com/Directory.aspx?EID=24
+  sources:
+  - https://www.townofharrison.com/184/Mayor-City-Council
+- office: 3401730210-council
+  person: maria-camano
+  web: https://www.townofharrison.com/Directory.aspx?EID=28
+  sources:
+  - https://www.townofharrison.com/184/Mayor-City-Council
+- office: 3401730210-council
+  person: eleanor-villalta
+  web: https://www.townofharrison.com/Directory.aspx?EID=27
+  sources:
+  - https://www.townofharrison.com/184/Mayor-City-Council
+- office: 3401730210-council
+  person: joseph-diaco
+  web: https://www.townofharrison.com/Directory.aspx?EID=25
+  sources:
+  - https://www.townofharrison.com/184/Mayor-City-Council
+- office: 3401730210-council
+  person: delfim-sarabando
+  web: https://www.townofharrison.com/Directory.aspx?EID=26
+  sources:
+  - https://www.townofharrison.com/184/Mayor-City-Council
+- office: 3401730210-council
+  person: laurence-bennett
+  web: https://www.townofharrison.com/Directory.aspx?EID=21
+  sources:
+  - https://www.townofharrison.com/184/Mayor-City-Council
+- office: 3401730210-council
+  person: james-p-doran
+  web: https://www.townofharrison.com/Directory.aspx?EID=23
+  sources:
+  - https://www.townofharrison.com/184/Mayor-City-Council
+- office: 3401730210-council
+  person: michael-t-dolaghan
+  web: https://www.townofharrison.com/Directory.aspx?EID=22
+  sources:
+  - https://www.townofharrison.com/184/Mayor-City-Council
+- office: 3401730210-mayor
+  person: james-a-fife
+  web: https://www.townofharrison.com/184/Mayor-City-Council
+  locations:
+  - label: City Council & Mayor's Office
+    phone: (973) 268-2444
+  sources:
+  - https://www.townofharrison.com/184/Mayor-City-Council
+
+# Hoboken: each council member's page gives a City Hall extension and/or a mobile, an email, and the City Clerk's Office as their address.
+
+- office: 3401732250-council
+  web: https://www.hobokennj.gov/council-members
+  email: cityclerk@hobokennj.gov
+  locations:
+  - label: City Clerk
+    address: 94 Washington Street, Hoboken, NJ 07030
+    phone: (201) 420-2000 ext. 1030
+  sources:
+  - https://www.hobokennj.gov/council-members
+  - https://www.hobokennj.gov/departments/city-clerk
+- office: 3401732250-council
+  person: caitlin-layson
+  web: https://www.hobokennj.gov/members/caitlin-layson
+  email: clayson@hobokennj.gov
+  locations:
+  - label: City Clerk's Office
+    address: 94 Washington Street, Hoboken, NJ 07030
+  - label: Mobile
+    phone: (201) 855-6771  # listed on the city's site
+  sources:
+  - https://www.hobokennj.gov/members/caitlin-layson
+- office: 3401732250-council
+  person: joseph-quintero
+  web: https://www.hobokennj.gov/members/joe-quintero
+  email: councilmanquintero@gmail.com  # listed on the city's site
+  locations:
+  - label: City Clerk's Office
+    address: 94 Washington Street, Hoboken, NJ 07030
+    phone: (201) 420-2000 ext. 2009
+  - label: Mobile
+    phone: (201) 701-1031  # listed on the city's site
+  sources:
+  - https://www.hobokennj.gov/members/joe-quintero
+- office: 3401732250-council
+  person: steve-firestone
+  web: https://www.hobokennj.gov/members/steve-firestone
+  email: sfirestone@hobokennj.gov
+  locations:
+  - label: City Clerk's Office
+    address: 94 Washington Street, Hoboken, NJ 07030
+  - label: Mobile
+    phone: (201) 736-8648  # listed on the city's site
+  sources:
+  - https://www.hobokennj.gov/members/steve-firestone
+- office: 3401732250-council
+  person: paul-presinzano
+  web: https://www.hobokennj.gov/members/paul-presinzano
+  email: ppresinzano@hobokennj.gov
+  locations:
+  - label: City Clerk's Office
+    address: 94 Washington Street, Hoboken, NJ 07030
+    phone: (201) 420-2000 ext. 2001
+  - label: Mobile
+    phone: (201) 424-0401  # listed on the city's site
+  sources:
+  - https://www.hobokennj.gov/members/paul-presinzano
+- office: 3401732250-council
+  person: tiffanie-fisher
+  web: https://www.hobokennj.gov/members/tiffanie-fisher
+  email: hoboken2nd@gmail.com  # listed on the city's site
+  locations:
+  - label: City Clerk's Office
+    address: 94 Washington Street, Hoboken, NJ 07030
+    phone: (201) 420-2000 ext. 2002
+  - label: Mobile
+    phone: (201) 208-1674  # listed on the city's site
+  sources:
+  - https://www.hobokennj.gov/members/tiffanie-fisher
+- office: 3401732250-council
+  person: michael-russo
+  web: https://www.hobokennj.gov/members/michael-russo
+  email: councilmanrusso@gmail.com  # listed on the city's site
+  locations:
+  - label: City Clerk's Office
+    address: 94 Washington Street, Hoboken, NJ 07030
+    phone: (201) 420-2000 ext. 2003
+  - label: Mobile
+    phone: (201) 401-9687  # listed on the city's site, "text is best"
+  sources:
+  - https://www.hobokennj.gov/members/michael-russo
+- office: 3401732250-council
+  person: ruben-ramos-jr
+  web: https://www.hobokennj.gov/members/ruben-ramos-jr
+  email: councilmanramos4@gmail.com  # listed on the city's site
+  locations:
+  - label: City Clerk's Office
+    address: 94 Washington Street, Hoboken, NJ 07030
+    phone: (201) 420-2000 ext. 2004
+  - label: Mobile
+    phone: (201) 401-7947  # listed on the city's site
+  sources:
+  - https://www.hobokennj.gov/members/ruben-ramos-jr
+- office: 3401732250-council
+  person: phil-cohen
+  web: https://www.hobokennj.gov/members/phil-cohen
+  email: pcohen@hobokennj.gov
+  locations:
+  - label: City Clerk's Office
+    address: 94 Washington Street, Hoboken, NJ 07030
+    phone: (201) 420-2000 ext. 2005
+  sources:
+  - https://www.hobokennj.gov/members/phil-cohen
+- office: 3401732250-council
+  person: diane-imus
+  web: https://www.hobokennj.gov/members/diane-imus-2
+  email: dianeforhoboken6@gmail.com  # listed on the city's site
+  locations:
+  - label: City Clerk's Office
+    address: 94 Washington Street, Hoboken, NJ 07030
+  - label: Mobile
+    phone: (551) 999-0912  # listed on the city's site, as both her telephone and mobile
+  sources:
+  - https://www.hobokennj.gov/members/diane-imus-2
+- office: 3401732250-mayor
+  person: emily-b-jabbour
+  web: https://www.hobokennj.gov/departments/mayor-emily-b-jabbour
+  email: ejabbour@hobokennj.gov
+  locations:
+  - label: Mayor's Office
+    address: 94 Washington Street, Hoboken, NJ 07030
+    phone: (201) 420-2000 ext. 1081  # the city directory's Mayor's Office line
+  sources:
+  - https://www.hobokennj.gov/departments/mayor-emily-b-jabbour
+  - https://www.hobokennj.gov/city-directory
+
+# Jersey City
+
+- office: 3401736000-council
+  web: https://www.jerseycitynj.gov/cityhall/CityCouncil
+  locations:
+  - label: City Clerk
+    address: 280 Grove Street, Jersey City, NJ 07302
+    phone: (201) 547-5150
+  - label: Council Office Administrator
+    phone: (201) 547-5053
+  sources:
+  - https://www.jerseycitynj.gov/cityhall/Clerk
+  - https://www.jerseycitynj.gov/cityhall/CityCouncil
+- office: 3401736000-council
+  person: mamta-singh
+  web: https://www.jerseycitynj.gov/cityhall/CityCouncil/mamta_singh__council_at-large_
+  email: MSingh@jcnj.org
+  locations:
+  - address: 280 Grove Street, Room 206, Jersey City, NJ 07302
+    phone: (201) 547-5319  # the page's sidebar gives (201) 547-5502 instead
+  - label: Mobile
+    phone: (201) 912-4901  # listed on the city's site
+  sources:
+  - https://www.jerseycitynj.gov/cityhall/CityCouncil/mamta_singh__council_at-large_
+- office: 3401736000-council
+  person: michael-o-griffin
+  web: https://www.jerseycitynj.gov/cityhall/CityCouncil/michael_o__griffin__council_at-large
+  email: MGriffin@jcnj.org
+  locations:
+  - address: 280 Grove Street, Room 207, Jersey City, NJ 07302
+    phone: (201) 547-4646
+  sources:
+  - https://www.jerseycitynj.gov/cityhall/CityCouncil/michael_o__griffin__council_at-large
+- office: 3401736000-council
+  person: rolando-r-lavarro-jr
+  web: https://www.jerseycitynj.gov/cityhall/CityCouncil/rolando_r__lavarro_jr___city_council_at-large
+  email: RLavarro@jcnj.org
+  locations:
+  - address: 280 Grove Street, Room 207, Jersey City, NJ 07302
+    phone: (201) 547-5134
+  sources:
+  - https://www.jerseycitynj.gov/cityhall/CityCouncil/rolando_r__lavarro_jr___city_council_at-large
+- office: 3401736000-council
+  person: denise-ridley
+  web: https://www.jerseycitynj.gov/cityhall/CityCouncil/deniseridleywarda
+  email: DRidley@jcnj.org
+  locations:
+  - address: 280 Grove Street, Room 202, Jersey City, NJ 07302
+    phone: (201) 547-5098
+  sources:
+  - https://www.jerseycitynj.gov/cityhall/CityCouncil/deniseridleywarda
+- office: 3401736000-council
+  person: joel-a-brooks
+  web: https://www.jerseycitynj.gov/cityhall/CityCouncil/joel_a__brooks__ward_b
+  email: JBrooks@jcnj.org
+  locations:
+  - address: 280 Grove Street, Room 207, Jersey City, NJ 07302
+    phone: (201) 547-5092
+  sources:
+  - https://www.jerseycitynj.gov/cityhall/CityCouncil/joel_a__brooks__ward_b
+- office: 3401736000-council
+  person: thomas-zuppa-jr
+  web: https://www.jerseycitynj.gov/cityhall/CityCouncil/thomas_zuppa_jr___ward_c
+  email: TZuppa@jcnj.org
+  locations:
+  - address: 280 Grove Street, Room 207, Jersey City, NJ 07302
+    phone: (201) 547-5159
+  - label: Ward C Community Office
+    address: 654 Newark Avenue, Jersey City, NJ 07306
+  - label: Mobile
+    phone: (201) 898-0213  # listed on the city's site, as "201) 898-0213"
+  sources:
+  - https://www.jerseycitynj.gov/cityhall/CityCouncil/thomas_zuppa_jr___ward_c
+- office: 3401736000-council
+  person: jake-ephros
+  web: https://www.jerseycitynj.gov/cityhall/CityCouncil/jake_ephros__ward_d
+  email: JEphros@jcnj.org
+  locations:
+  - address: 280 Grove Street, Room 207, Jersey City, NJ 07302
+    phone: (201) 547-5485
+  sources:
+  - https://www.jerseycitynj.gov/cityhall/CityCouncil/jake_ephros__ward_d
+- office: 3401736000-council
+  person: eleana-little
+  web: https://www.jerseycitynj.gov/cityhall/CityCouncil/eleana_little__ward_e
+  email: ELittle@jcnj.org
+  locations:
+  - address: 280 Grove Street, Room 207, Jersey City, NJ 07302
+    phone: (201) 547-5315
+  sources:
+  - https://www.jerseycitynj.gov/cityhall/CityCouncil/eleana_little__ward_e
+- office: 3401736000-council
+  person: frank-e-gilmore
+  web: https://www.jerseycitynj.gov/cityhall/CityCouncil/frankegilmore
+  email: FEGilmore@jcnj.org
+  locations:
+  - address: 280 Grove Street, Room 202, Jersey City, NJ 07302
+    phone: (201) 547-5361
+  sources:
+  - https://www.jerseycitynj.gov/cityhall/CityCouncil/frankegilmore
+- office: 3401736000-mayor
+  person: james-s-solomon
+  web: https://www.jerseycitynj.gov/cityhall/mayors_office
+  locations:
+  - label: Mayor's Office
+    address: 280 Grove Street, Second Floor, Jersey City, NJ 07302
+    phone: (201) 547-5200
+  sources:
+  - https://www.jerseycitynj.gov/cityhall/mayors_office
+
+# Kearny: council members have no pages of their own; the Town Council page lists each with an email.
+
+- office: 3401736510-council
+  web: https://www.kearnynj.org/town-council/
+  email: pcarpenter@kearnynj.org  # the Town Clerk's
+  locations:
+  - label: Town Clerk
+    address: 402 Kearny Avenue, Kearny, NJ 07032
+    phone: (201) 283-5601
+  sources:
+  - https://www.kearnynj.org/town-clerk/
+  - https://www.kearnynj.org/town-council/
+- office: 3401736510-council
+  person: george-a-zapata
+  email: gzapata@kearnynj.org
+  sources:
+  - https://www.kearnynj.org/town-council/
+- office: 3401736510-council
+  person: marytrine-de-castro
+  email: mdecastro@kearnynj.org
+  sources:
+  - https://www.kearnynj.org/town-council/
+- office: 3401736510-council
+  person: dennis-solano
+  email: dsolano@kearnynj.org
+  sources:
+  - https://www.kearnynj.org/town-council/
+- office: 3401736510-council
+  person: jose-rodrigues
+  email: jrodrigues@kearnynj.org
+  sources:
+  - https://www.kearnynj.org/town-council/
+- office: 3401736510-council
+  person: eileen-eckel
+  email: eeckel@kearnynj.org
+  sources:
+  - https://www.kearnynj.org/town-council/
+- office: 3401736510-council
+  person: fred-esteves
+  email: festeves@kearnynj.org
+  sources:
+  - https://www.kearnynj.org/town-council/
+- office: 3401736510-council
+  person: gerald-ficeto
+  email: gficeto@kearnynj.org
+  sources:
+  - https://www.kearnynj.org/town-council/
+- office: 3401736510-council
+  person: stathis-theodoropoulos
+  email: stathistheo@kearnynj.org
+  sources:
+  - https://www.kearnynj.org/town-council/
+- office: 3401736510-mayor
+  person: carol-jean-doyle
+  web: https://www.kearnynj.org/mayors-office/
+  email: mayordoyle@kearnynj.org
+  locations:
+  - label: Town Hall
+    address: 402 Kearny Avenue, Kearny, NJ 07032
+    phone: (201) 955-7979
+  sources:
+  - https://www.kearnynj.org/mayors-office/
+  - https://www.kearnynj.org/department-directory/
+
+# North Bergen: the directory gives Rodriguez and Vainieri the town hall's main number, (201) 392-2000, and Sacco no number.
+
+- office: 3401752470-commission
+  email: erinbarillas@northbergen.org  # the Clerk's Office's
+  locations:
+  - label: Township Clerk
+    address: 4233 Kennedy Boulevard, North Bergen, NJ 07047
+    phone: (201) 392-2025
+  sources:
+  - https://www.northbergen.org/Directory
+  - https://www.northbergen.org/Departments/clerks-office
+- office: 3401752470-commission
+  person: allen-pascual
+  web: https://www.northbergen.org/Officials/Bio/commissioner-allen-pascual
+  locations:
+  - phone: (201) 392-2061
+  sources:
+  - https://www.northbergen.org/Directory
+- office: 3401752470-commission
+  person: anthony-p-vainieri-jr
+  web: https://www.northbergen.org/Officials/Bio/commissioner-anthony-p-vainieri-jr
+  sources:
+  - https://www.northbergen.org/Directory
+- office: 3401752470-commission
+  person: claudia-rodriguez
+  web: https://www.northbergen.org/Officials/Bio/commissioner-claudia-rodriguez
+  sources:
+  - https://www.northbergen.org/Directory
+- office: 3401752470-commission
+  person: hugo-cabrera  # the site lists him as Mayor
+  web: https://www.northbergen.org/Officials/Bio/mayor-hugo-cabrera
+  email: mayorsoffice@northbergen.org  # the Mayor's Office's, his while he is Mayor
+  locations:
+  - phone: (201) 392-2062
+  - label: Mayor's Office
+    address: 4233 Kennedy Boulevard, North Bergen, NJ 07047
+    phone: (201) 392-2005
+  sources:
+  - https://www.northbergen.org/Directory
+  - https://www.northbergen.org/Departments/mayors-office
+- office: 3401752470-commission
+  person: nick-sacco-jr
+  web: https://www.northbergen.org/Officials/Bio/commissioner-nick-sacco-jr
+  sources:
+  - https://www.northbergen.org/Directory
+
+# Secaucus: council members have no pages of their own; the Mayor & Council page and the directory give each an email and a phone.
+
+- office: 3401766570-council
+  web: https://secaucusnj.gov/government/mayor
+  email: Clerk@secaucusnj.gov
+  locations:
+  - label: Town Clerk
+    address: 1203 Paterson Plank Road, 2nd Floor, Secaucus, NJ 07094-3287
+    phone: (201) 330-2017
+  sources:
+  - https://secaucusnj.gov/departments/clerk
+- office: 3401766570-council
+  person: john-gerbasio
+  email: jgerbasio@secaucus.net
+  locations:
+  - phone: (551) 226-0955  # listed on the town's Mayor & Council page; the directory gives the town hall's main number
+  sources:
+  - https://secaucusnj.gov/government/mayor
+  - https://secaucusnj.gov/government/directory
+- office: 3401766570-council
+  person: robert-costantino
+  email: rcostantino@secaucus.net
+  locations:
+  - phone: (201) 401-9315  # listed on the town's site
+  sources:
+  - https://secaucusnj.gov/government/mayor
+  - https://secaucusnj.gov/government/directory
+- office: 3401766570-council
+  person: james-clancy
+  email: jclancy@secaucus.net
+  locations:
+  - phone: (201) 906-9657  # listed on the town's site
+  sources:
+  - https://secaucusnj.gov/government/mayor
+  - https://secaucusnj.gov/government/directory
+- office: 3401766570-council
+  person: mark-dehnert
+  email: mdehnert@secaucus.net
+  locations:
+  - phone: (201) 744-6547  # listed on the town's Mayor & Council page; the directory gives the town hall's main number
+  sources:
+  - https://secaucusnj.gov/government/mayor
+  - https://secaucusnj.gov/government/directory
+- office: 3401766570-council
+  person: orietta-tringali
+  email: otringali@secaucus.net
+  locations:
+  - phone: (551) 245-2904  # listed on the town's site
+  sources:
+  - https://secaucusnj.gov/government/mayor
+  - https://secaucusnj.gov/government/directory
+- office: 3401766570-council
+  person: william-mckeever
+  email: wmckeever@secaucus.net
+  locations:
+  - phone: (551) 655-7650  # listed on the town's site
+  sources:
+  - https://secaucusnj.gov/government/mayor
+  - https://secaucusnj.gov/government/directory
+- office: 3401766570-mayor
+  person: michael-gonnelli
+  web: https://secaucusnj.gov/government/mayor
+  email: mgonnelli@secaucus.net  # the directory's; the Mayor & Council page gives Mayor@Secaucus.net
+  locations:
+  - label: Mayor's Office
+    address: 1203 Paterson Plank Road, 2nd Floor, Secaucus, NJ 07094-3287
+    phone: (201) 330-2005
+  - phone: (201) 376-3576  # the directory's
+  sources:
+  - https://secaucusnj.gov/government/mayor
+  - https://secaucusnj.gov/government/directory
+  - https://secaucusnj.gov/departments/administrator-mayor-s-office
+
+# Union City
+
+- office: 3401774630-commission
+  locations:
+  - label: City Clerk
+    address: 3715 Palisade Avenue, Union City, NJ 07087
+    phone: (201) 348-5731
+  sources:
+  - https://www.ucnj.com/Directory
+  - https://www.ucnj.com/Departments/city-clerk
+- office: 3401774630-commission
+  person: brian-p-stack  # the site lists him as Mayor
+  web: https://www.ucnj.com/Officials/Bio/mayor-brian-p-stack
+  email: mayorstack@ucnj.com
+  locations:
+  - phone: (201) 348-5757
+  - label: Mayor's Office
+    phone: (201) 348-5700  # "Mayor's Office - Receptionist" in the directory
+  sources:
+  - https://www.ucnj.com/Directory
+- office: 3401774630-commission
+  person: celin-j-valdivia
+  web: https://www.ucnj.com/Officials/Bio/commissioner-celin-j-valdivia
+  locations:
+  - phone: (201) 348-5747
+  sources:
+  - https://www.ucnj.com/Directory
+- office: 3401774630-commission
+  person: lucio-p-fernandez
+  web: https://www.ucnj.com/Officials/Bio/commissioner-lucio-p-fernandez
+  locations:
+  - phone: (201) 348-5735
+  sources:
+  - https://www.ucnj.com/Directory
+- office: 3401774630-commission
+  person: maryury-a-martinetti
+  web: https://www.ucnj.com/Officials/Bio/commissioner-maryury-a-martinetti
+  locations:
+  - phone: (201) 348-5744
+  sources:
+  - https://www.ucnj.com/Directory
+- office: 3401774630-commission
+  person: wendy-a-grullon
+  web: https://www.ucnj.com/Officials/Bio/commissioner-wendy-a-grullon
+  locations:
+  - phone: (201) 348-5737
+  sources:
+  - https://www.ucnj.com/Directory
+
+# Weehawken: www.weehawken-nj.us answers automated requests with 403 Access Denied; needs a person.
+
+# West New York: each official's page gives a phone and an email; the phones are their departments' (each commissioner directs one).
+
+- office: 3401779610-commission
+  web: https://www.westnewyorknj.org/officials/
+  email: townclerk@westnewyorknj.org
+  locations:
+  - label: Town Clerk
+    address: Town Hall, 428 60th Street, Room 2, West New York, NJ 07093
+    phone: (201) 295-5090
+  sources:
+  - https://www.westnewyorknj.org/departments/clerks-office/
+- office: 3401779610-commission
+  person: adam-w-parkinson
+  web: https://www.westnewyorknj.org/officials/commissioner-adam-w-parkinson/
+  email: aparkinson@westnewyorknj.org
+  locations:
+  - phone: (201) 295-5270
+  sources:
+  - https://www.westnewyorknj.org/officials/commissioner-adam-w-parkinson/
+- office: 3401779610-commission
+  person: albio-sires  # the site lists him as Mayor
+  web: https://www.westnewyorknj.org/officials/mayor-albio-sires/
+  email: asires@westnewyorknj.org
+  locations:
+  - phone: (201) 295-5100
+  sources:
+  - https://www.westnewyorknj.org/officials/mayor-albio-sires/
+- office: 3401779610-commission
+  person: marcos-a-arroyo
+  web: https://www.westnewyorknj.org/officials/commissioner-marcos-a-arroyo/
+  email: marroyo@westnewyorknj.org
+  locations:
+  - phone: (201) 295-5200
+  sources:
+  - https://www.westnewyorknj.org/officials/commissioner-marcos-a-arroyo/
+- office: 3401779610-commission
+  person: marielka-a-diaz
+  web: https://www.westnewyorknj.org/officials/commissioner-marielka-a-diaz/
+  email: madiaz@westnewyorknj.org
+  locations:
+  - phone: (201) 295-5024
+  sources:
+  - https://www.westnewyorknj.org/officials/commissioner-marielka-a-diaz/
+- office: 3401779610-commission
+  person: victor-m-barrera
+  web: https://www.westnewyorknj.org/officials/commissioner-victor-m-barrera/
+  email: vbarrera@westnewyorknj.org
+  locations:
+  - phone: (201) 295-5200
+  sources:
+  - https://www.westnewyorknj.org/officials/commissioner-victor-m-barrera/
