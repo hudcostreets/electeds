@@ -76,8 +76,8 @@ jobs:
           areas=$(curl -sf "$point" | jq -c '[.areas[].id]')
           echo "Jersey City's City Hall: $areas"
           [ "$areas" = '["34","34-cd-8","34017","34017-commissioner-district-4","3401736000","3401736000-ward-e","34-ld-32"]' ]
-          for i in $(seq 1 10); do  # the new version can take a few seconds to serve every request
-            cache=$(curl -sf -o /dev/null -w '%header{cache-control}' "$point")
+          for i in $(seq 1 10); do  # the new version can take a few seconds to serve every request, and one can fail meanwhile
+            cache=$(curl -sf -o /dev/null -w '%header{cache-control}' "$point" || true)
             [ "$cache" = 'public, max-age=3600' ] && break
             sleep 6
           done
