@@ -170,18 +170,25 @@ benjie-e-wimberly:
 bernard-j-dwyer:
   bioguide_id: D000586
   wikidata: Q594335
+  wikipedia: Bernard J. Dwyer
 bill-bradley:
   bioguide_id: B001225
   wikidata: Q504025
+  wikipedia: Bill Bradley
 bill-pascrell-jr:
   bioguide_id: P000096
+  ballotpedia: Bill_Pascrell
   wikidata: Q529090
+  wikipedia: Bill Pascrell
 bob-franks:
   bioguide_id: F000349
   wikidata: Q887929
+  wikipedia: Bob Franks
 bob-menendez:
   bioguide_id: M000639
+  ballotpedia: Bob_Menendez
   wikidata: Q888132
+  wikipedia: Bob Menendez
 bob-smith:
   ballotpedia: Bob_Smith_(New_Jersey)
   wikidata: Q1173492
@@ -257,6 +264,7 @@ carol-jean-doyle:
 charles-w-sandman-jr:
   bioguide_id: S000045
   wikidata: Q1066364
+  wikipedia: Charles W. Sandman Jr.
 chigozie-u-onyema:
   wikidata: Q136735547
   wikipedia: Chigozie Onyema
@@ -290,6 +298,7 @@ cleopatra-g-tucker:
 clifford-p-case:
   bioguide_id: C000220
   wikidata: Q1101305
+  wikipedia: Clifford P. Case
 clinton-calabrese:
   ballotpedia: Clinton_Calabrese
   wikidata: Q48387785
@@ -357,6 +366,7 @@ dawn-fantasia:
 dean-a-gallo:
   bioguide_id: G000025
   wikidata: Q1181077
+  wikipedia: Dean Gallo
 declan-j-oscanlon-jr:
   ballotpedia: 'Declan_O''Scanlon,_Jr.'
   wikidata: Q5249386
@@ -368,6 +378,7 @@ dina-m-grilo:
 dominick-v-daniels:
   bioguide_id: D000041
   wikidata: Q1237700
+  wikipedia: Dominick V. Daniels
 donald-a-guardian:
   ballotpedia: Don_Guardian
   wikidata: Q16185367
@@ -380,9 +391,12 @@ donald-a-guardian:
 donald-m-payne:
   bioguide_id: P000149
   wikidata: Q1240103
+  wikipedia: Donald M. Payne
 donald-m-payne-jr:
   bioguide_id: P000604
+  ballotpedia: Donald_Payne_Jr.
   wikidata: Q1240224
+  wikipedia: Donald Payne Jr.
 donald-norcross:
   bioguide_id: N000188
   ballotpedia: Donald_Norcross
@@ -407,9 +421,11 @@ ed-rodriguez:
 edward-j-patten:
   bioguide_id: P000106
   wikidata: Q268677
+  wikipedia: Edward J. Patten
 edwin-b-forsythe:
   bioguide_id: F000286
   wikidata: Q928043
+  wikipedia: Edwin B. Forsythe
 eliana-pintor-marin:
   last_name: Pintor Marin
   ballotpedia: Eliana_Pintor_Marin
@@ -442,10 +458,13 @@ erik-peterson:
   photo_crop: [0, 54, 764, 955]
 frank-a-lobiondo:
   bioguide_id: L000554
+  ballotpedia: Frank_LoBiondo
   wikidata: Q616850
+  wikipedia: Frank LoBiondo
 frank-j-guarini-jr:
   bioguide_id: G000511
   wikidata: Q1306225
+  wikipedia: Frank J. Guarini
 frank-pallone-jr:
   bioguide_id: P000034
   ballotpedia: Frank_Pallone
@@ -459,9 +478,11 @@ frank-pallone-jr:
 frank-r-lautenberg:
   bioguide_id: L000123
   wikidata: Q508752
+  wikipedia: Frank Lautenberg
 frank-thompson-jr:
   bioguide_id: T000200
   wikidata: Q913444
+  wikipedia: Frank Thompson
 gabriel-rodriguez:
   wikidata: Q124249722
   wikipedia: Gabe Rodriguez
@@ -482,9 +503,12 @@ gary-s-schaer:
 gene-a-maguire:
   bioguide_id: M000058
   wikidata: Q506125
+  wikipedia: Andrew Maguire (politician)
 george-s-helmy:
   bioguide_id: H001097
+  ballotpedia: George_Helmy
   wikidata: Q129127964
+  wikipedia: George Helmy
 gerry-scharfenberger:
   ballotpedia: Gerard_Scharfenberger
   wikidata: Q73789620
@@ -518,9 +542,11 @@ gregory-p-mcguckin:
 harold-c-hollenbeck:
   bioguide_id: H000722
   wikidata: Q1585779
+  wikipedia: Harold C. Hollenbeck
 harrison-a-williams-jr:
   bioguide_id: W000502
   wikidata: Q1586255
+  wikipedia: Harrison A. Williams
 heather-simmons:
   wikidata: Q124166790
   wikipedia: Heather Simmons (politician)
@@ -532,9 +558,11 @@ heather-simmons:
 helen-s-meyner:
   bioguide_id: M000685
   wikidata: Q1601865
+  wikipedia: Helen Stevenson Meyner
 henry-helstoski:
   bioguide_id: H000465
   wikidata: Q1606845
+  wikipedia: Henry Helstoski
 herbert-c-conaway-jr:
   bioguide_id: C001136
   ballotpedia: Herbert_Conaway_Jr.
@@ -548,6 +576,7 @@ herbert-c-conaway-jr:
 herbert-c-klein:
   bioguide_id: K000262
   wikidata: Q1608617
+  wikipedia: Herb Klein (politician)
 holly-t-schepisi:
   ballotpedia: Holly_Schepisi
   wikidata: Q5882249
@@ -563,6 +592,7 @@ jake-ephros:
 james-a-courter:
   bioguide_id: C000809
   wikidata: Q1621829
+  wikipedia: Jim Courter
 james-a-fife:
   wikidata: Q131674942
 james-beach:
@@ -572,9 +602,11 @@ james-beach:
 james-j-florio:
   bioguide_id: F000215
   wikidata: Q885569
+  wikipedia: James Florio
 james-j-howard:
   bioguide_id: H000840
   wikidata: Q1680620
+  wikipedia: James J. Howard
 james-j-kennedy:
   ballotpedia: James_J._Kennedy
   wikidata: Q16185415
@@ -606,7 +638,9 @@ jay-webber:
   wikipedia: Jay Webber
 jeff-chiesa:
   bioguide_id: C001100
+  ballotpedia: Jeffrey_Chiesa
   wikidata: Q13420124
+  wikipedia: Jeffrey Chiesa
 jefferson-van-drew:
   last_name: Van Drew
   bioguide_id: V000133
@@ -629,6 +663,7 @@ jerry-walker:
 jim-saxton:
   bioguide_id: S000097
   wikidata: Q1335684
+  wikipedia: Jim Saxton
 joan-m-voss:
   wikidata: Q6205524
   wikipedia: Joan Voss
@@ -650,6 +685,7 @@ john-dimaio:
 john-e-hunt:
   bioguide_id: H000972
   wikidata: Q1699887
+  wikipedia: John E. Hunt
 john-f-mckeon:
   ballotpedia: John_McKeon
   wikidata: Q6232458
@@ -657,6 +693,7 @@ john-f-mckeon:
 john-h-adler:
   bioguide_id: A000364
   wikidata: Q976160
+  wikipedia: John Adler
 john-j-burzichelli:
   ballotpedia: John_Burzichelli
   wikidata: Q6240965
@@ -676,9 +713,12 @@ jon-m-bramnick:
 jon-runyan:
   bioguide_id: R000594
   wikidata: Q1702841
+  wikipedia: Jon Runyan
 jon-s-corzine:
   bioguide_id: C001042
+  ballotpedia: Jon_Corzine
   wikidata: Q380570
+  wikipedia: Jon Corzine
 joseph-a-lagana:
   ballotpedia: Joseph_Lagana
   wikidata: Q16203012
@@ -686,6 +726,7 @@ joseph-a-lagana:
 joseph-a-lefante:
   bioguide_id: L000561
   wikidata: Q960792
+  wikipedia: Joseph A. LeFante
 joseph-f-vitale:
   ballotpedia: Joseph_Vitale
   wikidata: Q6287620
@@ -698,9 +739,11 @@ joseph-f-vitale:
 joseph-g-minish:
   bioguide_id: M000796
   wikidata: Q1707644
+  wikipedia: Joseph Minish
 joseph-j-maraziti:
   bioguide_id: M000121
   wikidata: Q1398461
+  wikipedia: Joseph J. Maraziti
 joseph-n-divincenzo-jr:
   wikidata: Q16934968
   wikipedia: Joseph N. DiVincenzo Jr.
@@ -779,6 +822,7 @@ latham-tiver:
 leonard-lance:
   bioguide_id: L000567
   wikidata: Q1819021
+  wikipedia: Leonard Lance
 linda-r-greenstein:
   ballotpedia: Linda_Greenstein
   wikidata: Q6551906
@@ -822,6 +866,7 @@ m-teresa-ruiz:
 marge-roukema:
   bioguide_id: R000465
   wikidata: Q509273
+  wikipedia: Marge Roukema
 margie-donlon:
   wikidata: Q123480211
   wikipedia: Margie Donlon
@@ -845,6 +890,7 @@ maryury-a-martinetti:
 matthew-j-rinaldo:
   bioguide_id: R000262
   wikidata: Q1544099
+  wikipedia: Matthew J. Rinaldo
 maureen-rowan:
   wikidata: Q136800656
   wikipedia: Maureen Rowan
@@ -870,7 +916,9 @@ michael-inganamort:
   photo_crop: [30, 0, 872, 1090]
 michael-j-pappas:
   bioguide_id: P000049
+  ballotpedia: Mike_Pappas
   wikidata: Q1927997
+  wikipedia: Mike Pappas
 michael-l-testa-jr:
   ballotpedia: Mike_Testa_Jr.
   wikidata: Q73807624
@@ -886,6 +934,7 @@ michael-venezia:
 mike-ferguson:
   bioguide_id: F000443
   wikidata: Q543078
+  wikipedia: Michael Ferguson (New Jersey politician)
 mikie-sherrill:
   bioguide_id: S001207
   ballotpedia: Mikie_Sherrill
@@ -899,6 +948,7 @@ mikie-sherrill:
 millicent-h-fenwick:
   bioguide_id: F000078
   wikidata: Q529663
+  wikipedia: Millicent Fenwick
 mitchelle-drulis:
   wikidata: Q124225151
   wikipedia: Mitchelle Drulis
@@ -920,6 +970,7 @@ nellie-pou:
 nicholas-f-brady:
   bioguide_id: B000756
   wikidata: Q723444
+  wikipedia: Nicholas F. Brady
 nicholas-p-scutari:
   ballotpedia: Nicholas_Scutari
   wikidata: Q7026187
@@ -978,9 +1029,11 @@ paul-kanitra:
 peter-h-b-frelinghuysen-jr:
   bioguide_id: F000371
   wikidata: Q612300
+  wikipedia: Peter Frelinghuysen Jr.
 peter-w-rodino-jr:
   bioguide_id: R000374
   wikidata: Q2078864
+  wikipedia: Peter W. Rodino
 raj-mukherji:
   ballotpedia: Raj_Mukherji
   wikidata: Q7285326
@@ -1020,9 +1073,11 @@ richard-f-turner:
 richard-zimmer:
   bioguide_id: Z000008
   wikidata: Q1209858
+  wikipedia: Dick Zimmer
 rob-andrews:
   bioguide_id: A000210
   wikidata: Q980649
+  wikipedia: Rob Andrews
 rob-menendez:
   bioguide_id: M001226
   ballotpedia: Rob_Menendez_(New_Jersey)
@@ -1036,6 +1091,7 @@ rob-menendez:
 robert-a-roe:
   bioguide_id: R000383
   wikidata: Q540874
+  wikipedia: Robert A. Roe
 robert-auth:
   ballotpedia: Robert_Auth
   wikidata: Q16146785
@@ -1068,6 +1124,7 @@ robert-s-arace:
 robert-torricelli:
   bioguide_id: T000317
   wikidata: Q326316
+  wikipedia: Robert Torricelli
 robert-w-singer:
   ballotpedia: Robert_Singer
   wikidata: Q7349815
@@ -1075,6 +1132,7 @@ robert-w-singer:
 rodney-p-frelinghuysen:
   bioguide_id: F000372
   wikidata: Q338190
+  wikipedia: Rodney Frelinghuysen
 rosaura-bagolie:
   wikidata: Q124228428
   wikipedia: Rosy Bagolie
@@ -1098,9 +1156,12 @@ ruben-ramos-jr:
 rush-holt:
   bioguide_id: H001032
   wikidata: Q528359
+  wikipedia: Rush Holt Jr.
 scott-garrett:
   bioguide_id: G000548
+  ballotpedia: Scott_Garrett
   wikidata: Q981424
+  wikipedia: Scott Garrett
 sean-t-kean:
   ballotpedia: Sean_Kean
   wikidata: Q7441471
@@ -1139,6 +1200,7 @@ sterley-s-stanley:
 steven-r-rothman:
   bioguide_id: R000462
   wikidata: Q1286695
+  wikipedia: Steve Rothman
 tennille-r-mccoy:
   wikidata: Q124225195
   wikipedia: Tennille McCoy
@@ -1160,9 +1222,12 @@ thomas-h-kean-jr:
 thomas-macarthur:
   bioguide_id: M001193
   wikidata: Q18631218
+  wikipedia: Tom MacArthur
 tom-malinowski:
   bioguide_id: M001203
+  ballotpedia: Tom_Malinowski
   wikidata: Q23772336
+  wikipedia: Tom Malinowski
 tom-pullion:
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/211111-Z-AL508-1179_%2851673491588%29.jpg/960px-211111-Z-AL508-1179_%2851673491588%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:211111-Z-AL508-1179_(51673491588).jpg
@@ -1226,6 +1291,7 @@ william-b-sampson-iv:
 william-b-widnall:
   bioguide_id: W000445
   wikidata: Q2577938
+  wikipedia: William B. Widnall
 william-f-moen-jr:
   ballotpedia: William_Moen_Jr.
   wikidata: Q82094298
@@ -1238,9 +1304,11 @@ william-f-moen-jr:
 william-j-hughes:
   bioguide_id: H000930
   wikidata: Q1230827
+  wikipedia: William J. Hughes
 william-j-martini:
   bioguide_id: M000207
   wikidata: Q1416536
+  wikipedia: Bill Martini
 william-odea:
   ballotpedia: William_O’Dea
   wikidata: Q8016236
