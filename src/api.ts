@@ -66,6 +66,8 @@ const SCOPES: Scope[] = ['within', 'covering', 'overlapping']
 // For `/point`, in metres: an address or a phone's location is usually right to within this.
 const MARGIN = 30
 const MAX_MARGIN = 1000
+// `/point` answers change only when the data does (a deploy) or the date does; callers ask once per page view.
+const POINT_CACHE = 'public, max-age=3600'
 
 // A term (or role) is in effect on date ?1 when it started on or before it (or,
 // start unknown, was observed on or before it) and hadn't ended: windows are
@@ -293,6 +295,7 @@ api.get('/point', async (c) => {
     c.env.DB.prepare(`${scope.replace('?2', '?1')} SELECT * FROM areas WHERE id IN (SELECT id FROM scope) ORDER BY path`).bind(ids),
     ...scopedTerms(c.env.DB, scope, at, ids),
   ]) as [D1Result<Area>, D1Result<TermRow>, D1Result<RoleRow>]
+  c.header('Cache-Control', POINT_CACHE)
   return c.json<PointResponse>({
     lat, lon, at, margin,
     areas: areas.results,
