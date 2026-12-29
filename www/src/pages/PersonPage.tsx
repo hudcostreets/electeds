@@ -45,6 +45,22 @@ function Headshot({ person }: { person: Person }) {
   )
 }
 
+/** Their pages on other sites, from their Wikidata item. */
+function Elsewhere({ person }: { person: Person }) {
+  const links = [
+    ['Wikipedia', person.wikipedia_url],
+    ['Ballotpedia', person.ballotpedia_url],
+  ].filter((l): l is [string, string] => !!l[1])
+  if (!links.length) return null
+  return (
+    <p className="elsewhere">
+      Also on {links.map(([name, url], i) => (
+        <span key={name}>{i ? ' · ' : ''}<a href={url} target="_blank" rel="noreferrer">{name}</a></span>
+      ))}
+    </p>
+  )
+}
+
 /** The area their main seat represents, among its siblings. */
 function SeatMap({ term }: { term: Term }) {
   const { data: areas } = useAreas()
@@ -80,6 +96,7 @@ export default function PersonPage() {
           {person.photo_url && <Headshot person={person} />}
           {person.notes && <p>{person.notes}</p>}
           <ul className="terms">{terms.map(t => <TermCard key={t.id} term={t} />)}</ul>
+          <Elsewhere person={person} />
         </div>
         <SeatMap term={main} />
       </section>

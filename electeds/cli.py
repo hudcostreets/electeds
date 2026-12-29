@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from datetime import date
@@ -10,8 +11,9 @@ from functools import partial
 from pathlib import Path
 
 from click import Choice, Path as ClickPath, argument, group, option
+import yaml
 
-from electeds import photos
+from electeds import people, photos, wikidata
 from electeds.boundaries import build as build_boundaries
 from electeds import leg
 from electeds.changes import Change, Commit, HistoryError, history
@@ -219,6 +221,81 @@ def photos_cmd(cache: Path, data_dir: Path, out: Path):
     err(f"wrote {n} headshots to {out}: {size:,} bytes")
     if removed:
         err(f"removed {len(removed)}: {', '.join(removed)}")
+
+
+WIKIDATA_SEARCHED = ROOT / "sources" / "wikidata-search.yml"
+SUFFIXES = {"jr", "jr.", "sr", "sr.", "ii", "iii", "iv"}
+
+
+@cli.command("links")
+@data_dir_opt
+def links_cmd(data_dir: Path):
+    """Fill `wikipedia` and `ballotpedia` in `people.yml` from each person's Wikidata item. Where `people.yml` already
+    has a different value, it's kept, and listed."""
+    seeds = _load(data_dir)
+    qids = {p.id: p.wikidata for p in seeds.people.values() if p.wikidata}
+    items = wikidata.entities(qids.values(), "sitelinks|claims")
+    updates: dict[str, dict[str, str | None]] = {}
+    for pid, q in sorted(qids.items()):
+        got, person = wikidata.links(items[q]), seeds.people[pid]
+        for key in ("wikipedia", "ballotpedia"):
+            new, old = getattr(got, key), getattr(person, key)
+            if new and not old:
+                updates.setdefault(pid, {})[key] = new
+            elif new and new != old:
+                err(f"{pid}: {key} {old!r} kept; Wikidata has {new!r}")
+    people.update(data_dir / "people.yml", updates)
+    n = {k: sum(k in u for u in updates.values()) for k in ("wikipedia", "ballotpedia")}
+    err(f"{len(qids)} people with a Wikidata item: added {n['wikipedia']} Wikipedia articles, {n['ballotpedia']} Ballotpedia pages")
+
+
+def name_variants(name: str) -> list[str]:
+    """`William "Bill" O'Dea` → `William O'Dea`, `Bill O'Dea`; `Albert J. Cifelli` → itself and `Albert Cifelli`."""
+    nick = re.search(r'"([^"]+)"', name)
+    words = re.sub(r'"[^"]+"', "", name).split()
+    out = [" ".join(words)]
+    plain = [w for i, w in enumerate(words) if not (0 < i < len(words) - 1 and re.fullmatch(r"[A-Z]\.?", w)) and w.lower().rstrip(",") not in SUFFIXES]
+    out.append(" ".join(plain))
+    if nick:
+        out.append(" ".join([nick[1], *plain[1:]]))
+    return list(dict.fromkeys(out))
+
+
+@cli.command("wikidata-search")
+@option("-a", "--all", "everyone", is_flag=True, help="Also search for people searched for before")
+@data_dir_opt
+@option("-l", "--log", type=ClickPath(dir_okay=False, path_type=Path), default=WIKIDATA_SEARCHED, help="Who was searched for, and when")
+def wikidata_search_cmd(everyone: bool, data_dir: Path, log: Path):
+    """Search Wikidata for the items of people who have none, and print the humans it finds, with the positions they
+    held, for a person to judge: a name alone isn't enough. Records who was searched for, so they aren't again."""
+    seeds = _load(data_dir)
+    searched = yaml.safe_load(log.read_text()) or {} if log.exists() else {}
+    todo = sorted(p.id for p in seeds.people.values() if not p.wikidata and (everyone or p.id not in searched))
+    where: dict[str, set[str]] = {}
+    for t in seeds.terms:
+        seat = seeds.seats[t.seat_id]
+        office = seeds.offices[seat.office_id]
+        where.setdefault(t.person_id, set()).add(f"{office.name}, {seeds.areas[office.jurisdiction_id].name}")
+    found: dict[str, list[str]] = {}
+    for i, pid in enumerate(todo, 1):
+        found[pid] = list(dict.fromkeys(q for n in name_variants(seeds.people[pid].name) for q in wikidata.search(n)))
+        if i % 25 == 0:
+            err(f"searched for {i} of {len(todo)}")
+    cands = {c.qid: c for c in wikidata.candidates({q for qs in found.values() for q in qs})}
+    for pid in todo:
+        print(f"{pid} ({seeds.people[pid].name}): {'; '.join(sorted(where.get(pid, ())))}")
+        for c in (cands[q] for q in found[pid] if q in cands):
+            print(f"  {c.qid} {c.label}: {c.description}")
+            for pos in c.positions:
+                print(f"    {pos}")
+    today = date.today().isoformat()
+    searched.update({pid: today for pid in todo})
+    log.parent.mkdir(parents=True, exist_ok=True)
+    log.write_text(
+        "# People searched for on Wikidata (`electeds wikidata-search`) and when; those found have a `wikidata` in `data/people.yml`.\n"
+        + yaml.safe_dump(dict(sorted(searched.items())), sort_keys=False)
+    )
+    err(f"searched for {len(todo)} people; {sum(1 for pid in todo if any(q in cands for q in found[pid]))} have candidates")
 
 
 archive_opt = option("-a", "--archive", type=ClickPath(file_okay=False, path_type=Path), default=LEG_ARCHIVE, help="Local copy of the mirrored files")

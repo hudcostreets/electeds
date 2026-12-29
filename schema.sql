@@ -52,6 +52,7 @@ CREATE TABLE people (
   bioguide_id TEXT UNIQUE,
   ballotpedia TEXT,              -- page name, e.g. 'Craig_Guy'
   wikidata TEXT,                 -- QID
+  wikipedia TEXT,                -- English Wikipedia article title, e.g. 'Mikie Sherrill'
   photo_url TEXT,                -- the original; the site serves a cropped copy at `/photos/<id>.jpg`
   photo_source TEXT,             -- the page the photo and its license are on
   photo_credit TEXT,             -- who took it, or whose it is

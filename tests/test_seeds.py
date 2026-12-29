@@ -189,12 +189,12 @@ def test_render(tmp_path):
         "('34017', -74.2, 40.6, -73.9, 40.9, 'https://example.gov/layer', '2026-02-05');",
         "INSERT INTO overlaps (area_id, district_id, share) VALUES",
         "('34017', '34017-commissioner-district-5', 0.5);",
-        "INSERT INTO people (id, name, last_name, bioguide_id, ballotpedia, wikidata, "
+        "INSERT INTO people (id, name, last_name, bioguide_id, ballotpedia, wikidata, wikipedia, "
         "photo_url, photo_source, photo_credit, photo_license, photo_license_url, notes) VALUES",
-        "('anthony-l-romano', 'Anthony L. Romano', 'Romano', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
-        "('ron-bautista', 'Ron Bautista', 'Bautista', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
-        "('fanny-cedeno', 'Fanny Cedeño', 'Cedeño', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
-        "('james-m-davis', 'James M. Davis', 'Davis', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);",
+        "('anthony-l-romano', 'Anthony L. Romano', 'Romano', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
+        "('ron-bautista', 'Ron Bautista', 'Bautista', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
+        "('fanny-cedeno', 'Fanny Cedeño', 'Cedeño', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
+        "('james-m-davis', 'James M. Davis', 'Davis', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);",
         "INSERT INTO offices (id, type, name, jurisdiction_id) VALUES",
         "('34017-commissioner', 'county_commissioner', 'Hudson County Board of County Commissioners', '34017'),",
         "('34017-sheriff', 'sheriff', 'Hudson County Sheriff', '34017');",

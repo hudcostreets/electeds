@@ -15,6 +15,8 @@ interface TermRow {
   person_name: string
   person_last_name: string
   has_photo: number
+  person_wikipedia: string | null
+  person_ballotpedia: string | null
   party: string | null
   start_date: string | null
   end_date: string | null
@@ -96,7 +98,8 @@ const SCOPE_CTE: Record<Scope, string> = {
 
 const TERM_COLS = `
   t.id AS term_id, p.id AS person_id, p.name AS person_name,
-  p.last_name AS person_last_name, p.photo_url IS NOT NULL AS has_photo, t.party,
+  p.last_name AS person_last_name, p.photo_url IS NOT NULL AS has_photo,
+  p.wikipedia AS person_wikipedia, p.ballotpedia AS person_ballotpedia, t.party,
   t.start_date, t.end_date, t.observed_on, t.basis, t.notes,
   s.id AS seat_id, s.label AS seat_label, s.members AS seat_members,
   sa.id AS seat_area_id, sa.name AS seat_area_name, sa.path AS seat_area_path,
@@ -113,6 +116,8 @@ const TERM_JOINS = `
 
 /** Served by the site's host, whichever host the API is called on. */
 const headshot = (id: string, hasPhoto: boolean) => hasPhoto ? `https://electeds.hccs.dev/photos/${id}.jpg` : null
+const wikipediaUrl = (title: string | null) => title ? `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}` : null
+const ballotpediaUrl = (page: string | null) => page ? `https://ballotpedia.org/${encodeURIComponent(page)}` : null
 
 // `?at=YYYY-MM-DD` (default: today) or `?at=all` (no date filter).
 function parseAt(at: string | undefined): string | null | Error {
@@ -131,6 +136,8 @@ function shapeTerm(t: TermRow, roles: RoleRow[]): Term {
       name: t.person_name,
       last_name: t.person_last_name,
       headshot_url: headshot(t.person_id, !!t.has_photo),
+      wikipedia_url: wikipediaUrl(t.person_wikipedia),
+      ballotpedia_url: ballotpediaUrl(t.person_ballotpedia),
     },
     title: seatTitle(office, seat, t.jurisdiction_name),
     party: t.party,
@@ -229,11 +236,16 @@ export async function getPerson(db: D1Database, id: string): Promise<PersonRespo
       WHERE t.person_id = ?
       ORDER BY ts.term_id, src.id`,
     ).bind(id),
-  ]) as [D1Result<Omit<Person, 'headshot_url'>>, D1Result<TermRow>, D1Result<RoleRow>, D1Result<{ term_id: number, url: string }>]
+  ]) as [D1Result<Omit<Person, 'headshot_url' | 'wikipedia_url' | 'ballotpedia_url'>>, D1Result<TermRow>, D1Result<RoleRow>, D1Result<{ term_id: number, url: string }>]
   const person = people.results[0]
   if (!person) return null
   return {
-    person: { ...person, headshot_url: headshot(person.id, !!person.photo_url) },
+    person: {
+      ...person,
+      headshot_url: headshot(person.id, !!person.photo_url),
+      wikipedia_url: wikipediaUrl(person.wikipedia),
+      ballotpedia_url: ballotpediaUrl(person.ballotpedia),
+    },
     terms: terms.results.map(t => ({
       ...shapeTerm(t, roles.results),
       sources: sources.results.filter(s => s.term_id === t.term_id).map(s => s.url),

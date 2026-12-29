@@ -1,6 +1,7 @@
 # Other databases' ids for people in the seeds, and portraits (see README.md).
 adam-hamawy:
   wikidata: Q138845735
+  wikipedia: Adam Hamawy
   photo_url: https://upload.wikimedia.org/wikipedia/commons/1/11/Adam_Hamawy_in_2025.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Adam_Hamawy_in_2025.jpg
   photo_credit: Office of Congresswoman Bonnie Watson Coleman
@@ -8,9 +9,12 @@ adam-hamawy:
   photo_crop: [18, 22, 224, 280]
 al-abdelaziz:
   wikidata: Q132175168
+  wikipedia: Al Abdelaziz
 al-barlas:
   wikidata: Q124254920
+  wikipedia: Al Barlas
 albert-j-cifelli:
+  ballotpedia: Albert_Cifelli
   wikidata: Q102496863
 albio-sires:
   photo_url: https://upload.wikimedia.org/wikipedia/commons/3/3e/Albio_Sires_113th_Congress.jpg
@@ -20,6 +24,7 @@ albio-sires:
   photo_crop: [0, 3, 440, 550]
 alex-sauickie:
   wikidata: Q114284651
+  wikipedia: Alex Sauickie
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Alex_Sauickie_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Alex_Sauickie_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Alex_Sauickie_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -27,6 +32,7 @@ alex-sauickie:
   photo_crop: [0, 59, 960, 1200]
 alexander-schnall:
   wikidata: Q124225259
+  wikipedia: Avi Schnall
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Avi_Schnall_USDA.jpg/960px-Avi_Schnall_USDA.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Avi_Schnall_USDA.jpg
   photo_credit: Paul Sale, U.S. Department of Agriculture
@@ -34,10 +40,12 @@ alexander-schnall:
   photo_crop: [0, 49, 960, 1200]
 alixon-collazos-gill:
   wikidata: Q124231931
+  wikipedia: Alixon Collazos-Gill
 analilia-mejia:
   bioguide_id: M001246
   ballotpedia: Analilia_Mejia
   wikidata: Q138142530
+  wikipedia: Analilia Mejia
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Analilia_Mejia_2026_Official_Portrait.jpg/960px-Analilia_Mejia_2026_Official_Portrait.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Analilia_Mejia_2026_Official_Portrait.jpg
   photo_credit: Nate Payne
@@ -45,6 +53,7 @@ analilia-mejia:
   photo_crop: [174, 50, 608, 760]
 andrea-katz:
   wikidata: Q123943413
+  wikipedia: Andrea Katz
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/NJDOMVA_Andrea_Katz_%28cropped%29.jpg/960px-NJDOMVA_Andrea_Katz_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Andrea_Katz_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -52,8 +61,11 @@ andrea-katz:
   photo_crop: [0, 76, 960, 1200]
 andrew-macurdy:
   wikidata: Q136721408
+  wikipedia: Andrew Macurdy
 andrew-zwicker:
+  ballotpedia: Andrew_Zwicker
   wikidata: Q16195886
+  wikipedia: Andrew Zwicker
   photo_url: https://upload.wikimedia.org/wikipedia/commons/d/db/Andrew_Zwicker.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Andrew_Zwicker.jpg
   photo_credit: New Jersey LCV
@@ -63,20 +75,25 @@ andy-kim:
   bioguide_id: K000394
   ballotpedia: Andrew_Kim_(New_Jersey)
   wikidata: Q55639180
+  wikipedia: Andy Kim
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Sen_Andy_Kim_118th_Congress_%28cropped3%29.jpg/960px-Sen_Andy_Kim_118th_Congress_%28cropped3%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Sen_Andy_Kim_118th_Congress_(cropped3).jpg
   photo_credit: U.S. Senate Photographic Studio
   photo_license: public domain
   photo_crop: [150, 24, 600, 750]
 angela-v-mcknight:
+  ballotpedia: Angela_McKnight
   wikidata: Q26704790
+  wikipedia: Angela V. McKnight
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Revitalized_Army_Reserve_center_opens_doors_in_northern_New_Jersey_-_Angela_McKnight_%28cropped%29.jpg/960px-Revitalized_Army_Reserve_center_opens_doors_in_northern_New_Jersey_-_Angela_McKnight_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Revitalized_Army_Reserve_center_opens_doors_in_northern_New_Jersey_-_Angela_McKnight_(cropped).jpg
   photo_credit: Shawn Morris, U.S. Army
   photo_license: public domain
   photo_crop: [0, 98, 872, 1090]
 annette-quijano:
+  ballotpedia: Annette_Quijano
   wikidata: Q4769112
+  wikipedia: Annette Quijano
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/%284-12-25%29_Annette_Quijano.jpg/960px-%284-12-25%29_Annette_Quijano.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:(4-12-25)_Annette_Quijano.jpg
   photo_credit: New Jersey National Guard
@@ -84,34 +101,43 @@ annette-quijano:
   photo_crop: [0, 79, 960, 1200]
 anthony-angelozzi:
   wikidata: Q136719580
+  wikipedia: Anthony Angelozzi
   photo_url: https://upload.wikimedia.org/wikipedia/commons/9/98/Angelozzi_headshot.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Angelozzi_headshot.jpg
   photo_credit: Aangelozzi8
   photo_license: CC0
   photo_crop: [108, 3, 756, 945]
 anthony-m-bucco:
+  ballotpedia: Anthony_M._Bucco
   wikidata: Q7821974
+  wikipedia: Anthony M. Bucco
   photo_url: https://upload.wikimedia.org/wikipedia/commons/0/05/Veterdans_Day_2025_Anthony_M._Bucco_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Veterdans_Day_2025_Anthony_M._Bucco_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [85, 48, 812, 1015]
 anthony-s-verrelli:
+  ballotpedia: Anthony_Verrelli
   wikidata: Q56091646
+  wikipedia: Anthony Verrelli
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Anthony_Verrelli.jpg/960px-Anthony_Verrelli.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Anthony_Verrelli.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [104, 25, 856, 1070]
 antwan-l-mcclellan:
+  ballotpedia: Antwan_McClellan
   wikidata: Q73841180
+  wikipedia: Antwan McClellan
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Antwan_McClellan.jpg/960px-Antwan_McClellan.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Antwan_McClellan.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 8, 868, 1085]
 aura-k-dunn:
+  ballotpedia: Aura_Kenny_Dunn
   wikidata: Q76335269
+  wikipedia: Aura K. Dunn
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Aura_K._Dunn_%28cropped%29.jpg/960px-Aura_K._Dunn_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Aura_K._Dunn_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -119,50 +145,66 @@ aura-k-dunn:
   photo_crop: [0, 123, 852, 1065]
 balvir-singh:
   wikidata: Q44451354
+  wikipedia: Balvir Singh
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/NJDOMVA_Balvir_Singh_%28cropped%29.jpg/960px-NJDOMVA_Balvir_Singh_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Balvir_Singh_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 4, 960, 1200]
 benjie-e-wimberly:
+  ballotpedia: Benjie_Wimberly
   wikidata: Q16195868
+  wikipedia: Benjie Wimberly
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Benjie_Wimberly_%28cropped%29.jpg/960px-Benjie_Wimberly_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Benjie_Wimberly_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 115, 784, 980]
 bob-smith:
+  ballotpedia: Bob_Smith_(New_Jersey)
   wikidata: Q1173492
+  wikipedia: Bob Smith (New Jersey politician)
 bonnie-watson-coleman:
   last_name: Watson Coleman
   bioguide_id: W000822
   ballotpedia: Bonnie_Watson_Coleman
   wikidata: Q4942457
+  wikipedia: Bonnie Watson Coleman
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Bonnie_Watson_Coleman.jpg/960px-Bonnie_Watson_Coleman.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Bonnie_Watson_Coleman.jpg
   photo_credit: U.S. Congress
   photo_license: public domain
   photo_crop: [188, 42, 680, 850]
 brian-bergen:
+  ballotpedia: Brian_Bergen
   wikidata: Q83689094
+  wikipedia: Brian Bergen
 brian-e-rumpf:
+  ballotpedia: Brian_Rumpf
   wikidata: Q4963648
+  wikipedia: Brian E. Rumpf
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Brian_E._Rumpf_%28March_5%2C_2025%29.jpg/960px-Brian_E._Rumpf_%28March_5%2C_2025%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Brian_E._Rumpf_(March_5,_2025).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 0, 924, 1155]
 brian-p-stack:
+  ballotpedia: Brian_Stack
   wikidata: Q4964974
+  wikipedia: Brian P. Stack
   photo_url: https://upload.wikimedia.org/wikipedia/commons/5/52/Brian_P._Stack.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Brian_P._Stack.jpg
   photo_credit: Theornamentalist
   photo_license: CC BY-SA 3.0
   photo_crop: [0, 57, 816, 1020]
 britnee-n-timberlake:
+  ballotpedia: Britnee_Timberlake
   wikidata: Q47517332
+  wikipedia: Britnee Timberlake
 caridad-rodriguez:
+  ballotpedia: Caridad_Rodriguez
   wikidata: Q5039538
+  wikipedia: Caridad Rodriguez
 carmen-f-amato-jr:
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Carmen_Amato_%28March_5%2C_2025%29.jpg/960px-Carmen_Amato_%28March_5%2C_2025%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Carmen_Amato_(March_5,_2025).jpg
@@ -171,13 +213,16 @@ carmen-f-amato-jr:
   photo_crop: [118, 14, 816, 1020]
 carmen-theresa-morales:
   wikidata: Q124288511
+  wikipedia: Carmen Morales (New Jersey politician)
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/NJDOMVA_Carmen_Morales_%28cropped%29.jpg/960px-NJDOMVA_Carmen_Morales_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Carmen_Morales_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 11, 960, 1200]
 carol-a-murphy:
+  ballotpedia: Carol_Murphy_(New_Jersey)
   wikidata: Q47230362
+  wikipedia: Carol A. Murphy
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Carol_A._Murphy_%28cropped%29.jpg/960px-Carol_A._Murphy_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Carol_A._Murphy_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -187,28 +232,38 @@ carol-jean-doyle:
   wikidata: Q131459777
 chigozie-u-onyema:
   wikidata: Q136735547
+  wikipedia: Chigozie Onyema
 chris-tully:
+  ballotpedia: Chris_Tully
   wikidata: Q55183429
+  wikipedia: Chris Tully
 christopher-h-smith:
   bioguide_id: S000522
   ballotpedia: Chris_Smith_(New_Jersey)
   wikidata: Q981167
+  wikipedia: Chris Smith (New Jersey politician)
   photo_url: https://upload.wikimedia.org/wikipedia/commons/0/09/Chris_Smith%2C_official_109th_Congress_photo.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Chris_Smith,_official_109th_Congress_photo.jpg
   photo_credit: U.S. Congress
   photo_license: public domain
   photo_crop: [13, 3, 436, 545]
 christopher-p-dephillips:
+  ballotpedia: Christopher_DePhillips
   wikidata: Q47484900
+  wikipedia: Christopher DePhillips
 cleopatra-g-tucker:
+  ballotpedia: Cleopatra_Tucker
   wikidata: Q5131741
+  wikipedia: Cleopatra Tucker
   photo_url: https://upload.wikimedia.org/wikipedia/commons/c/cc/Cleopatra_Tucker.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Cleopatra_Tucker.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [75, 4, 436, 545]
 clinton-calabrese:
+  ballotpedia: Clinton_Calabrese
   wikidata: Q48387785
+  wikipedia: Clinton Calabrese
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Brig._Gen._Mays_meets_with_legislators_Clinton_Calabrese_%28cropped%29.jpg/960px-Brig._Gen._Mays_meets_with_legislators_Clinton_Calabrese_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Brig._Gen._Mays_meets_with_legislators_Clinton_Calabrese_(cropped).jpg
   photo_credit: New Jersey National Guard
@@ -216,6 +271,7 @@ clinton-calabrese:
   photo_crop: [0, 0, 960, 1200]
 cody-d-miller:
   wikidata: Q124217233
+  wikipedia: Cody Miller (politician)
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/240127-Z-AL508-1648_-_53496263751_%28crop%29.jpg/960px-240127-Z-AL508-1648_-_53496263751_%28crop%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:240127-Z-AL508-1648_-_53496263751_(crop).jpg
   photo_credit: Mark C. Olsen, New Jersey National Guard
@@ -227,26 +283,35 @@ cory-a-booker:
   bioguide_id: B001288
   ballotpedia: Cory_Booker
   wikidata: Q1135767
+  wikipedia: Cory Booker
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Cory_Booker%2C_official_portrait_%28119th_Congress%29.jpg/960px-Cory_Booker%2C_official_portrait_%28119th_Congress%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Cory_Booker,_official_portrait_(119th_Congress).jpg
   photo_credit: U.S. Senate
   photo_license: public domain
   photo_crop: [68, 0, 840, 1050]
 craig-guy:
+  ballotpedia: Craig_Guy
   wikidata: Q136746418
 craig-j-coughlin:
+  ballotpedia: Craig_Coughlin
   wikidata: Q5180849
+  wikipedia: Craig Coughlin
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/ESGR_recognizes_N.J._Assembly_Speaker_%28cropped%29.jpg/960px-ESGR_recognizes_N.J._Assembly_Speaker_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:ESGR_recognizes_N.J._Assembly_Speaker_(cropped).jpg
   photo_credit: Mark C. Olsen, New Jersey National Guard
   photo_license: public domain
   photo_crop: [0, 7, 960, 1200]
 dale-caldwell:
+  ballotpedia: Dale_Caldwell
   wikidata: Q127784729
+  wikipedia: Dale Caldwell
 dan-hutchison:
+  ballotpedia: Dan_Hutchison
   wikidata: Q124001884
+  wikipedia: Dan Hutchison
 david-bailey-jr:
   wikidata: Q124166426
+  wikipedia: David Bailey (New Jersey politician)
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Assemblymember_David_Bailey_%28cropped%29.jpg/960px-Assemblymember_David_Bailey_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Assemblymember_David_Bailey_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -254,12 +319,17 @@ david-bailey-jr:
   photo_crop: [297, 178, 520, 650]
 dawn-fantasia:
   wikidata: Q124248995
+  wikipedia: Dawn Fantasia
 declan-j-oscanlon-jr:
+  ballotpedia: 'Declan_O''Scanlon,_Jr.'
   wikidata: Q5249386
+  wikipedia: Declan O'Scanlon
 dina-m-grilo:
   wikidata: Q131673266
 donald-a-guardian:
+  ballotpedia: Don_Guardian
   wikidata: Q16185367
+  wikipedia: Don Guardian
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Don_Guardian_%28cropped%29.jpg/960px-Don_Guardian_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Don_Guardian_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -269,6 +339,7 @@ donald-norcross:
   bioguide_id: N000188
   ballotpedia: Donald_Norcross
   wikidata: Q5294942
+  wikipedia: Donald Norcross
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Donald_Norcross_official_photo.png/960px-Donald_Norcross_official_photo.png
   photo_source: https://commons.wikimedia.org/wiki/File:Donald_Norcross_official_photo.png
   photo_credit: U.S. House of Representatives
@@ -276,6 +347,7 @@ donald-norcross:
   photo_crop: [0, 71, 724, 905]
 douglas-j-steinhardt:
   wikidata: Q43866398
+  wikipedia: Doug Steinhardt
   photo_url: https://upload.wikimedia.org/wikipedia/commons/9/96/Senator_Doug_Steinhardt_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Senator_Doug_Steinhardt_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -283,11 +355,16 @@ douglas-j-steinhardt:
   photo_crop: [0, 71, 952, 1190]
 ed-rodriguez:
   wikidata: Q136892471
+  wikipedia: Ed Rodriguez (New Jersey politician)
 eliana-pintor-marin:
   last_name: Pintor Marin
+  ballotpedia: Eliana_Pintor_Marin
   wikidata: Q16734560
+  wikipedia: Eliana Pintor Marin
 ellen-j-park:
+  ballotpedia: Ellen_Park
   wikidata: Q109580732
+  wikipedia: Ellen Park
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/NJDOMVA_Ellen_Park_%28cropped%29.jpg/960px-NJDOMVA_Ellen_Park_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Ellen_Park_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -295,10 +372,15 @@ ellen-j-park:
   photo_crop: [0, 80, 960, 1200]
 emily-b-jabbour:
   wikidata: Q137192517
+  wikipedia: Emily Jabbour
 erik-k-simonsen:
+  ballotpedia: Erik_Simonsen
   wikidata: Q76434816
+  wikipedia: Erik K. Simonsen
 erik-peterson:
+  ballotpedia: Erik_Peterson_(New_Jersey)
   wikidata: Q5388774
+  wikipedia: Erik Peterson (politician)
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/NJ_Assemblymember_Erik_Peterson.jpg/960px-NJ_Assemblymember_Erik_Peterson.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJ_Assemblymember_Erik_Peterson.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -308,6 +390,7 @@ frank-pallone-jr:
   bioguide_id: P000034
   ballotpedia: Frank_Pallone
   wikidata: Q965289
+  wikipedia: Frank Pallone
   photo_url: https://upload.wikimedia.org/wikipedia/commons/3/35/Frank_Pallone_Photo.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Frank_Pallone_Photo.jpg
   photo_credit: U.S. House of Representatives
@@ -315,27 +398,34 @@ frank-pallone-jr:
   photo_crop: [13, 19, 312, 390]
 gabriel-rodriguez:
   wikidata: Q124249722
+  wikipedia: Gabe Rodriguez
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Yvette_Mays_and_Gabe_Rodriguez_%28cropped%29.jpg/960px-Yvette_Mays_and_Gabe_Rodriguez_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Yvette_Mays_and_Gabe_Rodriguez_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 79, 960, 1200]
 gary-s-schaer:
+  ballotpedia: Gary_Schaer
   wikidata: Q5525888
+  wikipedia: Gary Schaer
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Gary_Schaer.jpg/960px-Gary_Schaer.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Gary_Schaer.jpg
   photo_credit: New Jersey National Guard
   photo_license: public domain
   photo_crop: [0, 0, 960, 1200]
 gerry-scharfenberger:
+  ballotpedia: Gerard_Scharfenberger
   wikidata: Q73789620
+  wikipedia: Gerard Scharfenberger
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Gerry_Scharfenberger_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Gerry_Scharfenberger_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Gerry_Scharfenberger_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 72, 960, 1200]
 gordon-m-johnson:
+  ballotpedia: Gordon_Johnson
   wikidata: Q5585478
+  wikipedia: Gordon M. Johnson
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/%2805-08-2025%29_Gordon_Johnson.jpg/960px-%2805-08-2025%29_Gordon_Johnson.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:(05-08-2025)_Gordon_Johnson.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -343,15 +433,19 @@ gordon-m-johnson:
   photo_crop: [0, 0, 960, 1200]
 gregory-e-myhre:
   wikidata: Q124218738
+  wikipedia: Greg Myhre
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Greg_Myhre_%28March_5%2C_2025%29.jpg/960px-Greg_Myhre_%28March_5%2C_2025%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Greg_Myhre_(March_5,_2025).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [43, 0, 872, 1090]
 gregory-p-mcguckin:
+  ballotpedia: Gregory_McGuckin
   wikidata: Q5607098
+  wikipedia: Gregory P. McGuckin
 heather-simmons:
   wikidata: Q124166790
+  wikipedia: Heather Simmons (politician)
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_%28cropped%29.jpg/960px-Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_(cropped).jpg
   photo_credit: New Jersey National Guard
@@ -361,26 +455,34 @@ herbert-c-conaway-jr:
   bioguide_id: C001136
   ballotpedia: Herbert_Conaway_Jr.
   wikidata: Q14596151
+  wikipedia: Herb Conaway
   photo_url: https://upload.wikimedia.org/wikipedia/commons/8/81/Conaway_Herb_119th_Congress.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Conaway_Herb_119th_Congress.jpg
   photo_credit: Ike Hayman, House Creative Services
   photo_license: public domain
   photo_crop: [200, 0, 424, 530]
 holly-t-schepisi:
+  ballotpedia: Holly_Schepisi
   wikidata: Q5882249
+  wikipedia: Holly Schepisi
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Assemblywoman_Holly_Schepisi.jpg/960px-Assemblywoman_Holly_Schepisi.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Assemblywoman_Holly_Schepisi.jpg
   photo_credit: Holly Schepisi
   photo_license: CC BY-SA 4.0
   photo_crop: [21, 0, 792, 990]
 jake-ephros:
+  ballotpedia: Jake_Ephros
   wikidata: Q138079444
 james-a-fife:
   wikidata: Q131674942
 james-beach:
+  ballotpedia: James_Beach
   wikidata: Q6129513
+  wikipedia: James Beach
 james-j-kennedy:
+  ballotpedia: James_J._Kennedy
   wikidata: Q16185415
+  wikipedia: James J. Kennedy
 james-j-tedesco-iii:
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/JimTedesco.jpg/960px-JimTedesco.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:JimTedesco.jpg
@@ -396,14 +498,19 @@ james-s-solomon:
   photo_license: CC BY 4.0
   photo_crop: [0, 96, 960, 1200]
 james-w-holzapfel:
+  ballotpedia: James_Holzapfel
   wikidata: Q6144804
+  wikipedia: James W. Holzapfel
 jay-webber:
+  ballotpedia: Jay_Webber
   wikidata: Q6167317
+  wikipedia: Jay Webber
 jefferson-van-drew:
   last_name: Van Drew
   bioguide_id: V000133
   ballotpedia: Jeff_Van_Drew
   wikidata: Q6175202
+  wikipedia: Jeff Van Drew
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Representative_Jeff_Van_Drew.jpg/960px-Representative_Jeff_Van_Drew.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Representative_Jeff_Van_Drew.jpg
   photo_credit: Office of Congressman Jeff Van Drew
@@ -411,6 +518,7 @@ jefferson-van-drew:
   photo_crop: [56, 0, 844, 1055]
 jerry-walker:
   wikidata: Q62577225
+  wikipedia: Jerry Walker (politician)
   photo_url: https://upload.wikimedia.org/wikipedia/commons/a/aa/Veterans_Health_Fair_and_Luncheon_held_in_Jersey_City_Jerry_Walker_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Veterans_Health_Fair_and_Luncheon_held_in_Jersey_City_Jerry_Walker_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -423,13 +531,21 @@ joan-m-voss:
   photo_license: CC BY-SA 3.0
   photo_crop: [170, 99, 716, 895]
 joe-danielsen:
+  ballotpedia: Joseph_Danielsen
   wikidata: Q18392777
+  wikipedia: Joseph Danielsen
 john-dimaio:
+  ballotpedia: John_DiMaio
   wikidata: Q6229327
+  wikipedia: John DiMaio
 john-f-mckeon:
+  ballotpedia: John_McKeon
   wikidata: Q6232458
+  wikipedia: John F. McKeon
 john-j-burzichelli:
+  ballotpedia: John_Burzichelli
   wikidata: Q6240965
+  wikipedia: John Burzichelli
   photo_url: https://upload.wikimedia.org/wikipedia/commons/d/d5/John_Burzichelli.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:John_Burzichelli.jpg
   photo_credit: Delaware River Basin Commission
@@ -437,30 +553,42 @@ john-j-burzichelli:
   photo_crop: [36, 0, 172, 215]
 john-v-azzariti-jr:
   wikidata: Q124254632
+  wikipedia: John V. Azzariti
 jon-m-bramnick:
+  ballotpedia: Jon_Bramnick
   wikidata: Q6270434
+  wikipedia: Jon Bramnick
 joseph-a-lagana:
+  ballotpedia: Joseph_Lagana
   wikidata: Q16203012
+  wikipedia: Joseph Lagana
 joseph-f-vitale:
+  ballotpedia: Joseph_Vitale
   wikidata: Q6287620
+  wikipedia: Joe F. Vitale
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/New_Jersey_Department_of_Corrections%E2%80%99_Enhancing_Veterans_Reentry_Services_ceremonial_signing_Joseph_F._Vitale_%28cropped%29.jpg/960px-New_Jersey_Department_of_Corrections%E2%80%99_Enhancing_Veterans_Reentry_Services_ceremonial_signing_Joseph_F._Vitale_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Corrections%E2%80%99_Enhancing_Veterans_Reentry_Services_ceremonial_signing_Joseph_F._Vitale_(cropped).jpg
   photo_credit: New Jersey Department of Veterans Affairs
   photo_license: public domain
   photo_crop: [4, 66, 956, 1195]
 joseph-p-cryan:
+  ballotpedia: Joseph_Cryan
   wikidata: Q6282358
+  wikipedia: Joseph Cryan
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Joe_Cryan_%28cropped%29.jpg/960px-Joe_Cryan_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Joe_Cryan_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 0, 940, 1175]
 joseph-pennacchio:
+  ballotpedia: Joseph_Pennacchio
   wikidata: Q6286171
+  wikipedia: Joseph Pennacchio
 josh-gottheimer:
   bioguide_id: G000583
   ballotpedia: Josh_Gottheimer
   wikidata: Q6288908
+  wikipedia: Josh Gottheimer
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Josh_Gottheimer_Photo.jpg/960px-Josh_Gottheimer_Photo.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Josh_Gottheimer_Photo.jpg
   photo_credit: Kristie Boyd; U.S. House Office of Photography
@@ -468,19 +596,25 @@ josh-gottheimer:
   photo_crop: [208, 289, 584, 730]
 katie-brennan:
   wikidata: Q136913888
+  wikipedia: Katie Brennan (politician)
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Katie_Brennan_at_No_Kings_Rally%2C_2025_%28cropped%29.jpg/960px-Katie_Brennan_at_No_Kings_Rally%2C_2025_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Katie_Brennan_at_No_Kings_Rally,_2025_(cropped).jpg
   photo_credit: MustardPizza
   photo_license: CC0
   photo_crop: [120, 0, 552, 690]  # above the campaign button on her jacket
 kenneth-kopacz:
+  ballotpedia: Kenneth_Kopacz
   wikidata: Q102490655
 kenyatta-stewart:
   wikidata: Q136735541
+  wikipedia: Kenyatta Stewart
 kevin-p-egan:
   wikidata: Q124353025
+  wikipedia: Kevin Egan (politician)
 kristin-m-corrado:
+  ballotpedia: Kristin_Corrado
   wikidata: Q41750824
+  wikipedia: Kristin Corrado
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Kristin_Corrado.jpg/960px-Kristin_Corrado.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Kristin_Corrado.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -490,6 +624,7 @@ lamonica-mciver:
   bioguide_id: M001229
   ballotpedia: LaMonica_McIver
   wikidata: Q130323710
+  wikipedia: LaMonica McIver
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Representative_LaMonica_McIver_119th_congress.jpg/960px-Representative_LaMonica_McIver_119th_congress.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Representative_LaMonica_McIver_119th_congress.jpg
   photo_credit: Brian Thorpe
@@ -497,28 +632,40 @@ lamonica-mciver:
   photo_crop: [111, 62, 724, 905]
 larry-wainstein:
   wikidata: Q136888293
+  wikipedia: Larry Wainstein
 latham-tiver:
   wikidata: Q124257420
+  wikipedia: Latham Tiver
   photo_url: https://upload.wikimedia.org/wikipedia/commons/1/18/Burlington_County_Veterans_honored_at_medal_ceremony_Latham_Tiver_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Burlington_County_Veterans_honored_at_medal_ceremony_Latham_Tiver_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 30, 720, 900]
 linda-r-greenstein:
+  ballotpedia: Linda_Greenstein
   wikidata: Q6551906
+  wikipedia: Linda R. Greenstein
   photo_url: https://upload.wikimedia.org/wikipedia/commons/a/ac/Linda_R._Greenstein.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Linda_R._Greenstein.jpg
   photo_credit: slgckgc
   photo_license: CC BY 2.0
   photo_crop: [59, 0, 800, 1000]
 linda-s-carter:
+  ballotpedia: Linda_Carter_(New_Jersey)
   wikidata: Q55616884
+  wikipedia: Linda S. Carter
 lisa-swain:
+  ballotpedia: Lisa_Swain
   wikidata: Q55183417
+  wikipedia: Lisa Swain
 louis-d-greenwald:
+  ballotpedia: Louis_Greenwald
   wikidata: Q6687291
+  wikipedia: Louis Greenwald
 luanne-m-peterpaul:
+  ballotpedia: Luanne_Peterpaul
   wikidata: Q123459173
+  wikipedia: Luanne Peterpaul
   photo_url: https://upload.wikimedia.org/wikipedia/commons/0/03/Brig._Gen._Mays_meets_with_legislators_%2855166244535%29_%28Luanne_Peterpaul%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Brig._Gen._Mays_meets_with_legislators_(55166244535)_(Luanne_Peterpaul).jpg
   photo_credit: New Jersey National Guard
@@ -531,11 +678,15 @@ lucio-p-fernandez:
   photo_license: CC BY-SA 4.0
   photo_crop: [0, 29, 908, 1135]
 m-teresa-ruiz:
+  ballotpedia: Teresa_Ruiz_(New_Jersey)
   wikidata: Q7702213
+  wikipedia: Teresa Ruiz (politician)
 margie-donlon:
   wikidata: Q123480211
+  wikipedia: Margie Donlon
 marisa-sweeney:
   wikidata: Q136720544
+  wikipedia: Marisa Sweeney
   photo_url: https://upload.wikimedia.org/wikipedia/commons/0/0d/Marisa_Sweeney_Headshot.png
   photo_source: https://commons.wikimedia.org/wiki/File:Marisa_Sweeney_Headshot.png
   photo_credit: JerseyThroughandThrough
@@ -551,8 +702,10 @@ maryury-a-martinetti:
   photo_crop: [193, 93, 660, 825]
 maureen-rowan:
   wikidata: Q136800656
+  wikipedia: Maureen Rowan
 melinda-kane:
   wikidata: Q132156574
+  wikipedia: Melinda Kane
   photo_url: https://upload.wikimedia.org/wikipedia/commons/a/ae/%2804-13-2023%29_Melinda_Kane.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:(04-13-2023)_Melinda_Kane.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -564,13 +717,16 @@ michael-gonnelli:
   wikidata: Q131604289
 michael-inganamort:
   wikidata: Q124252654
+  wikipedia: Mike Inganamort
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/%2811-18-2024%29_Asm_Mike_Inganamort_%28cropped%29.jpg/960px-%2811-18-2024%29_Asm_Mike_Inganamort_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:(11-18-2024)_Asm_Mike_Inganamort_(cropped).jpg
   photo_credit: Alex Cadavid, U.S. Air National Guard
   photo_license: public domain
   photo_crop: [30, 0, 872, 1090]
 michael-l-testa-jr:
+  ballotpedia: Mike_Testa_Jr.
   wikidata: Q73807624
+  wikipedia: Mike Testa
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Michael_L._Testa_Jr.jpg/960px-Michael_L._Testa_Jr.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Michael_L._Testa_Jr.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -578,10 +734,12 @@ michael-l-testa-jr:
   photo_crop: [204, 0, 512, 640]
 michael-venezia:
   wikidata: Q124286102
+  wikipedia: Michael Venezia (politician)
 mikie-sherrill:
   bioguide_id: S001207
   ballotpedia: Mikie_Sherrill
   wikidata: Q47087146
+  wikipedia: Mikie Sherrill
   photo_url: https://www.nj.gov/governor/library/official/GovSherrill_hr.jpg
   photo_source: https://www.nj.gov/governor/news/presskits/
   photo_credit: Office of the Governor
@@ -589,6 +747,7 @@ mikie-sherrill:
   photo_crop: [64, 0, 2024, 2530]
 mitchelle-drulis:
   wikidata: Q124225151
+  wikipedia: Mitchelle Drulis
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/NJDOMVA_Mitchelle_Drulis_%28cropped%29.jpg/960px-NJDOMVA_Mitchelle_Drulis_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Mitchelle_Drulis_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -598,15 +757,20 @@ nellie-pou:
   bioguide_id: P000621
   ballotpedia: Nellie_Pou
   wikidata: Q6990132
+  wikipedia: Nellie Pou
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Representative_Nellie_Pou_Official_Portrait.jpg/960px-Representative_Nellie_Pou_Official_Portrait.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Representative_Nellie_Pou_Official_Portrait.jpg
   photo_credit: Ike Hayman, House Creative Services
   photo_license: public domain
   photo_crop: [82, 115, 816, 1020]
 nicholas-p-scutari:
+  ballotpedia: Nicholas_Scutari
   wikidata: Q7026187
+  wikipedia: Nicholas Scutari
 nilsa-i-cruz-perez:
+  ballotpedia: Nilsa_Cruz-Perez
   wikidata: Q7037445
+  wikipedia: Nilsa Cruz-Perez
   photo_url: https://upload.wikimedia.org/wikipedia/commons/2/28/%2804-13-2023%29_Nilsa_Cruz-Perez.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:(04-13-2023)_Nilsa_Cruz-Perez.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -614,38 +778,50 @@ nilsa-i-cruz-perez:
   photo_crop: [90, 0, 604, 755]
 owen-henry:
   wikidata: Q124485031
+  wikipedia: Owen Henry
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Senator_Owen_Henry_%28cropped%29.jpg/960px-Senator_Owen_Henry_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Senator_Owen_Henry_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [104, 1, 856, 1070]
 parker-space:
+  ballotpedia: Parker_Space
   wikidata: Q16201358
+  wikipedia: Parker Space
   photo_url: https://upload.wikimedia.org/wikipedia/commons/9/95/ESGR_recognizes_N.J._Assembly_Speaker_-_Parker_Space.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:ESGR_recognizes_N.J._Assembly_Speaker_-_Parker_Space.jpg
   photo_credit: Mark C. Olsen, New Jersey National Guard
   photo_license: public domain
   photo_crop: [24, 16, 292, 365]
 patrick-j-diegnan-jr:
+  ballotpedia: Patrick_Diegnan_Jr.
   wikidata: Q7146796
+  wikipedia: Patrick J. Diegnan
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Patrick_Diegnan_%28cropped%29.jpg/960px-Patrick_Diegnan_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Patrick_Diegnan_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [108, 117, 852, 1065]
 paul-a-sarlo:
+  ballotpedia: Paul_Sarlo
   wikidata: Q7153437
+  wikipedia: Paul Sarlo
   photo_url: https://upload.wikimedia.org/wikipedia/commons/0/07/%2805-08-2025%29_Paul_Sarlo.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:(05-08-2025)_Paul_Sarlo.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 59, 784, 980]
 paul-d-moriarty:
+  ballotpedia: Paul_Moriarty_(New_Jersey)
   wikidata: Q7152604
+  wikipedia: Paul D. Moriarty
 paul-kanitra:
   wikidata: Q124288617
+  wikipedia: Paul Kanitra
 raj-mukherji:
+  ballotpedia: Raj_Mukherji
   wikidata: Q7285326
+  wikipedia: Raj Mukherji
   photo_url: https://upload.wikimedia.org/wikipedia/commons/5/5e/Ceremonial_check_presentation_at_Jersey_City_Armory_Raj_Mukherji_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Ceremonial_check_presentation_at_Jersey_City_Armory_Raj_Mukherji_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -653,13 +829,16 @@ raj-mukherji:
   photo_crop: [0, 77, 916, 1145]
 ravi-s-bhalla:
   wikidata: Q42839309
+  wikipedia: Ravinder Bhalla
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/12.19.17RaviBhallaByLuigiNovi1.jpg/960px-12.19.17RaviBhallaByLuigiNovi1.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:12.19.17RaviBhallaByLuigiNovi1.jpg
   photo_credit: Luigi Novi
   photo_license: CC BY 4.0
   photo_crop: [75, 164, 768, 960]
 rebecca-bennett:
+  ballotpedia: Rebecca_Bennett_(New_Jersey)
   wikidata: Q141373045
+  wikipedia: Rebecca Bennett (politician)
   photo_url: https://upload.wikimedia.org/wikipedia/commons/e/e9/Rebecca_Bennett_and_Andy_Kim_Nov_2026_%28cropped1%29.jpeg
   photo_source: https://commons.wikimedia.org/wiki/File:Rebecca_Bennett_and_Andy_Kim_Nov_2026_(cropped1).jpeg
   photo_credit: Office of Senator Andy Kim
@@ -667,6 +846,7 @@ rebecca-bennett:
   photo_crop: [2, 0, 244, 305]
 renee-c-burgess:
   wikidata: Q114303516
+  wikipedia: Renee Burgess
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/%2805-08-2025%29_Renee_Burgess.jpg/960px-%2805-08-2025%29_Renee_Burgess.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:(05-08-2025)_Renee_Burgess.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -678,43 +858,55 @@ rob-menendez:
   bioguide_id: M001226
   ballotpedia: Rob_Menendez_(New_Jersey)
   wikidata: Q115137457
+  wikipedia: Rob Menendez
   photo_url: https://upload.wikimedia.org/wikipedia/commons/3/31/Rep._Rob_Menendez_Jr._-_118th_Congress.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Rep._Rob_Menendez_Jr._-_118th_Congress.jpg
   photo_credit: U.S. House of Representatives
   photo_license: public domain
   photo_crop: [62, 50, 696, 870]
 robert-auth:
+  ballotpedia: Robert_Auth
   wikidata: Q16146785
+  wikipedia: Robert Auth
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Robert_Auth_by_Gage_Skidmore.jpg/960px-Robert_Auth_by_Gage_Skidmore.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Robert_Auth_by_Gage_Skidmore.jpg
   photo_credit: Gage Skidmore
   photo_license: CC BY-SA 3.0
   photo_crop: [0, 0, 960, 1200]
 robert-d-clifton:
+  ballotpedia: Robert_Clifton
   wikidata: Q7343297
+  wikipedia: Robert D. Clifton
   photo_url: https://upload.wikimedia.org/wikipedia/commons/d/d7/%2809-25-2017%29_Robert_Clifton.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:(09-25-2017)_Robert_Clifton.jpg
   photo_credit: Sherwood T. Goodenough, U.S. Army National Guard
   photo_license: public domain
   photo_crop: [14, 0, 568, 710]
 robert-j-karabinchak:
+  ballotpedia: Robert_Karabinchak
   wikidata: Q25999484
+  wikipedia: Robert Karabinchak
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/2025_NJ_Veterans_Memorial_Home_Menlo_Park_Volunteer_Appreciation_Luncheon_-_Robert_Karabinchak_%28cropped%29.jpg/960px-2025_NJ_Veterans_Memorial_Home_Menlo_Park_Volunteer_Appreciation_Luncheon_-_Robert_Karabinchak_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:2025_NJ_Veterans_Memorial_Home_Menlo_Park_Volunteer_Appreciation_Luncheon_-_Robert_Karabinchak_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 39, 960, 1200]
 robert-w-singer:
+  ballotpedia: Robert_Singer
   wikidata: Q7349815
+  wikipedia: Robert Singer (American politician)
 rosaura-bagolie:
   wikidata: Q124228428
+  wikipedia: Rosy Bagolie
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/NJDOMVA_Rosy_Bagolie_%28cropped%29.jpg/960px-NJDOMVA_Rosy_Bagolie_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Rosy_Bagolie_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 79, 960, 1200]
 roy-freiman:
+  ballotpedia: Roy_Freiman
   wikidata: Q47451034
+  wikipedia: Roy Freiman
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Roy_Freiman_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Roy_Freiman_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Roy_Freiman_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -722,32 +914,45 @@ roy-freiman:
   photo_crop: [0, 0, 960, 1200]
 ruben-ramos-jr:
   wikidata: Q7375976
+  wikipedia: Ruben Ramos (politician)
 sean-t-kean:
+  ballotpedia: Sean_Kean
   wikidata: Q7441471
+  wikipedia: Sean T. Kean
 shama-a-haider:
+  ballotpedia: Shama_Haider
   wikidata: Q109454121
+  wikipedia: Shama Haider
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/NJDOMVA_Shama_Haider_%28cropped%29.jpg/960px-NJDOMVA_Shama_Haider_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Shama_Haider_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 55, 960, 1200]
 shanique-speight:
+  ballotpedia: Shanique_Speight
   wikidata: Q47451446
+  wikipedia: Shanique Speight
 shaun-c-van-doren:
   last_name: Van Doren
 shirley-k-turner:
+  ballotpedia: Shirley_Turner
   wikidata: Q7498870
+  wikipedia: Shirley Turner
 shirley-u-emehelu:
   wikidata: Q141591320
+  wikipedia: Shirley Emehelu
   photo_url: https://www.nj.gov/governor/library/official/ltGov_SEmehelu_300.jpg
   photo_source: https://www.nj.gov/governor/news/presskits/
   photo_credit: Office of the Governor
   photo_license: NJ.gov
   photo_crop: [136, 89, 2172, 2715]
 sterley-s-stanley:
+  ballotpedia: Sterley_Stanley
   wikidata: Q106705009
+  wikipedia: Sterley Stanley
 tennille-r-mccoy:
   wikidata: Q124225195
+  wikipedia: Tennille McCoy
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/NJ_Assemblymember_Tennille_McCoy_2024_%28cropped%29.jpg/960px-NJ_Assemblymember_Tennille_McCoy_2024_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJ_Assemblymember_Tennille_McCoy_2024_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -757,6 +962,7 @@ thomas-h-kean-jr:
   bioguide_id: K000398
   ballotpedia: Thomas_Kean_Jr.
   wikidata: Q7791445
+  wikipedia: Thomas Kean Jr.
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Rep._Tom_Kean_official_photo%2C_118th_Congress_%28cropped%29.jpg/960px-Rep._Tom_Kean_official_photo%2C_118th_Congress_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Rep._Tom_Kean_official_photo,_118th_Congress_(cropped).jpg
   photo_credit: Office of Congressman Tom Kean
@@ -775,52 +981,73 @@ tracy-silna-zur:
   photo_license: public domain
   photo_crop: [120, 40, 720, 900]
 troy-singleton:
+  ballotpedia: Troy_Singleton
   wikidata: Q7846954
+  wikipedia: Troy Singleton
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Troy_Singleton.jpg/960px-Troy_Singleton.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Troy_Singleton.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [2, 0, 736, 920]
 verlina-reynolds-jackson:
+  ballotpedia: Verlina_Reynolds-Jackson
   wikidata: Q48444389
+  wikipedia: Verlina Reynolds-Jackson
 victoria-a-flynn:
+  ballotpedia: Victoria_Flynn
   wikidata: Q109649143
+  wikipedia: Vicky Flynn
 vin-gopal:
+  ballotpedia: Vin_Gopal
   wikidata: Q43906368
+  wikipedia: Vin Gopal
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Vin_Gopal.jpg/960px-Vin_Gopal.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Vin_Gopal.jpg
   photo_credit: Mackintoshw
   photo_license: CC BY-SA 4.0
   photo_crop: [272, 240, 372, 465]
 vincent-j-polistina:
+  ballotpedia: Vincent_Polistina
   wikidata: Q7931862
+  wikipedia: Vincent J. Polistina
 vincent-m-kearney:
   wikidata: Q136721410
+  wikipedia: Vincent Kearney (politician)
 wayne-p-deangelo:
+  ballotpedia: Wayne_DeAngelo
   wikidata: Q7976176
+  wikipedia: Wayne DeAngelo
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/NJ_Assemblymember_Wayne_DeAngelo_2024_%28cropped%29.jpg/960px-NJ_Assemblymember_Wayne_DeAngelo_2024_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJ_Assemblymember_Wayne_DeAngelo_2024_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 57, 960, 1200]
 william-b-sampson-iv:
+  ballotpedia: William_Sampson
   wikidata: Q110552309
+  wikipedia: William Sampson (politician)
 william-f-moen-jr:
+  ballotpedia: William_Moen_Jr.
   wikidata: Q82094298
+  wikipedia: Bill Moen
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Bill_Moen_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Bill_Moen_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Bill_Moen_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 79, 960, 1200]
 william-w-spearman:
+  ballotpedia: William_Spearman
   wikidata: Q55356944
+  wikipedia: William Spearman
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/William_Spearman.jpg/960px-William_Spearman.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:William_Spearman.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 0, 920, 1150]
 yvonne-lopez:
+  ballotpedia: Yvonne_Lopez
   wikidata: Q47211524
+  wikipedia: Yvonne Lopez
   photo_url: https://upload.wikimedia.org/wikipedia/commons/f/fc/Yvonne_Lopez_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Yvonne_Lopez_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -828,6 +1055,7 @@ yvonne-lopez:
   photo_crop: [0, 80, 600, 750]
 zack-mullock:
   wikidata: Q131752057
+  wikipedia: Zack Mullock
   photo_url: https://upload.wikimedia.org/wikipedia/commons/4/4c/New_Jersey_House_Democrats_Nov_2026_%28Mullock-cropped%29.jpeg
   photo_source: https://commons.wikimedia.org/wiki/File:New_Jersey_House_Democrats_Nov_2026_(Mullock-cropped).jpeg
   photo_credit: Office of Congresswoman Nellie Pou

@@ -86,12 +86,12 @@ def render(
     stmts += inserts(
         "people",
         (
-            "id", "name", "last_name", "bioguide_id", "ballotpedia", "wikidata",
+            "id", "name", "last_name", "bioguide_id", "ballotpedia", "wikidata", "wikipedia",
             "photo_url", "photo_source", "photo_credit", "photo_license", "photo_license_url", "notes",
         ),
         [
             (
-                p.id, p.name, p.last_name or last_name(p.name), p.bioguide_id, p.ballotpedia, p.wikidata,
+                p.id, p.name, p.last_name or last_name(p.name), p.bioguide_id, p.ballotpedia, p.wikidata, p.wikipedia,
                 p.photo_url, p.photo_source, p.photo_credit, p.photo_license, LICENSES.get(p.photo_license), p.notes,
             )
             for p in seeds.people.values()

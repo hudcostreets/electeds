@@ -32,6 +32,9 @@ export interface PersonRef {
   last_name: string
   /** Our cropped copy of their photo (320×400, or smaller). Its credit and license are on `/people/:id`. */
   headshot_url: string | null
+  /** Their English Wikipedia article, if Wikidata knows one. */
+  wikipedia_url: string | null
+  ballotpedia_url: string | null
 }
 
 /** When a term (or role) is in effect; `observed_on` stands in for an unknown start. */
@@ -88,6 +91,8 @@ export interface Person extends PersonRef {
   bioguide_id: string | null
   ballotpedia: string | null
   wikidata: string | null
+  /** English Wikipedia article title. */
+  wikipedia: string | null
   /** The original. */
   photo_url: string | null
   /** The page the photo and its license are on. */

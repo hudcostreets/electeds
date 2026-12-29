@@ -72,6 +72,8 @@ curl 'https://electeds-api.hccs.dev/changes?area=34017&entity=term'             
 
 People with a photo have a `headshot_url`, e.g. `https://electeds.hccs.dev/photos/andy-kim.jpg`: a cropped copy, 320×400 or smaller, that other sites can use directly. `/people/:id` also has the original (`photo_url`), and what you need to credit it: `photo_credit`, `photo_source`, `photo_license` and `photo_license_url`. Where the license is CC BY or CC BY-SA, show the credit with a link to the license, and say that it's cropped.
 
+People also have a `wikipedia_url` and a `ballotpedia_url` where their Wikidata item names one: most legislators and members of Congress, few county and town officials.
+
 [`data/README.md`][photo rules] says which photos can be used. Most are from [Wikimedia Commons]. The Legislature's own portraits aren't here because its site reserves all rights.
 
 ## Boundaries

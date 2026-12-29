@@ -88,7 +88,10 @@ A new type needs a title and a place in the order, in [`src/terms.ts`].
 
 ## People
 
-`people.yml`, at the top of `data/`, holds per-person attributes, keyed by person id: `last_name`, `bioguide_id`, `ballotpedia`, `wikidata`, `notes`, and a photo.
+`people.yml`, at the top of `data/`, holds per-person attributes, keyed by person id: `last_name`, `bioguide_id`, `ballotpedia` (the page name, e.g. `Craig_Guy`), `wikidata`, `wikipedia` (the English article's title), `notes`, and a photo.
+
+- `electeds links` fills in `wikipedia` and `ballotpedia` from each person's Wikidata item, keeping (and listing) any value already there that differs.
+- `electeds wikidata-search` searches Wikidata for the items of people who have none, and prints the people it finds with the positions they held. Match them by office and place, not by name: namesakes abound. It records who was searched for, and when, in `sources/wikidata-search.yml`, so they aren't searched again (`-a` searches everyone).
 
 `last_name` is for short labels. Set it only where it isn't the last word of the name, leaving out "Jr." and the like (`Watson Coleman`, `Van Drew`).
 

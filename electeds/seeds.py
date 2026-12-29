@@ -21,7 +21,7 @@ BASES = ("official", "secondary")
 ROLES = ("director", "deputy_director", "mayor", "deputy_mayor")
 PEOPLE_FILE = "people.yml"
 PERSON_ATTRS = (
-    "last_name", "bioguide_id", "ballotpedia", "wikidata", "photo_url", "photo_source", "photo_credit", "photo_license", "photo_crop",
+    "last_name", "bioguide_id", "ballotpedia", "wikidata", "wikipedia", "photo_url", "photo_source", "photo_credit", "photo_license", "photo_crop",
     "notes",
 )
 
@@ -65,6 +65,7 @@ class Person:
     bioguide_id: str | None = None
     ballotpedia: str | None = None
     wikidata: str | None = None
+    wikipedia: str | None = None  # English Wikipedia article title
     photo_url: str | None = None
     photo_source: str | None = None
     photo_credit: str | None = None
