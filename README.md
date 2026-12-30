@@ -104,7 +104,7 @@ Towns and wards outside Hudson aren't in the DB, so a point there gets county, s
 For New Jersey, including changes already known for January 2027:
 
 - **State**: the governor, lieutenant governor, and all 120 legislators, with their leadership titles (as of 2026-12-20); the attorney general, the commissioner of transportation and the treasurer; and past governors back to 2010, who appointed most of today's prosecutors and board members.
-- **Authorities**: NJ TRANSIT's and the Turnpike Authority's boards, seat by seat as their statutes define them, and their chief executives; the Port Authority of New York and New Jersey's twelve commissioners and executive director, with New York's governor, who appoints its six (as of 2026-12-29). Hudson is the one county wholly inside the Port District, so only Hudson addresses get the Port Authority so far.
+- **Authorities**: NJ TRANSIT's and the Turnpike Authority's boards, seat by seat as their statutes define them, and their chief executives; the Port Authority of New York and New Jersey's twelve commissioners and executive director, with New York's governor, who appoints its six (as of 2026-12-29). The Port District's outline is computed from the compact's points: an address in it (all of Hudson, most of Essex and Union, parts of six more counties) gets the Port Authority.
 - **Congress**: both senators and all 12 representatives (as of 2026-12-20), and everyone who has held those seats since 1973, on the districts as drawn at the time, from [congress-legislators] (CC0).
 - **Counties**: all 21 counties' commissioners, executives and sheriffs (as of 2026-12-16), and their clerks and surrogates, and Essex's and Hudson's registers of deeds (as of 2026-12-29). Their prosecutors, appointed by the governor with the Senate's consent (as of 2026-12-29).
 - **Towns**: the mayors and councils of Hudson County's 12 towns (as of 2026-12-19).
@@ -161,7 +161,7 @@ The changelog loads every past commit's seeds with the current code, so a seed-f
 After adding areas, run these two, in order:
 
 1. `electeds boundaries` rewrites [`www/public/geo/boundaries/`] and its index from the State's and county's GIS layers. Downloads are cached in `build/boundaries/`; `-f` fetches them again, e.g. after a ward map changes. `electeds build` fails if an area has no boundary.
-2. `electeds shapes -s <household-vehicles clone>/www/public/data` (needs [mapshaper]) rewrites [`www/public/geo/areas.json`], the simplified outlines behind the site's maps and preview images, from the layers [household-vehicles] builds from Census TIGER, NJOGIS ward lines and Hudson County GIS. An area it doesn't have (Atlantic's and Essex's commissioner districts) gets its boundary from step 1, simplified and cut to the shoreline.
+2. `electeds shapes -s <household-vehicles clone>/www/public/data` (needs [mapshaper]) rewrites [`www/public/geo/areas.json`], the simplified outlines behind the site's maps and preview images, from the layers [household-vehicles] builds from Census TIGER, NJOGIS ward lines and Hudson County GIS. An area it doesn't have (Atlantic's and Essex's commissioner districts) gets its boundary from step 1, simplified and cut to the shoreline; the Port District, which isn't New Jersey's alone, is cut to New Jersey's outline and New York's counties less open water (both from TIGERweb, downloaded to step 1's cache).
 
 ## Deploying
 

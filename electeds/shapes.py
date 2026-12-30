@@ -2,7 +2,8 @@
 
 The polygons come from household-vehicles' built layers, which it makes from Census TIGER (water erased), NJOGIS ward
 lines and Hudson County GIS; here they're cut down to the areas in the seeds. An area it doesn't have gets its
-full-resolution boundary (`electeds boundaries`), simplified and cut to its parent's shoreline.
+full-resolution boundary (`electeds boundaries`), simplified and cut to its parent's shoreline; one of no state (the Port
+District), to New Jersey's and New York's.
 """
 
 from __future__ import annotations
@@ -13,10 +14,13 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from shapely import coverage_simplify
+from shapely import coverage_simplify, make_valid
 from shapely.geometry import MultiPolygon, mapping, shape
+from shapely.geometry.base import BaseGeometry
+from shapely.ops import unary_union
 
-from electeds.boundaries import polygons, to_deg, to_m
+from electeds.boundaries import Layer, download, polygons, to_deg, to_m
+from electeds.history import TIGERWEB
 from electeds.seeds import Area
 
 # (file, layer, its feature id → our area id, metres to simplify it to); '*' = the file's only layer.
@@ -55,6 +59,27 @@ def _from_boundaries(ids: list[str], parent: dict, boundaries: Path, tolerance: 
     }
 
 
+def _new_york(bbox: tuple[float, float, float, float], cache: Path) -> BaseGeometry:
+    """New York's land in `bbox` (m). household-vehicles' layers have no water-erased outlines of it, so these are its
+    counties from TIGERweb, less the bays, rivers and ocean of its areal hydrography (not its lakes and reservoirs)."""
+    def union(layer: Layer) -> BaseGeometry:
+        return unary_union([to_m(make_valid(shape(f["geometry"]))) for f in download(layer, cache, False)["features"]])
+    counties = Layer("ny-counties", f"{TIGERWEB}/tigerWMS_Current/MapServer/82", ("GEOID",), lambda p: (), where="STATE='36'", bbox=bbox)
+    water = Layer(
+        "ny-water", f"{TIGERWEB}/Hydro/MapServer/1", ("MTFCC",), lambda p: (),
+        where="MTFCC IN ('H2051','H2053','H3010') AND AREAWATER > 100000", bbox=bbox,
+    )
+    return union(counties).difference(union(water))
+
+
+def _on_land(id: str, nj: dict, boundaries: Path, cache: Path) -> dict:
+    """An area of no state's outline: its boundary on New Jersey's land and New York's, simplified."""
+    feature = json.loads((boundaries / f"{id}.json").read_text())
+    land = to_m(shape(nj["geometry"])).buffer(0).union(_new_york(tuple(feature["bbox"]), cache))
+    g = to_m(shape(feature["geometry"])).intersection(land).simplify(TOLERANCE)
+    return mapping(to_deg(MultiPolygon([p for p in polygons(make_valid(g)) if p.area >= MIN_PART])))
+
+
 def _topojson(features: list[dict], tmp: Path, out: Path) -> None:
     merged = tmp / "areas.json"
     merged.write_text(json.dumps({"type": "FeatureCollection", "features": features}))
@@ -68,9 +93,9 @@ def past_path(out: Path) -> Path:
     return out.with_name(f"{out.stem}-past{out.suffix}")
 
 
-def build(areas: dict[str, Area], src: Path, boundaries: Path, out: Path) -> list[str]:
+def build(areas: dict[str, Area], src: Path, boundaries: Path, out: Path, cache: Path) -> list[str]:
     """Write `out` (areas in use today) and `past_path(out)` (earlier maps' districts); return the ids of areas with no
-    polygon in `src` or `boundaries`."""
+    polygon in `src` or `boundaries`. `cache`: where `electeds boundaries` keeps the layers it downloads."""
     features: dict[str, dict] = {}
     with TemporaryDirectory() as tmp:
         for name, layer, area_id, interval in LAYERS:
@@ -90,6 +115,9 @@ def build(areas: dict[str, Area], src: Path, boundaries: Path, out: Path) -> lis
             tolerance = OLD_TOLERANCE if old else TOLERANCE
             for id, geometry in _from_boundaries(ids, features[parent_id], boundaries, tolerance, OLD_TOLERANCE if old else 0).items():
                 features[id] = _feature(id, geometry)
+        for a in areas.values():
+            if a.parent_id is None and a.kind != "state" and (boundaries / f"{a.id}.json").exists():
+                features[a.id] = _feature(a.id, _on_land(a.id, features["34"], boundaries, cache))
         _topojson([features[id] for id in sorted(features) if areas[id].end is None], Path(tmp), out)
         _topojson([features[id] for id in sorted(features) if areas[id].end is not None], Path(tmp), past_path(out))
     return [id for id in areas if id not in features]

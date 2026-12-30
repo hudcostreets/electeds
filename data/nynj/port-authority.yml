@@ -3,7 +3,6 @@ area:
   kind: port_district
   name: Port District
   notes: About 1,500 square miles around New York Harbor, in both states, where the Port Authority works
-  covers: ['34017']
 as_of: 2026-12-29
 basis: official
 sources:
@@ -19,7 +18,7 @@ notes: |-
 
   The board elects its chairman, vice chairman and executive director at its annual meeting. No law assigns them to a state; by custom New Jersey's governor picks the chairman and New York's the executive director.
 
-  The Port District (art. II, N.J.S.A. 32:1-3) is drawn through points of latitude and longitude, roughly 25 miles around the Statue of Liberty; no official map of it is published. By those points Hudson is the one New Jersey county wholly inside it, and so far only Hudson is linked to it here. Parts of Bergen, Essex, Union, Middlesex, Passaic, Monmouth, Somerset and Morris are inside too, as are New York City and parts of Westchester, Rockland and Nassau.
+  The Port District (art. II, N.J.S.A. 32:1-3) is drawn through points of latitude and longitude, roughly 25 miles around the Statue of Liberty, and along the New York–Connecticut line; no official map of it is published. Its outline here is drawn from those points, moved about 35 metres to today's datum, and comes to 1,511 square miles, open water included (the Authority says about 1,500). By it, Hudson is the one New Jersey county wholly inside; most of Essex and Union, and parts of Bergen, Middlesex, Passaic, Monmouth, Somerset and Morris, are inside too, as are New York City and parts of Westchester, Rockland and Nassau: the Authority's "all or part of 17 counties".
 offices:
 - id: nynj-port-authority-board
   type: authority_board

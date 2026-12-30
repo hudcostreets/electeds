@@ -72,17 +72,15 @@ export async function locate(candidates: Candidate[], point: Point, margin: numb
 
 const strip = ({ nested: _, ...area }: Candidate): Area => area
 
-// Boundaries only change with a deploy, which starts new isolates.
-const cache = new Map<string, Promise<MultiPolygon>>()
+// Boundaries only change with a deploy, which starts new isolates. Loaded ones are kept, not the promises of loading
+// them: a promise settles only in the request that made it, so one still pending when its request ended (a client gone,
+// or another boundary failing to load) would fail every later request that waited on it.
+const cache = new Map<string, MultiPolygon>()
 
-export const boundaryLoader = (assets: Fetcher): LoadBoundary => id => {
-  let p = cache.get(id)
-  if (!p) {
-    p = assets.fetch(`https://assets/geo/boundaries/${id}.json`)
-      .then(r => r.json<{ geometry: MultiPolygon }>())
-      .then(f => f.geometry)
-    p.catch(() => cache.delete(id))
-    cache.set(id, p)
-  }
-  return p
+export const boundaryLoader = (assets: Fetcher): LoadBoundary => async id => {
+  const hit = cache.get(id)
+  if (hit) return hit
+  const { geometry } = await (await assets.fetch(`https://assets/geo/boundaries/${id}.json`)).json<{ geometry: MultiPolygon }>()
+  cache.set(id, geometry)
+  return geometry
 }

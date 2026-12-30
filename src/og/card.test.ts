@@ -1,6 +1,8 @@
+import type { Position } from 'geojson'
 import { expect, test } from 'vitest'
 import type { Area, AreaResponse, Role, Term } from '../types'
-import { areaSubtitle, cardGroups, colorParts, fitGroups, lanes, ownTerms, PALETTE, parts, shortTitle, SIZES, type Group } from './card'
+import { areaSubtitle, cardGroups, colorParts, fitGroups, labelPoint, lanes, ownTerms, PALETTE, parts, shortTitle, SIZES, type Group } from './card'
+import type { Shape } from './shapes'
 
 const area = (id: string, name: string, kind: string): Area => ({
   id, kind, name, path: id, parent_id: null, geoid: null, boundary_url: null, boundary_current: null, start_date: null, end_date: null, notes: null,
@@ -48,6 +50,11 @@ test('parts: what a close-up outlines, by the kind of area', () => {
   const ids = (as: { id: string }[]) => as.map(a => a.id)
   expect(ids(parts(r(county, [muni('jc', 'Jersey City'), muni('hob', 'Hoboken'), old, area('cd1', 'District 1', 'commissioner_district')])))).toEqual(['jc', 'hob'])
   expect(ids(parts(r(muni('jc', 'Jersey City'), [ward])))).toEqual(['w'])
+  // A district's towns; the Port District's counties, since it takes in parts of nine.
+  const over = (a: Area, share: number) => ({ ...a, share })
+  const covered = [over(county, 1), over(area('34003', 'Bergen County', 'county'), 0.59), over(muni('jc', 'Jersey City'), 1), over(old, 1)]
+  expect(ids(parts(r(ld(33), [], covered)))).toEqual(['jc'])
+  expect(ids(parts(r(area('nynj-port-district', 'Port District', 'port_district'), [], covered)))).toEqual(['34017', '34003'])
 })
 
 test('colorParts: neighbours differ, biggest first; a part touching none takes the first color', () => {
@@ -118,4 +125,15 @@ test('areaSubtitle: the kind and where, without repeating a name that is the kin
     'Legislative district · New Jersey',
     'New York and New Jersey',
   ])
+})
+
+test('labelPoint: a part’s centroid; for one only partly in the area, the middle of the part that is', () => {
+  const square = (id: string, x0: number, y0: number, x1: number, y1: number): Shape =>
+    ({ type: 'Feature', id, properties: {}, geometry: { type: 'Polygon', coordinates: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]] } })
+  const flat = (p: Position): [number, number] => [p[0], p[1]]
+  const own = square('own', 6, 0, 20, 20)
+  expect(labelPoint(square('in', 8, 2, 12, 6), own, flat)).toEqual({ at: [10, 4], room: [4, 4] })
+  // The grid point nearest the middle of those in both, and the room theirs span (x from 6.5625 to 9.6875).
+  expect(labelPoint(square('part', 0, 0, 10, 10), own, flat)).toEqual({ at: [7.8125, 4.6875], room: [3.75, 10] })
+  expect(labelPoint(square('out', -10, 0, -5, 5), own, flat)).toBeNull()
 })

@@ -95,20 +95,65 @@ function cover(f: Shape, project: Project, box: Box): number {
 }
 
 /** Where to name a shape: its largest ring's centroid, as projected (its bounds' middle can be in a neighbour). */
-function labelPoint(f: Shape, project: Project): [number, number] {
-  let best: { a: number, x: number, y: number } = { a: 0, x: 0, y: 0 }
-  for (const ring of rings(f.geometry)) {
-    const pts = ring.map(project)
-    let a = 0, cx = 0, cy = 0
-    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-      const cross = pts[j][0] * pts[i][1] - pts[i][0] * pts[j][1]
-      a += cross
-      cx += (pts[j][0] + pts[i][0]) * cross
-      cy += (pts[j][1] + pts[i][1]) * cross
-    }
-    if (Math.abs(a) > Math.abs(best.a)) best = { a, x: cx / (3 * a), y: cy / (3 * a) }
+function centroid(pts: [number, number][]): { a: number, x: number, y: number } {
+  let a = 0, cx = 0, cy = 0
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const cross = pts[j][0] * pts[i][1] - pts[i][0] * pts[j][1]
+    a += cross
+    cx += (pts[j][0] + pts[i][0]) * cross
+    cy += (pts[j][1] + pts[i][1]) * cross
   }
-  return [best.x, best.y]
+  return { a, x: cx / (3 * a), y: cy / (3 * a) }
+}
+
+/** Whether a point is in a shape's projected rings (even-odd: holes are out). */
+function within(rs: [number, number][][], [x, y]: [number, number]): boolean {
+  let odd = false
+  for (const pts of rs) {
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const [[xi, yi], [xj, yj]] = [pts[i], pts[j]]
+      if ((yi > y) !== (yj > y) && x < xi + (y - yi) * (xj - xi) / (yj - yi)) odd = !odd
+    }
+  }
+  return odd
+}
+
+const GRID = 16
+
+/**
+ * Where to name a part, and the width and height there's room for: the centroid of its biggest piece and its extent, if
+ * that's in `own` (the area the close-up is of); else, for a part only partly in it (a county the Port District takes in
+ * some of), the middle of the points of a grid over it that are in both, and theirs. Null if none are.
+ */
+export function labelPoint(f: Shape, own: Shape, project: Project): { at: [number, number], room: [number, number] } | null {
+  const part = rings(f.geometry).map(ring => ring.map(project))
+  const outline = rings(own.geometry).map(ring => ring.map(project))
+  let best = { a: 0, x: 0, y: 0 }
+  for (const pts of part) {
+    const c = centroid(pts)
+    if (Math.abs(c.a) > Math.abs(best.a)) best = c
+  }
+  const extent = (pts: [number, number][]): [number, number, number, number] => {
+    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
+    for (const [x, y] of pts) [x0, y0, x1, y1] = [Math.min(x0, x), Math.min(y0, y), Math.max(x1, x), Math.max(y1, y)]
+    return [x0, y0, x1, y1]
+  }
+  const [x0, y0, x1, y1] = extent(part.flat())
+  const center: [number, number] = [best.x, best.y]
+  if (within(outline, center)) return { at: center, room: [x1 - x0, y1 - y0] }
+  const [dx, dy] = [(x1 - x0) / GRID, (y1 - y0) / GRID]
+  const hits: [number, number][] = []
+  for (let i = 0.5; i < GRID; i++) {
+    for (let j = 0.5; j < GRID; j++) {
+      const p: [number, number] = [x0 + dx * i, y0 + dy * j]
+      if (within(part, p) && within(outline, p)) hits.push(p)
+    }
+  }
+  if (!hits.length) return null
+  const mid = [hits.reduce((t, p) => t + p[0], 0) / hits.length, hits.reduce((t, p) => t + p[1], 0) / hits.length]
+  const at = hits.reduce((b, p) => Math.hypot(p[0] - mid[0], p[1] - mid[1]) < Math.hypot(b[0] - mid[0], b[1] - mid[1]) ? p : b)
+  const [h0, k0, h1, k1] = extent(hits)
+  return { at, room: [h1 - h0 + dx, k1 - k0 + dy] }
 }
 
 /** The panel's corners, for the small map. */
@@ -171,18 +216,15 @@ function closeUp(
   // Names where they fit, lit parts' first, then the biggest; none over another.
   const placed: Box[] = []
   const labels = drawn
-    .map(({ a, s }) => {
-      const [w, south, e, n] = bounds(s)
-      const [x0, y0] = project([w, n])
-      const [x1, y1] = project([e, south])
-      return { a, s, x0, y0, x1, y1 }
+    .flatMap(({ a, s }) => {
+      const spot = labelPoint(s, f, project)
+      return spot ? [{ a, ...spot }] : []
     })
-    .sort((p, q) => Number(on.has(q.a.id)) - Number(on.has(p.a.id)) || (q.x1 - q.x0) * (q.y1 - q.y0) - (p.x1 - p.x0) * (p.y1 - p.y0))
-    .flatMap(({ a, s, x0, y0, x1, y1 }) => {
+    .sort((p, q) => Number(on.has(q.a.id)) - Number(on.has(p.a.id)) || q.room[0] * q.room[1] - p.room[0] * p.room[1])
+    .flatMap(({ a, at: [px, py], room: [w, h] }) => {
       const name = partName(a, area)
-      const [px, py] = labelPoint(s, project)
-      // At its centroid, else smaller, else a line above or below it.
-      for (const size of [16, 13].filter(z => x1 - x0 >= textWidth(name, z, 600) + 6 && y1 - y0 >= z * 1.6)) {
+      // There, else smaller, else a line above or below it.
+      for (const size of [16, 13].filter(z => w >= textWidth(name, z, 600) + 6 && h >= z * 1.6)) {
         for (const dy of [0, -1.1, 1.1]) {
           const [cx, cy] = [px, py + dy * size]
           const tw = textWidth(name, size, 600)
@@ -484,7 +526,9 @@ export function parts(r: AreaResponse, kind?: string): Pick<Area, 'id' | 'name'>
   if (r.area.kind === 'state') return kids('county')
   if (r.area.kind === 'county') return kids('muni').length ? kids('muni') : kids('commissioner_district')
   if (r.area.kind === 'muni') return kids('ward')
-  return r.overlaps.filter(o => o.kind === 'muni' && !o.end_date)
+  // A district's towns, or for one of no state (the Port District), the counties it takes in all or part of.
+  const of = interstate(r.area.id) ? 'county' : 'muni'
+  return r.overlaps.filter(o => o.kind === of && !o.end_date)
 }
 
 /**

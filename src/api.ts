@@ -108,8 +108,8 @@ const activeAt = (t: string) => `
   (${t}.start_date <= ?1 OR (${t}.start_date IS NULL AND ${t}.observed_on <= ?1))
   AND (${t}.end_date IS NULL OR ?1 < ${t}.end_date)`
 
-// A district with no boundary (the Port District) lists the places wholly inside it (`covers` in the seeds), and so
-// covers everything in them too.
+// A district with no boundary lists the places wholly inside it (`covers` in the seeds), and so covers everything in
+// them too.
 const COVERED_BY = (places: string) => `
   SELECT district_id FROM overlaps
   WHERE share = 1 AND area_id IN (${places}) AND district_id NOT IN (SELECT area_id FROM boundaries)`

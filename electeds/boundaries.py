@@ -13,16 +13,16 @@ import zipfile
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
-from math import cos, radians
+from math import cos, degrees, radians, sin, sqrt
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 import shapefile
 from shapely import make_valid, set_precision, transform
-from shapely.geometry import MultiPolygon, Polygon, shape
+from shapely.geometry import LineString, MultiPolygon, Point, Polygon, shape
 from shapely.geometry.base import BaseGeometry
-from shapely.ops import unary_union
+from shapely.ops import linemerge, substring, unary_union
 
 from electeds.history import PREVGENZ, TIGERWEB, USER_AGENT
 from electeds.seeds import Area
@@ -64,6 +64,7 @@ class Layer:
     areas: Callable[[dict], tuple[str, ...]]  # a feature's attributes → the ids of the areas it's part of
     where: str = "1=1"
     overlap: tuple[float, float] | None = None  # its districts' (inset, min area) for `overlaps`; None: the State's
+    bbox: tuple[float, float, float, float] | None = None  # (west, south, east, north): only the features meeting it
 
 
 # The Census Bureau's lines and the State's county and town lines are up to a few hundred metres apart in open water
@@ -172,10 +173,14 @@ def download(layer: Layer, cache: Path, force: bool) -> dict:
         edited_ms = _get(layer.url, f="json").get("editingInfo", {}).get("dataLastEditDate")
         edited = edited_ms and datetime.fromtimestamp(edited_ms / 1000, timezone.utc).date().isoformat()
         features = []
+        within = layer.bbox and {
+            "geometry": ",".join(map(str, layer.bbox)), "geometryType": "esriGeometryEnvelope", "inSR": 4326,
+            "spatialRel": "esriSpatialRelIntersects",
+        }
         while True:
             page = _get(
                 f"{layer.url}/query", where=layer.where, outFields=",".join(layer.fields), outSR=4326, f="geojson",
-                geometryPrecision=7, resultOffset=len(features), resultRecordCount=PAGE,
+                geometryPrecision=7, resultOffset=len(features), resultRecordCount=PAGE, **(within or {}),
             )["features"]
             features += page
             if len(page) < PAGE:
@@ -230,7 +235,7 @@ def merge(parts: Iterable[BaseGeometry]) -> MultiPolygon:
     return MultiPolygon(sorted(parts, key=lambda p: p.bounds))
 
 
-DISTRICTS = ("commissioner_district", "congressional_district", "legislative_district")
+DISTRICTS = ("commissioner_district", "congressional_district", "legislative_district", "port_district")
 
 
 def _ancestors(areas: dict[str, Area], id: str) -> list[str]:
@@ -247,8 +252,9 @@ def overlaps(
     tolerances: dict[str, tuple[float, float]] | None = None,
 ) -> list[tuple[str, str, float]]:
     """Places (counties, towns, wards) × the districts they're at least partly in: (place, district, share of the place's
-    area, open water included). Only districts of a jurisdiction the place is in: a town and its own county's or state's.
-    `tolerances`: districts' own (inset, min area), in place of `OVERLAP_INSET` and `MIN_OVERLAP`."""
+    area, open water included). Only districts of a jurisdiction the place is in: a town and its own county's or state's,
+    or one of no state's (the Port District). `tolerances`: districts' own (inset, min area), in place of `OVERLAP_INSET`
+    and `MIN_OVERLAP`."""
     tolerances = tolerances or {}
     out = []
     for id, g in shapes.items():
@@ -256,13 +262,97 @@ def overlaps(
             continue
         up = _ancestors(areas, id)
         for d in shapes:
-            if areas[d].kind not in DISTRICTS or areas[d].parent_id not in up or not g.intersects(shapes[d]):
+            parent = areas[d].parent_id
+            if areas[d].kind not in DISTRICTS or (parent is not None and parent not in up) or not g.intersects(shapes[d]):
                 continue
             both = g.intersection(shapes[d])
             inset, min_area = tolerances.get(d, (OVERLAP_INSET, MIN_OVERLAP))
             if both.buffer(-inset).area >= min_area:
                 out.append((id, d, round(both.area / g.area, 4)))
     return out
+
+
+# ── The Port District ────────────────────────────────────────────────────────
+#
+# No map of it is published; the compact of 1921 draws it (art. II, N.J.S.A. 32:1-3), and "the district is determined by
+# drawing lines through the points of known latitude and longitude": A to J, then K, which it gives only by course and
+# distance from J; then L, where the meridian of 73°39′30″ W meets the New York–Connecticut line, along that line to M,
+# where the parallel of 41°04′ N meets it, and along the parallel back to A. Its coordinates are on the datum of their day;
+# NADCON 5 moves them to today's (NAD83) by 1.45–1.54″ east and 0.35–0.39″ north (about 35 m and 11 m), and one shift is
+# within a metre and a half of each.
+
+PORT_DISTRICT = "nynj-port-district"
+NAD83_SHIFT = (1.49 / 3600, 0.37 / 3600)
+
+
+def _dm(d: int, m: int, s: int = 0) -> float:
+    return d + m / 60 + s / 3600
+
+
+PORT_POINTS = tuple((-_dm(*lon), _dm(*lat)) for lon, lat in (
+    ((73, 56), (41, 4)),   # A, west of the Hudson above Piermont
+    ((73, 56), (41, 3)),   # B
+    ((74, 2), (41, 0)),    # C, north of Westwood
+    ((74, 12), (40, 57)),  # D, northwest of Paterson
+    ((74, 22), (40, 50)),  # E, west of Caldwell
+    ((74, 22), (40, 42)),  # F, southwest of Summit
+    ((74, 28), (40, 37)),  # G, west of Plainfield
+    ((74, 28), (40, 26)),  # H, southwest of New Brunswick
+    ((74, 16), (40, 24)),  # I, southwest of Matawan
+    ((73, 47), (40, 24)),  # J, in the ocean
+))
+J_TO_K = (_dm(11, 58), 21.16)  # N 11°58′ E, 21.16 miles: K is "about five miles east of" Jamaica station, in Nassau
+L_MERIDIAN = -_dm(73, 39, 30)
+M_PARALLEL = _dm(41, 4)
+NY_CT = Layer(
+    "ny-ct-line", f"{TIGERWEB}/tigerWMS_Current/MapServer/82", ("GEOID",), lambda p: (p["GEOID"],),
+    where="GEOID IN ('36119','09190')",  # Westchester County, and the Western Connecticut Planning Region (Greenwich)
+)
+
+GRS80 = (6_378_137.0, 0.006_694_380_022_90)  # semi-major axis (m), eccentricity squared
+MILE = 1609.344
+
+
+def course(start: tuple[float, float], bearing: float, miles: float) -> tuple[float, float]:
+    """Where `miles` on a course of `bearing` degrees east of north from `start` (lon, lat) ends: on the ellipsoid's
+    curvature at the middle latitude, within metres over the compact's 21 miles."""
+    a, e2 = GRS80
+    d, theta = miles * MILE, radians(bearing)
+    lon, lat = start
+    mid = lat
+    for _ in range(3):
+        s2 = sin(radians(mid)) ** 2
+        north = a * (1 - e2) / (1 - e2 * s2) ** 1.5  # metres per radian of latitude
+        east = a / sqrt(1 - e2 * s2) * cos(radians(mid))  # and of longitude
+        end = (lon + degrees(d * sin(theta) / east), lat + degrees(d * cos(theta) / north))
+        mid = (lat + end[1]) / 2
+    return end
+
+
+def port_district(cache: Path, force: bool = False) -> BaseGeometry:
+    """The compact's district (degrees), open water included."""
+    dx, dy = NAD83_SHIFT
+    points = [(x + dx, y + dy) for x, y in PORT_POINTS]
+    k = course(points[-1], *J_TO_K)
+    counties = {f["properties"]["GEOID"]: make_valid(shape(f["geometry"])) for f in download(NY_CT, cache, force)["features"]}
+    ny, ct = counties["36119"], counties["09190"]
+    line = linemerge(ny.boundary.intersection(ct.boundary))
+    if not isinstance(line, LineString):
+        raise ValueError(f"the New York–Connecticut line isn't one line: {line.geom_type}")
+    w, s, e, n = line.bounds
+    (m,) = _points(line.intersection(LineString([(w, M_PARALLEL + dy), (e, M_PARALLEL + dy)])))
+    # The meridian crosses the line several times as it follows the Byram River; L is the last before M, "about a mile
+    # northeast of the village of Port Chester".
+    crossings = _points(line.intersection(LineString([(L_MERIDIAN + dx, s), (L_MERIDIAN + dx, n)])))
+    l = min((p for p in crossings if p.y < m.y), key=lambda p: abs(line.project(p) - line.project(m)))
+    along = substring(line, line.project(l), line.project(m))
+    district = make_valid(Polygon([*points, k, *along.coords, points[0]]))
+    # K to L is a straight line in the compact, which mustn't take in any of Connecticut.
+    return district.difference(ct)
+
+
+def _points(g: BaseGeometry) -> list[Point]:
+    return [g] if isinstance(g, Point) else [p for p in getattr(g, "geoms", ()) if isinstance(p, Point)]
 
 
 # ── Build ────────────────────────────────────────────────────────────────────
@@ -284,6 +374,9 @@ def build(areas: dict[str, Area], cache: Path, out: Path, force: bool = False) -
             meta[id] = {"source": layer.url, "edited": src["edited"]}
             if layer.overlap:
                 tolerances[id] = layer.overlap
+    if PORT_DISTRICT in areas:
+        shapes[PORT_DISTRICT] = merge([to_m(port_district(cache, force))])
+        meta[PORT_DISTRICT] = {"source": NY_CT.url, "edited": None}
     shapes = {id: shapes[id] for id in sorted(shapes)}
 
     dir = out / "boundaries"
