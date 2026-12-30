@@ -89,7 +89,7 @@ const term = (name: string, type: string, label: string, members: number, start:
   id: 0, person: { id: name, name, last_name: name, headshot_url: null }, title: `X Commissioner, ${label}`, party: null, basis: 'official', notes: null, roles, ...dates(start, null),
   acting: false, appointment: null,
   office: { id: type, type, name: type, jurisdiction_id: 'x', jurisdiction: area },
-  seat: { id: `${type}-${label}`, label, members, area_id: 'x', area, selection: 'elected' },
+  seat: { id: `${type}-${label}`, label, members, position: 0, area_id: 'x', area, selection: 'elected' },
 })
 const mayor: Role = { role: 'mayor', title: 'Mayor', ...dates('2026-01-01', null) }
 
@@ -239,4 +239,14 @@ test('sortTerms: a board’s chair, then vice chair, head its list; a county boa
   expect(sortTerms(board, '2026-12-29').map(t => t.person.name)).toEqual(['Cy', 'Bo', 'Ann'])
   const county = [term('Di', 'county_commissioner', 'District 1', 1, '2020-01-01'), term('Ed', 'county_commissioner', 'District 2', 1, '2020-01-01', [chair])]
   expect(sortTerms(county, '2026-12-29').map(t => t.person.name)).toEqual(['Di', 'Ed'])
+})
+
+test('sortTerms: a board’s other seats go in the seeds’ order, not by label or size', () => {
+  const seat = (t: Term, position: number): Term => ({ ...t, seat: { ...t.seat, position } })
+  const board = [
+    seat(term('Gus', 'authority_board', 'Recommended by the riders’ council (non-voting)', 1, '2020-01-01'), 2),
+    seat(term('Flo', 'authority_board', 'Recommended by the Mayor', 4, '2020-01-01'), 1),
+    seat(term('Hal', 'authority_board', 'Chosen by the Governor', 5, '2020-01-01'), 0),
+  ]
+  expect(sortTerms(board, '2026-12-29').map(t => t.person.name)).toEqual(['Hal', 'Flo', 'Gus'])
 })

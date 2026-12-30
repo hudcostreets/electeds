@@ -132,6 +132,7 @@ class Seat:
     appointed_by: str | None = None  # an office: whose holder fills the seat (appointed), or the body that hires for it (hired)
     confirmed_by: str | None = None  # an office (a body): which must consent
     ex_officio: str | None = None  # an office: whose holder sits in this seat by virtue of holding it
+    position: int = 0  # its place in its office's `seats:` list, which orders a board's seats on the site
 
 
 @dataclass
@@ -338,7 +339,7 @@ def load_file(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
             if "name" in o or "members" in o:
                 errors.append(f"{ow}: set `name` and `members` where the office is defined")
         local_seats: dict[str, Seat] = {}
-        for s in o.get("seats") or []:
+        for k, s in enumerate(o.get("seats") or []):
             _check_keys(s, SEAT_KEYS, f"{ow} seat {s.get('id')!r}", errors)
             seat = Seat(
                 id=f"{office.id}-{s['id']}",
@@ -347,6 +348,7 @@ def load_file(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
                 label=s["label"],
                 members=s.get("members", 1),
                 **_appointment(s, o, f"{ow} seat {s.get('id')!r}", errors),
+                position=k,
             )
             local_seats[s["id"]] = seat
             _add(seeds.seats, seat.id, seat, ow, errors)

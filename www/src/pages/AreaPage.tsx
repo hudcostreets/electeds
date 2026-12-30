@@ -59,7 +59,8 @@ function Locator({ data, children, at }: { data: AreaResponse, children: Area[],
       ? children.filter(c => c.kind === kind).map(c => ({ ...c, detail: detail(c) }))
       : areas?.areas.filter(a => sameMap(a, area)) ?? []
   }, [kind, children, terms, at, areas, area])
-  const parent = ancestors[ancestors.length - 1]
+  // Framed by its parent, unless that has no outline (New York, around the MTA's district).
+  const parent = ancestors.findLast(a => shapes?.has(a.id))
   return (
     <div>
       {kinds.length > 1 && (

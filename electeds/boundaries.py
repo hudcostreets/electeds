@@ -75,6 +75,10 @@ class Layer:
 CENSUS_OVERLAP = (200, 300_000)
 
 
+# The Bronx, Brooklyn, Manhattan, Queens and Staten Island; Dutchess, Nassau, Orange, Putnam, Rockland, Suffolk, Westchester.
+MCTD_COUNTIES = ("36005", "36047", "36061", "36081", "36085", "36027", "36059", "36071", "36079", "36087", "36103", "36119")
+
+
 def _hudson_ward(p: dict, munis: dict[str, str]) -> str:
     return f"{munis[p['Muni']]}-ward-{str(p['Ward']).lower()}"
 
@@ -111,6 +115,11 @@ def layers(areas: dict[str, Area]) -> tuple[Layer, ...]:
             "atlantic-voting-districts", eds, ("MUN_NAME", "ELECD_CODE"),
             lambda p: (f"34001-commissioner-district-{atlantic_district(p['MUN_NAME'], p['ELECD_CODE'])}",),
             where="COUNTY='Atlantic'",
+        ),
+        # The MTA's district (Public Authorities Law § 1262): New York City and the seven counties around it.
+        Layer(
+            "mctd", f"{TIGERWEB}/tigerWMS_Current/MapServer/82", ("GEOID",), lambda p: ("36-mctd",),
+            where=f"GEOID IN ({','.join(repr(c) for c in MCTD_COUNTIES)})",
         ),
         # Earlier maps (`data/34/history/`), from the Census Bureau. The 1992 map's file has two unnumbered slivers.
         Layer(
@@ -235,7 +244,7 @@ def merge(parts: Iterable[BaseGeometry]) -> MultiPolygon:
     return MultiPolygon(sorted(parts, key=lambda p: p.bounds))
 
 
-DISTRICTS = ("commissioner_district", "congressional_district", "legislative_district", "port_district")
+DISTRICTS = ("commissioner_district", "congressional_district", "legislative_district", "port_district", "transportation_district")
 
 
 def _ancestors(areas: dict[str, Area], id: str) -> list[str]:

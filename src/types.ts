@@ -115,7 +115,8 @@ export interface Term extends Window {
   appointment: Appointment | null
   /** `contact`: the body's own (its page, its clerk). */
   office: { id: string, type: string, name: string, jurisdiction_id: string, jurisdiction: AreaRef, contact: Contact | null }
-  seat: { id: string, label: string, members: number, area_id: string, area: AreaRef, selection: Selection }
+  /** `position`: its place in its office's list of seats in the seeds, which orders a board's seats. */
+  seat: { id: string, label: string, members: number, position: number, area_id: string, area: AreaRef, selection: Selection }
   roles: Role[]
   /** The holder's, in this office (the same for each of their terms in it). */
   contact: Contact | null

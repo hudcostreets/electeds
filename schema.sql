@@ -15,6 +15,7 @@ CREATE TABLE areas (
   id TEXT PRIMARY KEY,           -- Census GEOID ('34', '34017') or '<parent>-<slug>' ('34017-commissioner-district-5', '34-ld-33')
   kind TEXT NOT NULL,            -- state | county | muni | ward | commissioner_district | legislative_district | congressional_district
                                  -- | port_district | states (New York and New Jersey together)
+                                 -- | transportation_district (the MTA's)
   name TEXT NOT NULL,
   parent_id TEXT REFERENCES areas(id),
   path TEXT NOT NULL UNIQUE,     -- page path on electeds.hccs.dev: 'nj/hudson/jersey-city/ward-e'
@@ -86,7 +87,8 @@ CREATE TABLE seats (
   selection TEXT NOT NULL DEFAULT 'elected',  -- elected | appointed | ex_officio | hired
   appointed_by TEXT REFERENCES offices(id),   -- an appointed seat: the office whose holder fills it ('34-governor'); hired: the body that hires
   confirmed_by TEXT REFERENCES offices(id),   -- and the body that must consent ('34-state-senate'); NULL: none
-  ex_officio TEXT REFERENCES offices(id)      -- an ex officio seat: the office whose holder sits in it ('34-transportation-commissioner')
+  ex_officio TEXT REFERENCES offices(id),     -- an ex officio seat: the office whose holder sits in it ('34-transportation-commissioner')
+  position INTEGER NOT NULL DEFAULT 0          -- its place in its office's list of seats in the seeds, which orders a board's seats
 );
 CREATE INDEX idx_seats_office ON seats(office_id);
 CREATE INDEX idx_seats_area ON seats(area_id);

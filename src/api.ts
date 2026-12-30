@@ -29,6 +29,7 @@ interface TermRow {
   seat_id: string
   seat_label: string
   seat_members: number
+  seat_position: number
   seat_selection: Selection
   acting: number
   appointed_by: string | null
@@ -141,7 +142,7 @@ const TERM_COLS = `
   p.last_name AS person_last_name, p.photo_url IS NOT NULL AS has_photo,
   p.wikipedia AS person_wikipedia, p.ballotpedia AS person_ballotpedia, t.party,
   t.start_date, t.end_date, t.observed_on, t.since, t.basis, t.notes,
-  s.id AS seat_id, s.label AS seat_label, s.members AS seat_members, s.selection AS seat_selection,
+  s.id AS seat_id, s.label AS seat_label, s.members AS seat_members, s.position AS seat_position, s.selection AS seat_selection,
   t.acting, ao.id AS appointed_by, ao.name AS appointed_by_name, co.id AS confirmed_by, co.name AS confirmed_by_name,
   t.appointer_id, ap.name AS appointer_name, t.nominated_on, t.confirmed_on, t.expires,
   xo.id AS ex_officio, xo.name AS ex_officio_name,
@@ -239,6 +240,7 @@ function shapeTerm(t: TermRow, roles: RoleRow[]): Term {
     seat: {
       ...seat,
       members: t.seat_members,
+      position: t.seat_position,
       selection: t.seat_selection,
       area_id: t.seat_area_id,
       area: { id: t.seat_area_id, name: t.seat_area_name, path: t.seat_area_path },

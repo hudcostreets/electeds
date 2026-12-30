@@ -17,7 +17,7 @@ const term = (name: string, type: string, where: Area, roles: Role[] = []): Term
   office: { id: type, type, name: type, jurisdiction_id: '34', jurisdiction: nj },
   seat: {
     id: where === nj ? type : `${type}-${where.id}`, label: where === nj ? 'New Jersey' : where.name.replace(/.* (?=District)/, ''),
-    members: 1, area_id: where.id, area: where, selection: 'elected',
+    members: 1, position: 0, area_id: where.id, area: where, selection: 'elected',
   },
 })
 
@@ -127,6 +127,10 @@ test('areaSubtitle: the kind and where, without repeating a name that is the kin
     'New York and New Jersey',
     'Two states',
   ])
+  // In New York: its state's name, from its ancestors.
+  const ny = area('36', 'New York', 'state')
+  const mctd = area('36-mctd', 'Metropolitan Commuter Transportation District', 'transportation_district')
+  expect(areaSubtitle({ ...response(mctd), ancestors: [ny] })).toEqual('Transportation district · New York')
 })
 
 test('labelPoint: a part’s centroid; for one only partly in the area, the middle of the part that is', () => {

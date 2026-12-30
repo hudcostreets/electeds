@@ -143,7 +143,8 @@ export const STATUS_ORDER: Record<Status, number> = { current: 0, upcoming: 1, u
 /** Current first, then upcoming, then past (latest first); by office, seat and name within each. */
 export function sortTerms(terms: Term[], at = today()): Term[] {
   const byLabel = new Intl.Collator('en', { numeric: true }).compare
-  // A mayor heads a council's list, and a board's chair and vice chair head the board's.
+  // A mayor heads a council's list, and a board's chair and vice chair head the board's; then a board's seats go in the
+  // seeds' order (its statute's, roughly), other offices' singly held seats before shared ones, each by label.
   const board = (t: Term) => t.office.type === 'authority_board'
   const presides = (t: Term) => {
     const roles = t.roles.filter(r => status(r, at) === 'current').map(r => r.role)
@@ -156,6 +157,7 @@ export function sortTerms(terms: Term[], at = today()): Term[] {
     || officeRank(a.office.type) - officeRank(b.office.type)
     || byLabel(a.office.id, b.office.id)
     || presides(a) - presides(b)
+    || (board(a) ? a.seat.position - b.seat.position : 0)
     || Number(a.seat.members > 1) - Number(b.seat.members > 1)
     || byLabel(a.seat.label, b.seat.label)
     || byLabel(a.person.name, b.person.name))

@@ -45,7 +45,7 @@ def test_load(tmp_path):
     ]
     assert list(seeds.seats.values()) == [
         Seat(id="34017-commissioner-district-5", office_id="34017-commissioner", area_id="34017-commissioner-district-5", label="District 5"),
-        Seat(id="34017-commissioner-at-large", office_id="34017-commissioner", area_id="34017", label="At-large", members=2),
+        Seat(id="34017-commissioner-at-large", office_id="34017-commissioner", area_id="34017", label="At-large", members=2, position=1),
         Seat(id="34017-sheriff", office_id="34017-sheriff", area_id="34017", label="Hudson County"),
     ]
     assert list(seeds.people.values()) == [
@@ -260,7 +260,7 @@ def test_appointed_outside(tmp_path):
     board = BOARD.replace("      terms:\n      - name: Priya Jain\n        seat:", f"{outside}      terms:\n      - name: Pat Coscia\n        seat: amtrak\n        start: 2021-03-05\n      - name: Priya Jain\n        seat:")
     seeds = load(write(tmp_path, {"34/state.yml": APPOINTED, "34/authorities/transit.yml": board}))
     assert seeds.seats["34-transit-board-amtrak"] == Seat(
-        "34-transit-board-amtrak", "34-transit-board", "34", "Amtrak", 1, "appointed", None, None, None,
+        "34-transit-board-amtrak", "34-transit-board", "34", "Amtrak", 1, "appointed", None, None, None, 2,
     )
     assert [(t.person_id, t.appointer_id) for t in seeds.terms if t.seat_id == "34-transit-board-amtrak"] == [("pat-coscia", None)]
 
@@ -531,10 +531,10 @@ def test_render(tmp_path):
         "INSERT INTO offices (id, type, name, jurisdiction_id) VALUES",
         "('34017-commissioner', 'county_commissioner', 'Hudson County Board of County Commissioners', '34017'),",
         "('34017-sheriff', 'sheriff', 'Hudson County Sheriff', '34017');",
-        "INSERT INTO seats (id, office_id, area_id, label, members, selection, appointed_by, confirmed_by, ex_officio) VALUES",
-        "('34017-commissioner-district-5', '34017-commissioner', '34017-commissioner-district-5', 'District 5', 1, 'elected', NULL, NULL, NULL),",
-        "('34017-commissioner-at-large', '34017-commissioner', '34017', 'At-large', 2, 'elected', NULL, NULL, NULL),",
-        "('34017-sheriff', '34017-sheriff', '34017', 'Hudson County', 1, 'elected', NULL, NULL, NULL);",
+        "INSERT INTO seats (id, office_id, area_id, label, members, selection, appointed_by, confirmed_by, ex_officio, position) VALUES",
+        "('34017-commissioner-district-5', '34017-commissioner', '34017-commissioner-district-5', 'District 5', 1, 'elected', NULL, NULL, NULL, 0),",
+        "('34017-commissioner-at-large', '34017-commissioner', '34017', 'At-large', 2, 'elected', NULL, NULL, NULL, 1),",
+        "('34017-sheriff', '34017-sheriff', '34017', 'Hudson County', 1, 'elected', NULL, NULL, NULL, 0);",
         "INSERT INTO terms (id, person_id, seat_id, party, start_date, end_date, observed_on, since, basis, notes, "
         "acting, appointed_by, nominated_on, confirmed_on, expires, appointer_id) VALUES",
         "(1, 'anthony-l-romano', '34017-commissioner-district-5', 'D', NULL, '2027-01-01', '2026-12-16', NULL, 'official', NULL, 0, NULL, NULL, NULL, NULL, NULL),",

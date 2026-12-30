@@ -1,0 +1,1570 @@
+area:
+  id: 36-mctd
+  kind: transportation_district
+  name: Metropolitan Commuter Transportation District
+  parent: '36'
+  notes: New York City and the seven counties north and east of it, where the MTA runs subways, buses, commuter rail, and bridges and tunnels
+as_of: 2026-12-30
+basis: official
+sources:
+- https://www.mta.info/transparency/leadership/board-members
+- https://www.mta.info/transparency/leadership/past-board-chairs
+- https://newyork.public.law/laws/n.y._public_authorities_law_section_1263
+- https://newyork.public.law/laws/n.y._public_authorities_law_section_552
+- https://newyork.public.law/laws/n.y._vehicle_and_traffic_law_section_1704-a
+- https://www.mta.info/document/202606
+- https://www.mta.info/document/229281
+notes: |-
+  The Metropolitan Transportation Authority runs New York City Transit, the Long Island Rail Road, Metro-North and MTA Bus, and, as the Triborough Bridge and Tunnel Authority (MTA Bridges and Tunnels), its bridges and tunnels and the central business district toll that drivers pay to enter the core of Manhattan (VTL § 1704-a has TBTA set and collect it). TBTA's board is the MTA's: PAL § 552 makes the MTA's chairman and members TBTA's members ex officio, and the MTA's 2025 board-structure report says the MTA's members are, ex officio, the members of each of its affiliates. New Jersey has no seat.
+
+  The board (PAL § 1263(1)) is a chair, sixteen other voting members, and two non-voting and four alternate non-voting members, all appointed by the governor with the Senate's consent, for six years. Four voting members are recommended by the Mayor of New York City, and seven by county executives, one each from Nassau, Suffolk, Westchester, Dutchess, Orange, Putnam and Rockland, chosen from a list of three; the members from Dutchess, Orange, Putnam and Rockland cast one vote together. The governor chooses five more without a recommendation; one of them may be the state budget director, ex officio. A member recommended by a county executive, or by the mayor, now serves a term that ends with that official's. The non-voting seats go to members recommended by the New York City Transit Riders Council, the Metro-North and LIRR commuter councils, and the unions representing most employees of New York City Transit, the LIRR and Metro-North; within the councils' three and the unions' three, one is the non-voting member and two are alternates, rotating every eighteen months, so here each seat is named for its recommender. The text providing for non-voting members is effective until June 30, 2028; the version effective that day has none. A member whose term has expired serves until a successor is confirmed (MTA, 2019).
+
+  Since a 2009 law, the chair is the MTA's chief executive officer (PAL § 1263(4)(a)) and may appoint an executive director; Jay H. Walder was the first chairman appointed under it. Before, the MTA appointed an executive director on the chairman's recommendation. The MTA's disclosure statements of 2001 to 2005 say the chairman was the chief executive; from January 2, 2007 until Walder took office the executive director was. Earlier chairmen are titled here as the sources found style them. When the chair was vacant in 2011, 2013, 2017 and 2018, the Vice Chairman acted, under the MTA's by-laws (as its 2013 disclosure says for Fernando Ferrer); the law now has the governor designate an acting chair for up to six months (§ 1263(1)(b)), as Governor Cuomo did for Janno Lieber in 2021. Acting chairmen who were already members are shown by a role on their member term. From August 2017 to April 2019, Patrick J. Foye as MTA President and Veronique Hakim as Managing Director ran the authority day to day, per the MTA's 2017 disclosure; those were staff posts, not listed here.
+
+  History: chairmen are complete from March 1, 1968, when the Metropolitan Commuter Transportation Authority, created in 1965, was renamed the MTA, per the MTA's table of past chairs; William J. Ronan, its first chairman, led the MCTA from 1965, which isn't listed. Acting chairmen in the gaps of 1983 and 1991 weren't found; the MTA's 1991 and 1997 papers name Daniel T. Scannell as First Vice Chairman. Members are listed from those serving in 2000, with the first-confirmed dates the MTA then published (the earliest is Alfred E. Werner's, 1982); members who left before 2000 aren't, nor are the dates of Scannell, Bernard B. Beal, John S. Dyson and Denise F. Molia, on the MTA's 1997 list. Executive directors are listed from 1996; earlier ones (Mortimer L. Downey III, then Jay H. Walder, who left in 1995) were found without dates. Sources are the MTA's board lists, as archived from 1997 to 2020 and current; the rolls in the minutes of the board's monthly meetings, 2009 to 2026, from the board books (scanned books of 2009 to 2012 read by OCR); the MTA's annual reports and board-structure appendices of 2020 to 2025; its disclosure statements; and releases of the Governor and Mayor and news reports. Where no departure date is published, a term ends on its successor's confirmation when a successor took the seat, or else in the month of the first meeting whose roll omits the member; each term says which. Where two members of one category left about when two others joined, the MTA's term expiration dates pair them; for Kenneth A. Caruso and Rudy Washington nothing does, and their pairing here is arbitrary. Senate confirmation dates are the MTA's first-confirmed or appointment dates; Senate journals weren't consulted.
+
+  Vacant at the end of 2026: the Nassau seat, since David S. Mack withdrew on June 4, 2026, and New York City Transit's union seat, since John Samuelsen resigned on November 25, 2026. The Rockland seat was vacant from 2023 to June 2026, Orange from July 2020 to June 2025, and Dutchess from late 2018 to June 2020.
+offices:
+- id: 36-mta-board
+  type: authority_board
+  name: Metropolitan Transportation Authority Board
+  seats:
+  - id: chair
+    label: Chair
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: governor
+    label: Chosen by the Governor without a recommendation
+    members: 5
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: mayor
+    label: Recommended by the Mayor of New York City
+    members: 4
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: nassau
+    label: Recommended by the Nassau County Executive
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: suffolk
+    label: Recommended by the Suffolk County Executive
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: westchester
+    label: Recommended by the Westchester County Executive
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: dutchess
+    label: Recommended by the Dutchess County Executive (one vote shared with Orange, Putnam and Rockland)
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: orange
+    label: Recommended by the Orange County Executive (one vote shared with Dutchess, Putnam and Rockland)
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: putnam
+    label: Recommended by the Putnam County Executive (one vote shared with Dutchess, Orange and Rockland)
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: rockland
+    label: Recommended by the Rockland County Executive (one vote shared with Dutchess, Orange and Putnam)
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: nyct-riders
+    label: Recommended by the New York City Transit Riders Council (non-voting)
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: mnr-commuters
+    label: Recommended by the Metro-North Railroad Commuter Council (non-voting)
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: lirr-commuters
+    label: Recommended by the Long Island Rail Road Commuter Council (non-voting)
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: nyct-union
+    label: Recommended by New York City Transit's majority union (non-voting)
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: lirr-union
+    label: Recommended by the Long Island Rail Road's majority union (non-voting)
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  - id: mnr-union
+    label: Recommended by Metro-North's majority union (non-voting)
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  terms:
+  - name: William J. Ronan
+    seat: chair
+    start: 1968-03-01
+    end: 1974-04-26
+    notes: Chairman of the Metropolitan Commuter Transportation Authority, which became the MTA on March 1, 1968; the MTA's 1969 report lists him as Chairman.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1968-03-01
+      end: 1974-04-26
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - https://archive.org/details/regionaltranspor00newy
+    - https://www.mta.info/document/78886
+  - name: David L. Yunich
+    seat: chair
+    start: 1974-05-02
+    end: 1977-01-21
+    notes: Announced his resignation December 30, 1976 (UPI); the end is the MTA's.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1974-05-02
+      end: 1977-01-21
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - http://fultonhistory.com/Newspaper%2024/Nyack%20NY%20Journal%20News/Nyack%20NY%20Journal%20News%201976/Nyack%20NY%20Journal%20News%201976%2005035_2.pdf
+  - name: Harold L. Fisher
+    seat: chair
+    start: 1977-01-21
+    end: 1979-11-16
+    notes: A board member by 1969, per the MTA's report of that year. Began as acting chairman; when the Senate confirmed him wasn't found.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1977-01-21
+      end: 1979-11-16
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - https://archive.org/details/regionaltranspor00newy
+  - name: Richard Ravitch
+    seat: chair
+    start: 1979-11-16
+    end: 1983-10-31
+    roles:
+    - role: director
+      title: Chairman
+      start: 1979-11-16
+      end: 1983-10-31
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - https://www.upi.com/Archives/1983/03/07/Strikes-shut-down-two-commuter-rail-lines-serving-New/3992415861200/
+  - name: Robert R. Kiley
+    seat: chair
+    start: 1983-11-16
+    end: 1991-01-02
+    roles:
+    - role: director
+      title: Chairman and Chief Executive Officer
+      start: 1983-11-16
+      end: 1991-01-02
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - https://www.metro-magazine.com/news/n-y-mtas-longest-serving-chairman-kiley-dies
+    - https://www.upi.com/Defense-News/2005/07/18/UPI-Intelligence-Watch/22711121714782/
+  - name: Peter E. Stangl
+    seat: chair
+    start: 1991-04-21
+    end: 1995-05-18
+    notes: The MTA's table gives April 21, 1991 to May 17, 1995. His letters of September 1991 are signed as Chairman and Chief Executive Officer.
+    roles:
+    - role: director
+      title: Chairman and Chief Executive Officer
+      start: 1991-04-21
+      end: 1995-05-18
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - https://archive.org/details/91-12-review-mta-capital-program
+    - https://enotrans.org/peter-stangl/
+  - name: E. Virgil Conway
+    seat: chair
+    start: 1995-05-18
+    end: 2001-03-09
+    nominated: 1995-04
+    confirmed: 1995-05-18
+    expires: 2005-06-30
+    notes: Named by Governor Pataki in April 1995, per his MTA biography. Resigned as chairman March 9, 2001.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1995-05-18
+      end: 2001-03-09
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20060507065724/http://www.mta.info:80/mta/investor/pdf/annualtext2000.pdf
+  - name: Peter S. Kalikow
+    seat: chair
+    start: 2001-03-13
+    end: 2007-10-22
+    nominated: 2001-02
+    confirmed: 2001-03-13
+    expires: 2012-06-30
+    notes: The MTA's disclosure statements of 2001 to 2005 say the chairman was its chief executive officer; from January 2, 2007 the executive director was. Announced May 7, 2007 that he would leave.
+    roles:
+    - role: director
+      title: Chairman and Chief Executive Officer
+      end: 2007-01-02
+    - role: director
+      title: Chairman
+      start: 2007-01-02
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - https://web.archive.org/web/20010819003151/http://www.mta.nyc.ny.us:80/mta/leadershiplist.htm
+    - https://qns.com/2001/02/gov-taps-queens-native-as-chairman-of-mta
+    - https://web.archive.org/web/20060517053916/http://www.mta.info:80/mta/investor/pdf/2001app-a.pdf
+    - https://web.archive.org/web/20090305235809/http://mta.info/mta/investor/pdf/2007/Appendix%20A-2007-v8%20PDF%20(KCL6823).PDF
+    - https://progressiverailroading.com/people/news.aspx?id=9299
+  - name: H. Dale Hemmerdinger
+    seat: chair
+    start: 2007-10-22
+    end: 2009-09-10
+    nominated: 2007-06
+    confirmed: 2007-10-22
+    expires: 2011-06-30
+    notes: Nominated by Governor Spitzer in June 2007, per his MTA biography. The executive director was the chief executive during his term.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2007-10-22
+      end: 2009-09-10
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - https://web.archive.org/web/20071126023354/http://www.mta.info:80/mta/leadership/hemmerdinger.htm
+    - https://web.archive.org/web/20081013121254/http://www.mta.info/mta/leadership/board.htm
+  - name: Jay H. Walder
+    seat: chair
+    start: 2009-09-10
+    end: 2011-10-22
+    nominated: 2009-07-14
+    confirmed: 2009-09-10
+    expires: 2015-06-30
+    notes: The first chairman appointed under the 2009 law making the chairman chief executive. The MTA's table starts his term October 5, 2009, when he began work at headquarters, and gives October 21, 2011 as his last day.
+    roles:
+    - role: director
+      title: Chairman and Chief Executive Officer
+      start: 2009-09-10
+      end: 2011-10-22
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - https://web.archive.org/web/20090923000607/http://www.mta.info:80/mta/leadership/walder.htm
+    - https://web.archive.org/web/20101217223427/http://www.mta.info/mta/investor/pdf/2010/MTA_2010_Appendix_A%20Final.pdf
+    - https://qns.com/2009/09/senate-oks-boro-raised-transit-guru-to-helm-mta-2/
+    - https://www.mta.info/document/167026
+  - name: Joseph J. Lhota
+    seat: chair
+    start: 2012-01-09
+    end: 2013-01-01
+    confirmed: 2012-01-09
+    expires: 2015-06-30
+    notes: The MTA's lists give January 9, 2012 as his confirmation; his MTA biography of 2012 says appointed January 4. Resigned effective the end of December 31, 2012.
+    roles:
+    - role: director
+      title: Chairman and Chief Executive Officer
+      start: 2012-01-09
+      end: 2013-01-01
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - https://web.archive.org/web/20120817044530/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20120411214625/http://www.mta.info:80/mta/leadership/lhota.htm
+    - https://www.metro-magazine.com/news/lhota-confirmed-as-n-y-mta-chief
+    - https://www.metro-magazine.com/news/n-y-mtas-lhota-resigns
+  - name: Thomas F. Prendergast
+    seat: chair
+    start: 2013-06-20
+    end: 2017-02-01
+    confirmed: 2013-06-20
+    expires: 2021-06-30
+    notes: Nominated by Governor Cuomo on April 12, 2013, per the MTA's disclosure (its minutes say April 15). Retired; the MTA's table gives January 31, 2017 as his last day.
+    roles:
+    - role: director
+      title: Chairman and Chief Executive Officer
+      start: 2013-06-20
+      end: 2017-02-01
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - https://web.archive.org/web/20130830004314/http://www.mta.info:80/mta/leadership/prendergast.htm
+    - https://web.archive.org/web/20131021141409/http://www.mta.info:80/mta/investor/pdf/2013/NYMTA2013-AnnualDisclosure-AppendixA.pdf
+    - https://progressiverailroading.com/people/news/NY-Senate-approves-Prendergast-as-MTAs-top-exec--36576
+    - https://www.metro-magazine.com/news/hakim-to-lead-ny-mta-as-interim-executive-director
+  - name: Joseph J. Lhota
+    seat: chair
+    start: 2017-06-21
+    end: 2018-11-09
+    nominated: 2017-06-21
+    confirmed: 2017-06-21
+    notes: Nominated and confirmed on the last night of the 2017 session. By law the chairman was chief executive; from August 2017 Patrick J. Foye and Veronique Hakim managed the authority day to day, per the MTA's 2017 disclosure. Resigned November 9, 2018 (the MTA's table gives November 8 as his last day).
+    roles:
+    - role: director
+      title: Chairman
+      start: 2017-06-21
+      end: 2018-11-09
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - https://empire.streetsblog.org/joe-lhota-is-cuomos-mta-chief-again-sort-of
+    - https://web.archive.org/web/20190523233258/http://web.mta.info/mta/investor/pdf/2017/2017FirstUpdateADS0817.pdf
+    - https://web.archive.org/web/20190523233312/http://web.mta.info/mta/investor/pdf/2018/2018SecondUpdateADS120418.pdf
+  - name: Patrick J. Foye
+    seat: chair
+    start: 2019-04-01
+    end: 2021-07-31
+    nominated: 2019-03-29
+    confirmed: 2019-04-01
+    notes: MTA President, a staff post, from August 2017. The MTA's 2021 report says he resigned July 29, 2021; its table gives July 30 as his last day.
+    roles:
+    - role: director
+      title: Chairman and Chief Executive Officer
+      start: 2019-04-01
+      end: 2021-07-31
+    sources:
+    - https://www.mta.info/transparency/leadership/past-board-chairs
+    - https://patch.com/new-york/new-york-city/mta-finally-has-new-chairman-after-nearly-5-months
+    - https://www.mta.info/document/168541
+    - https://www.mta.info/document/79856
+  - name: Janno Lieber
+    seat: chair
+    start: 2021-07-31
+    end: 2022-01-20
+    acting: true
+    appointed_by: 36-governor
+    notes: Designated by Governor Cuomo, effective July 31, 2021, under PAL § 1263(1)(b).
+    roles:
+    - role: director
+      title: Acting Chair and Chief Executive Officer
+      start: 2021-07-31
+      end: 2022-01-20
+    sources:
+    - https://railpace.com/governor-cuomo-announces-janno-lieber-to-serve-as-mtas-acting-board-chair-and-ceo/
+    - https://www.masstransitmag.com/management/article/21232443/lieber-to-serve-as-acting-mta-chair-and-ceo
+    - https://www.mta.info/document/59206
+  - name: Janno Lieber
+    seat: chair
+    start: 2022-01-20
+    nominated: 2022-01-08
+    confirmed: 2022-01-20
+    notes: The MTA calls him its 15th Chairperson.
+    roles:
+    - role: director
+      title: Chair and Chief Executive Officer
+      start: 2022-01-20
+    sources:
+    - https://www.governor.ny.gov/news/governor-hochul-announces-nominations-mta-board
+    - https://www.masstransitmag.com/management/article/21253907/new-york-senate-confirms-lieber-as-mta-chairman-velez-as-board-member
+    - https://www.mta.info/document/76891
+    - https://www.mta.info/transparency/leadership/executive-leadership/janno-lieber
+  - name: E. Virgil Conway
+    seat: governor
+    start: 1992-06-02
+    end: 1995-05-18
+    notes: His MTA biography gives June 2, 1992 as the date he was appointed to the board; which seat he held before becoming chairman isn't stated, and it's listed here among the Governor's.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+  - name: Peter S. Kalikow
+    seat: governor
+    start: 1994-06-30
+    end: 1995-09-21
+    notes: On the board from June 30, 1994 to September 21, 1995, on the recommendation of Governor Mario M. Cuomo, per his MTA biography.
+    sources:
+    - https://web.archive.org/web/20010331102011/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+  - name: Peter S. Kalikow
+    seat: governor
+    start: 1999-11-24
+    end: 2001-03-13
+    expires: 2000-06-30
+    notes: Vice Chairman from December 14, 1999 until he became chairman.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1999-12-14
+      end: 2001-03-13
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20010331102011/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+  - name: Barry L. Feinstein
+    seat: governor
+    start: 1989-05-09
+    end: 2008-05-20
+    expires: 2004-06-30
+    notes: Listed as Barry Feinstein from 2001. A holdover after 2004; on the MTA's list in March 2008, not by October 2008. Doreen M. Frasca, confirmed May 20, 2008 to a term expiring in 2010 as his would have, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20080327140745/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20081013121254/http://www.mta.info/mta/leadership/board.htm
+  - name: James S. Simpson
+    seat: governor
+    start: 1995-06-29
+    end: 2005-06-01
+    expires: 2003-06-30
+    notes: Chairman of Victory Van Lines, per his MTA biography; later Federal Transit Administrator. A holdover after 2003. On the MTA's list in May 2005, not in June 2005; Francis H. Powers, confirmed June 1, 2005, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20050529182408/http://www.mta.nyc.ny.us/mta/leadership/
+    - https://web.archive.org/web/20050619060012/http://www.mta.nyc.ny.us/mta/leadership/
+    - https://georgewbush-whitehouse.archives.gov/results/leadership/text/bio_988.html
+  - name: Edward B. Dunn
+    seat: governor
+    start: 1999-03-25
+    end: 2006-04-11
+    expires: 2006-06-30
+    notes: Vice Chairman on the MTA's lists from June 2003 to December 2005. On its list in December 2005, not in January 2006; Andrew M. Saul took the next governor's seat, on April 11, 2006.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      observed: 2003-06-28
+      end: 2006-04-11
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20030628091627/http://www.mta.info/mta/leadership/index.html
+    - https://web.archive.org/web/20051215220640/http://mta.info:80/mta/leadership/
+    - https://web.archive.org/web/20060130180414/http://mta.info:80/mta/leadership/
+  - name: James H. Harding Jr.
+    seat: governor
+    start: 1999-08-03
+    end: 2006-12-13
+    expires: 2004-06-30
+    notes: A holdover after 2004. On the MTA's list in October 2006, not in December 2006; Norman I. Seabrook, confirmed December 13, 2006 to a term expiring in 2010 as his would have, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20061015203455/http://mta.info:80/mta/leadership/
+    - https://web.archive.org/web/20061217140417/http://mta.info:80/mta/leadership/
+  - name: Nancy Shevell
+    seat: governor
+    start: 2001-06-18
+    end: 2012-02
+    expires: 2011-06-30
+    notes: Listed as Nancy Shevell Blakeman until 2007. A holdover after 2011. Said that the January 25, 2012 meeting would be her last; not on the roll from February 29, 2012.
+    sources:
+    - https://web.archive.org/web/20010819003151/http://www.mta.nyc.ny.us:80/mta/leadershiplist.htm
+    - https://web.archive.org/web/20111231211007/http://www.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/167166
+    - https://www.mta.info/document/167171
+  - name: Francis H. Powers
+    seat: governor
+    start: 2005-06-01
+    end: 2008-08-19
+    expires: 2009-06-30
+    notes: On the MTA's list in March 2008, not by October 2008. Allen P. Cappelli, confirmed August 19, 2008 to a term expiring in 2009 as his would have, took the seat.
+    sources:
+    - https://web.archive.org/web/20050619060012/http://www.mta.nyc.ny.us/mta/leadership/
+    - https://web.archive.org/web/20080327140745/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20081013121254/http://www.mta.info/mta/leadership/board.htm
+  - name: Andrew M. Saul
+    seat: governor
+    start: 2006-04-11
+    end: 2015-06-25
+    expires: 2012-06-30
+    notes: Moved from the Westchester seat. Vice Chairman from 2006 until the board chose Fernando Ferrer on December 19, 2012, per Chairman Lhota at that meeting; acting chairman and CEO from October 22, 2011 until Joseph J. Lhota was confirmed. A holdover after 2012. Last attended May 20, 2015; Lawrence Schwartz took the seat June 25, 2015.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 2006
+      end: 2012-12-19
+    - role: director
+      title: Acting Chairman and Chief Executive Officer
+      start: 2011-10-22
+      end: 2012-01-09
+    sources:
+    - https://web.archive.org/web/20060523230723/http://mta.info:80/mta/leadership/
+    - https://web.archive.org/web/20111231211007/http://www.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/167151
+    - https://www.mta.info/document/167341
+    - https://www.mta.info/document/167971
+  - name: Norman I. Seabrook
+    seat: governor
+    start: 2006-12-13
+    end: 2010-12-07
+    expires: 2010-06-30
+    notes: Listed as absent November 17, 2010; Charles G. Moerdler, confirmed December 7, 2010, took the seat.
+    sources:
+    - https://web.archive.org/web/20070926221110/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20101217145604/http://www.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/167096
+  - name: Doreen M. Frasca
+    seat: governor
+    start: 2008-05-20
+    end: 2011-06-15
+    expires: 2010-06-30
+    notes: A holdover after 2010. Last attended May 25, 2011; Fernando Ferrer, confirmed June 15, 2011, took the seat.
+    sources:
+    - https://web.archive.org/web/20081013121254/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20110606032937/http://www.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/167131
+  - name: Allen P. Cappelli
+    seat: governor
+    start: 2008-08-19
+    end: 2016-06-17
+    expires: 2015-06-30
+    notes: A holdover after 2015. Last attended May 25, 2016; Peter Ward, confirmed June 17, 2016, took the seat.
+    sources:
+    - https://web.archive.org/web/20081013121254/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20160304193515/http://web.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20160730081034/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168056
+  - name: Charles G. Moerdler
+    seat: governor
+    start: 2010-12-07
+    end: 2019-04-01
+    expires: 2016-06-30
+    notes: A holdover after 2016. Last attended March 27, 2019; his and Peter Ward's seats went to Michael Lynton (April 1, 2019) and Haeda B. Mihaltses (April 10, 2019).
+    sources:
+    - https://web.archive.org/web/20101217145604/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20190405181844/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168536
+  - name: Fernando Ferrer
+    seat: governor
+    start: 2011-06-15
+    end: 2017-06-19
+    expires: 2016-06-30
+    notes: The MTA's lists give June 15 or 16, 2011 as his first confirmation. The board made him Vice Chairman on December 19, 2012. As Vice Chairman he was acting chairman after Joseph J. Lhota resigned in 2012, after Thomas F. Prendergast retired in 2017, and after Lhota resigned in 2018. A holdover after 2016.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 2012-12-19
+      end: 2019-06
+    - role: director
+      title: Acting Chairman
+      start: 2013-01-01
+      end: 2013-06-20
+    - role: director
+      title: Acting Chairman
+      start: 2017-02-01
+      end: 2017-06-21
+    sources:
+    - https://web.archive.org/web/20111010035944/http://www.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/167341
+    - https://web.archive.org/web/20131021141409/http://www.mta.info:80/mta/investor/pdf/2013/NYMTA2013-AnnualDisclosure-AppendixA.pdf
+    - https://www.masstransitmag.com/management/press-release/12300228/metropolitan-transportation-authority-ny-mta-governor-cuomo-announces-veronique-hakim-will-serve-as-interim-executive-director-of-the-mta
+    - https://www.mta.info/document/168101
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+  - name: Fernando Ferrer
+    seat: governor
+    start: 2017-06-19
+    end: 2019-06
+    expires: 2022-06-30
+    notes: Reappointed June 19, 2017. Acting chairman a third time from Joseph J. Lhota's resignation until Patrick J. Foye was confirmed. Listed as Vice Chairman, absent, on May 22, 2019; Chairman Foye acknowledged him as an outgoing member on June 26, 2019, at a meeting whose roll omits him. Those minutes say he was Vice Chairman from 2011 to November 2018; here the role follows the board's vote of December 19, 2012 and the rolls.
+    roles:
+    - role: director
+      title: Acting Chairman
+      start: 2018-11-09
+      end: 2019-04-01
+    sources:
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+    - https://web.archive.org/web/20190523233312/http://web.mta.info/mta/investor/pdf/2018/2018SecondUpdateADS120418.pdf
+    - https://www.mta.info/document/168491
+    - https://www.mta.info/document/168536
+    - https://www.mta.info/document/182481
+    - https://www.mta.info/document/182436
+  - name: David A. Paterson
+    seat: governor
+    start: 2012-06-21
+    end: 2014-06
+    expires: 2017-06-30
+    notes: The former governor; listed as David Paterson. Last attended May 21, 2014, and not on the roll from June 25, 2014.
+    sources:
+    - https://web.archive.org/web/20120817044530/http://www.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/167191
+    - https://www.mta.info/document/167436
+    - https://www.mta.info/document/167441
+  - name: Lawrence Schwartz
+    seat: governor
+    start: 2015-06-25
+    end: 2022-01-01
+    expires: 2018-06-30
+    notes: A holdover after 2018. Resigned effective December 31, 2021.
+    sources:
+    - https://web.archive.org/web/20151119043415/http://web.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+    - https://www.mta.info/document/79856
+  - name: Peter Ward
+    seat: governor
+    start: 2016-06-17
+    end: 2019-04-01
+    expires: 2021-06-30
+    notes: Last attended March 27, 2019; see Charles G. Moerdler.
+    sources:
+    - https://web.archive.org/web/20160730081034/http://web.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20190405181844/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168536
+  - name: Scott H. Rechler
+    seat: governor
+    start: 2017-06-19
+    end: 2019-02-26
+    expires: 2023-06-30
+    notes: Listed by the MTA as Scott Rechler; a Port Authority commissioner from 2011 to 2016, per his MTA biography. Announced in February 2019 that he was leaving the board; Sarah E. Feinberg took his seat on her confirmation, February 26, 2019. Last attended January 24, 2019; Acting Chairman Ferrer announced his resignation at the February 27 meeting.
+    sources:
+    - https://web.archive.org/web/20250725223346/https://www.mta.info/transparency/leadership/board-members/scott-rechler
+    - https://web.archive.org/web/20170916051455/http://web.mta.info/mta/leadership/board.htm
+    - https://progressiverailroading.com/people/news/Cuomo-nominates-former-FRA-leader-Feinberg-to-MTA-board--56838
+    - https://www.mta.info/document/168526
+    - https://www.mta.info/document/168531
+  - name: Sarah E. Feinberg
+    seat: governor
+    start: 2019-02-26
+    end: 2020-03-06
+    expires: 2023-06-30
+    notes: Resigned March 6, 2020.
+    sources:
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+    - https://www.mta.info/document/78921
+  - name: Michael Lynton
+    seat: governor
+    start: 2019-04-01
+    end: 2019-06
+    expires: 2022-06-30
+    notes: On the board's roll, absent, May 22, 2019, and not from June 26, 2019, when Linda A. Lacewell and Robert F. Mujica Jr. first attended.
+    sources:
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+    - https://www.mta.info/document/182481
+    - https://www.mta.info/document/182436
+  - name: Haeda B. Mihaltses
+    seat: governor
+    start: 2019-04-10
+    expires: 2021-06-30
+    sources:
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+    - https://www.mta.info/transparency/leadership/board-members/haeda-b-mihaltses
+  - name: Linda A. Lacewell
+    seat: governor
+    start: 2019-06
+    end: 2021-08-24
+    notes: First attended June 26, 2019; her confirmation date isn't on the MTA's pages found. Resigned August 24, 2021.
+    sources:
+    - https://www.mta.info/document/182436
+    - https://www.mta.info/document/79856
+  - name: Robert F. Mujica Jr.
+    seat: governor
+    start: 2019-06-20
+    end: 2023-01-01
+    expires: 2027-01-01
+    notes: The state budget director, whose membership the law makes ex officio. Resigned January 1, 2023.
+    sources:
+    - https://web.archive.org/web/20260419104723/https://www.mta.info/transparency/leadership/board-members/robert-f-mujica-jr
+    - https://www.mta.info/document/134226
+  - name: Jamey Barbas
+    seat: governor
+    start: 2020-06-10
+    end: 2024-10
+    notes: Recommended by Governor Andrew Cuomo, per her MTA page. The MTA's 2024 report says she resigned August 8, 2024; the minutes have her attending, remotely, on September 25, 2024, and not on the roll from October 2024, and the end follows the minutes.
+    sources:
+    - https://www.mta.info/document/78921
+    - https://web.archive.org/web/20240713061740/https://new.mta.info/transparency/leadership/board-members/jamey-barbas
+    - https://www.mta.info/document/168291
+    - https://www.mta.info/document/155486
+    - https://www.mta.info/document/157771
+  - name: Elizabeth Velez
+    seat: governor
+    start: 2022-01-20
+    end: 2023-07
+    nominated: 2022-01-08
+    confirmed: 2022-01-20
+    notes: Listed as absent June 27, 2023, when the minutes record that she had elected to cycle off the board to focus on the Transit Mobility Review Board; not on the roll from July 19, 2023. The MTA's 2023 report says she no longer serves.
+    sources:
+    - https://www.governor.ny.gov/news/governor-hochul-announces-nominations-mta-board
+    - https://www.mta.info/document/108171
+    - https://www.mta.info/document/134226
+    - https://www.mta.info/document/115331
+    - https://www.mta.info/document/121326
+  - name: Lisa Sorin
+    seat: governor
+    start: 2022-06-02
+    confirmed: 2022-06-02
+    sources:
+    - https://www.mta.info/document/108171
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-transportation-and-economic-development-related
+    - https://www.mta.info/transparency/leadership/board-members/lisa-sorin
+  - name: John-Ross Rizzo
+    seat: governor
+    start: 2023-06-09
+    sources:
+    - https://www.mta.info/document/134226
+    - https://www.mta.info/transparency/leadership/board-members/john-ross-rizzo
+  - name: Samuel Chu
+    seat: governor
+    start: 2024-03-20
+    confirmed: 2024-03-20
+    notes: Moved from the Suffolk seat; the MTA says he was reappointed as a Governor appointee and confirmed on March 20, 2024.
+    sources:
+    - https://www.mta.info/document/168291
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-1
+    - https://www.mta.info/transparency/leadership/board-members/samuel-chu
+  - name: Melva M. Miller
+    seat: governor
+    start: 2025-06
+    notes: Appointed in June 2025, per the MTA; listed in the Governor's release of June 13, 2025 on the Senate's confirmations.
+    sources:
+    - https://www.mta.info/document/202606
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-2
+    - https://www.mta.info/transparency/leadership/board-members/melva-miller
+  - name: Kenneth A. Caruso
+    seat: mayor
+    start: 1995-06-29
+    end: 2003-09-16
+    expires: 2005-06-30
+    notes: On the MTA's list in June 2003, not in December 2004. His and Rudy Washington's seats went to Mark Page (September 16, 2003) and John H. Banks III (May 3, 2004); which took whose isn't published, and the pairing here is arbitrary.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20030628091627/http://www.mta.info/mta/leadership/index.html
+    - https://web.archive.org/web/20041208162645/http://www.mta.info:80/mta/leadership/index.html
+  - name: Rudy Washington
+    seat: mayor
+    start: 1995-10-12
+    end: 2004-05-03
+    expires: 2005-06-30
+    notes: On the MTA's list in June 2003, not in December 2004; see Kenneth A. Caruso.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20030628091627/http://www.mta.info/mta/leadership/index.html
+    - https://web.archive.org/web/20041208162645/http://www.mta.info:80/mta/leadership/index.html
+  - name: Alan B. Friedberg
+    seat: mayor
+    start: 1996-06-03
+    end: 2002-06-18
+    expires: 2002-06-30
+    notes: His and Robert M. Harding's seats, both expiring in 2002, went to Mark D. Lebow and Susan Kupferman, both confirmed June 18, 2002.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20010819003151/http://www.mta.nyc.ny.us:80/mta/leadershiplist.htm
+    - https://web.archive.org/web/20020908223854/http://www.mta.nyc.ny.us:80/mta/board/leadership.htm
+  - name: Joseph J. Lhota
+    seat: mayor
+    start: 1999-12-10
+    end: 2001-05-09
+    expires: 2002-06-30
+    notes: Robert M. Harding, confirmed May 9, 2001 to a term expiring in 2002 as his would have, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20010331102011/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20010819003151/http://www.mta.nyc.ny.us:80/mta/leadershiplist.htm
+  - name: Robert M. Harding
+    seat: mayor
+    start: 2001-05-09
+    end: 2002-06-18
+    expires: 2002-06-30
+    notes: See Alan B. Friedberg.
+    sources:
+    - https://web.archive.org/web/20010819003151/http://www.mta.nyc.ny.us:80/mta/leadershiplist.htm
+    - https://web.archive.org/web/20020908223854/http://www.mta.nyc.ny.us:80/mta/board/leadership.htm
+  - name: Mark D. Lebow
+    seat: mayor
+    start: 2002-06-18
+    end: 2014-07-01
+    expires: 2014-06-30
+    notes: Last attended June 25, 2014; Iris Weinshall took his seat on her confirmation, July 1, 2014.
+    sources:
+    - https://web.archive.org/web/20020908223854/http://www.mta.nyc.ny.us:80/mta/board/leadership.htm
+    - https://web.archive.org/web/20140717204850/http://web.mta.info/mta/leadership/board.htm
+    - https://progressiverailroading.com/people/news/MTA-names-new-board-members-proposes-Grand-Central-Terminal-food-hall--40836
+    - https://www.mta.info/document/167441
+  - name: Susan Kupferman
+    seat: mayor
+    start: 2002-06-18
+    end: 2006-03
+    expires: 2008-06-30
+    notes: The MTA's list of April 2006 gives her seat as vacant since March 2006. Jeffrey A. Kay took it on June 21, 2006.
+    sources:
+    - https://web.archive.org/web/20020908223854/http://www.mta.nyc.ny.us:80/mta/board/leadership.htm
+    - https://web.archive.org/web/20060420071218/http://www.mta.nyc.ny.us/mta/leadership/
+  - name: Mark Page
+    seat: mayor
+    start: 2003-09-16
+    end: 2014-06-20
+    expires: 2011-06-30
+    notes: A holdover after 2011. Last attended May 21, 2014; Polly Trottenberg took his seat on her confirmation, June 20, 2014.
+    sources:
+    - https://web.archive.org/web/20070926221110/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20140717204850/http://web.mta.info/mta/leadership/board.htm
+    - https://progressiverailroading.com/people/news/MTA-names-new-board-members-proposes-Grand-Central-Terminal-food-hall--40836
+    - https://www.mta.info/document/167436
+  - name: John H. Banks III
+    seat: mayor
+    start: 2004-05-03
+    end: 2016-06-17
+    expires: 2011-06-30
+    notes: A holdover after 2011. His and Jeffrey A. Kay's seats went to David R. Jones and Veronica Vanterpool, both confirmed June 17, 2016.
+    sources:
+    - https://web.archive.org/web/20070926221110/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20160304193515/http://web.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20160730081034/http://web.mta.info/mta/leadership/board.htm
+  - name: Jeffrey A. Kay
+    seat: mayor
+    start: 2006-06-21
+    end: 2016-06-17
+    expires: 2014-06-30
+    notes: Took Susan Kupferman's seat, for the rest of her term to 2008; later lists give his term as expiring in 2014. A holdover after 2014. Last attended May 25, 2016; see John H. Banks III.
+    sources:
+    - https://web.archive.org/web/20061217140417/http://mta.info:80/mta/leadership/
+    - https://web.archive.org/web/20081013121254/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20160730081034/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168056
+  - name: Polly Trottenberg
+    seat: mayor
+    start: 2014-06-20
+    end: 2017-06-19
+    expires: 2017-06-30
+    sources:
+    - https://web.archive.org/web/20140717204850/http://web.mta.info/mta/leadership/board.htm
+    - https://progressiverailroading.com/people/news/MTA-names-new-board-members-proposes-Grand-Central-Terminal-food-hall--40836
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+  - name: Polly Trottenberg
+    seat: mayor
+    start: 2017-06-19
+    end: 2019-06-20
+    expires: 2023-06-30
+    notes: Reappointed June 19, 2017. Resigned June 3, 2019, effective on the Senate's confirmation of a successor; Robert W. Linn was appointed June 20, 2019.
+    sources:
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+    - https://www.amny.com/news/mta-board-resignation-1.32018260
+    - https://web.archive.org/web/20250910132734/https://www.mta.info/transparency/leadership/board-members/robert-w-linn
+  - name: Iris Weinshall
+    seat: mayor
+    start: 2014-07-01
+    end: 2015-05
+    expires: 2020-06-30
+    notes: Chairman Prendergast announced her resignation at the April 29, 2015 meeting, the last she attended; not on the roll from May 20, 2015. The MTA's lists show a mayor's seat vacant from May 2015 to January 2017.
+    sources:
+    - https://web.archive.org/web/20140717204850/http://web.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20150515063030/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/167966
+    - https://www.mta.info/document/167971
+  - name: David R. Jones
+    seat: mayor
+    start: 2016-06-17
+    expires: 2020-06-30
+    sources:
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+    - https://www.mta.info/transparency/leadership/board-members/david-r-jones
+  - name: Veronica Vanterpool
+    seat: mayor
+    start: 2016-06-17
+    end: 2020-01
+    expires: 2020-06-30
+    notes: Last attended December 18, 2019, and not on the roll from January 23, 2020.
+    sources:
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+    - https://www.mta.info/document/13936
+    - https://www.mta.info/document/14736
+  - name: Carl Weisbrod
+    seat: mayor
+    start: 2017-06-19
+    end: 2019-04
+    expires: 2023-06-30
+    notes: The MTA's lists give July 1 or June 19, 2017 as his confirmation. Last attended February 27, 2019; listed as absent March 27, 2019, and not on the roll from April 17, 2019.
+    sources:
+    - https://web.archive.org/web/20170916051455/http://web.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20181019031624/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168536
+    - https://www.mta.info/document/168541
+  - name: Robert W. Linn
+    seat: mayor
+    start: 2019-06-20
+    end: 2022-04-05
+    expires: 2021-12-31
+    notes: Took Polly Trottenberg's seat. Resigned April 5, 2022.
+    sources:
+    - https://web.archive.org/web/20250910132734/https://www.mta.info/transparency/leadership/board-members/robert-w-linn
+    - https://www.mta.info/document/108171
+  - name: Victor Calise
+    seat: mayor
+    start: 2020-06-10
+    end: 2022-06-02
+    notes: Recommended by Mayor Bill de Blasio. The MTA says he resigned in June 2022; last attended April 27, 2022. The end is his successors' confirmation, June 2, 2022.
+    sources:
+    - https://www.mta.info/document/78921
+    - https://web.archive.org/web/20250217073739/https://www.mta.info/transparency/leadership/board-members/victor-calise
+    - https://www.mta.info/document/108171
+    - https://www.mta.info/document/87836
+  - name: Lorraine Cortés-Vázquez
+    seat: mayor
+    start: 2020-06-10
+    end: 2022-06-02
+    notes: The MTA says she resigned in June 2022; last attended May 25, 2022. The end is her successors' confirmation, June 2, 2022.
+    sources:
+    - https://www.mta.info/document/78921
+    - https://www.mta.info/document/108171
+    - https://www.mta.info/document/89896
+  - name: Frankie Miranda
+    seat: mayor
+    start: 2022-06-02
+    end: 2024-03-20
+    notes: Recommended by Mayor Adams on May 26, 2022. The MTA says he resigned February 8, 2024; at the February 28 meeting the chair acknowledged the resignation as pending the Senate's confirmation of a replacement, and Meera Joshi and Daniel Garodnick were confirmed March 20, 2024.
+    sources:
+    - https://www.nyc.gov/mayors-office/news/2022/05/mayor-adams-mta-board-recommendations
+    - https://www.mta.info/document/108171
+    - https://www.mta.info/document/168291
+    - https://www.mta.info/document/135591
+  - name: Sherif Soliman
+    seat: mayor
+    start: 2022-06-02
+    end: 2023-09-22
+    notes: Recommended by Mayor Adams on May 26, 2022. Resigned September 22, 2023.
+    sources:
+    - https://www.nyc.gov/mayors-office/news/2022/05/mayor-adams-mta-board-recommendations
+    - https://www.mta.info/document/108171
+    - https://www.mta.info/document/134226
+  - name: Midori Valdivia
+    seat: mayor
+    start: 2022-06-02
+    end: 2026-03-26
+    notes: Isabel Midori Valdivia Espino in the minutes until 2024. Recommended by Mayor Adams on May 26, 2022. At the March 25, 2026 meeting she announced that she was resigning from the board after it; she then became chair of the city's Taxi and Limousine Commission.
+    sources:
+    - https://www.nyc.gov/mayors-office/news/2022/05/mayor-adams-mta-board-recommendations
+    - https://www.mta.info/document/108171
+    - https://www.mta.info/document/206081
+    - https://www.nyc.gov/site/tlc/about/midori-valdivia-confirmed-new-tlc-commissioner-chair.page
+  - name: Meera Joshi
+    seat: mayor
+    start: 2024-03-20
+    end: 2025-06-19
+    confirmed: 2024-03-20
+    notes: Recommended by Mayor Adams on February 8, 2024. Resigned June 19, 2025.
+    sources:
+    - https://www.nyc.gov/mayors-office/news/2024/02/mayor-adams-recommends-deputy-mayor-meera-joshi-department-city-planning-director-dan-garodnick
+    - https://www.mta.info/document/168291
+    - https://www.mta.info/document/202606
+  - name: Daniel Garodnick
+    seat: mayor
+    start: 2024-03-20
+    confirmed: 2024-03-20
+    notes: Recommended by Mayor Adams on February 8, 2024.
+    sources:
+    - https://www.nyc.gov/mayors-office/news/2024/02/mayor-adams-recommends-deputy-mayor-meera-joshi-department-city-planning-director-dan-garodnick
+    - https://www.mta.info/document/168291
+    - https://www.mta.info/transparency/leadership/board-members/daniel-garodnick
+  - name: Melanie Hartzog
+    seat: mayor
+    start: 2026-06
+    notes: Recommended by Mayor Mamdani on June 2, 2026, and confirmed by the Senate before its session ended June 4; first attended June 24, 2026.
+    sources:
+    - https://www.nyc.gov/mayors-office/news/2026/06/mayor-mamdani-recommends-melanie-hartzog-and-janette-sadik-khan-
+    - https://nyc.streetsblog.org/2026/06/05/big-mack-attack-nassau-countys-mta-board-member-quits-after-rejection-by-state-senate
+    - https://www.mta.info/document/215191
+    - https://www.mta.info/transparency/leadership/board-members/melanie-hartzog
+  - name: Janette Sadik-Khan
+    seat: mayor
+    start: 2026-06
+    notes: Recommended by Mayor Mamdani on June 2, 2026, and confirmed by the Senate before its session ended June 4; first attended July 29, 2026.
+    sources:
+    - https://www.nyc.gov/mayors-office/news/2026/06/mayor-mamdani-recommends-melanie-hartzog-and-janette-sadik-khan-
+    - https://nyc.streetsblog.org/2026/06/05/big-mack-attack-nassau-countys-mta-board-member-quits-after-rejection-by-state-senate
+    - https://www.mta.info/document/221686
+    - https://www.mta.info/transparency/leadership/board-members/janette-sadik-khan
+  - name: David S. Mack
+    seat: nassau
+    start: 1993-12-16
+    end: 2009-09
+    expires: 2009-06-30
+    notes: His MTA biography says he served from December 1993 through September 2009, as Vice Chairman from 2001 to 2009, and was also a Port Authority commissioner. Last on the board's roll July 27, 2009, and not from September 16, 2009; the MTA's list of March 2010 shows the seat vacant.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 2001
+      end: 2009-09
+    sources:
+    - https://web.archive.org/web/20250225194610/https://www.mta.info/transparency/leadership/board-members/david-s-mack
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20010819003151/http://www.mta.nyc.ny.us:80/mta/leadershiplist.htm
+    - https://web.archive.org/web/20090908195502/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20100302033151/http://www.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/167021
+    - https://www.mta.info/document/167026
+  - name: Patrick J. Foye
+    seat: nassau
+    start: 2010-05-25
+    end: 2012-01
+    expires: 2015-06-30
+    notes: Last attended September 28, 2011, and became the Port Authority's executive director; listed as absent through December 21, 2011. Chairman Lhota noted his resignation at the January 25, 2012 meeting, whose roll omits him.
+    sources:
+    - https://web.archive.org/web/20190403020331/https://new.mta.info/transparency/leadership/board-members/patrick-j-foye
+    - https://web.archive.org/web/20100722061600/http://www.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/167146
+    - https://www.mta.info/document/167161
+    - https://www.mta.info/document/167166
+  - name: John J. Molloy
+    seat: nassau
+    start: 2013-06-20
+    end: 2018-06
+    expires: 2021-06-30
+    notes: Last on the board's roll May 23, 2018; Chairman Lhota announced his resignation at the June 20, 2018 meeting, whose roll omits him.
+    sources:
+    - https://web.archive.org/web/20131213201646/http://web.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20160730081034/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168466
+    - https://www.mta.info/document/168471
+  - name: David S. Mack
+    seat: nassau
+    start: 2019-02-26
+    end: 2022-06-02
+    expires: 2021-06-30
+    sources:
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+  - name: David S. Mack
+    seat: nassau
+    start: 2022-06-02
+    end: 2026-06-04
+    notes: Reappointed June 2, 2022. Recommended again by County Executive Bruce Blakeman in 2026; his nomination didn't clear a Senate committee, and he withdrew on June 4, 2026, the session's last day, leaving the board. Last attended March 25, 2026.
+    sources:
+    - https://www.mta.info/document/108171
+    - https://nyc.streetsblog.org/2026/06/05/big-mack-attack-nassau-countys-mta-board-member-quits-after-rejection-by-state-senate
+    - https://longisland.news12.com/nassau-county-loses-voice-on-mta-board-what-it-means-for-commuters
+    - https://www.mta.info/document/206081
+  - name: Alfred E. Werner
+    seat: suffolk
+    start: 1982-12-16
+    end: 2005-06-07
+    expires: 2004-06-30
+    notes: A holdover after 2004; Mitchell H. Pally, confirmed June 7, 2005, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20050619060012/http://www.mta.nyc.ny.us/mta/leadership/
+  - name: Mitchell H. Pally
+    seat: suffolk
+    start: 2005-06-07
+    end: 2019-04-10
+    expires: 2016-06-30
+    notes: A holdover after 2016. Last attended March 27, 2019; Kevin S. Law took the seat April 10, 2019.
+    sources:
+    - https://web.archive.org/web/20050619060012/http://www.mta.nyc.ny.us/mta/leadership/
+    - https://web.archive.org/web/20190405181844/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168536
+  - name: Kevin S. Law
+    seat: suffolk
+    start: 2019-04-10
+    end: 2022-04-28
+    expires: 2024-01-01
+    notes: Chair Lieber announced his resignation at the January 26, 2022 meeting, on his nomination to chair Empire State Development; the MTA's 2022 report gives April 28, 2022 as the date he resigned.
+    sources:
+    - https://web.archive.org/web/20250408102333/https://www.mta.info/transparency/leadership/board-members/kevin-s-law
+    - https://www.mta.info/document/76891
+    - https://www.mta.info/document/108171
+  - name: Samuel Chu
+    seat: suffolk
+    start: 2022-06-02
+    end: 2024-03-20
+    notes: Moved to a governor's seat on March 20, 2024; Marc Herbst took this one.
+    sources:
+    - https://www.mta.info/document/108171
+    - https://www.mta.info/document/168291
+  - name: Marc Herbst
+    seat: suffolk
+    start: 2024-03-20
+    notes: Listed among the Senate's MTA confirmations in the Governor's release of June 8, 2024; first attended March 27, 2024, with the others confirmed March 20.
+    sources:
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-1
+    - https://www.mta.info/document/138616
+    - https://www.mta.info/transparency/leadership/board-members/marc-herbst
+  - name: Andrew M. Saul
+    seat: westchester
+    start: 1996-09-17
+    end: 2005-11-29
+    expires: 2003-06-30
+    notes: The MTA's footnote gives this first service as September 17, 1996 to November 28, 2005. A holdover after 2003.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20061217140417/http://mta.info:80/mta/leadership/
+  - name: Donald Cecil
+    seat: westchester
+    start: 2005-11-29
+    end: 2011-06-07
+    expires: 2009-06-30
+    notes: A holdover after 2009. Last attended May 25, 2011; Jonathan A. Ballan, confirmed June 7, 2011, took the seat.
+    sources:
+    - https://web.archive.org/web/20060130180414/http://mta.info:80/mta/leadership/
+    - https://web.archive.org/web/20111010035944/http://www.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/167131
+  - name: Jonathan A. Ballan
+    seat: westchester
+    start: 2011-06-07
+    end: 2016-06-17
+    expires: 2015-06-30
+    notes: A holdover after 2015. Last attended May 25, 2016; Andrew M. Saul, confirmed June 17, 2016, took the seat.
+    sources:
+    - https://web.archive.org/web/20111010035944/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20160730081034/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168056
+  - name: Andrew M. Saul
+    seat: westchester
+    start: 2016-06-17
+    end: 2019-04-10
+    expires: 2021-06-30
+    notes: Listed as Andrew Saul. Last attended March 27, 2019; Rhonda Herman took the seat April 10, 2019.
+    sources:
+    - https://web.archive.org/web/20160730081034/http://web.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20190405181844/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168536
+  - name: Rhonda Herman
+    seat: westchester
+    start: 2019-04-10
+    end: 2022-05
+    expires: 2021-06-30
+    notes: Stopped serving in May 2022, per the MTA; last attended March 30, 2022.
+    sources:
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+    - https://www.mta.info/document/108171
+    - https://www.mta.info/document/86011
+  - name: Blanca P. López
+    seat: westchester
+    start: 2022-06-02
+    end: 2025-06
+    sources:
+    - https://www.mta.info/document/108171
+  - name: Blanca P. López
+    seat: westchester
+    start: 2025-06
+    notes: Confirmed again in June 2025; listed in the Governor's release of June 13, 2025.
+    sources:
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-2
+    - https://www.mta.info/transparency/leadership/board-members/blanca-p-lopez-ms
+  - name: James L. Sedore Jr.
+    seat: dutchess
+    start: 1994-07-02
+    end: 2016-06-17
+    expires: 2010-06-30
+    notes: A holdover after 2010. Last attended May 25, 2016; James E. Vitiello, confirmed June 17, 2016, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20160730081034/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168056
+  - name: James E. Vitiello
+    seat: dutchess
+    start: 2016-06-17
+    end: 2018-10
+    expires: 2022-06-30
+    notes: Last attended September 26, 2018; Chairman Lhota acknowledged his resignation at the October 24, 2018 meeting, whose roll omits him. The MTA's lists show the seat vacant from December 2018.
+    sources:
+    - https://web.archive.org/web/20160730081034/http://web.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20181206234951/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168481
+    - https://www.mta.info/document/168486
+  - name: Michael Fleischer
+    seat: dutchess
+    start: 2020-06-10
+    end: 2024-03-20
+    sources:
+    - https://www.mta.info/document/78921
+  - name: Michael Fleischer
+    seat: dutchess
+    start: 2024-03-20
+    confirmed: 2024-03-20
+    notes: Reappointed and confirmed March 20, 2024.
+    sources:
+    - https://www.mta.info/document/168291
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-1
+    - https://www.mta.info/transparency/leadership/board-members/michael-fleischer
+  - name: Lawrence W. Gamache
+    seat: orange
+    start: 1995-12-12
+    end: 2005-06-23
+    expires: 2004-06-30
+    notes: A holdover after 2004; Susan G. Metzger, confirmed June 23, 2005, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20050619060012/http://www.mta.nyc.ny.us/mta/leadership/
+    - https://web.archive.org/web/20050718060933/http://www.mta.nyc.ny.us/mta/leadership/
+  - name: Susan G. Metzger
+    seat: orange
+    start: 2005-06-23
+    end: 2017-06-19
+    expires: 2010-06-30
+    notes: A holdover after 2010.
+    sources:
+    - https://web.archive.org/web/20050718060933/http://www.mta.nyc.ny.us/mta/leadership/
+    - https://web.archive.org/web/20170704004519/http://web.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+  - name: Susan G. Metzger
+    seat: orange
+    start: 2017-06-19
+    end: 2020-07-15
+    expires: 2022-06-30
+    notes: Reappointed June 19, 2017. Resigned July 15, 2020.
+    sources:
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+    - https://www.mta.info/document/78921
+  - name: James O'Donnell
+    seat: orange
+    start: 2025-06
+    end: 2026-06
+    notes: Appointed in June 2025, per the MTA; listed in the Governor's release of June 13, 2025.
+    sources:
+    - https://www.mta.info/document/202606
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-2
+  - name: James O'Donnell
+    seat: orange
+    start: 2026-06
+    notes: Recommended again by County Executive Steve Neuhaus and confirmed by the Senate in June 2026, before its session ended June 4.
+    sources:
+    - https://nyc.streetsblog.org/2026/06/05/big-mack-attack-nassau-countys-mta-board-member-quits-after-rejection-by-state-senate
+    - https://www.mta.info/transparency/leadership/board-members/james-odonnell
+  - name: Edward A. Vrooman
+    seat: putnam
+    start: 1989-06-30
+    end: 2005-09
+    expires: 2004-06-30
+    notes: A holdover after 2004. Still on the MTA's list September 27, 2005, and gone October 3; its page source of 2006 gives the seat as vacant since September 2005, as it stayed until Robert C. Bickford was confirmed June 18, 2008.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20050927025959/http://www.mta.nyc.ny.us/mta/leadership/
+    - https://web.archive.org/web/20051003143352/http://www.mta.nyc.ny.us/mta/leadership/
+    - https://web.archive.org/web/20060420071218/http://www.mta.nyc.ny.us/mta/leadership/
+  - name: Robert C. Bickford
+    seat: putnam
+    start: 2008-06-18
+    end: 2016-06
+    expires: 2010-06-30
+    notes: A holdover after 2010. Last attended May 25, 2016; Neal Zuckerman took the seat in June 2016.
+    sources:
+    - https://web.archive.org/web/20081013121254/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20160730081034/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168056
+  - name: Neal Zuckerman
+    seat: putnam
+    start: 2016-06
+    expires: 2022-06-30
+    notes: Moved from the Metro-North Railroad Commuter Council's seat in June 2016, per the MTA; the day isn't published.
+    sources:
+    - https://web.archive.org/web/20160730081034/http://web.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+    - https://www.mta.info/transparency/leadership/board-members/neal-zuckerman
+  - name: Ernest J. Salerno
+    seat: rockland
+    start: 1996-07-03
+    end: 2005-06-07
+    expires: 2004-06-30
+    notes: A holdover after 2004; Carl V. Wortendyke, confirmed June 7, 2005, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20050619060012/http://www.mta.nyc.ny.us/mta/leadership/
+  - name: Carl V. Wortendyke
+    seat: rockland
+    start: 2005-06-07
+    end: 2018-12
+    expires: 2022-06-30
+    notes: Last attended October 24, 2018; listed as absent November 15, 2018, and not on the roll from December 12, 2018. The MTA's lists show the seat vacant from December 2018.
+    sources:
+    - https://web.archive.org/web/20050619060012/http://www.mta.nyc.ny.us/mta/leadership/
+    - https://web.archive.org/web/20181206234951/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168486
+    - https://www.mta.info/document/168491
+    - https://www.mta.info/document/168521
+  - name: Frank Borelli Jr.
+    seat: rockland
+    start: 2020-06-10
+    end: 2022-06-02
+    sources:
+    - https://www.mta.info/document/78921
+  - name: Frank Borelli Jr.
+    seat: rockland
+    start: 2022-06-02
+    end: 2023-10
+    notes: Reappointed June 2, 2022. The MTA's 2023 report says he resigned June 1, 2023, but the minutes have him attending through September 20, 2023, and not on the roll from October 25, 2023; the end follows the minutes.
+    sources:
+    - https://www.mta.info/document/108171
+    - https://www.mta.info/document/134226
+    - https://www.mta.info/document/124731
+    - https://www.mta.info/document/127956
+  - name: Matt Rand
+    seat: rockland
+    start: 2026-06
+    notes: Recommended by County Executive Ed Day and confirmed by the Senate in June 2026, before its session ended June 4. The seat had been vacant since Frank Borelli Jr. left in 2023.
+    sources:
+    - https://rocklandtimes.com/2026/07/27/state-senate-confirms-rockland-representative-to-the-mta/
+    - https://nyc.streetsblog.org/2026/06/05/big-mack-attack-nassau-countys-mta-board-member-quits-after-rejection-by-state-senate
+    - https://www.mta.info/transparency/leadership/board-members/matt-rand
+  - name: Beverly L. Dolinsky
+    seat: nyct-riders
+    start: 1995-10-11
+    end: 2002-06-18
+    notes: Recommended by the NYC Transit advisory council. A holdover; the MTA's lists of 2001 give her term as expiring in 1997 or 2001. Andrew Albert, confirmed June 18, 2002, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20010819003151/http://www.mta.nyc.ny.us:80/mta/leadershiplist.htm
+    - https://web.archive.org/web/20020908223854/http://www.mta.nyc.ny.us:80/mta/board/leadership.htm
+  - name: Andrew Albert
+    seat: nyct-riders
+    start: 2002-06-18
+    end: 2017-06-19
+    expires: 2015-12-31
+    notes: Reconfirmed by the Senate in June 2014, per Progressive Railroading; the MTA's lists give his term as expiring January 1, 2006, then January 1, 2010, then December 31, 2015.
+    sources:
+    - https://web.archive.org/web/20020908223854/http://www.mta.nyc.ny.us:80/mta/board/leadership.htm
+    - https://progressiverailroading.com/people/news/MTA-names-new-board-members-proposes-Grand-Central-Terminal-food-hall--40836
+    - https://web.archive.org/web/20170704004519/http://web.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+  - name: Andrew Albert
+    seat: nyct-riders
+    start: 2017-06-19
+    end: 2025-06
+    expires: 2019-01-01
+    notes: Reappointed June 19, 2017.
+    sources:
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+  - name: Andrew Albert
+    seat: nyct-riders
+    start: 2025-06
+    notes: Confirmed again in June 2025; listed in the Governor's release of June 13, 2025.
+    sources:
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-2
+    - https://www.mta.info/transparency/leadership/board-members/andrew-albert
+  - name: Ronnie P. Ackman
+    seat: mnr-commuters
+    start: 1995-12-12
+    end: 2003-06-19
+    expires: 1997-07-11
+    notes: A holdover after 1997; James F. Blair, confirmed June 19, 2003, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20020908223854/http://www.mta.nyc.ny.us:80/mta/board/leadership.htm
+    - https://web.archive.org/web/20030628091627/http://www.mta.info/mta/leadership/index.html
+  - name: James F. Blair
+    seat: mnr-commuters
+    start: 2003-06-19
+    end: 2012-05
+    expires: 2010-01-01
+    notes: A holdover after 2010. Last attended April 25, 2012, and not on the roll from May 23, 2012; Neal Zuckerman took the seat in June 2014.
+    sources:
+    - https://web.archive.org/web/20030628091627/http://www.mta.info/mta/leadership/index.html
+    - https://www.mta.info/document/167181
+    - https://www.mta.info/document/167186
+    - https://progressiverailroading.com/people/news/MTA-names-new-board-members-proposes-Grand-Central-Terminal-food-hall--40836
+  - name: Neal Zuckerman
+    seat: mnr-commuters
+    start: 2014-06-20
+    end: 2016-06
+    expires: 2015-12-31
+    notes: Held the commuter council's seat from June 2014 to June 2016, per the MTA, then moved to the Putnam seat.
+    sources:
+    - https://web.archive.org/web/20140717204850/http://web.mta.info/mta/leadership/board.htm
+    - https://progressiverailroading.com/people/news/MTA-names-new-board-members-proposes-Grand-Central-Terminal-food-hall--40836
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+  - name: Randolph Glucksman
+    seat: mnr-commuters
+    start: 2017-06-19
+    end: 2025-06
+    expires: 2019-01-01
+    sources:
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+  - name: Randolph Glucksman
+    seat: mnr-commuters
+    start: 2025-06
+    notes: Confirmed again in June 2025; listed in the Governor's release of June 13, 2025.
+    sources:
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-2
+    - https://www.mta.info/transparency/leadership/board-members/randolph-glucksman
+  - name: Lawrence H. Silverman
+    seat: lirr-commuters
+    start: 1996-12-03
+    end: 2002-03-19
+    notes: A holdover; the MTA's lists of 2001 give his term as expiring in 1998 or 2001. James L. McGovern, confirmed March 19, 2002, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20010819003151/http://www.mta.nyc.ny.us:80/mta/leadershiplist.htm
+    - https://web.archive.org/web/20020908223854/http://www.mta.nyc.ny.us:80/mta/board/leadership.htm
+  - name: James L. McGovern
+    seat: lirr-commuters
+    start: 2002-03-19
+    end: 2009-06-03
+    expires: 2013-01-01
+    notes: Ira Greenberg, confirmed June 3, 2009 to the rest of his term, took the seat.
+    sources:
+    - https://web.archive.org/web/20020908223854/http://www.mta.nyc.ny.us:80/mta/board/leadership.htm
+    - https://web.archive.org/web/20090404033342/http://www.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20090908195502/http://www.mta.info/mta/leadership/board.htm
+  - name: Ira Greenberg
+    seat: lirr-commuters
+    start: 2009-06-03
+    end: 2019-01
+    expires: 2018-12-31
+    notes: Reconfirmed by the Senate in June 2014, per Progressive Railroading. Last attended December 12, 2018, and not on the roll from January 24, 2019; the seat was vacant until June 2021.
+    sources:
+    - https://web.archive.org/web/20090908195502/http://www.mta.info/mta/leadership/board.htm
+    - https://progressiverailroading.com/people/news/MTA-names-new-board-members-proposes-Grand-Central-Terminal-food-hall--40836
+    - https://web.archive.org/web/20181206234951/http://web.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/168521
+    - https://www.mta.info/document/168526
+  - name: Gerard Bringmann
+    seat: lirr-commuters
+    start: 2021-06-07
+    end: 2025-06
+    sources:
+    - https://www.mta.info/document/79856
+  - name: Gerard Bringmann
+    seat: lirr-commuters
+    start: 2025-06
+    notes: Confirmed again in June 2025; listed in the Governor's release of June 13, 2025.
+    sources:
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-2
+    - https://www.mta.info/transparency/leadership/board-members/gerard-bringmann
+  - name: Thomas J. Cassano
+    seat: nyct-union
+    start: 1997-07-22
+    end: 2004-03-31
+    expires: 1999-01-21
+    notes: Recommended by the Transport Workers Union. A holdover after 1999; Ed Watt, confirmed March 31, 2004, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20010819003151/http://www.mta.nyc.ny.us:80/mta/leadershiplist.htm
+    - https://web.archive.org/web/20050529182408/http://www.mta.nyc.ny.us/mta/leadership/
+  - name: Ed Watt
+    seat: nyct-union
+    start: 2004-03-31
+    end: 2016-06-17
+    expires: 2006-01-01
+    notes: Recommended by the Transport Workers Union. A holdover after 2006; John Samuelsen, confirmed June 17, 2016, took the seat.
+    sources:
+    - https://web.archive.org/web/20050529182408/http://www.mta.nyc.ny.us/mta/leadership/
+    - https://web.archive.org/web/20160304193515/http://web.mta.info/mta/leadership/board.htm
+    - https://web.archive.org/web/20160730081034/http://web.mta.info/mta/leadership/board.htm
+  - name: John Samuelsen
+    seat: nyct-union
+    start: 2016-06-17
+    end: 2026-11-25
+    expires: 2018-01-01
+    notes: Recommended by Transport Workers Union Local 100. A holdover after 2018. Resigned November 25, 2026, effective immediately, after the Governor's office questioned his eligibility for the seat, having made Florida his home; last attended July 29, 2026.
+    sources:
+    - https://web.archive.org/web/20190706115325/https://new.mta.info/transparency/leadership/board-members/stats
+    - https://www.amny.com/nyc-transit/transit-workers-union-john-samuelsen-resigns-mta-board/
+    - https://www.mta.info/document/221686
+  - name: Joseph Rutigliano
+    seat: lirr-union
+    start: 1995-10-12
+    end: 2004-05-10
+    expires: 1997-04-11
+    notes: A holdover after 1997; Michael J. Canino, confirmed May 10, 2004, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20030628091627/http://www.mta.info/mta/leadership/index.html
+    - https://web.archive.org/web/20050529182408/http://www.mta.nyc.ny.us/mta/leadership/
+  - name: Michael J. Canino
+    seat: lirr-union
+    start: 2004-05-10
+    end: 2007-06-20
+    expires: 2006-01-01
+    notes: Recommended by the United Transportation Union. A holdover after 2006; Vincent Tessitore Jr., confirmed June 20, 2007, took the seat.
+    sources:
+    - https://web.archive.org/web/20050529182408/http://www.mta.nyc.ny.us/mta/leadership/
+    - https://web.archive.org/web/20061217140417/http://mta.info:80/mta/leadership/
+    - https://web.archive.org/web/20070926221110/http://www.mta.info/mta/leadership/board.htm
+  - name: Vincent Tessitore Jr.
+    seat: lirr-union
+    start: 2007-06-20
+    end: 2025-03
+    expires: 2013-01-01
+    notes: Listed as Vincent Tessitore, Jr. Recommended by the United Transportation Union, later SMART. A holdover after 2013. Resigned in March 2025, per the MTA; last attended March 25, 2025.
+    sources:
+    - https://web.archive.org/web/20070926221110/http://www.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/202606
+    - https://www.mta.info/document/171381
+  - name: Christopher Leathers
+    seat: lirr-union
+    start: 2025-04-09
+    notes: Recommended by SMART's Transportation Division. Appointed April 9, 2025, per the MTA; listed in the Governor's release of June 13, 2025.
+    sources:
+    - https://www.mta.info/document/202606
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-2
+    - https://www.mta.info/transparency/leadership/board-members/christopher-leathers
+  - name: Anthony J. Bottalico
+    seat: mnr-union
+    start: 1999-05-05
+    end: 2006-09-15
+    expires: 2000-12-31
+    notes: A holdover after 2000; Norman E. Brown, confirmed September 15, 2006, took the seat.
+    sources:
+    - https://web.archive.org/web/20000815080016/http://www.mta.nyc.ny.us:80/mta/leadership.htm
+    - https://web.archive.org/web/20010819003151/http://www.mta.nyc.ny.us:80/mta/leadershiplist.htm
+    - https://web.archive.org/web/20060523230723/http://mta.info:80/mta/leadership/
+    - https://web.archive.org/web/20061015203455/http://mta.info:80/mta/leadership/
+  - name: Norman E. Brown
+    seat: mnr-union
+    start: 2006-09-15
+    end: 2025-04
+    expires: 2006-12-31
+    notes: A holdover after 2006. Resigned in April 2025, per the MTA; he attended the board's April 30, 2025 meeting, with Edward Valente.
+    sources:
+    - https://web.archive.org/web/20070926221110/http://www.mta.info/mta/leadership/board.htm
+    - https://www.mta.info/document/202606
+    - https://www.mta.info/document/174176
+  - name: Edward Valente
+    seat: mnr-union
+    start: 2025-04-09
+    notes: Recommended by the Association of Commuter Rail Employees. Appointed April 9, 2025, per the MTA; listed in the Governor's release of June 13, 2025.
+    sources:
+    - https://www.mta.info/document/202606
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-2
+    - https://www.mta.info/transparency/leadership/board-members/edward-valente
+- id: 36-mta-executive-director
+  type: authority_executive
+  name: MTA Executive Director
+  selection: hired
+  appointed_by: 36-mta-board
+  terms:
+  - name: Marc V. Shaw
+    start: 1996-01
+    end: 2002-01-15
+    notes: Executive Director since January 1996, per the MTA's 2001 disclosure; the chairman was then the chief executive. His CUNY biography gives his years as 1996 to 2001; he left to become Mayor Bloomberg's Deputy Mayor for Operations. The end is his successor's start.
+    sources:
+    - https://web.archive.org/web/20060517053916/http://www.mta.info:80/mta/investor/pdf/2001app-a.pdf
+    - https://islg.cuny.edu/bio-mshaw
+    - https://www.progressiverailroading.com/passenger_rail/news.aspx?id=10661
+  - name: Katherine N. Lapp
+    start: 2002-01-15
+    end: 2007-01-02
+    notes: Executive Director and Chief Operating Officer from January 15, 2002, chosen by Chairman Kalikow; the chairman was then the chief executive. Elliot G. Sander succeeded her January 2, 2007.
+    sources:
+    - https://web.archive.org/web/20040219041815/http://mta.info:80/mta/investor/pdf/2002app-a-v2.pdf
+    - https://www.metro-magazine.com/news/lapp-named-new-n-y-mta-director
+    - https://web.archive.org/web/20041208101549/http://www.mta.info:80/mta/leadership/management.htm
+  - name: Elliot G. Sander
+    start: 2007-01-02
+    end: 2009-05-22
+    notes: Executive Director and Chief Executive Officer. Recommended by Governor Spitzer on December 15, 2006, and appointed by Chairman Kalikow on January 2, 2007, per the MTA's 2006 annual report (his MTA biography says January 1). Resigned effective May 22, 2009.
+    sources:
+    - https://web.archive.org/web/20090305235809/http://mta.info/mta/investor/pdf/2007/Appendix%20A-2007-v8%20PDF%20(KCL6823).PDF
+    - https://web.archive.org/web/20090305200935/http://mta.info/mta/investor/pdf/2006_annual_report.pdf
+    - https://www.metro-magazine.com/news/sander-steps-down-from-ny-mta
+  - name: Helena E. Williams
+    start: 2009-05-27
+    end: 2009-10-05
+    acting: true
+    notes: Interim Executive Director and Chief Executive Officer, appointed by the board effective May 27, 2009, while President of the LIRR, until Jay H. Walder took office as chairman and CEO.
+    sources:
+    - https://web.archive.org/web/20101218052128/http://www.mta.info/mta/investor/pdf/2009/2009%20CCDF%20Appendix%20A%20The%20Related%20Entities%20(FINAL%20Revised%2006-22-09).pdf
+    - https://web.archive.org/web/20100417003259/http://www.mta.info:80/mta/leadership/williams.html
+    - https://www.mta.info/document/167031
+  - name: Joseph J. Lhota
+    start: 2011-11
+    end: 2012-01-09
+    notes: Joined as Executive Director in mid-November 2011 as the Governor's nominee for chairman, pending the Senate's confirmation; the chairman was by then the chief executive.
+    sources:
+    - https://www.mta.info/document/167151
+    - https://www.mta.info/document/167161
+    - https://www.metro-magazine.com/news/lhota-joins-n-y-mta-as-executive-director
+  - name: Thomas F. Prendergast
+    start: 2013-01-01
+    end: 2013-06-20
+    acting: true
+    notes: Interim Executive Director from January 1, 2013, per the MTA's 2013 disclosure, while Fernando Ferrer was acting chairman, until his own confirmation as chairman.
+    sources:
+    - https://web.archive.org/web/20131021141409/http://www.mta.info:80/mta/investor/pdf/2013/NYMTA2013-AnnualDisclosure-AppendixA.pdf
+    - https://web.archive.org/web/20130830004314/http://www.mta.info:80/mta/leadership/prendergast.htm
+  - name: Veronique Hakim
+    start: 2017-02-01
+    end: 2017-08-03
+    acting: true
+    notes: Interim Executive Director, announced by Governor Cuomo on January 31, 2017. On August 3, 2017 Chairman Lhota named her Managing Director, a post she held until late 2019.
+    sources:
+    - https://www.masstransitmag.com/management/press-release/12300228/metropolitan-transportation-authority-ny-mta-governor-cuomo-announces-veronique-hakim-will-serve-as-interim-executive-director-of-the-mta
+    - https://www.masstransitmag.com/management/press-release/12357255/metropolitan-transportation-authority-ny-mta-chairman-joseph-lhota-announces-mta-leadership-appointments

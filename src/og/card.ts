@@ -457,7 +457,8 @@ export function shortTitle(t: Term, here: string): string {
 export function areaSubtitle(r: AreaResponse): string {
   const up = r.ancestors.filter(a => a.kind !== 'state').reverse().map(a => a.name)
   const years = r.area.end_date && `${r.area.start_date?.slice(0, 4) ?? ''}–${r.area.end_date.slice(0, 4)}`
-  const where = r.area.kind === 'state' ? null : interstate(r.area.id) ? 'New York and New Jersey' : 'New Jersey'
+  const state = r.ancestors.find(a => a.kind === 'state')?.name ?? 'New Jersey'
+  const where = r.area.kind === 'state' ? null : interstate(r.area.id) ? 'New York and New Jersey' : state
   const kind = KIND[r.area.kind] ?? r.area.kind.replace(/_/g, ' ')
   return [kind === r.area.name ? null : kind, up.join(', ') || (where === r.area.name ? null : where), years].filter(Boolean).join(' · ')
 }

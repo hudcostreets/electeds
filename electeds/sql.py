@@ -112,9 +112,9 @@ def render(
     )
     stmts += inserts(
         "seats",
-        ("id", "office_id", "area_id", "label", "members", "selection", "appointed_by", "confirmed_by", "ex_officio"),
+        ("id", "office_id", "area_id", "label", "members", "selection", "appointed_by", "confirmed_by", "ex_officio", "position"),
         [
-            (s.id, s.office_id, s.area_id, s.label, s.members, s.selection, s.appointed_by, s.confirmed_by, s.ex_officio)
+            (s.id, s.office_id, s.area_id, s.label, s.members, s.selection, s.appointed_by, s.confirmed_by, s.ex_officio, s.position)
             for s in seeds.seats.values()
         ],
     )
