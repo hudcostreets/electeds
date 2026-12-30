@@ -15,7 +15,7 @@ import yaml
 
 from electeds import people, photos, wikidata
 from electeds.boundaries import build as build_boundaries
-from electeds import contacts, leg
+from electeds import contacts, leg, nominations
 from electeds.changes import Change, Commit, HistoryError, history
 from electeds.history import congress as congress_history, fetch_legislators
 from electeds.rosters import ROSTER, compare, fetch, fetch_page
@@ -39,6 +39,7 @@ LEG_SCHEMA = ROOT / "schema-leg.sql"
 LEG_SQL = ROOT / "build" / "leg.sql"
 LEG_ARCHIVE = ROOT / "build" / "njleg"
 LEG_MANIFEST = ROOT / "sources" / "njleg.yml"
+NOMINATIONS_CACHE = ROOT / "build" / "nominations"
 DIFFER = 3  # exit status, apart from 1 (an error, e.g. a roster that wouldn't load) and 2 (bad arguments)
 
 data_dir_opt = option("-d", "--data-dir", type=ClickPath(exists=True, file_okay=False, path_type=Path), default=DATA, help="Seed-file root")
@@ -405,6 +406,39 @@ def contacts_congress_cmd(data_dir: Path):
     out.write_text(text)
     err(f"wrote {out}")
     _load(data_dir)
+
+
+@cli.command("nominations")
+@option("-c", "--cache", type=ClickPath(file_okay=False, path_type=Path), default=NOMINATIONS_CACHE, help="Where each session's JSON is kept")
+@option("-f", "--force", is_flag=True, help="Download again, even sessions already cached")
+@option("-j", "--json", "as_json", is_flag=True, help="One JSON object per line, with every action, in place of the table")
+@option("-n", "--name", help="Only nominees whose name matches this regex (case-insensitive)")
+@option("-s", "--session", "sessions", type=int, multiple=True, help="Session: the even year it starts (repeatable; default: all since 2000)")
+@argument("position", required=False)
+def nominations_cmd(cache: Path, force: bool, as_json: bool, name: str | None, sessions: tuple[int, ...], position: str | None):
+    """The New Jersey Senate's nominations since 2000 whose position matches POSITION (a case-insensitive regex:
+    'Port Authority', 'Hudson County Prosecutor'), oldest first: received, confirmed (or withdrawn), name, residence,
+    position, term."""
+    if odd := [s for s in sessions if s % 2]:
+        sys.exit(f"a session starts in an even year: {odd}")
+    latest = date.today().year - date.today().year % 2
+    sessions = sessions or tuple(range(nominations.FIRST_SESSION, latest + 1, 2))
+    found = [
+        n
+        for s in sessions
+        for n in nominations.matching(nominations.parse(s, nominations.fetch(s, cache, force or s == latest)), position, name)
+    ]
+    found.sort(key=lambda n: (n.received or n.confirmed or "", n.name))
+    for n in found:
+        if as_json:
+            print(json.dumps({
+                "session": n.session, "name": n.name, "resides": n.resides, "position": n.position, "term": n.term,
+                "actions": [[a.date, a.action] for a in n.actions],
+            }))
+        else:
+            outcome = n.confirmed or (f"withdrawn {n.withdrawn}" if n.withdrawn else "-")
+            print("\t".join([n.received or "-", outcome, n.name, n.resides or "-", n.position, n.term]))
+    err(f"{len(found)} nominations")
 
 
 @cli.group("leg")

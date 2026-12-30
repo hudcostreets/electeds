@@ -60,7 +60,7 @@ Other term keys:
 - `observed`: a date the term was confirmed in effect; without a `start`, the earliest such date known (the term counts from it). Defaults to `as_of` when there's no `start` and the term hadn't ended by then.
 - `basis`, `sources`, `notes`: override the file's.
 
-A term needs at least one of `start`, `end` or `observed`. Dates are `YYYY-MM-DD`, and windows are half-open: `[start, end)`. A term on a district with dates must fall within them.
+A term needs at least one of `start`, `end` or `observed`. Dates are `YYYY-MM-DD`, and windows are half-open: `[start, end)`. Where a source gives only the month or year (older appointees, often), write `YYYY-MM` or `YYYY`: it counts as the first day of that month or year, and the site shows only what's known ("Jun 1934", "1934"). A term on a district with dates must fall within them.
 
 An office entry with no `type` adds seats and terms to an office another file defines, by its `id`.
 

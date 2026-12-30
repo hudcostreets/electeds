@@ -610,6 +610,38 @@ def test_since(tmp_path, old, since):
     assert [t.since for t in seeds.terms if t.seat_id == "34-state-senate-district-17"] == [since]
 
 
+@pytest.mark.parametrize("next_start, since", [
+    ("2001-01-15", "1982"),  # 14 days after January 1: unbroken
+    ("2001-02-15", "2001-02-15"),  # 45 days: a new start
+])
+def test_partial_dates(tmp_path, next_start, since):
+    """A date may be just a year, or a year and month, where that's all a source gives: it counts from their first day."""
+    history = HISTORY.replace(
+        "{name: Frank R. Lautenberg, party: D, start: 2003-01-03, end: 2013-06-03}",
+        f"{{name: Frank R. Lautenberg, party: D, start: 1982, end: 2001-01}}\n      - {{name: Frank R. Lautenberg, party: D, start: {next_start}, end: 2013-06-03}}",
+    )
+    seeds = load(write(tmp_path, {"34/history.yml": history, "34/congress.yml": STATE_SENATE, "34/state.yml": STATE}))
+    assert [(t.start, t.end, t.since) for t in seeds.terms if t.person_id == "frank-r-lautenberg"] == [
+        ("1982", "2001-01", "1982"),
+        (next_start, "2013-06-03", since),
+    ]
+    first = next(t for t in seeds.terms if t.start == "1982")
+    assert [first.active("1981-12-31"), first.active("1982-01-01"), first.active("2000-12-31"), first.active("2001-01-01")] == [
+        False, True, True, False,
+    ]
+
+
+def test_bad_dates(tmp_path):
+    history = HISTORY.replace("start: 2012-01-10, end: 2024-01-09}", "start: 2012-13, end: 20240109}")
+    with pytest.raises(SeedError) as e:
+        load(write(tmp_path, {"34/history.yml": history, "34/congress.yml": STATE_SENATE, "34/state.yml": STATE}))
+    want = "(want YYYY-MM-DD, or YYYY-MM or YYYY where only those are known)"
+    assert e.value.errors[:2] == [
+        f"{tmp_path}/34/history.yml: office '34-state-senate' terms[0] (Bob Smith): start: bad date '2012-13' {want}",
+        f"{tmp_path}/34/history.yml: office '34-state-senate' terms[0] (Bob Smith): end: bad date 20240109 {want}",
+    ]
+
+
 def test_history_errors(tmp_path):
     history = HISTORY.replace("start: 2012-01-10, end: 2024-01-09}", "start: 2008-01-08, end: 2012-01-10}").replace(
         "    - id: 34-us-senate\n", "    - id: 34-us-house\n",

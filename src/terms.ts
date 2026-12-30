@@ -162,15 +162,25 @@ export function sortTerms(terms: Term[], at = today()): Term[] {
 }
 
 /** `'2027-01-01'` → "Jan 1, 2027". */
-export function fmtDate(ymd: string): string {
-  const [y, m, d] = ymd.split('-').map(Number)
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
+/** A date's year, month and day; a partial one's ("1934", "1934-06", where that's all a source gives) from their first day. */
+export function ymd(date: string): [number, number, number] {
+  const [y, m = 1, d = 1] = date.split('-').map(Number)
+  return [y, m, d]
+}
+
+/** "Jun 30, 1934"; a partial date to what's known: "Jun 1934", "1934". */
+export function fmtDate(date: string): string {
+  const parts = date.split('-').length
+  if (parts === 1) return date
+  const [y, m, d] = ymd(date)
+  const opts: Intl.DateTimeFormatOptions = parts === 2 ? { year: 'numeric', month: 'short' } : { year: 'numeric', month: 'short', day: 'numeric' }
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { ...opts, timeZone: 'UTC' })
 }
 
 /** How long from `since` to `at`, roughly: "18 yrs", "11 mos", "3 wks", "4 days". */
 export function tenure(since: string, at = today()): string {
-  const [y0, m0, d0] = since.split('-').map(Number)
-  const [y1, m1, d1] = at.split('-').map(Number)
+  const [y0, m0, d0] = ymd(since)
+  const [y1, m1, d1] = ymd(at)
   const months = (y1 - y0) * 12 + (m1 - m0) - (d1 < d0 ? 1 : 0)
   const n = (k: number, unit: string) => `${k} ${unit}${k === 1 ? '' : 's'}`
   if (months >= 12) return n(Math.floor(months / 12), 'yr')

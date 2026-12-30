@@ -142,6 +142,8 @@ There are no scores, ratings or picks of "key votes", just the record. Endpoints
 - `electeds leg bill 2024 S4834` prints a bill's history and its roll calls, with every member's vote.
 - `electeds leg check` lists floor roll calls whose counts match no tally in the bill's history. So far that's 22 of 2,543; most are off by a vote or two in the Legislature's own records.
 
+The Senate's nominations and confirmations since 2000 (every appointment it consents to: prosecutors, cabinet officers, authority boards) come from the JSON behind its [nominations page][senate nominations]: `electeds nominations 'Port Authority'` prints each matching nomination, oldest first, with the dates it was received and confirmed (or withdrawn), the nominee's name and residence, and the term ("to replace …, currently set to expire July 1, 2025"). `-n` filters by name, `-s 2024` takes one session, `-j` prints every action as JSON. It keeps each session's JSON in `build/nominations/`, and downloads the current session's again each time.
+
 Each legislator is matched to `people` by the Roster Key in the roster page their term cites. The rest get a slug of their name, and the build lists any whose slug matches someone in `people`, so the match can be checked. So far that's only Nellie Pou, now in Congress.
 
 ## Local development
@@ -215,6 +217,7 @@ See [`TODO.md`].
 [`.github/workflows/ci.yml`]: .github/workflows/ci.yml
 [Time Travel]: https://developers.cloudflare.com/d1/reference/time-travel/
 [njleg downloads]: https://www.njleg.state.nj.us/downloads
+[senate nominations]: https://www.njleg.state.nj.us/senate-nominations
 [leg spec]: specs/legislative-votes.md
 [`schema-leg.sql`]: schema-leg.sql
 [`sources/njleg.yml`]: sources/njleg.yml

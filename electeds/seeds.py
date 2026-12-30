@@ -36,7 +36,14 @@ TERM_KEYS = {
     "acting", "appointed_by", "nominated", "confirmed", "expires",
 }
 ROLE_KEYS = {"role", "title", "start", "end", "observed"}
-YMD_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# A day, or only its month or year where that's all a source gives ("1934", "1934-06"). Compared as strings, a partial
+# date sorts before every day in its month or year, so it counts as the first of them.
+YMD_RE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
+
+
+def first_day(s: str) -> date:
+    """The day a date, partial or not, counts as: `'1934'` → 1934-01-01, `'1934-06'` → 1934-06-01."""
+    return date.fromisoformat((s + "-01-01")[:10])
 CONTACTS_DIR = "contacts"  # files in a directory of this name hold contact details (`load_contacts`)
 CONTACTS_FILE_KEYS = {"checked", "sources", "notes", "contacts"}
 CONTACT_KEYS = {"office", "person", "web", "email", "form", "locations", "sources", "notes"}
@@ -194,8 +201,12 @@ def _ymd(v, where: str, errors: list[str]) -> str | None:
     if v is None:
         return None
     s = v.isoformat() if isinstance(v, date) else str(v)
-    if not YMD_RE.match(s):
-        errors.append(f"{where}: bad date {v!r} (want YYYY-MM-DD)")
+    try:
+        if not YMD_RE.match(s):
+            raise ValueError
+        first_day(s)
+    except ValueError:
+        errors.append(f"{where}: bad date {v!r} (want YYYY-MM-DD, or YYYY-MM or YYYY where only those are known)")
         return None
     return s
 
@@ -567,7 +578,7 @@ def _since(seeds: Seeds) -> None:
     for terms in chains.values():
         since, end = None, None
         for t in sorted(terms, key=lambda t: t.from_date or t.end or ""):
-            if not (end and t.start and (date.fromisoformat(t.start) - date.fromisoformat(end)).days <= CONTINUOUS_DAYS):
+            if not (end and t.start and (first_day(t.start) - first_day(end)).days <= CONTINUOUS_DAYS):
                 since = t.start
             t.since, end = since, t.end
 

@@ -4,7 +4,7 @@
  */
 import { shownAt } from '../areas'
 import { interstate, KIND, STATE_DISTRICTS } from '../kinds'
-import { elected, fmtDate, listed, officeTitle, personParty, personTitles, roleTitles, sortTerms, status, tenure, today } from '../terms'
+import { elected, fmtDate, listed, officeTitle, personParty, personTitles, roleTitles, sortTerms, status, tenure, today, ymd } from '../terms'
 import type { Area, AreaResponse, Contact, PersonResponse, Term } from '../types'
 import { around, bounds, pathD, projector, rings, type Bounds, type Box, type Project, type Shape, type Shapes } from './shapes'
 import { ACCENT, BG, EDGE, H, INK, MUTED, PANEL, W, clip, r1, rect, text, textWidth, wrap } from './svg'
@@ -562,7 +562,7 @@ const local = (title: string) => title.replace(/New Jersey /g, '').replace(/ fro
 
 /** A date as a fractional year. */
 const year = (d: string) => {
-  const [y, m, day] = d.split('-').map(Number)
+  const [y, m, day] = ymd(d)
   return y + (m - 1) / 12 + (day - 1) / 365
 }
 

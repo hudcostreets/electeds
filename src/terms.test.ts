@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { appointment, listed, officeRank, personParty, personTitle, personTitles, roleTitles, seatTitle, sortTerms, status, tenure, termDates, today } from './terms'
+import { appointment, fmtDate, listed, officeRank, personParty, personTitle, personTitles, roleTitles, seatTitle, sortTerms, status, tenure, termDates, today, ymd } from './terms'
 import type { Role, Term } from './types'
 
 const dates = (start_date: string | null, end_date: string | null, observed_on: string | null = null) => ({ start_date, end_date, observed_on })
@@ -162,6 +162,12 @@ test('tenure: whole years, then months, weeks, days', () => {
     tenure('2026-12-27', '2026-12-28'),
     tenure('2026-12-28', '2026-12-28'),
   ]).toEqual(['18 yrs', '11 mos', '1 yr', '11 mos', '1 mo', '3 wks', '1 day', '0 days'])
+})
+
+test('fmtDate: a day, or only the month or year a source gives', () => {
+  expect([fmtDate('1934-06-30'), fmtDate('1934-06'), fmtDate('1934')]).toEqual(['Jun 30, 1934', 'Jun 1934', '1934'])
+  expect([ymd('1934-06-30'), ymd('1934-06'), ymd('1934')]).toEqual([[1934, 6, 30], [1934, 6, 1], [1934, 1, 1]])
+  expect([tenure('1934', '1960-06-01'), tenure('1934-06', '1935-01-15')]).toEqual(['26 yrs', '7 mos'])
 })
 
 test('appointment: who put an appointee there, and when; an acting one; a holdover; nothing for the elected', () => {
