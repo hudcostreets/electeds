@@ -65,3 +65,36 @@ offices:
   terms:
   - name: Peter Corvelli
     party: D
+- id: 34039-clerk
+  type: county_clerk
+  name: Union County Clerk
+  terms:
+  - name: Joanne Rajoppi
+    party: D
+    start: 1996-01-01
+    end: 2026-07-16
+    basis: official
+    sources:
+    - https://ucnj.org/press-releases/public-info/2026/07/16/statement-from-union-county-on-the-passing-of-union-county-clerk-joanne-rajoppi/
+    - https://newjerseyglobe.com/in-memoriam/joanne-rajoppi-legendary-union-county-clerk-dies-at-78/
+    notes: Elected Nov 1995, over Acting Clerk Paul O’Keefe; re-elected every five years through 2025. Died in office. Start is the statutory date (N.J.S.A. 40A:9-63.1). Deputy Clerk Clara C. Fernandez has signed for the office since.
+  - name: Tai Cooper
+    party: D
+    start: 2027-01-01
+    basis: official
+    sources:
+    - https://results.enr.clarityelections.com/NJ/Union/127567/web.345435/#/summary
+    - https://newjerseyglobe.com/local/tai-cooper-elected-union-county-clerk-in-democratic-landslide/
+    notes: 'Tahirah "Tai" Cooper. Won the vacancy election, for a full term, in Nov 2026: 123,229 to 48,471. Start is the statutory date (N.J.S.A. 40A:9-63.1). No report yet of her swearing-in.'
+- id: 34039-surrogate
+  type: county_surrogate
+  name: Union County Surrogate
+  terms:
+  - name: Christopher E. Hudak
+    party: D
+    start: 2022-12-01
+    basis: official
+    sources:
+    - https://ucnj.org/press-releases/public-info/2022/12/01/christopher-hudak-sworn-in-as-new-union-county-surrogate/
+    - https://newjerseyglobe.com/local/union-democrats-hold-four-countywide-offices/
+    notes: Former county commissioner. Appointed by the Governor to finish James S. LaCorte’s term (LaCorte died in 2021); elected Nov 2022. Sworn in by 2022-12-01, the county’s release.

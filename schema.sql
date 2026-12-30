@@ -68,7 +68,7 @@ CREATE TABLE people (
 CREATE TABLE offices (
   id TEXT PRIMARY KEY,           -- e.g. '34017-commissioner'
   type TEXT NOT NULL,            -- governor | lieutenant_governor | state_senate | state_assembly | us_senate | us_house
-                                 -- | county_executive | county_commissioner | sheriff | mayor | municipal_council | municipal_commission
+                                 -- | county_executive | county_commissioner | sheriff | county_clerk | county_surrogate | county_register | mayor | municipal_council | municipal_commission
   name TEXT NOT NULL,
   jurisdiction_id TEXT NOT NULL REFERENCES areas(id)  -- for seats in Congress, the state they represent
 );

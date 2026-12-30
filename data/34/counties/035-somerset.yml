@@ -52,3 +52,28 @@ offices:
   terms:
   - name: Darrin Russo
     party: D
+- id: 34035-clerk
+  type: county_clerk
+  name: Somerset County Clerk
+  terms:
+  - name: Steve Peter
+    party: D
+    start: 2018-01-01
+    basis: official
+    sources:
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    - https://www.insidernj.com/bad-blood-lingers-somerset-day-murphy-swears-history-making-peter-office
+    - https://patch.com/new-jersey/bridgewater/somerset-county-clerk-general-election-2022-steve-peter
+    notes: Unseated Brett Radi (R) in Nov 2017; re-elected 2022. Start is the statutory date (N.J.S.A. 40A:9-63.1). He took the oath 2018-01-05.
+- id: 34035-surrogate
+  type: county_surrogate
+  name: Somerset County Surrogate
+  terms:
+  - name: Bernice Jalloh
+    party: D
+    start: 2021-01-01
+    basis: secondary
+    sources:
+    - https://newjerseyglobe.com/local/somerset/democrats-projected-to-win-full-control-in-somerset/
+    - https://patch.com/new-jersey/bridgewater/2025-election-results-certified-see-how-bridgewater-voted
+    notes: '"Tina" Jalloh. Unseated Frank Bruno (R) in Nov 2020; re-elected Nov 2025, 78,048 to 55,814 (certified). Start is the statutory date (N.J.S.A. 2B:14-1).'

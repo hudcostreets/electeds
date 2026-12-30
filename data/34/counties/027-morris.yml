@@ -62,3 +62,27 @@ offices:
   terms:
   - name: James M. Gannon
     party: R
+- id: 34027-clerk
+  type: county_clerk
+  name: Morris County Clerk
+  terms:
+  - name: Ann F. Grossi
+    party: R
+    start: 2014-01-01
+    basis: official
+    sources:
+    - https://morriscountyclerk.org/About/Ann-F.-Grossi-Esq
+    - https://parsippanyfocus.com/ann-grossi-clinches-third-term-as-morris-county-clerk-with-decisive-victory/
+    notes: Elected 2013, sworn in January 2014; re-elected 2018 and 2023.
+- id: 34027-surrogate
+  type: county_surrogate
+  name: Morris County Surrogate
+  terms:
+  - name: Heather J. Darling
+    party: R
+    start: 2020-01-01
+    basis: official
+    sources:
+    - https://www.morrissurrogate.com/Surrogate-News/Morris-County-Surrogate-Heather-Darling-Sworn-In-for-Second-Term
+    - https://newjerseyglobe.com/local/morris-gop-holds-onto-four-countywide-offices/
+    notes: Former freeholder. Elected 2019; re-elected 2024. Start is the statutory date (N.J.S.A. 2B:14-1).

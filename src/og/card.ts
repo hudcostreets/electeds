@@ -435,7 +435,7 @@ export function ownTerms(r: AreaResponse, room: number): { shown: Term[], more: 
 const ALSO_ORDER = [
   'mayor', 'municipal_council', 'municipal_commission',
   'us_house', 'state_senate', 'state_assembly', 'county_executive', 'county_commissioner', 'sheriff',
-  'governor', 'lieutenant_governor', 'us_senate',
+  'county_clerk', 'county_surrogate', 'county_register', 'governor', 'lieutenant_governor', 'us_senate',
 ]
 const alsoRank = (t: Term) => {
   const i = ALSO_ORDER.indexOf(t.office.type)

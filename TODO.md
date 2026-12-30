@@ -19,6 +19,8 @@ What's next, roughly in order. Agents keep this current: whoever finishes an ite
 - **After the January 2027 reorganization meetings**: the commissioners' chair and vice chair, council presidents, and the town winners taken from news reports.
 - **After 2027-01-03**: Bioguide ids and official portraits for Mullock, Bennett and Hamawy.
 - **January 2027**: Yvonne Lopez's successor (Assembly, District 19).
+- **Gloucester County Clerk**: Frank J. DiMarco, confirmed by the Senate 2026-12-18, once his swearing-in is reported; it also ends his seat on the county board.
+- **After 2027-01-01**: the clerks and surrogates taking office (Atlantic, Bergen, Monmouth, Sussex, Union), whose `start` is the statutory date; Sussex's replacement for Commissioner Carney.
 - **Monday 2027-01-04**: the first weekly roster check likely to find differences ([workflow]).
 
 ## Site and API

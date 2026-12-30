@@ -105,7 +105,7 @@ For New Jersey, including changes already known for January 2027:
 
 - **State**: the governor, lieutenant governor, and all 120 legislators, with their leadership titles (as of 2026-12-20).
 - **Congress**: both senators and all 12 representatives (as of 2026-12-20), and everyone who has held those seats since 1973, on the districts as drawn at the time, from [congress-legislators] (CC0).
-- **Counties**: all 21 counties' commissioners, executives and sheriffs (as of 2026-12-16).
+- **Counties**: all 21 counties' commissioners, executives and sheriffs (as of 2026-12-16), and their clerks and surrogates, and Essex's and Hudson's registers of deeds (as of 2026-12-29).
 - **Towns**: the mayors and councils of Hudson County's 12 towns (as of 2026-12-19).
 - **[Photos](#photos)** of 93 of them: everyone in Congress, the governor and lieutenant governor, 68 of the 120 legislators, and six other county and town officials.
 

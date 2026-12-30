@@ -45,3 +45,27 @@ offices:
   terms:
   - name: James McDonald Sr.
     party: R
+- id: 34041-clerk
+  type: county_clerk
+  name: Warren County Clerk
+  terms:
+  - name: Holly Mackey
+    party: R
+    start: 2018-01-01
+    basis: official
+    sources:
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    - https://newjerseyglobe.com/campaigns/warren-republicans-including-mike-doherty-win-four-countywide-offices/
+    notes: Elected Nov 2017, succeeding Patricia J. Kolb; re-elected 2022, unopposed. Start is the statutory date (N.J.S.A. 40A:9-63.1).
+- id: 34041-surrogate
+  type: county_surrogate
+  name: Warren County Surrogate
+  terms:
+  - name: Michael J. Doherty
+    party: R
+    start: 2022-12-01
+    basis: secondary
+    sources:
+    - https://newjerseyglobe.com/campaigns/warren-republicans-including-mike-doherty-win-four-countywide-offices/
+    - https://en.wikipedia.org/wiki/Michael_J._Doherty
+    notes: State Senator until 2022-11-30. Elected Nov 2022 to the seat Kevin O’Neill held until he died. The county gives 2022-12-01 as his first day; Wikipedia, 2022-11-30.

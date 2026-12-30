@@ -50,3 +50,27 @@ offices:
   terms:
   - name: Fredrick W. Brown
     party: R
+- id: 34019-clerk
+  type: county_clerk
+  name: Hunterdon County Clerk
+  terms:
+  - name: Mary H. Melfi
+    party: R
+    start: 2007-01-01
+    basis: official
+    sources:
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    - https://newjerseyglobe.com/local/how-mary-melfi-defied-democratic-wave-in-hunterdon-county/
+    notes: Elected 2006; re-elected 2011, 2016, 2021 and Nov 2026 (33,636 to 28,016). Start is the statutory date (N.J.S.A. 40A:9-63.1).
+- id: 34019-surrogate
+  type: county_surrogate
+  name: Hunterdon County Surrogate
+  terms:
+  - name: Heidi Rohrbach
+    party: R
+    start: 2024-01-01
+    basis: official
+    sources:
+    - https://www.njcourts.gov/ht/node/976826
+    - https://newjerseyglobe.com/local/gop-wins-county-offices-in-cape-may-hunterdon-monmouth-ocean-salem-sussex-warren-counties/
+    notes: Elected Nov 2023, succeeding Susan J. Hoffman. Start is the statutory date (N.J.S.A. 2B:14-1).

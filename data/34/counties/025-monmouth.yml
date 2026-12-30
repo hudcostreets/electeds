@@ -61,3 +61,37 @@ offices:
   terms:
   - name: Shaun Golden
     party: R
+- id: 34025-clerk
+  type: county_clerk
+  name: Monmouth County Clerk
+  terms:
+  - name: Christine Giordano Hanlon
+    party: R
+    start: 2015-04-01
+    basis: official
+    sources:
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    - https://moremonmouthmusings.net/?p=27926
+    - https://www.insidernj.com/press-release/christine-giordano-hanlon-sworn-second-term-monmouth-county-clerk
+    - https://newjerseyglobe.com/local/monmouth-county-republicans-cruise-to-re-election/
+    notes: Acting clerk from 2015-04-01, after M. Claire French left; confirmed 2015-05-18 as the Governor’s nominee. Elected Nov 2015; re-elected 2020 and 2025.
+- id: 34025-surrogate
+  type: county_surrogate
+  name: Monmouth County Surrogate
+  terms:
+  - name: Maureen T. Raisch
+    party: R
+    start: 2022-01-01
+    end: 2027-01-01
+    basis: official
+    sources:
+    - https://www.visitmonmouth.com/Page.aspx?Id=5509
+    - https://newjerseyglobe.com/local/raisch-will-run-for-monmouth-surrogate/
+    notes: Elected Nov 2021; lost re-election in Nov 2026. Start is the statutory date (N.J.S.A. 2B:14-1).
+  - name: Anthony L. Cherry
+    party: D
+    start: 2027-01-01
+    basis: secondary
+    sources:
+    - https://newjerseyglobe.com/local/how-democrats-turned-monmouth-county-blue-for-the-first-time-in-18-years/
+    notes: Won Nov 2026, 121,239 to 113,638 (unofficial). Start is the statutory date (N.J.S.A. 2B:14-1).

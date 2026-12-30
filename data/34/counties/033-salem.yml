@@ -67,3 +67,28 @@ offices:
   terms:
   - name: Charles M. "Chuck" Miller III
     party: R
+- id: 34033-clerk
+  type: county_clerk
+  name: Salem County Clerk
+  terms:
+  - name: Dale A. Cross
+    party: R
+    start: 2020-01-01
+    basis: official
+    sources:
+    - https://salemcountyclerk.org/about/
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    - https://newjerseyglobe.com/local/salem-gop-sweeps-again/
+    notes: Former freeholder. Elected Nov 2019, succeeding Gilda Gill; re-elected 2024. Start is the statutory date (N.J.S.A. 40A:9-63.1).
+- id: 34033-surrogate
+  type: county_surrogate
+  name: Salem County Surrogate
+  terms:
+  - name: Gordon J. Ostrum Jr.
+    party: R
+    start: 2026-01-01
+    basis: official
+    sources:
+    - https://salemcountyclerk.org/wp-content/uploads/2025/11/Official-Election-Summary-Report-min.pdf
+    - https://www.salemcountynj.gov/wp-content/uploads/2026/01/Minutes-1-7-26-Reorg-mtg-Approved_Optimized.pdf
+    notes: '"Mickey" Ostrum, a county commissioner until he took this office. Elected Nov 2025, 12,500 to 9,558, succeeding Nicki Burke. Start is the statutory date (N.J.S.A. 2B:14-1). He took the oath 2026-01-07.'

@@ -64,7 +64,7 @@ test('seatTitle', () => {
     seatTitle({ id: 'm', type: 'mayor', name: 'Mayor of Jersey City' }, { id: 'm', label: jc }, jc),
     seatTitle({ id: 'c', type: 'municipal_council', name: 'City Council' }, { id: 'c-ward-e', label: 'Ward E' }, jc),
     seatTitle({ id: 'b', type: 'county_commissioner', name: 'Board' }, { id: 'b-district-5', label: 'District 5' }, 'Hudson County'),
-    seatTitle({ id: 's', type: 'surrogate', name: 'Hudson County Surrogate' }, { id: 's', label: 'Hudson County' }, 'Hudson County'),
+    seatTitle({ id: 's', type: 'county_surrogate', name: 'Hudson County Surrogate' }, { id: 's', label: 'Hudson County' }, 'Hudson County'),
   ]).toEqual([
     'Mayor of Jersey City',
     'Jersey City Council Member, Ward E',

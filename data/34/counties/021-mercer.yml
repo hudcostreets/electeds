@@ -72,3 +72,27 @@ offices:
   terms:
   - name: John A. "Jack" Kemler
     party: D
+- id: 34021-clerk
+  type: county_clerk
+  name: Mercer County Clerk
+  terms:
+  - name: Paula Sollami-Covello
+    party: D
+    start: 2006-01-02
+    basis: official
+    sources:
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    - https://newjerseyglobe.com/local/democrats-hold-mercer-clerkship-commission-seats/
+    notes: Also written Sollami Covello. Elected Nov 2005; re-elected 2010, 2015, 2020 and 2025. Start is the statutory date (N.J.S.A. 40A:9-63.1). Jan 1, 2006 was a Sunday.
+- id: 34021-surrogate
+  type: county_surrogate
+  name: Mercer County Surrogate
+  terms:
+  - name: Diane Gerofsky
+    party: D
+    start: 1997-01-01
+    basis: official
+    sources:
+    - https://www.njcourts.gov/ht/node/976826
+    - https://newjerseyglobe.com/local/democrats-sweep-mercer-county/
+    notes: First elected 1996; re-elected to a seventh term in Nov 2026. Start is the statutory date (N.J.S.A. 2B:14-1).

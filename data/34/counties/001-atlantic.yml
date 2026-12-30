@@ -137,3 +137,38 @@ offices:
   - name: Sean Riggin
     party: D
     start: 2027-01-01
+- id: 34001-clerk
+  type: county_clerk
+  name: Atlantic County Clerk
+  terms:
+  - name: Joseph J. Giralo
+    party: R
+    start: 2022-01-01
+    end: 2027-01-01
+    basis: official
+    sources:
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    - https://newjerseyglobe.com/local/giralo-will-seek-2nd-term-as-atlantic-county-clerk/
+    - https://newjerseyglobe.com/local/democratic-wave-sweeps-atlantic-county-ousting-republican-incumbents/
+    notes: Elected Nov 2021; lost re-election in Nov 2026. Start is the statutory date (N.J.S.A. 40A:9-63.1).
+  - name: Lisa Bender
+    party: D
+    start: 2027-01-01
+    basis: secondary
+    sources:
+    - https://ocnjsentinel.com/somers-point-resident-lisa-bender-new-county-clerk/
+    - https://newjerseyglobe.com/local/democratic-wave-sweeps-atlantic-county-ousting-republican-incumbents/
+    - https://www.atlanticcityfocus.com/atlantic-county-clerk-copy/
+    notes: Elizabeth "Lisa" Bender. Won Nov 2026, 49,443 to 41,830 (unofficial). Start is the statutory date (N.J.S.A. 40A:9-63.1).
+- id: 34001-surrogate
+  type: county_surrogate
+  name: Atlantic County Surrogate
+  terms:
+  - name: James Curcio
+    party: R
+    start: 2011-01-01
+    basis: official
+    sources:
+    - https://www.atlanticcountyclerk.org/wp-content/uploads/2026/05/2025-General-Election-Results.pdf
+    - https://downbeach.com/news/2025/feb/24/jim-curcio-announces-bid-for-re-election-as-atlantic-county-surrogate
+    notes: Elected 2010; re-elected 2015, 2020 and 2025 (49,346 to 46,508). Start is the statutory date (N.J.S.A. 2B:14-1).

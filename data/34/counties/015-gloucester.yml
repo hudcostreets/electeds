@@ -59,3 +59,30 @@ offices:
   terms:
   - name: Carmel Morina
     party: D
+- id: 34015-clerk
+  type: county_clerk
+  name: Gloucester County Clerk
+  terms:
+  - name: James N. Hogan
+    party: D
+    start: 1998-01-01
+    end: 2026-12-01
+    basis: secondary
+    sources:
+    - https://www.inquirer.com/south-jersey/james-hogan-gloucester-county-clerk-20261204.html
+    - https://newjerseyglobe.com/local/dimarco-slated-to-become-new-gloucester-county-clerk/
+    - https://newjerseyglobe.com/legislature/174126/
+    - https://newjerseyglobe.com/local/hogan-still-mulling-re-election-bid-in-gloucester/
+    notes: First elected Nov 1997, as a Republican; a Democrat since 2002. Retired 2026-11-30. Start is the statutory date (N.J.S.A. 40A:9-63.1). Deputy Clerk Heather L. Pool acted from 2026-12-01. The Senate confirmed Commissioner Director Frank J. DiMarco as clerk on 2026-12-18; his swearing-in has not been reported.
+- id: 34015-surrogate
+  type: county_surrogate
+  name: Gloucester County Surrogate
+  terms:
+  - name: Giuseppe Chila
+    party: D
+    start: 2019-01-01
+    basis: official
+    sources:
+    - https://gloucestercountynj.gov/directory.aspx?EID=65
+    - https://www.njcourts.gov/ht/node/976826
+    notes: Joe Chila. Elected 2018; re-elected 2023. Start is the statutory date (N.J.S.A. 2B:14-1).

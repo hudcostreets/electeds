@@ -141,3 +141,39 @@ offices:
   terms:
   - name: Amir Jones
     party: D
+- id: 34013-clerk
+  type: county_clerk
+  name: Essex County Clerk
+  terms:
+  - name: Christopher J. Durkin
+    party: D
+    start: 2006-01-01
+    basis: official
+    sources:
+    - http://www.essexclerk.com/About
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    notes: Sworn in 2006-01-01 (the county); re-elected 2010, 2015, 2020 and 2025.
+- id: 34013-surrogate
+  type: county_surrogate
+  name: Essex County Surrogate
+  terms:
+  - name: Alturrick Kenney
+    party: D
+    start: 2019-01-02
+    basis: official
+    sources:
+    - https://essexsurrogate.com/the-surrogate/
+    - https://essexcountynj.org/?p=4088
+    notes: Former Newark deputy mayor. Sworn in 2019-01-02; re-elected Nov 2023.
+- id: 34013-register
+  type: county_register
+  name: Essex County Register of Deeds and Mortgages
+  terms:
+  - name: Juan M. Rivera Jr.
+    party: D
+    start: 2020-01-01
+    basis: official
+    sources:
+    - https://essexregisternj.gov/about-the-register/
+    - https://newjerseyglobe.com/local/essex/democrats-win-in-essex-sheriff-and-register-of-deeds-races/
+    notes: Elected Nov 2019, succeeding Dana Rone; re-elected Nov 2024.

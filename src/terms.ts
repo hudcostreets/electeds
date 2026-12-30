@@ -25,7 +25,7 @@ export function listed(w: Window, at = today(), now = today()): boolean {
 
 /** Display order of offices within a jurisdiction; unlisted types go last. */
 const OFFICE_ORDER = [
-  'county_executive', 'county_commissioner', 'sheriff',
+  'county_executive', 'county_commissioner', 'sheriff', 'county_clerk', 'county_surrogate', 'county_register',
   'mayor', 'municipal_council', 'municipal_commission',
   'governor', 'lieutenant_governor', 'state_senate', 'state_assembly',
   'us_senate', 'us_house',
@@ -39,7 +39,7 @@ export function officeRank(type: string): number {
 /** A seat in Congress, whose `jurisdiction` is the state it represents. */
 export const isFederal = (officeType: string): boolean => officeType.startsWith('us_')
 
-/** "Hudson County Commissioner", "Mayor of Hoboken"; unlisted types use the office's own name. */
+/** "Hudson County Commissioner", "Mayor of Hoboken"; unlisted types use the office's own name ("Hudson County Clerk"). */
 export function officeTitle(type: string, officeName: string, jurisdiction: string): string {
   switch (type) {
     case 'county_commissioner':

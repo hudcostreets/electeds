@@ -78,3 +78,29 @@ offices:
   terms:
   - name: Thomas Adamo
     party: D
+- id: 34031-clerk
+  type: county_clerk
+  name: Passaic County Clerk
+  terms:
+  - name: Danielle Ireland-Imhof
+    party: D
+    start: 2019-01-01
+    basis: official
+    sources:
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    - https://www.insidernj.com/ireland-imhof-beats-fava-passaic-clerk-dem-freeholders-re-elected
+    - https://newjerseyglobe.com/legislature/corrado-republicans-can-keep-passaic-clerk-seat/
+    notes: Elected Nov 2018 to the seat Kristin Corrado left for the State Senate; re-elected 2023. Start is the statutory date (N.J.S.A. 40A:9-63.1).
+- id: 34031-surrogate
+  type: county_surrogate
+  name: Passaic County Surrogate
+  terms:
+  - name: Zoila S. Cassanova
+    party: D
+    start: 2022-01-01
+    basis: secondary
+    sources:
+    - https://newjerseyglobe.com/local/passaic-dems-pick-casanova-for-surrogate/
+    - https://newjerseyglobe.com/local/bartlett-wins-in-passaic-gop-picks-up-one-county-commissioner-seat/
+    - https://newjerseyglobe.com/local/passaic-democrats-win/
+    notes: Elected Nov 2021 (52,345 to 50,689), succeeding Bernice Toledo; re-elected Nov 2026. Start is the statutory date (N.J.S.A. 2B:14-1).

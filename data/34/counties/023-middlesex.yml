@@ -57,3 +57,29 @@ offices:
   terms:
   - name: Mildred S. Scott
     party: D
+- id: 34023-clerk
+  type: county_clerk
+  name: Middlesex County Clerk
+  terms:
+  - name: Nancy J. Pinkin
+    party: D
+    start: 2021-01-01
+    basis: official
+    sources:
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    - https://newjerseyglobe.com/local/middlesex/pinkin-wins-middlesex-clerk/
+    - https://newjerseyglobe.com/local/middlesex-democrats-sweep-county-races/
+    notes: Former Assembly member. Elected Nov 2020; re-elected 2025.
+- id: 34023-surrogate
+  type: county_surrogate
+  name: Middlesex County Surrogate
+  terms:
+  - name: Claribel Cortes
+    party: D
+    start: 2021-03-26
+    basis: official
+    sources:
+    - https://www.njcourts.gov/ht/node/976826
+    - https://newjerseyglobe.com/local/cortes-sworn-in-as-new-middlesex-surrogate/
+    - https://newjerseyglobe.com/local/middlesex-democrats-sweep-county-elections-extending-35-year-winning-streak/
+    notes: Appointed by the Governor after Kevin Hoagland retired; confirmed 2021-03-25, sworn in the next day. Elected Nov 2021; re-elected Nov 2026.

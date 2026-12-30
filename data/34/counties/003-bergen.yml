@@ -68,3 +68,36 @@ offices:
   terms:
   - name: Anthony Cureton
     party: D
+- id: 34003-clerk
+  type: county_clerk
+  name: Bergen County Clerk
+  terms:
+  - name: John S. Hogan
+    party: D
+    start: 2012-01-02
+    basis: official
+    sources:
+    - https://www.bergencountyclerk.gov/About
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    - https://media.newjerseyglobe.com/wp-content/uploads/2026/11/17151831/Bergen-2026-Results-All-Contests-17Nov26.pdf
+    notes: Elected Nov 2011; re-elected 2016, 2021 and Nov 2026 (197,163 to 112,488, unofficial). Start is the statutory date (N.J.S.A. 40A:9-63.1). Jan 1, 2012 was a Sunday.
+- id: 34003-surrogate
+  type: county_surrogate
+  name: Bergen County Surrogate
+  terms:
+  - name: Michael R. Dressler
+    party: D
+    start: 1997-01-01
+    end: 2025-12-04
+    basis: secondary
+    sources:
+    - https://newjerseyglobe.com/in-memoriam/michael-dressler-bergen-county-surrogate-dies/
+    notes: First elected 1996; died in office. Deputy Surrogate Sharon A. Borys has acted since. Start is the statutory date (N.J.S.A. 2B:14-1).
+  - name: Linda H. Schwager
+    party: D
+    start: 2027-01-01
+    basis: secondary
+    sources:
+    - https://media.newjerseyglobe.com/wp-content/uploads/2026/11/17151831/Bergen-2026-Results-All-Contests-17Nov26.pdf
+    - https://newjerseyglobe.com/local/ex-oakland-mayor-seeking-support-for-bergen-surrogate/
+    notes: Former mayor of Oakland. Won the open seat in Nov 2026, 192,538 to 115,139 (unofficial). Start is the statutory date (N.J.S.A. 2B:14-1). She may have been sworn in once the result was certified, for the rest of 2026; not confirmed.

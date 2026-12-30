@@ -42,6 +42,8 @@ offices:
   - name: Chris Carney
     seat: at-large
     party: R
+    end: 2027-01-01
+    notes: leaves the board on taking office as County Clerk
   - name: Alan Henderson
     seat: at-large
     party: R
@@ -54,3 +56,39 @@ offices:
   terms:
   - name: Michael F. Strada
     party: R
+- id: 34037-clerk
+  type: county_clerk
+  name: Sussex County Clerk
+  terms:
+  - name: Jeffrey M. Parrott
+    party: R
+    start: 2012-01-02
+    end: 2027-01-01
+    basis: official
+    sources:
+    - https://www.sussexcountyclerk.org/
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    - https://newjerseyglobe.com/local/parrott-will-retire-after-15-years-as-sussex-county-clerk/
+    - https://patch.com/new-jersey/hopatcong-sparta/county-clerk-parrot-wins-big
+    notes: Former freeholder and mayor of Wantage. Elected Nov 2011; re-elected 2016 and 2021; retiring. Start is the statutory date (N.J.S.A. 40A:9-63.1). Jan 1, 2012 was a Sunday. Patch says he had been filling in since May 2011; NJ Globe doesn’t mention it.
+  - name: Chris Carney
+    party: R
+    start: 2027-01-01
+    basis: official
+    sources:
+    - https://www.sussex.nj.us/DocumentCenter/View/4874/2026-NOV-3-GE---OFFICIAL-results---countywide-SUPP
+    - https://newjerseyglobe.com/local/carney-joins-race-for-sussex-county-clerk/
+    notes: County commissioner and former mayor of Frankford. Won Nov 2026, 30,436 to 26,216 (certified 2026-11-18). Start is the statutory date (N.J.S.A. 40A:9-63.1).
+- id: 34037-surrogate
+  type: county_surrogate
+  name: Sussex County Surrogate
+  terms:
+  - name: Gary R. Chiusano
+    party: R
+    start: 2013-02-11
+    basis: official
+    sources:
+    - https://www.sussex.nj.us/DocumentCenter/View/3608/November-5-2013-General-Election-Winners-List-PDF
+    - https://www.sussex.nj.us/DocumentCenter/View/3067/Nov-7-2023-GE-OFFICIAL-summary-rpt-with-write-ins-suppressed-PDF
+    - https://en.wikipedia.org/wiki/Gary_R._Chiusano
+    notes: Assembly member 2008–2013. Appointed in Feb 2013 (the date is Wikipedia’s); elected Nov 2013; re-elected 2018 and 2023 (unopposed).

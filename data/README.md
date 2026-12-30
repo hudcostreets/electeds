@@ -72,6 +72,7 @@ The DB derives each term's `since`, the start of unbroken service in the office:
 | `state_senate`, `state_assembly` | New Jersey State Senator, New Jersey Assembly Member |
 | `us_senate`, `us_house` | U.S. Senator from New Jersey, U.S. Representative from New Jersey |
 | `county_executive`, `county_commissioner`, `sheriff` | Hudson County Executive, … |
+| `county_clerk`, `county_surrogate`, `county_register` | the office's `name`: Hudson County Clerk, Essex County Register of Deeds and Mortgages |
 | `mayor`, `municipal_council`, `municipal_commission` | Mayor of Hoboken, … |
 
 A new type needs a title and a place in the order, in [`src/terms.ts`].
@@ -174,7 +175,7 @@ contacts:
 - `people.yml`: Wikidata ids for all of those but one and for 13 of Hudson's county and town officials, Bioguide ids for Congress, and photos of 96 people (everyone in Congress, the governor and lieutenant governor, 69 of the 120 legislators, and eight other county and town officials). [`specs/done/headshots.md`] lists who's missing, and why.
 - `34/munis/*.yml`: the mayors and councils (or commissions) of Hudson County's 12 towns, with ward districts where they have them, as of 2026-12-19 (Weehawken 2026-12-29), including people taking office 2027-01-01. The four people newly elected in Kearny and Harrison are `basis: secondary`: the county's certified results refuse automated access.
 - `34/contacts/`: contact details for the Legislature and Congress (generated, 2026-12-29), the Governor and Lieutenant Governor (`state.yml`), and Hudson County's officials and its towns' (2026-12-29): 95 of the 102 county and town officials in office or about to be, and each town's council or commission (its clerk). Missing: the seven taking office 2027-01-01. Weehawken's site and the Governor's pages refuse some automated requests, so they were read in a browser.
-- `34/counties/*.yml`: all 21 NJ counties' commissioners, county executives (5 counties) and sheriffs, as of 2026-12-16, including people taking office 2027-01-01. Bootstrapped from household-vehicles@`f75b2fd` (`data/officials/nj_county_officials.json` and its README, which lists the research gaps), then hand-edited. Counties whose rosters couldn't be checked against the county's own site are `basis: secondary`: Atlantic, Mercer, Middlesex, Passaic, Somerset, Warren.
+- `34/counties/*.yml`: all 21 NJ counties' commissioners, county executives (5 counties) and sheriffs, as of 2026-12-16, including people taking office 2027-01-01. Bootstrapped from household-vehicles@`f75b2fd` (`data/officials/nj_county_officials.json` and its README, which lists the research gaps), then hand-edited. Counties whose rosters couldn't be checked against the county's own site are `basis: secondary`: Atlantic, Mercer, Middlesex, Passaic, Somerset, Warren. Each county's clerk and surrogate, and the registers of deeds in Essex and Hudson (every other county has merged that office into the clerk's, N.J.S.A. 40A:9-80), were added 2026-12-29, with each term's own sources and `basis`. A `start` with no reported oath is the statutory one, January 1 after the election (N.J.S.A. 40A:9-63.1, 2B:14-1, 40A:9-83; for a clerk, January 2 when January 1 is a Sunday).
 
 [every week]: ../README.md#weekly-updates
 [congress-legislators]: https://github.com/unitedstates/congress-legislators

@@ -52,3 +52,28 @@ offices:
   terms:
   - name: Michael G. Mastronardy
     party: R
+- id: 34029-clerk
+  type: county_clerk
+  name: Ocean County Clerk
+  terms:
+  - name: John P. Kelly
+    party: R
+    start: 2026-01-01
+    basis: official
+    sources:
+    - https://co.ocean.nj.us/GalleryWP/new-leadership-at-the-ocean-county-clerks-office/
+    - http://www.co.ocean.nj.us//WebContentFiles//a06cd2f9-fa15-485d-ae91-44201ec7a7db.pdf
+    - https://newjerseyglobe.com/local/colabella-will-retire-as-ocean-county-clerk/amp/
+    notes: '"Jack" Kelly, a county commissioner until he took this office. Elected Nov 2025, 180,224 to 81,582 (official canvass), to the seat Scott M. Colabella left at the end of 2024; Deputy Clerk John Catalano acted in 2025. Start is the statutory date (N.J.S.A. 40A:9-63.1). He took the oath 2026-01-08.'
+- id: 34029-surrogate
+  type: county_surrogate
+  name: Ocean County Surrogate
+  terms:
+  - name: Jeffrey W. Moran
+    party: R
+    start: 2003-06-17
+    basis: official
+    sources:
+    - https://www.co.ocean.nj.us/Surrogate/frmAbout.aspx
+    - https://newjerseyglobe.com/local/gop-wins-county-offices-in-cape-may-hunterdon-monmouth-ocean-salem-sussex-warren-counties/
+    notes: Appointed by the Governor after Franklin V. Fischer died; elected Nov 2003; re-elected 2008, 2013, 2018 and 2023.

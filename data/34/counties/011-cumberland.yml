@@ -85,3 +85,27 @@ offices:
   - name: Robert A. Austino
     party: D
     start: 2027-01-01
+- id: 34011-clerk
+  type: county_clerk
+  name: Cumberland County Clerk
+  terms:
+  - name: Celeste M. Riley
+    party: D
+    start: 2015-01-01
+    basis: official
+    sources:
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    - https://en.wikipedia.org/wiki/Celeste_Riley
+    - https://newjerseyglobe.com/local/cumberland/cumberland-democrats-retain-clerkship-flip-commissioner-seat/
+    notes: Former Assembly member (District 3). Unseated Gloria Noto (R) in Nov 2014; re-elected 2019 and 2024.
+- id: 34011-surrogate
+  type: county_surrogate
+  name: Cumberland County Surrogate
+  terms:
+  - name: Rudolph A. Luisi
+    party: R
+    start: 2024-01-01
+    basis: official
+    sources:
+    - https://cumberlandcountynj.gov/surrogate-history
+    notes: '"Skip" Luisi. Elected Nov 2023, succeeding Douglas M. Rainear. Start is the statutory date (N.J.S.A. 2B:14-1).'

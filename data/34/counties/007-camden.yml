@@ -58,3 +58,28 @@ offices:
   terms:
   - name: Charles "Chuck" Billingham
     party: D
+- id: 34007-clerk
+  type: county_clerk
+  name: Camden County Clerk
+  terms:
+  - name: Pamela R. Lampitt
+    party: D
+    start: 2025-01-01
+    basis: official
+    sources:
+    - https://camdencounty.com/wp-content/elections/general2024/2024_General_Election_Canvasser.pdf
+    - https://camdencounty.com/understanding-camden-county-government/about-camden-county-row-officers
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    notes: Former Assembly member (District 6). Elected Nov 2024, 149,690 to 84,229, succeeding Joseph Ripa. Start is the statutory date (N.J.S.A. 40A:9-63.1).
+- id: 34007-surrogate
+  type: county_surrogate
+  name: Camden County Surrogate
+  terms:
+  - name: Michelle A. Gentek-Mayer
+    party: D
+    start: 2016-01-01
+    basis: official
+    sources:
+    - https://camdencounty.com/contact/surrogate-michelle-gentek-mayer
+    - https://newjerseyglobe.com/local/democrats-retain-camden-county-offices/
+    notes: Elected Nov 2015; re-elected 2020 and 2025. Sworn in January 2016 (the county); start is the statutory date (N.J.S.A. 2B:14-1).

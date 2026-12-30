@@ -57,3 +57,28 @@ offices:
   terms:
   - name: James H. Kostoplis
     party: D
+- id: 34005-clerk
+  type: county_clerk
+  name: Burlington County Clerk
+  terms:
+  - name: Joanne Schwartz
+    party: D
+    start: 2019-01-01
+    basis: official
+    sources:
+    - https://nj.gov/state/elections/vote-county-election-officials.shtml
+    - https://newjerseyglobe.com/local/burlington/schwartz-wins-burlington-clerk-race-by-wide-margin/amp/
+    - https://newjerseyglobe.com/local/burlington-dems-hold-three-county-offices/
+    notes: Unseated Tim Tyler (R) in Nov 2018; re-elected 2023. Start is the statutory date (N.J.S.A. 40A:9-63.1).
+- id: 34005-surrogate
+  type: county_surrogate
+  name: Burlington County Surrogate
+  terms:
+  - name: Brian J. Carlin
+    party: D
+    start: 2022-01-01
+    basis: official
+    sources:
+    - https://www.burlingtoncountynj.gov/DocumentCenter/View/26254/2026-General-Election-Election-Summary-Report-PDF
+    - https://newjerseyglobe.com/campaigns/democrats-complete-another-burlington-county-sweep-extending-control-of-county-government/
+    notes: Former mayor of Burlington Township. Elected Nov 2021; re-elected Nov 2026, 111,752 to 54,843 (county summary report, 2026-11-18). Start is the statutory date (N.J.S.A. 2B:14-1).
