@@ -10,6 +10,7 @@ What's next, roughly in order. Agents keep this current: whoever finishes an ite
   - 4: Hudson's county commissioners (freeholders) before the 2022 map.
   - 5: earlier maps: congressional boundaries for the 1972, 1982 and 1984 maps (UCLA's shapefiles, if their license allows), and legislative maps before 1991, rebuilt from the apportionment lists.
 - **Term starts** for county and town officials, most of whom have only the date a source confirmed them: from election results and swearing-in records.
+- **Appointed offices** ([spec][appointed spec]): the Attorney General and the county prosecutors, then NJ Transit's and the Turnpike Authority's boards, then the Port Authority's (with New York's side), then the Gateway Development Commission. Waiting for a go-ahead on the spec.
 - **Legislative records** ([spec][leg spec]): phase 2 (back to 1988), then phase 3 (endpoints and pages).
 - **Photos** of the 52 legislators and the county and town officials without one: they need permission from the Legislature, the county and the towns ([who to ask][photo gaps]).
 
@@ -28,6 +29,7 @@ What's next, roughly in order. Agents keep this current: whoever finishes an ite
 
 [contacts spec]: specs/contacts.md
 [history spec]: specs/person-links-and-history.md
+[appointed spec]: specs/appointed-offices.md
 [leg spec]: specs/legislative-votes.md
 [photo gaps]: specs/done/headshots-second-pass.md
 [workflow]: .github/workflows/rosters.yml
