@@ -23,7 +23,7 @@ function TermCard({ term }: { term: Term }) {
       <h3><AreaLink area={term.seat.area}>{term.acting ? `Acting ${term.title}` : term.title}</AreaLink></h3>
       <p>
         {roles.map(r => <span key={r} className="role">{r}</span>)}
-        {termDates(term) || `In office; start date not confirmed yet (last checked ${fmtDate(term.observed_on!)})`}
+        {termDates(term) || `In office as of ${fmtDate(term.observed_on!)}; start date not known yet`}
       </p>
       {appointed.length > 0 && <p className="appointment">{appointed.join('. ')}.</p>}
       {term.notes && <p className="muted">{term.notes}</p>}

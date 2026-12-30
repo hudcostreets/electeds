@@ -233,7 +233,7 @@ function AreaView({ data }: { data: AreaResponse }) {
         <div className="rest">
           {!table && above.some(t => listed(t, at)) && (
             <Section title={`Also representing ${area.name}`}>
-              <Officials terms={above} at={at} />
+              <Officials terms={above} at={at} fold />
               {split && (
                 <p className="muted">
                   {area.name} is split between {split}. <Link to="/find">Look up an address</Link> to see which it’s in.

@@ -1,0 +1,162 @@
+area: '34'
+as_of: 2026-12-29
+basis: official
+sources:
+- https://www.njta.gov/about/leadership/
+- https://www.njleg.state.nj.us/senate-nominations
+notes: |-
+  The New Jersey Turnpike Authority runs the Turnpike (including the Newark Bay–Hudson County Extension, I-78 through Bayonne and Jersey City) and the Garden State Parkway.
+
+  N.J.S.A. 27:23-3 (P.L.2003, c.79, s.6, unamended since; text at https://pub.njleg.gov/bills/2002/PL03/79_.HTM): eight members, "the Commissioner of Transportation, ex officio, or his designee; five members appointed by the Governor, with the advice and consent of the Senate, and two members appointed by the Governor, one upon recommendation of the President of the Senate and the other upon recommendation of the Speaker of the General Assembly". Appointed members serve five years "and until his successor is appointed and has qualified". The Senate-confirmed seats are staggered, one expiring each February 14 (per the Senate's nomination listings; the statute names no date). The Governor designates the chair and vice chair; the board elects a secretary and treasurer, who need not be members. No action takes effect until ten days after the minutes reach the Governor, who may veto any of it.
+
+  The Executive Director is the authority's chief executive (by-laws art. III.F), appointed by the board under N.J.S.A. 27:23-5(m).
+
+  Members' start dates are their first board meeting where the minutes show one, since oath dates aren't published. The vacant seat is the Senate President's: Ulises Diaz held it from 2016 until moving to a Senate-confirmed seat in 2024, and the board has had seven members since (the 2026-10-20 minutes list the seven here).
+
+  The minutes are scanned on njta.gov; the State Library's copies (dspace.njstatelib.org) have text.
+offices:
+- id: 34-turnpike-board
+  type: authority_board
+  name: New Jersey Turnpike Authority Board of Commissioners
+  seats:
+  - id: transportation-commissioner
+    label: Transportation Commissioner (ex officio)
+    selection: ex_officio
+    ex_officio: 34-transportation-commissioner
+  - id: public
+    label: Public member
+    members: 5
+    selection: appointed
+    appointed_by: 34-governor
+    confirmed_by: 34-state-senate
+  - id: senate-president
+    label: Recommended by the Senate President
+    selection: appointed
+    appointed_by: 34-governor
+  - id: speaker
+    label: Recommended by the Assembly Speaker
+    selection: appointed
+    appointed_by: 34-governor
+  terms:
+  - name: Priya Jain
+    seat: transportation-commissioner
+    observed: 2026-02-11
+    notes: A member while she is commissioner (the date is when she is first recorded as acting commissioner); chair by the Governor's designation (N.J.S.A. 27:23-3(C)), not ex officio. Her first board meeting, as chair, was March 4, 2026. Joseph Bertoni, interim commissioner, presided in January 2026, after Francis O'Connor.
+    roles:
+    - role: director
+      title: Chair
+      observed: 2026-03-04
+    sources:
+    - https://www.njta.gov/document/minutes-bm-3-4-2026/
+    - https://www.njta.gov/document/minutes-bm-1-27-2026/
+    - https://www.njta.gov/about/leadership/
+  - name: Ulises E. Diaz
+    seat: public
+    start: 2009-03-31
+    end: 2016-06-23
+    notes: Confirmed by the Senate March 16, 2009, "to replace Joseph P. Miele, resigned"; the start is the first meeting the minutes show Diaz at. The end is the date of Governor Christie's release moving Diaz to the Senate President's seat and nominating John Visceglia for this one.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/c6ea31b6-ae9a-4657-8368-72bc0074526c
+    - https://dspace.njstatelib.org/items/42abb725-0702-4df0-b5ce-bcd24d59a5ce
+  - name: Ulises E. Diaz
+    seat: senate-president
+    start: 2016-06-23
+    end: 2024-03-18
+    notes: A direct appointment by Governor Christie upon the Senate President's recommendation. The end is the date the Senate confirmed Diaz to a Senate-confirmed seat; the day of the move isn't recorded.
+    sources:
+    - https://dspace.njstatelib.org/items/42abb725-0702-4df0-b5ce-bcd24d59a5ce
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Ulises E. Diaz
+    seat: public
+    start: 2024-03-18
+    nominated: 2025-11-20
+    confirmed: 2026-01-12
+    notes: Confirmed March 18, 2024, for the term ending February 14, 2025, then renominated "to succeed himself" and confirmed again January 12, 2026; that term runs to about February 2030. Vice Chair since about January 2020 (the first minutes with that title).
+    roles:
+    - role: deputy_director
+      title: Vice Chair
+      observed: 2020-01-28
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/5676c434-82d6-4a1f-ad67-709f40f90def
+    - https://dspace.njstatelib.org/items/4dd40ce7-2471-4258-9471-7413120ccb6e
+    - https://www.njta.gov/about/leadership/
+  - name: Michael R. DuPont
+    seat: public
+    observed: 2009-05-04
+    nominated: 2022-11-03
+    confirmed: 2023-05-22
+    notes: On the board since about 2005 (first listed in the 2005 annual report; the date DuPont joined isn't published, so the date here is the 2009 reconfirmation). Reconfirmed again in 2023, "to succeed himself ... currently set to expire Febuary 14, 2023" [sic], so whether DuPont is a holdover depends on which term that meant. The authority's treasurer, elected by the board, since about 2006.
+    roles:
+    - title: Treasurer
+      observed: 2026-12-29
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/ecf2c95e-350e-4d21-b498-56b65490c391
+    - https://dspace.njstatelib.org/items/0d33db4d-0093-443a-9cd7-e7bb06ad12fa
+    - https://www.njta.gov/about/leadership/
+  - name: Ronald Gravino
+    seat: public
+    start: 2011-01-25
+    nominated: 2017-02-27
+    confirmed: 2017-06-29
+    expires: 2022-02-14
+    notes: The start is the meeting that introduced Gravino as a new commissioner. Vice Chair from February 2011 to about December 2019. The 2017 term's end isn't stated; the next term in the seat runs to February 14, 2027 (per the nominations of a replacement), so this one ended February 14, 2022, and Gravino has served since until a successor qualifies. Governor Murphy nominated Gregory Lalevee (2022) and Michael Delamater (2025) as successors; the Senate voted on neither.
+    roles:
+    - role: deputy_director
+      title: Vice Chair
+      start: 2011-02-23
+      end: 2020-01-28
+    sources:
+    - https://dspace.njstatelib.org/items/fa1085a3-9082-484a-86a6-42a14d0c03de
+    - https://dspace.njstatelib.org/items/6cf3996d-bf7d-4554-a4db-90a639a9ac39
+    - https://dspace.njstatelib.org/items/53bf4090-af87-4d5b-8890-99ba5dbb49b9
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Raphael Salermo
+    seat: public
+    start: 2017-07-25
+    nominated: 2025-11-20
+    confirmed: 2025-12-22
+    notes: First confirmed June 29, 2017; the start is Salermo's first board meeting. Reconfirmed in 2023 and, "to succeed himself", in December 2025, for a term to about February 2029.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/bbb058b0-6297-4d25-90b3-6271bb76ae23
+  - name: Francisco Maldonado-Ramírez
+    seat: public
+    start: 2023-03-28
+    nominated: 2022-11-03
+    confirmed: 2023-03-20
+    expires: 2026-02-14
+    notes: Confirmed "to replace Raymond Pocino" (who resigned in 2021) for the term ending February 14, 2026; no successor has been nominated. The start is Maldonado-Ramírez's first board meeting.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/82f81a54-99cd-44ab-b046-40583f2a0dc8
+  - name: John S. Wisniewski
+    seat: speaker
+    start: 2024-02-27
+    notes: Appointed by Governor Murphy on Assembly Speaker Craig Coughlin's recommendation, which needs no Senate vote; succeeded John Minella. The start is Wisniewski's first board meeting; the appointment's date wasn't found. A former Assembly member.
+    sources:
+    - https://www.njta.gov/document/board-meeting-minutes-2-27-2024/
+    - https://dspace.njstatelib.org/items/afe30219-7126-4bb0-abfe-2d949949e663
+    - https://newjerseyglobe.com/legislature/wisniewski-rejoins-government-as-turnpike-authority-commissioner/
+- id: 34-turnpike-executive-director
+  type: authority_executive
+  name: New Jersey Turnpike Authority Executive Director
+  selection: hired
+  appointed_by: 34-turnpike-board
+  terms:
+  - name: James D. Carone
+    start: 2023-07-25
+    end: 2026-02-09
+    notes: Acting executive director from spring 2023; the appointment was announced at the July 25, 2023 meeting. Retired.
+    sources:
+    - https://dspace.njstatelib.org/items/c1d12945-596c-48d1-b4fb-ea300c4aef3e
+    - https://www.njta.gov/document/minutes-bm-1-27-2026/
+  - name: Kris Kolluri
+    start: 2026-02-09
+    notes: Appointed by the board on January 27, 2026 (Resolution 2026-01-034), on Governor Sherrill's recommendation, effective February 9, at a salary of one dollar. Also President and CEO of NJ TRANSIT.
+    sources:
+    - https://www.njta.gov/document/minutes-bm-1-27-2026/
+    - https://www.njta.gov/about/leadership/kris-kolluri-esq-executive-director/
+    - https://www.nj.gov/govelect/news/20260108b.shtml

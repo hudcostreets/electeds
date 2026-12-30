@@ -56,7 +56,10 @@ def office_fields(o: Office) -> dict:
 
 
 def seat_fields(s: Seat) -> dict:
-    appointed = {"selection": s.selection, "appointed_by": s.appointed_by, "confirmed_by": s.confirmed_by} if s.selection != "elected" else {}
+    appointed = {
+        k: v for k, v in {"selection": s.selection, "appointed_by": s.appointed_by, "confirmed_by": s.confirmed_by, "ex_officio": s.ex_officio}.items()
+        if v
+    } if s.selection != "elected" else {}
     return {"office_id": s.office_id, "area_id": s.area_id, "label": s.label, "members": s.members, **appointed}
 
 

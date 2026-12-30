@@ -41,7 +41,7 @@ export function Dates({ term, at }: { term: Term, at: string }) {
         ? <Tenure term={term} at={at} />
         : (
           <Tooltip content="In office on this date; we don’t have the start of the term yet">
-            <span className="muted">confirmed {fmtDate(term.observed_on!)}</span>
+            <span className="muted">in office as of {fmtDate(term.observed_on!)}</span>
           </Tooltip>
         )}
       {term.end_date && <span className="soon leaves">leaves {fmtDate(term.end_date)}</span>}
@@ -86,7 +86,7 @@ function Offices({ terms, at }: { terms: Term[], at: string }) {
     return (
       <div key={id} className="office">
         <h3>{ts[0].office.name}</h3>
-        <ul className="officials">
+        <ul className={ts[0].office.type === 'authority_board' ? 'officials board' : 'officials'}>
           {groupBy(ts, t => t.seat.id).flatMap(([, seatTerms]) => seatTerms)
             .map(t => <Row key={t.id} term={t} at={at} seat={multi} />)}
         </ul>
@@ -97,9 +97,9 @@ function Offices({ terms, at }: { terms: Term[], at: string }) {
 
 /**
  * Each office's current holders at `at`, each seat's incoming ones right after it; appointed offices after elected ones,
- * under their own heading (unless `together`).
+ * under their own heading (unless `together`), folded away if `fold` (the state's appointees, on a county's page).
  */
-export function Officials({ terms, at, together = false }: { terms: Term[], at: string, together?: boolean }) {
+export function Officials({ terms, at, together = false, fold = false }: { terms: Term[], at: string, together?: boolean, fold?: boolean }) {
   const shown = sortTerms(terms, at).filter(t => listed(t, at))
   const unconfirmed = terms.filter(t => status(t, at) === 'unconfirmed').length
   const appointed = together ? [] : shown.filter(t => !elected(t))
@@ -108,12 +108,22 @@ export function Officials({ terms, at, together = false }: { terms: Term[], at: 
       {shown.length > 0
         ? <Offices terms={together ? shown : shown.filter(elected)} at={at} />
         : <p className="muted">No officials on record for {fmtDate(at)}.</p>}
-      {appointed.length > 0 && (
-        <div className="appointees">
-          <h3 className="group">Appointed</h3>
-          <Offices terms={appointed} at={at} />
-        </div>
-      )}
+      {appointed.length > 0 && (fold
+        ? (
+          <details className="appointees">
+            <summary>
+              <h3 className="group">Appointed</h3>
+              <span className="muted">{[...new Set(appointed.map(t => t.office.name))].join(', ')}</span>
+            </summary>
+            <Offices terms={appointed} at={at} />
+          </details>
+        )
+        : (
+          <div className="appointees">
+            <h3 className="group">Appointed</h3>
+            <Offices terms={appointed} at={at} />
+          </div>
+        ))}
       {unconfirmed > 0 && (
         <p className="muted">
           Not shown: {unconfirmed} {unconfirmed === 1 ? 'official' : 'officials'} who may have been in office on {fmtDate(at)}, but whose start date we don’t have.

@@ -35,6 +35,8 @@ interface TermRow {
   appointed_by_name: string | null
   confirmed_by: string | null
   confirmed_by_name: string | null
+  ex_officio: string | null
+  ex_officio_name: string | null
   appointer_id: string | null
   appointer_name: string | null
   nominated_on: string | null
@@ -134,6 +136,7 @@ const TERM_COLS = `
   s.id AS seat_id, s.label AS seat_label, s.members AS seat_members, s.selection AS seat_selection,
   t.acting, ao.id AS appointed_by, ao.name AS appointed_by_name, co.id AS confirmed_by, co.name AS confirmed_by_name,
   t.appointer_id, ap.name AS appointer_name, t.nominated_on, t.confirmed_on, t.expires,
+  xo.id AS ex_officio, xo.name AS ex_officio_name,
   sa.id AS seat_area_id, sa.name AS seat_area_name, sa.path AS seat_area_path,
   o.id AS office_id, o.type AS office_type, o.name AS office_name,
   j.id AS jurisdiction_id, j.name AS jurisdiction_name, j.path AS jurisdiction_path,
@@ -150,7 +153,8 @@ const TERM_JOINS = `
   LEFT JOIN contacts oc ON oc.office_id = o.id AND oc.person_id IS NULL
   LEFT JOIN offices ao ON ao.id = CASE WHEN t.acting THEN t.appointed_by ELSE COALESCE(t.appointed_by, s.appointed_by) END
   LEFT JOIN offices co ON co.id = s.confirmed_by AND NOT t.acting
-  LEFT JOIN people ap ON ap.id = t.appointer_id`
+  LEFT JOIN people ap ON ap.id = t.appointer_id
+  LEFT JOIN offices xo ON xo.id = s.ex_officio`
 
 /** Served by the site's host, whichever host the API is called on. */
 const headshot = (id: string, hasPhoto: boolean) => hasPhoto ? `https://electeds.hccs.dev/photos/${id}.jpg` : null
@@ -188,6 +192,7 @@ function appointmentOf(t: TermRow): Appointment | null {
     by: named(t.appointed_by, t.appointed_by_name),
     appointer: named(t.appointer_id, t.appointer_name),
     confirmed_by: named(t.confirmed_by, t.confirmed_by_name),
+    ex_officio: named(t.ex_officio, t.ex_officio_name),
     nominated_on: t.nominated_on,
     confirmed_on: t.confirmed_on,
     expires: t.expires,

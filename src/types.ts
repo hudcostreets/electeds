@@ -73,8 +73,13 @@ export interface Named {
 
 /** How an appointee got their seat. */
 export interface Appointment {
-  /** The office that appoints them ("Governor of New Jersey"): their term's own, else their seat's. Null: not known (an acting holder's). */
+  /**
+   * The office that appoints them ("Governor of New Jersey"), or the body that hires them: their term's own, else their
+   * seat's. Null: not known (an acting holder's), or an ex officio seat.
+   */
   by: Named | null
+  /** An ex officio seat's office: they sit by virtue of holding it ("Commissioner of Transportation"). */
+  ex_officio: Named | null
   /** Who held it when they were nominated (else confirmed, else took office). */
   appointer: Named | null
   /** The body that consents ("New Jersey Senate"); null: none. */
@@ -89,7 +94,7 @@ export interface Appointment {
 export type Window = Pick<Role, 'start_date' | 'end_date' | 'observed_on'>
 
 /** How a seat is filled. */
-export type Selection = 'elected' | 'appointed'
+export type Selection = 'elected' | 'appointed' | 'ex_officio' | 'hired'
 
 export interface Term extends Window {
   id: number
@@ -106,7 +111,7 @@ export interface Term extends Window {
   notes: string | null
   /** Holds the seat without its regular appointment or election: designated (an acting prosecutor), or by succession. */
   acting: boolean
-  /** An appointed seat's term, a vacancy filled by appointment, or an acting holder's; null for an elected term. */
+  /** An appointed, ex officio or hired seat's term, a vacancy filled by appointment, or an acting holder's; null for an elected term. */
   appointment: Appointment | null
   /** `contact`: the body's own (its page, its clerk). */
   office: { id: string, type: string, name: string, jurisdiction_id: string, jurisdiction: AreaRef, contact: Contact | null }

@@ -18,7 +18,7 @@ from electeds import photos
 from electeds.paths import area_path, slug
 
 BASES = ("official", "secondary")
-SELECTIONS = ("elected", "appointed")  # how a seat is filled
+SELECTIONS = ("elected", "appointed", "ex_officio", "hired")  # how a seat is filled
 ROLES = ("director", "deputy_director", "mayor", "deputy_mayor")
 PEOPLE_FILE = "people.yml"
 PERSON_ATTRS = (
@@ -28,7 +28,7 @@ PERSON_ATTRS = (
 
 FILE_KEYS = {"area", "as_of", "basis", "sources", "notes", "areas", "offices"}
 AREA_KEYS = {"id", "kind", "name", "parent", "geoid", "boundary_url", "boundary_current", "start", "end", "notes"}
-APPOINTMENT_KEYS = {"selection", "appointed_by", "confirmed_by"}  # on an office, for each of its seats; or on a seat
+APPOINTMENT_KEYS = {"selection", "appointed_by", "confirmed_by", "ex_officio"}  # on an office, for each of its seats; or on a seat
 OFFICE_KEYS = {"id", "type", "name", "members", "seats", "terms"} | APPOINTMENT_KEYS
 SEAT_KEYS = {"id", "label", "area", "members"} | APPOINTMENT_KEYS
 TERM_KEYS = {
@@ -110,8 +110,9 @@ class Seat:
     label: str
     members: int = 1
     selection: str = "elected"
-    appointed_by: str | None = None  # an office: whose holder fills the seat
+    appointed_by: str | None = None  # an office: whose holder fills the seat (appointed), or the body that hires for it (hired)
     confirmed_by: str | None = None  # an office (a body): which must consent
+    ex_officio: str | None = None  # an office: whose holder sits in this seat by virtue of holding it
 
 
 @dataclass
@@ -257,10 +258,12 @@ def _appointment(seat: dict, office: dict, where: str, errors: list[str]) -> dic
     r["selection"] = r["selection"] or "elected"
     if r["selection"] not in SELECTIONS:
         errors.append(f"{where}: selection {r['selection']!r} not in {SELECTIONS}")
-    if (r["selection"] == "appointed") != (r["appointed_by"] is not None):
-        errors.append(f"{where}: an appointed seat names who appoints it (`appointed_by`), and only an appointed seat does")
+    if (r["selection"] in ("appointed", "hired")) != (r["appointed_by"] is not None):
+        errors.append(f"{where}: an appointed or hired seat names who fills it (`appointed_by`), and only such a seat does")
     if r["confirmed_by"] is not None and r["appointed_by"] is None:
         errors.append(f"{where}: `confirmed_by` without `appointed_by`")
+    if (r["selection"] == "ex_officio") != (r["ex_officio"] is not None):
+        errors.append(f"{where}: an ex officio seat names the office whose holder sits (`ex_officio`), and only such a seat does")
     return r
 
 
@@ -461,6 +464,24 @@ def load_contacts(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None
         ))
 
 
+def _check_ex_officio(seeds: Seeds, errors: list[str]) -> None:
+    """An ex officio seat's holder holds the office it goes with, for as long as they're in the seat."""
+    for t in seeds.terms:
+        seat = seeds.seats[t.seat_id]
+        office = seat.ex_officio
+        if seat.selection != "ex_officio" or office not in seeds.offices:
+            continue
+        lo = t.start or t.observed
+        covers = [
+            u for u in seeds.terms
+            if u.person_id == t.person_id and seeds.seats[u.seat_id].office_id == office
+            and (u.start is None or (lo is not None and u.start <= lo))
+            and (u.end is None or (t.end is not None and t.end <= u.end))
+        ]
+        if not covers:
+            errors.append(f"term {t.person_id} @ {t.seat_id}: an ex officio seat's holder must hold {office!r} for the whole term")
+
+
 def check(seeds: Seeds, errors: list[str]) -> None:
     for a in seeds.areas.values():
         if a.parent_id is not None and a.parent_id not in seeds.areas:
@@ -480,12 +501,13 @@ def check(seeds: Seeds, errors: list[str]) -> None:
     for s in seeds.seats.values():
         if s.area_id not in seeds.areas:
             errors.append(f"seat {s.id!r}: area {s.area_id!r} not defined")
-        for k in ("appointed_by", "confirmed_by"):
+        for k in ("appointed_by", "confirmed_by", "ex_officio"):
             if getattr(s, k) is not None and getattr(s, k) not in seeds.offices:
                 errors.append(f"seat {s.id!r}: {k} {getattr(s, k)!r} is not an office")
     for t in seeds.terms:
         if t.appointed_by is not None and t.appointed_by not in seeds.offices:
             errors.append(f"term {t.person_id} @ {t.seat_id}: appointed_by {t.appointed_by!r} is not an office")
+    _check_ex_officio(seeds, errors)
     for t in seeds.terms:  # a seat on an old map's district can only be held while that map was in use
         seat = seeds.seats.get(t.seat_id)
         a = seat and seeds.areas.get(seat.area_id)

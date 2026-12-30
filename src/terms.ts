@@ -27,12 +27,13 @@ export function listed(w: Window, at = today(), now = today()): boolean {
 const OFFICE_ORDER = [
   'county_executive', 'county_commissioner', 'sheriff', 'county_clerk', 'county_surrogate', 'county_register', 'county_prosecutor',
   'mayor', 'municipal_council', 'municipal_commission',
-  'governor', 'lieutenant_governor', 'attorney_general', 'state_senate', 'state_assembly',
+  'governor', 'lieutenant_governor', 'attorney_general', 'state_cabinet', 'authority_board', 'state_senate', 'state_assembly',
   'us_senate', 'us_house',
 ]
 
 export function officeRank(type: string): number {
-  const i = OFFICE_ORDER.indexOf(type)
+  // An authority's chief right after its board (by office id: '34-nj-transit-board', '34-nj-transit-ceo').
+  const i = OFFICE_ORDER.indexOf(type === 'authority_executive' ? 'authority_board' : type)
   return i < 0 ? OFFICE_ORDER.length : i
 }
 
@@ -82,11 +83,14 @@ export const elected = (t: Term): boolean => t.seat.selection === 'elected'
 /**
  * How an appointee got their seat, as phrases: "Acting", "Nominated by Phil Murphy (Governor of New Jersey), Dec 9,
  * 2025", "Confirmed by the New Jersey Senate, Feb 24, 2026", "Term expired Mar 1, 2024; serving until a successor takes
- * office". None for an elected term.
+ * office", "Ex officio, as Commissioner of Transportation", "Hired by the NJ TRANSIT Board of Directors". None for an
+ * elected term.
  */
 export function appointment(t: Term, at = today()): string[] {
   const a = t.appointment
   if (!a) return []
+  if (t.seat.selection === 'ex_officio' && a.ex_officio) return [`Ex officio, as ${a.ex_officio.name}`]
+  if (t.seat.selection === 'hired' && a.by && !t.acting) return [`Hired by the ${a.by.name}`]
   const who = a.appointer ? `${a.appointer.name}${a.by ? ` (${a.by.name})` : ''}` : a.by?.name
   const on = (d: string | null) => d ? `, ${fmtDate(d)}` : ''
   const lines = [
@@ -105,7 +109,8 @@ export function appointment(t: Term, at = today()): string[] {
  * Someone holding none goes by their next or last one.
  */
 export function personTitles(terms: Term[], at = today()): string {
-  const sorted = sortTerms(terms, at)
+  // Ex officio seats go without saying, beside the office that brings them.
+  const sorted = sortTerms(terms.some(t => t.seat.selection !== 'ex_officio') ? terms.filter(t => t.seat.selection !== 'ex_officio') : terms, at)
   const now = sorted.filter(t => status(t, at) === 'current')
   const titles = [...new Set((now.length ? now : sorted.slice(0, 1)).map(t => personTitle(t, at)))]
   if (titles.length < 3) return titles.join(' and ')
@@ -138,7 +143,12 @@ export const STATUS_ORDER: Record<Status, number> = { current: 0, upcoming: 1, u
 /** Current first, then upcoming, then past (latest first); by office, seat and name within each. */
 export function sortTerms(terms: Term[], at = today()): Term[] {
   const byLabel = new Intl.Collator('en', { numeric: true }).compare
-  const presides = (t: Term) => t.roles.some(r => r.role === 'mayor' && status(r, at) === 'current') ? 0 : 1
+  // A mayor heads a council's list, and a board's chair and vice chair head the board's.
+  const board = (t: Term) => t.office.type === 'authority_board'
+  const presides = (t: Term) => {
+    const roles = t.roles.filter(r => status(r, at) === 'current').map(r => r.role)
+    return roles.includes('mayor') || (board(t) && roles.includes('director')) ? 0 : board(t) && roles.includes('deputy_director') ? 1 : 2
+  }
   const ended = (t: Term) => status(t, at) === 'past' ? t.end_date! : ''
   return [...terms].sort((a, b) =>
     STATUS_ORDER[status(a, at)] - STATUS_ORDER[status(b, at)]

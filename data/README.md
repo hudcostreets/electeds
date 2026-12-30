@@ -55,7 +55,7 @@ offices:
 
 Other term keys:
 - `person`: explicit person id, when the name's slug would collide with someone else's or a name is spelled differently across files. By default the id is the name's slug (quoted nicknames and diacritics dropped: `William "Bill" O'Dea` → `william-odea`). A person's `name` must match everywhere it appears.
-- `observed`: a date the term was confirmed in effect. Defaults to `as_of` when there's no `start` and the term hadn't ended by then.
+- `observed`: a date the term was confirmed in effect; without a `start`, the earliest such date known (the term counts from it). Defaults to `as_of` when there's no `start` and the term hadn't ended by then.
 - `basis`, `sources`, `notes`: override the file's.
 
 A term needs at least one of `start`, `end` or `observed`. Dates are `YYYY-MM-DD`, and windows are half-open: `[start, end)`. A term on a district with dates must fall within them.
@@ -72,8 +72,8 @@ Seats are elected unless their office (or the seat itself) says otherwise:
 - id: 34-attorney-general
   type: attorney_general
   name: Attorney General of New Jersey
-  selection: appointed          # elected (default) | appointed
-  appointed_by: 34-governor     # the office whose holder fills the seat
+  selection: appointed          # elected (default) | appointed | ex_officio | hired
+  appointed_by: 34-governor     # the office whose holder fills the seat (for `hired`, the board that hires)
   confirmed_by: 34-state-senate # the body that must consent; omit if none
   terms:
   - name: Jennifer Davenport
@@ -81,6 +81,10 @@ Seats are elected unless their office (or the seat itself) says otherwise:
     confirmed: 2026-02-24
     expires: 2030-01-15         # when the fixed term ends; appointees often serve past it, until a successor takes office
 ```
+
+Two more kinds of seat, for authorities' boards (`data/34/authorities/<slug>.yml`):
+- `selection: ex_officio`, `ex_officio: 34-transportation-commissioner`: held by whoever holds that office. Its terms are listed like any other (so they can carry roles, like a board's chair), and the check requires that the holder hold that office for the whole term.
+- `selection: hired`, `appointed_by: 34-nj-transit-board`: a chief executive the board chooses.
 
 Term keys for appointees:
 - `nominated`, `confirmed`: dates, where known.
@@ -100,6 +104,8 @@ The DB derives each appointee's appointer: whoever held the appointing office on
 | `county_executive`, `county_commissioner`, `sheriff` | Hudson County Executive, … |
 | `county_clerk`, `county_surrogate`, `county_register` | the office's `name`: Hudson County Clerk, Essex County Register of Deeds and Mortgages |
 | `county_prosecutor` | Hudson County Prosecutor ("Acting …" while `acting`) |
+| `state_cabinet` | the office's `name`: Commissioner of Transportation, State Treasurer |
+| `authority_board`, `authority_executive` | the office's `name` (and the seat's `label`): NJ TRANSIT Board of Directors, Public member |
 | `mayor`, `municipal_council`, `municipal_commission` | Mayor of Hoboken, … |
 
 A new type needs a title and a place in the order, in [`src/terms.ts`].

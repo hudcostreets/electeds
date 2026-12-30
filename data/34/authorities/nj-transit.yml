@@ -1,0 +1,192 @@
+area: '34'
+as_of: 2026-12-29
+basis: official
+sources:
+- https://www.njtransit.com/board
+- https://www.njtransit.com/history-structure
+- https://www.njleg.state.nj.us/senate-nominations
+notes: |-
+  NJ TRANSIT runs the state's buses, commuter rail and light rail, including the Hudson-Bergen Light Rail.
+
+  N.J.S.A. 27:25-4, as amended by the 2018 reform law (P.L.2018, c.162; text at https://pub.njleg.gov/Bills/2018/AL18/162_.HTM, unamended since): 13 members. Eleven vote: "the Commissioner of Transportation and the State Treasurer, who shall be members ex officio, another member of the Executive Branch to be selected by the Governor who shall also serve ex officio, and eight public members". Six public members need the Senate's consent: one each on the recommendation of the New Jersey members of the Delaware Valley Regional Planning Commission and of the North Jersey Transportation Planning Authority, a regular bus rider, a regular rail or light rail rider, and two with professional backgrounds in transportation, real estate, finance and the like; no more than three of the six from one party. Two more are appointed without a Senate vote, on the recommendation of the Senate President and of the Assembly Speaker. Public members serve staggered four-year terms "and until their successors are appointed and qualified"; the terms in the Senate's listings run to December 6. Two non-voting members are appointed on the recommendation of the unions representing the most rail-operations and bus-operations employees, for four years.
+
+  The Commissioner of Transportation chairs the board; the board designates a vice chair each year. The board appoints the executive director, whom NJ TRANSIT calls its President and CEO (N.J.S.A. 27:25-15). No board action takes effect until the Governor approves it or ten days pass after the minutes reach the Governor, who may veto it.
+
+  Which of the six Senate-confirmed seats each member fills isn't published, so they're listed together. Two are vacant: Cedrick Fulton's, since he left in early 2023, and Evan Weiss's, since he became the Economic Development Authority's chief executive in January 2026. Members' start dates are their first board meeting, from the posted minutes.
+offices:
+- id: 34-nj-transit-board
+  type: authority_board
+  name: NJ TRANSIT Board of Directors
+  seats:
+  - id: transportation-commissioner
+    label: Transportation Commissioner (ex officio)
+    selection: ex_officio
+    ex_officio: 34-transportation-commissioner
+  - id: treasurer
+    label: State Treasurer (ex officio)
+    selection: ex_officio
+    ex_officio: 34-treasurer
+  - id: governors-representative
+    label: Governor's representative
+    selection: appointed
+    appointed_by: 34-governor
+  - id: public
+    label: Public member
+    members: 6
+    selection: appointed
+    appointed_by: 34-governor
+    confirmed_by: 34-state-senate
+  - id: senate-president
+    label: Recommended by the Senate President
+    selection: appointed
+    appointed_by: 34-governor
+  - id: speaker
+    label: Recommended by the Assembly Speaker
+    selection: appointed
+    appointed_by: 34-governor
+  - id: rail-labor
+    label: Rail union (non-voting)
+    selection: appointed
+    appointed_by: 34-governor
+  - id: bus-labor
+    label: Bus union (non-voting)
+    selection: appointed
+    appointed_by: 34-governor
+  terms:
+  - name: Priya Jain
+    seat: transportation-commissioner
+    observed: 2026-02-11
+    notes: Chairs the board by statute while she is commissioner; the minutes first record her as acting commissioner and chair on February 11, 2026. Joseph Bertoni, interim commissioner, was listed as chair on January 27; Francis K. O'Connor chaired from February 2024 to January 2026.
+    roles:
+    - role: director
+      title: Chair
+      observed: 2026-02-11
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_01_27_OpenSess.pdf
+    - https://www.njtransit.com/priya-jain
+  - name: Aaron Binder
+    seat: treasurer
+    start: 2026-01-20
+    notes: Attends through a designee, as the statute allows; Dennis Zeveloff, the Governor's chief policy advisor, from February to July 2026, then Erin Johnson.
+    sources:
+    - https://www.njtransit.com/aaron-binder
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf
+  - name: Aaron J. Creuz
+    seat: governors-representative
+    start: 2023-07-19
+    end: 2026-02-11
+    notes: Governor Murphy's representative; the start is his first board meeting.
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2023_07_19_OpenSess.pdf
+  - name: Aaron J. Creuz
+    seat: governors-representative
+    start: 2026-02-11
+    notes: Reappointed by Governor Sherrill, as the February 11, 2026 minutes record. Deputy chief counsel to the Governor for authorities.
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf
+    - https://www.nj.gov/governor/news/2026/20260303b.shtml
+    - https://www.njtransit.com/aaron-j-creuz
+  - name: Kiabi D. Carson
+    seat: public
+    start: 2023-02-08
+    nominated: 2022-03-24
+    confirmed: 2022-12-19
+    expires: 2026-12-06
+    notes: Confirmed "to replace Myron Shevell" for the term ending December 6, 2026; no successor has been nominated. Vice Chair, designated each year, most recently on May 13, 2026 for the year to June 30, 2027; the first minutes that call her vice chair are from June 14, 2023.
+    roles:
+    - role: deputy_director
+      title: Vice Chair
+      observed: 2023-06-14
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2023_02_08_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_05_13_OpenSess.pdf
+    - https://www.njtransit.com/kiabi-d-carson
+  - name: Michael Beson
+    seat: public
+    start: 2026-01-27
+    nominated: 2025-06-19
+    confirmed: 2025-12-22
+    expires: 2028-12-06
+    notes: Confirmed "to replace Carlos Medina".
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_01_27_OpenSess.pdf
+    - https://www.njtransit.com/michael-beson
+  - name: Munr Kazmir
+    seat: public
+    start: 2026-01-27
+    nominated: 2025-11-20
+    confirmed: 2025-12-22
+    notes: Confirmed "to replace the Honorable Bob Gordon, for the term prescribed by law". Gordon's term expired December 6, 2023, so this one likely runs to December 6, 2027.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_01_27_OpenSess.pdf
+    - https://www.njtransit.com/munr-kazmir
+  - name: Richard A. Maroko
+    seat: public
+    observed: 2020-04-07
+    nominated: 2019-03-18
+    confirmed: 2020-01-13
+    notes: Confirmed to one of the seats the 2018 law created. His NJ TRANSIT biography says he has served since February 2020; the earliest posted minutes that list him are from April 7, 2020. His term's end isn't published; every initial term the law set has run out, so he presumably serves until a successor qualifies.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.njtransit.com/richard-a-maroko
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2020_04_07_OpenSess.pdf
+  - name: Evan S. Weiss
+    seat: public
+    start: 2023-02-08
+    end: 2026-01-29
+    confirmed: 2022-12-19
+    notes: Confirmed for the term ending December 6, 2025, and again on January 12, 2026 "to succeed himself"; left when he became chief executive of the New Jersey Economic Development Authority on January 29, 2026 (no resignation date is published). His last board meeting was January 27.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf
+    - https://www.njeda.gov/evan-weiss-named-new-njeda-ceo/
+  - name: Anthony N. Abrantes
+    seat: senate-president
+    start: 2024-02-13
+    notes: Named by Senate President Nicholas Scutari to succeed Sangeeta Doshi, whose term ended January 14, 2024; no Senate vote is needed for this seat.
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2024_02_13_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2024_04_10_OpenSess.pdf
+    - https://www.yahoo.com/news/more-turnover-nj-transit-board-204807498.html
+    - https://www.njtransit.com/anthony-n-abrantes
+  - name: Shanti Narra
+    seat: speaker
+    start: 2020-07-15
+    notes: Named by Assembly Speaker Craig Coughlin, for a term announced to run to June 2024; no reappointment is published, so she presumably serves until a successor qualifies.
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2020_07_15_OpenSess.pdf
+    - https://www.njtransit.com/shanti-narra
+  - name: Rashonda A. McCray
+    seat: rail-labor
+    start: 2022-04-13
+    notes: A train conductor, appointed by Governor Murphy on a rail union's recommendation; the minutes called her Rashonda A. Brown until 2025. These members' terms are four years, so hers ran to about spring 2026; no reappointment is published.
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2022_4_13_OpenSess.pdf
+    - https://www.yahoo.com/news/gov-murphy-names-five-nj-180151380.html
+    - https://www.njtransit.com/rashonda-a-mccray
+  - name: Karen Thomas
+    seat: bus-labor
+    start: 2022-04-13
+    notes: Represents the Amalgamated Transit Union, appointed by Governor Murphy. These members' terms are four years, so hers ran to about spring 2026; no reappointment is published.
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2022_4_13_OpenSess.pdf
+    - https://www.yahoo.com/news/gov-murphy-names-five-nj-180151380.html
+    - https://www.njtransit.com/karen-thomas
+- id: 34-nj-transit-ceo
+  type: authority_executive
+  name: NJ TRANSIT President and CEO
+  selection: hired
+  appointed_by: 34-nj-transit-board
+  terms:
+  - name: Kris Kolluri
+    start: 2025-01-16
+    notes: Appointed by the board on December 11, 2024 (item 2412-74), on Governor Murphy's nomination, effective January 16, 2025, succeeding Kevin Corbett; reappointed on January 27, 2026 (item 2601-01), after Governor Sherrill took office. The statute's title is executive director (N.J.S.A. 27:25-15). Also the Turnpike Authority's executive director since February 9, 2026.
+    sources:
+    - https://www.njtransit.com/press-releases/governor-murphy-announces-kris-kolluri-president-and-ceo-nj-transit
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2024_12_11_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_01_27_OpenSess.pdf
+    - https://www.nj.gov/governor/news/2026/20261218b.shtml

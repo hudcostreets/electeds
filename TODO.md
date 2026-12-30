@@ -10,7 +10,7 @@ What's next, roughly in order. Agents keep this current: whoever finishes an ite
   - 4: Hudson's county commissioners (freeholders) before the 2022 map.
   - 5: earlier maps: congressional boundaries for the 1972, 1982 and 1984 maps (UCLA's shapefiles, if their license allows), and legislative maps before 1991, rebuilt from the apportionment lists.
 - **Term starts** for county and town officials, most of whom have only the date a source confirmed them: from election results and swearing-in records.
-- **Appointed offices** ([spec][appointed spec]): phase 1 (the Attorney General and the 21 county prosecutors) is done. Next, NJ Transit's and the Turnpike Authority's boards, then the Port Authority's (with New York's side), then the Gateway Development Commission.
+- **Appointed offices** ([spec][appointed spec]): phases 1 (the Attorney General and the 21 county prosecutors) and 2 (NJ Transit's and the Turnpike Authority's boards) are done. Next, the Port Authority's board (with New York's side), then the Gateway Development Commission.
 - **Legislative records** ([spec][leg spec]): phase 2 (back to 1988), then phase 3 (endpoints and pages).
 - **Photos** of the 52 legislators and the county and town officials without one: they need permission from the Legislature, the county and the towns ([who to ask][photo gaps]).
 
@@ -22,6 +22,7 @@ What's next, roughly in order. Agents keep this current: whoever finishes an ite
 - **Gloucester County Clerk**: Frank J. DiMarco, confirmed by the Senate 2026-12-18, once his swearing-in is reported; it also ends his seat on the county board.
 - **After 2027-01-01**: the clerks and surrogates taking office (Atlantic, Bergen, Monmouth, Sussex, Union), whose `start` is the statutory date; Sussex's replacement for Commissioner Carney.
 - **Prosecutor renominations awaiting the Senate**: Robeson (Hunterdon; out of committee 2026-12-10), Carroll (Morris), MacAulay (Camden) and Telsey (Salem). On confirmation, set `nominated`, `confirmed` and `expires`. MacAulay's and Telsey's terms end around the turn of 2027 (from their 2021 confirmation or oath); when that's settled, set `expires`, which makes them holdovers if it has passed. The Senate's nominations list (njleg.state.nj.us/senate-nominations) has every date.
+- **Authority boards** (`data/34/authorities/`): Senate nominations to NJ TRANSIT (Kiabi Carson's term ended 2026-12-06; two Senate-confirmed seats are vacant) and to the Turnpike (Gravino's and Maldonado-Ramírez's terms have ended; the Senate President's seat is vacant). Reappointments of NJ TRANSIT's labor members (four-year terms from April 2022) and Shanti Narra (announced to June 2024). The date Priya Jain became acting commissioner (between 2026-01-28 and 2026-02-11; `observed` until then).
 - **Monday 2027-01-04**: the first weekly roster check likely to find differences ([workflow]).
 
 ## Site and API

@@ -110,8 +110,11 @@ def render(
     )
     stmts += inserts(
         "seats",
-        ("id", "office_id", "area_id", "label", "members", "selection", "appointed_by", "confirmed_by"),
-        [(s.id, s.office_id, s.area_id, s.label, s.members, s.selection, s.appointed_by, s.confirmed_by) for s in seeds.seats.values()],
+        ("id", "office_id", "area_id", "label", "members", "selection", "appointed_by", "confirmed_by", "ex_officio"),
+        [
+            (s.id, s.office_id, s.area_id, s.label, s.members, s.selection, s.appointed_by, s.confirmed_by, s.ex_officio)
+            for s in seeds.seats.values()
+        ],
     )
     source_ids: dict[str, int] = {}
     term_sources: list[tuple[int, int]] = []

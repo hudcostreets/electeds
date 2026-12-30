@@ -329,15 +329,23 @@ footer.site {
 .appointees {
   margin-top: 1.4rem;
 
-  > h3.group {
+  > h3.group, > summary {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: .2rem;
+  }
+  h3.group {
     font-size: .78rem;
     font-weight: 600;
     letter-spacing: .06em;
     text-transform: uppercase;
     color: var(--muted);
-    border-bottom: 1px solid var(--line);
-    padding-bottom: .2rem;
   }
+  > summary {
+    cursor: pointer;
+    h3.group { display: inline; margin-right: .5rem; }
+    .muted { font-size: .85rem; }
+  }
+  &[open] > summary { margin-bottom: .6rem; }
 }
 
 .role.appointed { cursor: help; }
@@ -364,6 +372,12 @@ footer.site {
       text-align: left;
     }
   }
+}
+
+/* A board's seats have longer labels ("Recommended by the Assembly Speaker"). */
+.officials.board li {
+  grid-template-columns: 10.5rem minmax(0, 1fr) auto;
+  @media (max-width: 560px) { grid-template-columns: 8rem minmax(0, 1fr); }
 }
 
 .tenure {

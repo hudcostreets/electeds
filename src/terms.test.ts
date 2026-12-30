@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { appointment, listed, personParty, personTitle, personTitles, roleTitles, seatTitle, sortTerms, status, tenure, termDates, today } from './terms'
+import { appointment, listed, officeRank, personParty, personTitle, personTitles, roleTitles, seatTitle, sortTerms, status, tenure, termDates, today } from './terms'
 import type { Role, Term } from './types'
 
 const dates = (start_date: string | null, end_date: string | null, observed_on: string | null = null) => ({ start_date, end_date, observed_on })
@@ -171,7 +171,7 @@ test('appointment: who put an appointee there, and when; an acting one; a holdov
   const appointee = (acting: boolean, a: Partial<NonNullable<Term['appointment']>>): Term => ({
     ...term('Pat', 'county_prosecutor', 'X', 1, '2022-03-01'),
     acting,
-    appointment: { by: governor, appointer: null, confirmed_by: senate, nominated_on: null, confirmed_on: null, expires: null, ...a },
+    appointment: { by: governor, appointer: null, confirmed_by: senate, ex_officio: null, nominated_on: null, confirmed_on: null, expires: null, ...a },
   })
   const murphy = { id: 'phil-murphy', name: 'Phil Murphy' }
   expect(appointment(appointee(false, { appointer: murphy, nominated_on: '2021-12-09', confirmed_on: '2022-02-24', expires: '2027-02-24' }), '2026-12-29')).toEqual([
@@ -191,4 +191,46 @@ test('appointment: who put an appointee there, and when; an acting one; a holdov
   expect(appointment(appointee(true, { by: null, confirmed_by: null }))).toEqual(['Acting'])
   expect(appointment(term('Zoe', 'mayor', 'X', 1, '2022-01-01'))).toEqual([])
   expect(personTitle({ ...appointee(true, {}), title: 'Hudson County Prosecutor' })).toBe('Acting Hudson County Prosecutor')
+})
+
+test('appointment and personTitles: an ex officio seat, and a hired chief', () => {
+  const none = { appointer: null, confirmed_by: null, nominated_on: null, confirmed_on: null, expires: null }
+  const commissioner = { id: '34-transportation-commissioner', name: 'Commissioner of Transportation' }
+  const board = { id: '34-nj-transit-board', name: 'NJ TRANSIT Board of Directors' }
+  const cabinet: Term = {
+    ...term('Priya', 'state_cabinet', 'X', 1, '2026-01-20'), title: 'Commissioner of Transportation',
+    seat: { ...term('x', 'state_cabinet', 'X', 1, '2026-01-20').seat, selection: 'appointed' },
+  }
+  const ex: Term = {
+    ...term('Priya', 'authority_board', 'Commissioner of Transportation (ex officio)', 13, '2026-01-20'),
+    title: 'NJ TRANSIT Board of Directors, Commissioner of Transportation (ex officio)',
+    seat: { ...term('x', 'authority_board', 'X', 1, '2026-01-20').seat, selection: 'ex_officio' },
+    appointment: { ...none, by: null, ex_officio: commissioner },
+  }
+  const ceo: Term = {
+    ...term('Pat', 'authority_executive', 'X', 1, '2026-03-01'),
+    seat: { ...term('x', 'authority_executive', 'X', 1, '2026-03-01').seat, selection: 'hired' },
+    appointment: { ...none, by: board, ex_officio: null },
+  }
+  expect([appointment(ex), appointment(ceo)]).toEqual([['Ex officio, as Commissioner of Transportation'], ['Hired by the NJ TRANSIT Board of Directors']])
+  expect(personTitles([ex, cabinet], '2026-12-29')).toBe('Commissioner of Transportation')
+  expect(personTitles([ex], '2026-12-29')).toBe('NJ TRANSIT Board of Directors, Commissioner of Transportation (ex officio)')
+})
+
+test('officeRank: an authority’s chief beside its board', () => {
+  expect(['authority_executive', 'authority_board', 'state_cabinet', 'attorney_general'].map(officeRank))
+    .toEqual([officeRank('authority_board'), officeRank('authority_board'), officeRank('authority_board') - 1, officeRank('authority_board') - 2])
+})
+
+test('sortTerms: a board’s chair, then vice chair, head its list; a county board keeps district order', () => {
+  const chair: Role = { role: 'director', title: 'Chair', ...dates('2026-01-01', null) }
+  const vice: Role = { role: 'deputy_director', title: 'Vice Chair', ...dates('2026-01-01', null) }
+  const board = [
+    term('Ann', 'authority_board', 'Governor’s representative', 1, '2020-01-01'),
+    term('Bo', 'authority_board', 'Public member', 6, '2020-01-01', [vice]),
+    term('Cy', 'authority_board', 'Transportation Commissioner (ex officio)', 1, '2020-01-01', [chair]),
+  ]
+  expect(sortTerms(board, '2026-12-29').map(t => t.person.name)).toEqual(['Cy', 'Bo', 'Ann'])
+  const county = [term('Di', 'county_commissioner', 'District 1', 1, '2020-01-01'), term('Ed', 'county_commissioner', 'District 2', 1, '2020-01-01', [chair])]
+  expect(sortTerms(county, '2026-12-29').map(t => t.person.name)).toEqual(['Di', 'Ed'])
 })

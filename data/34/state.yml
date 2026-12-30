@@ -69,6 +69,7 @@ offices:
   terms:
   - name: Jennifer Davenport
     start: 2026-01-20
+    nominated: 2026-01-28
     confirmed: 2026-02-24
     expires: 2030-01-15
     basis: secondary
@@ -78,3 +79,40 @@ offices:
     - https://newjerseyglobe.com/governor/state-senate-confirms-five-key-sherrill-nominees-in-virtual-session/
     - https://newjerseymonitor.com/2026/02/02/gov-sherrill-attorney-general-pick/
     - https://en.wikipedia.org/wiki/Jennifer_Davenport
+    - https://www.njleg.state.nj.us/senate-nominations
+- id: 34-transportation-commissioner
+  type: state_cabinet
+  name: New Jersey Commissioner of Transportation
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Priya Jain
+    observed: 2026-02-11
+    nominated: 2026-02-02
+    confirmed: 2026-03-23
+    expires: 2030-01-15
+    basis: official
+    notes: Named by Governor-elect Sherrill on January 19, 2026. Joseph Bertoni, deputy commissioner, was interim commissioner from the inauguration through at least January 27; NJ TRANSIT's February 11 minutes call her acting commissioner, and the date she was named acting isn't published. Confirmed by the Senate "to replace Francis K. O'Connor", sworn in March 30. Chairs NJ TRANSIT's board ex officio, and the Turnpike Authority's by the Governor's designation.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf
+    - https://dspace.njstatelib.org/items/5ff83ad1-4f46-4c42-8813-e94d3ab00f45
+    - https://wrnjradio.com/priya-jain-sworn-in-as-new-jersey-transportation-commissioner/
+- id: 34-treasurer
+  type: state_cabinet
+  name: New Jersey State Treasurer
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Aaron Binder
+    start: 2026-01-20
+    nominated: 2026-01-28
+    confirmed: 2026-02-24
+    expires: 2030-01-15
+    basis: official
+    notes: Acting treasurer from the inauguration; confirmed by the Senate "to replace the Honorable Elizabeth Muoio". Sits on NJ TRANSIT's board ex officio, usually through a designee.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.njtransit.com/aaron-binder

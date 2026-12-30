@@ -9,7 +9,7 @@ export type Level = typeof LEVELS[number]
 
 export function level(type: string): Level {
   if (type.startsWith('us_')) return 'federal'
-  if (type.startsWith('state_') || ['governor', 'lieutenant_governor', 'attorney_general'].includes(type)) return 'state'
+  if (type.startsWith('state_') || type.startsWith('authority_') || ['governor', 'lieutenant_governor', 'attorney_general'].includes(type)) return 'state'
   if (type.startsWith('county_') || type === 'sheriff') return 'county'
   return 'municipal'
 }
@@ -37,7 +37,7 @@ export interface OfficialRow {
   website: string
   contact_form: string
   page: string
-  /** elected | appointed | acting (holding an appointed seat without the appointment). */
+  /** elected | appointed | ex_officio | hired | acting (holding the seat without its regular appointment). */
   selection: string
   term: Term
 }

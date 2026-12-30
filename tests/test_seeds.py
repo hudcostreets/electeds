@@ -145,7 +145,7 @@ def test_appointed(tmp_path):
     """An appointed seat names who appoints it; who did is whoever held that office when they were nominated."""
     seeds = load(write(tmp_path, {"34/state.yml": APPOINTED}))
     assert seeds.seats["34-attorney-general"] == Seat(
-        "34-attorney-general", "34-attorney-general", "34", "New Jersey", 1, "appointed", "34-governor", "34-state-senate",
+        "34-attorney-general", "34-attorney-general", "34", "New Jersey", 1, "appointed", "34-governor", "34-state-senate", None,
     )
     assert seeds.seats["34-governor"].selection == "elected"
     assert [
@@ -167,10 +167,91 @@ def test_appointed_errors(tmp_path):
         load(write(tmp_path, {"34/state.yml": state}))
     where = f"{tmp_path}/34/state.yml: office"
     assert e.value.errors == [
-        f"{where} '34-attorney-general': an appointed seat names who appoints it (`appointed_by`), and only an appointed seat does",
+        f"{where} '34-attorney-general': an appointed or hired seat names who fills it (`appointed_by`), and only such a seat does",
         f"{where} '34-attorney-general': `confirmed_by` without `appointed_by`",
         f"{where} '34-attorney-general' terms[1] (Pat Acting): acting: 'yes please' is not true or false",
         "term sam-appointed @ 34-lieutenant-governor: appointed_by '34-mayor' is not an office",
+    ]
+
+
+BOARD = """\
+    area: '34'
+    sources:
+    - https://example.gov/board
+    offices:
+    - id: 34-transportation-commissioner
+      type: state_cabinet
+      name: Commissioner of Transportation
+      selection: appointed
+      appointed_by: 34-governor
+      confirmed_by: 34-state-senate
+      terms:
+      - name: Priya Jain
+        start: 2026-01-20
+    - id: 34-transit-board
+      type: authority_board
+      name: Transit Board
+      seats:
+      - id: commissioner
+        label: Commissioner of Transportation (ex officio)
+        selection: ex_officio
+        ex_officio: 34-transportation-commissioner
+      - id: public
+        label: Public member
+        members: 2
+        selection: appointed
+        appointed_by: 34-governor
+        confirmed_by: 34-state-senate
+      terms:
+      - name: Priya Jain
+        seat: commissioner
+        start: 2026-01-20
+      - name: Kiabi D. Carson
+        seat: public
+        start: 2023-01-01
+        confirmed: 2022-12-19
+        expires: 2026-12-06
+    - id: 34-transit-ceo
+      type: authority_executive
+      name: Transit President and CEO
+      selection: hired
+      appointed_by: 34-transit-board
+      terms:
+      - name: Pat Chief
+        start: 2026-03-01
+"""
+
+
+def test_board(tmp_path):
+    """A board's seats: one held by whoever holds another office, ones the governor fills; its chief, hired by it."""
+    seeds = load(write(tmp_path, {"34/state.yml": APPOINTED, "34/authorities/transit.yml": BOARD}))
+    assert [
+        (s.id, s.selection, s.appointed_by, s.confirmed_by, s.ex_officio)
+        for s in seeds.seats.values() if s.office_id in ("34-transit-board", "34-transit-ceo")
+    ] == [
+        ("34-transit-board-commissioner", "ex_officio", None, None, "34-transportation-commissioner"),
+        ("34-transit-board-public", "appointed", "34-governor", "34-state-senate", None),
+        ("34-transit-ceo", "hired", "34-transit-board", None, None),
+    ]
+    assert [(t.person_id, t.seat_id, t.appointer_id) for t in seeds.terms if t.seat_id.startswith("34-transit")] == [
+        ("priya-jain", "34-transit-board-commissioner", None),
+        ("kiabi-d-carson", "34-transit-board-public", "phil-murphy"),
+        ("pat-chief", "34-transit-ceo", None),  # a board, not one person, hires
+    ]
+
+
+def test_ex_officio_holder(tmp_path):
+    """An ex officio seat's holder must hold its office for the whole term, and a seat names that office only if ex officio."""
+    board = BOARD.replace("      - name: Priya Jain\n        seat: commissioner\n        start: 2026-01-20",
+                          "      - name: Priya Jain\n        seat: commissioner\n        start: 2025-06-01")
+    board = board.replace("        selection: appointed\n        appointed_by: 34-governor\n        confirmed_by: 34-state-senate\n      terms",
+                          "        selection: appointed\n        appointed_by: 34-governor\n        ex_officio: 34-governor\n      terms")
+    with pytest.raises(SeedError) as e:
+        load(write(tmp_path, {"34/state.yml": APPOINTED, "34/authorities/transit.yml": board}))
+    assert e.value.errors == [
+        f"{tmp_path}/34/authorities/transit.yml: office '34-transit-board' seat 'public': "
+        "an ex officio seat names the office whose holder sits (`ex_officio`), and only such a seat does",
+        "term priya-jain @ 34-transit-board-commissioner: an ex officio seat's holder must hold '34-transportation-commissioner' for the whole term",
     ]
 
 
@@ -348,10 +429,10 @@ def test_render(tmp_path):
         "INSERT INTO offices (id, type, name, jurisdiction_id) VALUES",
         "('34017-commissioner', 'county_commissioner', 'Hudson County Board of County Commissioners', '34017'),",
         "('34017-sheriff', 'sheriff', 'Hudson County Sheriff', '34017');",
-        "INSERT INTO seats (id, office_id, area_id, label, members, selection, appointed_by, confirmed_by) VALUES",
-        "('34017-commissioner-district-5', '34017-commissioner', '34017-commissioner-district-5', 'District 5', 1, 'elected', NULL, NULL),",
-        "('34017-commissioner-at-large', '34017-commissioner', '34017', 'At-large', 2, 'elected', NULL, NULL),",
-        "('34017-sheriff', '34017-sheriff', '34017', 'Hudson County', 1, 'elected', NULL, NULL);",
+        "INSERT INTO seats (id, office_id, area_id, label, members, selection, appointed_by, confirmed_by, ex_officio) VALUES",
+        "('34017-commissioner-district-5', '34017-commissioner', '34017-commissioner-district-5', 'District 5', 1, 'elected', NULL, NULL, NULL),",
+        "('34017-commissioner-at-large', '34017-commissioner', '34017', 'At-large', 2, 'elected', NULL, NULL, NULL),",
+        "('34017-sheriff', '34017-sheriff', '34017', 'Hudson County', 1, 'elected', NULL, NULL, NULL);",
         "INSERT INTO terms (id, person_id, seat_id, party, start_date, end_date, observed_on, since, basis, notes, "
         "acting, appointed_by, nominated_on, confirmed_on, expires, appointer_id) VALUES",
         "(1, 'anthony-l-romano', '34017-commissioner-district-5', 'D', NULL, '2027-01-01', '2026-12-16', NULL, 'official', NULL, 0, NULL, NULL, NULL, NULL, NULL),",

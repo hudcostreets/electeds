@@ -67,8 +67,9 @@ CREATE TABLE people (
 -- County Commissioners.
 CREATE TABLE offices (
   id TEXT PRIMARY KEY,           -- e.g. '34017-commissioner'
-  type TEXT NOT NULL,            -- governor | lieutenant_governor | attorney_general | state_senate | state_assembly | us_senate | us_house
+  type TEXT NOT NULL,            -- governor | lieutenant_governor | attorney_general | state_cabinet | state_senate | state_assembly | us_senate | us_house
                                  -- | county_executive | county_commissioner | sheriff | county_clerk | county_surrogate | county_register | county_prosecutor | mayor | municipal_council | municipal_commission
+                                 -- | authority_board | authority_executive
   name TEXT NOT NULL,
   jurisdiction_id TEXT NOT NULL REFERENCES areas(id)  -- for seats in Congress, the state they represent
 );
@@ -81,9 +82,10 @@ CREATE TABLE seats (
   area_id TEXT NOT NULL REFERENCES areas(id),  -- the area the seat represents
   label TEXT NOT NULL,           -- 'District 5' | 'At-large' | 'Hudson County'
   members INTEGER NOT NULL DEFAULT 1,
-  selection TEXT NOT NULL DEFAULT 'elected',  -- elected | appointed
-  appointed_by TEXT REFERENCES offices(id),   -- an appointed seat: the office whose holder fills it ('34-governor')
-  confirmed_by TEXT REFERENCES offices(id)    -- and the body that must consent ('34-state-senate'); NULL: none
+  selection TEXT NOT NULL DEFAULT 'elected',  -- elected | appointed | ex_officio | hired
+  appointed_by TEXT REFERENCES offices(id),   -- an appointed seat: the office whose holder fills it ('34-governor'); hired: the body that hires
+  confirmed_by TEXT REFERENCES offices(id),   -- and the body that must consent ('34-state-senate'); NULL: none
+  ex_officio TEXT REFERENCES offices(id)      -- an ex officio seat: the office whose holder sits in it ('34-transportation-commissioner')
 );
 CREATE INDEX idx_seats_office ON seats(office_id);
 CREATE INDEX idx_seats_area ON seats(area_id);

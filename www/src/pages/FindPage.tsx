@@ -105,7 +105,7 @@ function Results({ data, label, accuracy }: { data: PointResponse } & FoundState
           title={<Link to={`/${area.path}`}>{name}</Link>}
           aside={<span>{districts.map(d => <AreaLink key={d.id} area={d}>{d.name.replace(`${area.name} `, '')}</AreaLink>)}</span>}
         >
-          <Officials terms={terms} at={at} />
+          <Officials terms={terms} at={at} fold />
         </Section>
       ))}
     </>
