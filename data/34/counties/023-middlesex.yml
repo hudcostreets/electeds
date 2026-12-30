@@ -15,6 +15,8 @@ sources:
 - https://en.wikipedia.org/wiki/Middlesex_County,_New_Jersey
 notes: |-
   Rios and Narra were re-elected Director and Deputy Director on Jan 7, 2026. Nov 2026, two seats (Clarity, 617/647 precincts, updated 11/19/2026): incumbents Koppel 169,592 and Tomaro 168,924 were re-elected over Republicans Jack Mikolajczyk 75,268 and Andrew Zaborney 74,386; the board stays 7-0 D. The sheriff seat was not up: Scott was re-elected in Nov 2025 (64-36 over Peter Pisar), term through 2028. Nov 2025: incumbents Azcona-Barber, Kenny and Scott McCullum were re-elected, so the roster did not change in Jan 2026. One Jan 2026 recap calls them 'new commissioners'; it is wrong, they were incumbents. The county website (Akamai) returns 403. The roster comes from the county's Spring 2026 magazine photo caption, NJ Globe and Wikipedia term years, and is not checked against the live county page. One outlet spells the Deputy Director 'Nara'; the county spells it 'Narra'. No county executive.
+
+  Past prosecutors (researched 2026-12-30): 1872–1877 from the 1872 Senate Journal in the State Library's DSpace; 1877–1926 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1921, 1926, 1956 on) and the Legislature's nominations data (1996 on); John A. Lynch (1941–46) from the Political Graveyard. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1872; 1931–1941 and 1946–1956 (Alex Eber preceded Warren W. Wilentz in 1956, but no dates were found; the Senate Journals of 1927–43 and 1945–52 aren't online); and Alan A. Rockoff's reappointment (about 1988). The county's office-history page, which appears to list every prosecutor, refused automated requests.
 offices:
 - id: 34023-commissioner
   type: county_commissioner
@@ -90,6 +92,275 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Abraham V. Schenck
+    start: 1872-02-06
+    end: 1877
+    nominated: 1872-02-06
+    confirmed: 1872-02-06
+    basis: official
+    notes: Nominated by Governor Joel Parker and confirmed February 6, 1872, the Senate suspending its rule referring nominations to committee; the start is the confirmation. The end is five years on, inferred. Who held the office before 1872 wasn't found.
+    sources:
+    - https://dspace.njstatelib.org/items/7f00f3b1-7784-4478-9c7e-bc8ed3c9663f
+  - name: C. T. Cowenhoven
+    start: 1877
+    end: 1882
+    basis: official
+    notes: Listed in the 1882 Legislative Manual, the term running out in 1882; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1882mull
+  - name: J. Kearny Rice
+    start: 1882
+    end: 1887
+    basis: official
+    notes: Listed in the Legislative Manuals of 1883–1887, the term running out in 1887; the start is five years before that, the term the 1844 Constitution set. Printed "J. Kearney Rice" in 1883–85.
+    sources:
+    - https://archive.org/details/manualoflegislat1883mull
+    - https://archive.org/details/manualoflegislat1887mull
+  - name: J. Kearny Rice
+    start: 1887
+    end: 1890
+    basis: official
+    notes: Reappointed ad interim (while the Senate was in recess) when the previous term ran out in 1887, as the 1888 Manual lists. Confirmed for a term running out in 1893; the Legislative Manuals of 1889–1890 list it. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1888mull
+    - https://archive.org/details/manualoflegislat1889mull
+    - https://archive.org/details/manualoflegislat1890mull
+  - name: Robert Adrain
+    acting: true
+    start: 1890
+    end: 1895
+    basis: official
+    notes: Appointed by the court, not the Governor, the Legislative Manuals of 1891–1895 say; the start is the year the previous holder left.
+    sources:
+    - https://archive.org/details/manualoflegislat1891mull
+    - https://archive.org/details/manualoflegislat1895mull
+  - name: Robert Adrain
+    start: 1895
+    end: 1896
+    basis: official
+    notes: Appointed ad interim by the Governor (while the Senate was in recess), as the 1896 Manual lists; the start is 1895.
+    sources:
+    - https://archive.org/details/manualoflegislat1896mull
+  - name: John S. Voorhees
+    start: 1896
+    end: 1901
+    basis: official
+    notes: Listed in the Legislative Manuals of 1897–1901, the term running out in 1901; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1897mull
+    - https://archive.org/details/manualoflegislat1901mull
+  - name: John S. Voorhees
+    start: 1901
+    end: 1904
+    basis: official
+    notes: Listed in the Legislative Manuals of 1902–1904, the term running out in 1906; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1902mull
+    - https://archive.org/details/manualoflegislat1904mull
+  - name: George Berdine
+    start: 1904
+    end: 1909
+    basis: official
+    notes: Listed in the Legislative Manuals of 1905–1909, the term running out in 1909; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1905mull
+    - https://archive.org/details/manualoflegislat1909mull
+  - name: Theodore B. Booraem
+    start: 1909
+    end: 1912
+    basis: official
+    notes: Listed in the Legislative Manuals of 1910–1912, the term running out in 1914; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1910mull
+    - https://archive.org/details/manualoflegislat1912mull
+  - name: George S. Silzer
+    start: 1912
+    end: 1914
+    basis: official
+    notes: Listed in the Legislative Manuals of 1913–1914, the term running out in 1917; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start. Governor of New Jersey 1923–1926.
+    sources:
+    - https://archive.org/details/manualoflegislat1913mull
+    - https://archive.org/details/manualoflegislat1914mull
+  - name: W. Edwin Florance
+    start: 1914
+    end: 1916
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1915 Manual lists the appointment so, and the 1914 Manual still lists the predecessor, so the start is 1914.
+    sources:
+    - https://archive.org/details/manualoflegislat1915mull
+  - name: Joseph E. Stricker
+    start: 1916
+    end: 1921-01-24
+    basis: official
+    notes: Listed in the Legislative Manuals of 1917–1920, the term running out in 1921; the start is five years before that, the term the 1844 Constitution set. The Manuals' scans read "Strieker"; the Senate Journals of the 1920s print "Stricker". The end is the reappointment's confirmation.
+    sources:
+    - https://archive.org/details/manualoflegislat1917mull
+    - https://archive.org/details/manualoflegislat1920mull
+  - name: Joseph E. Stricker
+    start: 1921-01-24
+    end: 1926-02-02
+    confirmed: 1921-01-24
+    basis: official
+    notes: Renominated "to succeed himself" and confirmed January 24, 1921, without reference to committee; the start is the confirmation. Listed in the Legislative Manuals of 1922 with the term running out in 1926. The end is the confirmation of John E. Toolan, nominated to succeed Stricker.
+    sources:
+    - https://dspace.njstatelib.org/items/c38b73fc-a58c-4176-a838-5eb83ea91bfb
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/72461dbb-c971-4dd5-8d4c-508fa71ef9dd
+  - name: John E. Toolan
+    start: 1926-02-02
+    end: 1931
+    confirmed: 1926-02-02
+    basis: official
+    notes: Of Perth Amboy; nominated as Prosecutor of the Pleas to succeed Joseph E. Stricker. Start taken from the Senate's confirmation. The 1929 Legislative Manual lists Toolan (Dem.) with a term expiring in 1931; end inferred from that expiry. Successor not found.
+    sources:
+    - https://dspace.njstatelib.org/items/72461dbb-c971-4dd5-8d4c-508fa71ef9dd
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: John A. Lynch
+    start: 1941
+    end: 1946
+    basis: secondary
+    notes: Listed by the Political Graveyard as Prosecutor of the Pleas of Middlesex County, 1941–46. Predecessor and successor not found.
+    sources:
+    - https://politicalgraveyard.com/geo/NJ/MI-officials.html
+  - name: Warren W. Wilentz
+    start: 1956-05-03
+    end: 1960
+    nominated: 1956-05-03
+    confirmed: 1956-05-03
+    basis: official
+    notes: Of Perth Amboy; nominated to succeed Alex Eber and confirmed the same day. Wikipedia and the Political Graveyard give his years as prosecutor as 1956–1960, followed by County Attorney 1960–1967; end taken from them.
+    sources:
+    - https://dspace.njstatelib.org/items/c3f314c7-ae04-4a61-9353-1d3dc6441340
+    - https://en.wikipedia.org/wiki/Warren_W._Wilentz
+    - https://politicalgraveyard.com/geo/NJ/MI-officials.html
+  - name: Edward J. Dolan
+    start: 1960
+    end: 1966-06-06
+    basis: official
+    notes: Of Perth Amboy. His first appointment was not found (the 1960 Senate Journal is not on DSpace); start inferred from Wilentz's end and from his 1965 renomination "to succeed himself". Renominated March 15, 1965; on November 29, 1965 Governor Richard J. Hughes listed that nomination as still unconfirmed. Held over until his reappointment.
+    sources:
+    - https://dspace.njstatelib.org/items/655d9fb7-d595-468e-8fc7-a654df44e815
+    - https://en.wikipedia.org/wiki/Warren_W._Wilentz
+  - name: Edward J. Dolan
+    start: 1966-06-06
+    end: 1971-04-29
+    nominated: 1966-05-23
+    confirmed: 1966-06-06
+    basis: official
+    notes: Reappointed to succeed himself; start taken from the Senate's confirmation. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/135dff05-0e0d-4545-a53e-763f0e0fdf85
+    - https://dspace.njstatelib.org/items/fe3409ac-d442-4d4f-b1bb-f3756e0b4af5
+  - name: John S. Kuhlthau
+    start: 1971-04-29
+    end: 1974-12-16
+    nominated: 1971-04-26
+    confirmed: 1971-04-29
+    basis: official
+    notes: Of North Brunswick; nominated to succeed Edward J. Dolan. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/fe3409ac-d442-4d4f-b1bb-f3756e0b4af5
+    - https://dspace.njstatelib.org/items/ce27bb60-02c6-427b-94c5-e956468040e8
+  - name: C. Judson Hamlin
+    start: 1974-12-16
+    end: 1978-01-05
+    nominated: 1974-11-21
+    confirmed: 1974-12-16
+    basis: official
+    notes: Of East Brunswick. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/ce27bb60-02c6-427b-94c5-e956468040e8
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+  - name: Richard S. Rebeck
+    start: 1978-01-05
+    end: 1983-06-27
+    nominated: 1978-01-05
+    confirmed: 1978-01-05
+    basis: official
+    notes: Of North Brunswick; nominated and confirmed January 5, 1978 (in the journal of the 1977 session). End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+    - https://dspace.njstatelib.org/items/204307da-9ae3-4cc2-9d7c-9635bd10edb9
+  - name: Alan A. Rockoff
+    start: 1983-06-27
+    end: 1992
+    nominated: 1983-04-25
+    confirmed: 1983-06-27
+    basis: official
+    notes: Of Woodbridge. A reappointment due about 1988 was not found (the Senate Journals for 1988–1989 are not on DSpace), so it is not split out; the 1988 Prosecutors Manual names him president of the County Prosecutors Association. Confirmed a Superior Court judge January 6, 1992 (1991 journal); end given to the year, matching his successor's start.
+    sources:
+    - https://dspace.njstatelib.org/items/204307da-9ae3-4cc2-9d7c-9635bd10edb9
+    - https://dspace.njstatelib.org/bitstreams/5aa5857c-f7d0-4dd8-836a-44bfad68ca6e/download
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+  - name: Robert W. Gluck
+    start: 1992
+    end: 1998-03-30
+    basis: official
+    notes: The 1996 State of New Jersey Official Directory lists him as prosecutor with a term expiring April 3, 1997, which implies a five-year term from April 1992; his nomination was not found (the 1992 Senate Journal is not on DSpace). Held over; end inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/handle/10929/73311
+  - name: Glenn Berman
+    start: 1998-03-30
+    end: 2002-06-27
+    nominated: 1998-02-26
+    confirmed: 1998-03-30
+    basis: official
+    notes: Of East Brunswick; a Superior Court judge from 1989 to 1998, appointed prosecutor in 1998 and returned to the bench in 2002. Start taken from the Senate's confirmation. End inferred from his successor's confirmation.
+    sources:
+    - https://pub.njleg.gov/leg-databases/9899data/DBASE.ZIP
+    - https://dspace.njstatelib.org/handle/10929/102322
+    - https://www.greenbaumlaw.com/people/glenn-berman
+  - name: Bruce J. Kaplan
+    start: 2002-06-27
+    end: 2008-01-07
+    nominated: 2002-06-13
+    confirmed: 2002-06-27
+    basis: official
+    notes: Of Highland Park. Start taken from the Senate's confirmation; swearing-in not found.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Bruce J. Kaplan
+    start: 2008-01-07
+    end: 2013-05
+    nominated: 2007-12-03
+    confirmed: 2008-01-07
+    basis: official
+    notes: Reappointed to succeed himself; start taken from the Senate's confirmation. His term expired January 14, 2013 and he held over. Patch reported on May 6, 2013 that he was expected to resign "on Monday" to work for the Attorney General; end given to the month.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://patch.com/new-jersey/woodbridge/middlesex-county-to-get-a-new-prosecutor
+    - https://patch.com/new-jersey/newbrunswick/kaplan-to-step-down-as-prosecutor-monday
+  - name: Andrew C. Carey
+    start: 2013-05
+    end: 2019-09-03
+    nominated: 2014-06-02
+    confirmed: 2014-06-23
+    basis: official
+    notes: Of Monroe Township. Governor Christie announced his intention to nominate him on March 28, 2013. Acting prosecutor from May 2013; confirmed June 23, 2014 (swearing-in not found). Left in September 2019 for the U.S. Attorney's Office; end inferred from his successor's swearing-in.
+    sources:
+    - https://dspace.njstatelib.org/handle/10929/45397
+    - https://pub.njleg.gov/leg-databases/2014data/DB2014_TEXT.zip
+    - https://patch.com/new-jersey/newbrunswick/middlesex-county-prosecutor-moves-u-s-attorneys-office
+  - name: Christopher L.C. Kuberiet
+    acting: true
+    start: 2019-09-03
+    end: 2020-06-15
+    basis: secondary
+    notes: An assistant prosecutor; sworn in as acting prosecutor September 3, 2019 by Judge Alberto Rivas. Who designated him was not stated. End inferred from his successor's confirmation.
+    sources:
+    - https://www.rlsmedia.com/node/32193
+    - https://patch.com/new-jersey/eastbrunswick/meet-new-acting-middlesex-county-prosecutor
+  - name: Yolanda Ciccone
+    start: 2020-06-15
+    end: 2025-12-31
+    nominated: 2020-05-28
+    confirmed: 2020-06-15
+    basis: official
+    notes: Of Metuchen; a retiring Superior Court judge when nominated. Start taken from the Senate's confirmation; local reports of her swearing-in were not reachable. Retired at the end of 2025.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://newjerseyglobe.com/governor/murphy-names-retiring-superior-court-judge-as-new-middlesex-county-prosecutor/
+    - https://patch.com/new-jersey/eastbrunswick/middlesex-county-swears-its-1st-latina-prosecutor
   - name: Linda Estremera
     start: 2025-12-31
     nominated: 2025-12-08

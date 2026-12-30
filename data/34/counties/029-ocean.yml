@@ -16,6 +16,8 @@ sources:
 - https://en.wikipedia.org/wiki/Ocean_County,_New_Jersey
 notes: |-
   Officers for 2026 were chosen Jan 7, 2026. The county site spells the Deputy Director 'Jennifier', a typo. The county site lists no parties; NJ Globe says Republicans hold all five seats. Nov 2026, one seat: Sadeghi was re-elected 125,884 (60.18%) to 82,957 over Kia C. Phua (D), per NJ Globe. The clerk's official winners list (updated 11/18/2026) confirms Sadeghi. The sheriff seat was not up: Mastronardy was re-elected in Nov 2025, term to 2028. Jan 2026 changes: Ellenbogen and Gormley (R, elected Nov 2025) replaced John P. 'Jack' Kelly, who left to run for County Clerk and won, and Virginia 'Ginny' Haines, who retired. No county executive.
+
+  Past prosecutors (researched 2026-12-30): every holder since the office's creation in 1850 is on the office's own history page, with years; exact dates for 1853–1872 from the Senate Journals in the State Library's DSpace; 1877–1922 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1944 on) and the Legislature's nominations data (1996 on). Starts are Senate confirmations where no swearing-in date was found. Missing: exact dates for 1922–1944, a 1949 reappointment of Robert A. Lederer, and who led the office between Howard Ewart's death (1961) and William H. Huber's confirmation (January 1962), and between Robert H. Doherty Jr.'s leaving (1970) and Martin B. Anton's confirmation (February 1971).
 offices:
 - id: 34029-commissioner
   type: county_commissioner
@@ -84,12 +86,314 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Jehu Patterson
+    start: 1850
+    end: 1853-03
+    basis: official
+    notes: First prosecutor of the county, appointed by Governor Daniel Haines (office history page). Resigned; his successor was nominated March 4, 1853 "vice [Patterson], resigned" (the Senate Journal's text garbles the first name).
+    sources:
+    - https://ocponj.gov/executive-staff/history/
+    - https://dspace.njstatelib.org/items/73dc084d-0d43-41ac-818e-e4d5ade6d099
+  - name: Francis J. Speer
+    start: 1853-03
+    end: 1863-03-10
+    nominated: 1853-03-04
+    confirmed: 1853-03
+    basis: official
+    notes: Nominated March 4, 1853 to succeed Patterson, resigned; confirmed later that month (the session's date is illegible in the journal's text). His term expired March 10, 1863 (the 1863 nomination of his successor). A reappointment in 1858 could not be checked (the 1858 Senate Journal is not in the State Library's text collection).
+    sources:
+    - https://dspace.njstatelib.org/items/73dc084d-0d43-41ac-818e-e4d5ade6d099
+    - https://dspace.njstatelib.org/items/c59fc6a4-e298-4518-9bd1-c4dc27985953
+    - https://ocponj.gov/executive-staff/history/
+  - name: William A. Masker
+    start: 1863-03-10
+    end: 1867
+    nominated: 1863-02-19
+    confirmed: 1863-02-19
+    basis: official
+    notes: Nominated and confirmed February 19, 1863 to succeed Francis J. Speer, whose term expired March 10, 1863; start is that day. End year from the office history page (1863–1867).
+    sources:
+    - https://dspace.njstatelib.org/items/c59fc6a4-e298-4518-9bd1-c4dc27985953
+    - https://ocponj.gov/executive-staff/history/
+  - name: Albert C. Martin
+    start: 1867
+    end: 1872-02-28
+    basis: official
+    notes: Start year from the office history page (1867–1872). His term expired February 28, 1872, per the 1872 nomination of his successor, whose text reads "Alfred C. Martin"; the office page's "Albert" is used.
+    sources:
+    - https://ocponj.gov/executive-staff/history/
+    - https://dspace.njstatelib.org/items/7f00f3b1-7784-4478-9c7e-bc8ed3c9663f
+  - name: Thomas W. Middleton
+    start: 1872-02-28
+    end: 1877
+    nominated: 1872-02-06
+    confirmed: 1872-02-27
+    basis: official
+    notes: Nominated February 6, 1872 to succeed Albert C. Martin, whose term expired February 28, 1872; the start is that day. The end is five years on; the Legislative Manuals list the later terms. The office's history page gives Middleton 1872–1897.
+    sources:
+    - https://dspace.njstatelib.org/items/7f00f3b1-7784-4478-9c7e-bc8ed3c9663f
+    - https://ocponj.gov/executive-staff/history/
+  - name: Thomas W. Middleton
+    start: 1877
+    end: 1882
+    basis: official
+    notes: Listed in the 1882 Legislative Manual, the term running out in 1882; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1882mull
+  - name: Thomas W. Middleton
+    start: 1882
+    end: 1887
+    basis: official
+    notes: Listed in the Legislative Manuals of 1883–1887, the term running out in 1887; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1883mull
+    - https://archive.org/details/manualoflegislat1887mull
+  - name: Thomas W. Middleton
+    start: 1887
+    end: 1892
+    basis: official
+    notes: Listed in the Legislative Manuals of 1888–1892, the term running out in 1892; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1888mull
+    - https://archive.org/details/manualoflegislat1892mull
+  - name: Thomas W. Middleton
+    start: 1892
+    end: 1897
+    basis: official
+    notes: Listed in the Legislative Manuals of 1893–1897, the term running out in 1897; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1893mull
+    - https://archive.org/details/manualoflegislat1897mull
+  - name: Theodore J. R. Brown
+    start: 1897
+    end: 1902
+    basis: official
+    notes: Listed in the Legislative Manuals of 1898–1902, the term running out in 1902; the start is five years before that, the term the 1844 Constitution set. Some Manuals print "Theodore S. R. Brown". The office's history page gives "Theodore J.R. Brown" 1897–1912.
+    sources:
+    - https://archive.org/details/manualoflegislat1898mull
+    - https://archive.org/details/manualoflegislat1902mull
+    - https://ocponj.gov/executive-staff/history/
+  - name: Theodore J. R. Brown
+    start: 1902
+    end: 1907
+    basis: official
+    notes: Listed in the Legislative Manuals of 1903–1907, the term running out in 1907; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1903mull
+    - https://archive.org/details/manualoflegislat1907mull
+    - https://ocponj.gov/executive-staff/history/
+  - name: Theodore J. R. Brown
+    start: 1907
+    end: 1912
+    basis: official
+    notes: Listed in the Legislative Manuals of 1908–1912, the term running out in 1912; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1908mull
+    - https://archive.org/details/manualoflegislat1912mull
+    - https://ocponj.gov/executive-staff/history/
+  - name: Harry E. Newman
+    start: 1912
+    end: 1917
+    basis: official
+    notes: Listed in the Legislative Manuals of 1913–1917, the term running out in 1917; the start is five years before that, the term the 1844 Constitution set. The office's history page gives "Harry G. Newman" 1912–1917.
+    sources:
+    - https://archive.org/details/manualoflegislat1913mull
+    - https://archive.org/details/manualoflegislat1917mull
+    - https://ocponj.gov/executive-staff/history/
+  - name: Richard C. Plumer
+    start: 1917
+    end: 1922
+    basis: official
+    notes: Listed in the Legislative Manuals of 1918–1922, the term running out in 1922; the start is five years before that, the term the 1844 Constitution set. The 1918 Manual prints "Plummer". The office's history page gives 1917–1922.
+    sources:
+    - https://archive.org/details/manualoflegislat1918mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://ocponj.gov/executive-staff/history/
+  - name: Wilfred H. Jayne Jr.
+    start: 1922
+    end: 1927
+    basis: official
+    notes: Succeeded Richard C. Plumer. Years from the office's history page.
+    sources:
+    - https://ocponj.gov/executive-staff/history/
+  - name: James Mercer Davis
+    start: 1927
+    end: 1933
+    basis: official
+    notes: Years from the office history page. The 1929 Legislative Manual lists "J. Mercer Davis, Dem., ad interim" as Ocean County's prosecutor of the pleas.
+    sources:
+    - https://ocponj.gov/executive-staff/history/
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Leo Robbins
+    start: 1933
+    end: 1944-04-12
+    basis: official
+    notes: Start year from the office history page (1933–1944); end inferred from his successor's confirmation.
+    sources:
+    - https://ocponj.gov/executive-staff/history/
+    - https://dspace.njstatelib.org/items/e649bd80-c7bf-4556-9d62-59f3a2f8bc3b
+  - name: Robert A. Lederer
+    start: 1944-04-12
+    end: 1954-01-08
+    nominated: 1944-04-10
+    confirmed: 1944-04-12
+    basis: official
+    notes: Nominated by Governor Walter E. Edge to succeed Leo Robbins (Senate Journal 1944). The office page writes "Robert Lederer". A 1949 reappointment could not be checked (the 1949 Senate Journal is not in the State Library's text collection).
+    sources:
+    - https://dspace.njstatelib.org/items/e649bd80-c7bf-4556-9d62-59f3a2f8bc3b
+    - https://ocponj.gov/executive-staff/history/
+  - name: Robert A. Lederer
+    start: 1954-01-08
+    end: 1959-02-02
+    nominated: 1954-01-08
+    confirmed: 1954-01-08
+    basis: official
+    notes: Renominated by Governor Alfred E. Driscoll to succeed himself; nominated and confirmed the same day (Senate Journal 1953 session). End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/aec13828-bb12-4f56-8437-f641eee52ca9
+  - name: Howard Ewart
+    start: 1959-02-02
+    end: 1961
+    nominated: 1959-01-13
+    confirmed: 1959-02-02
+    basis: official
+    notes: Nominated by Governor Robert B. Meyner on December 8, 1958 and again on January 13, 1959 to succeed Robert A. Lederer. Died in office; on August 28, 1961 his successor was nominated "to succeed Howard Ewart, deceased". The office page gives 1959–1962; the end here follows the Senate Journal.
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+    - https://dspace.njstatelib.org/items/eb9b6198-0331-4783-b417-f966b6ca4392
+    - https://dspace.njstatelib.org/items/ac15cef3-6bad-494a-87a2-f04119b34a48
+    - https://ocponj.gov/executive-staff/history/
+  - name: William H. Huber
+    start: 1962-01-09
+    end: 1967-05-01
+    nominated: 1961-08-28
+    confirmed: 1962-01-09
+    basis: official
+    notes: Nominated by Governor Meyner to succeed Howard Ewart, deceased. Who led the office between Ewart's death and Huber's confirmation was not found. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/ac15cef3-6bad-494a-87a2-f04119b34a48
+    - https://ocponj.gov/executive-staff/history/
+  - name: Robert H. Doherty Jr.
+    start: 1967-05-01
+    end: 1970
+    nominated: 1967-04-17
+    confirmed: 1967-05-01
+    basis: official
+    notes: Of Point Pleasant Beach; nominated by Governor Richard J. Hughes to succeed William H. Huber. End year from the office history page (1967–1970), which writes "Robert H. Doherty".
+    sources:
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+    - https://ocponj.gov/executive-staff/history/
+  - name: Martin B. Anton
+    start: 1971-02-11
+    end: 1976-05-19
+    nominated: 1971-02-08
+    confirmed: 1971-02-11
+    basis: official
+    notes: Of Bricktown; nominated by Governor William T. Cahill. The office page gives 1971–1976. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/fe3409ac-d442-4d4f-b1bb-f3756e0b4af5
+    - https://ocponj.gov/executive-staff/history/
+  - name: Edward J. Turnbach
+    start: 1976-05-19
+    end: 1981-11-16
+    nominated: 1976-05-03
+    confirmed: 1976-05-19
+    basis: official
+    notes: Of Brick Town; appointed by Governor Brendan T. Byrne; the county's first full-time prosecutor (office history page).
+    sources:
+    - https://dspace.njstatelib.org/items/715f7376-1f1c-4a49-82c6-abe14c06ce63
+    - https://ocponj.gov/executive-staff/history/
+  - name: Edward J. Turnbach
+    start: 1981-11-16
+    end: 1987-05-04
+    nominated: 1981-11-12
+    confirmed: 1981-11-16
+    basis: official
+    notes: Renominated by Governor Byrne to succeed himself. End inferred from his successor's confirmation; the office page gives 1976–1987.
+    sources:
+    - https://dspace.njstatelib.org/items/65850e8a-4de7-428a-aac7-299ce20ebbac
+    - https://ocponj.gov/executive-staff/history/
+  - name: James W. Holzapfel
+    start: 1987-05-04
+    end: 1992
+    nominated: 1987-04-23
+    confirmed: 1987-05-04
+    basis: official
+    notes: Of Toms River; nominated by Governor Thomas H. Kean. End year from the office history page (1987–1992).
+    sources:
+    - https://dspace.njstatelib.org/items/19b1dea7-6f38-462d-b5ad-3c6dd36b1677
+    - https://ocponj.gov/executive-staff/history/
+  - name: Daniel J. Carluccio
+    start: 1992
+    end: 1997-06-26
+    basis: official
+    notes: Start year from the office history page (1992–1997); the 1992 Senate Journal is not in the State Library's text collection. End inferred from his successor's confirmation.
+    sources:
+    - https://ocponj.gov/executive-staff/history/
+  - name: E. David Millard
+    start: 1997-06-26
+    end: 2002-01-07
+    nominated: 1997-06-19
+    confirmed: 1997-06-26
+    basis: official
+    notes: Start is the Senate's confirmation (swearing-in not found). The office page writes "David Millard". End inferred from his successor's confirmation.
+    sources:
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+    - https://ocponj.gov/executive-staff/history/
+  - name: Thomas F. Kelaher
+    start: 2002-01-07
+    end: 2007-06-21
+    nominated: 2002-01-03
+    confirmed: 2002-01-07
+    basis: official
+    notes: Start is the Senate's confirmation (swearing-in not found); the county's release gives his service as prosecutor as 2002–2007. End inferred from his successor's confirmation.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://co.ocean.nj.us/frmPressReleaseDetails.aspx?Name=8969
+    - https://ocponj.gov/executive-staff/history/
+  - name: Marlene Lynch Ford
+    start: 2007-06-21
+    end: 2013-03-22
+    nominated: 2007-06-07
+    confirmed: 2007-06-21
+    basis: official
+    notes: Appointed by Governor Jon S. Corzine in June 2007 (county biography); start is the Senate's confirmation. Left to become a Superior Court judge; the Inquirer (March 21, 2013) said she would be sworn in as a judge the following Monday. End is her successor's swearing-in.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://co.ocean.nj.us/webcontentfiles/7e9eb561-bb60-4e31-80c8-fbddadf40bce.pdf
+    - https://www.inquirer.com/philly/news/local/20130321_Ocean_County_prosecutor_to_be_sworn_in_as_Burlco_Superior_Court_judge.html
+    - https://dspace.njstatelib.org/items/739d15b2-52b7-4ac3-a54b-15b7f6399a1d
+  - name: Joseph D. Coronato
+    start: 2013-03-22
+    end: 2018-10-09
+    nominated: 2013-02-07
+    confirmed: 2013-03-18
+    basis: official
+    notes: First nominated by Governor Chris Christie on June 7, 2012 (NAGENDA) and again on February 7, 2013; confirmed March 18, 2013; sworn in March 22, 2013, succeeding Marlene Lynch Ford, as the 23rd county prosecutor. Resignation effective October 8, 2018; end is his successor's swearing-in.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2012data/dbase.zip
+    - https://dspace.njstatelib.org/items/08099477-dfbd-481b-a758-b0508b8d4455
+    - https://patch.com/new-jersey/berkeley-nj/ocean-countys-new-prosecutor-takes-oath-friday
+    - https://thelakewoodscoop.com/?p=74793
+    - https://patch.com/new-jersey/berkeley-nj/ocean-county-prosecutor-reluctantly-step-down-oct-8
   - name: Bradley D. Billhimer
     start: 2018-10-09
+    end: 2024-01-24
+    nominated: 2018-09-17
+    confirmed: 2018-09-27
+    basis: official
+    notes: Nominated by Governor Phil Murphy to succeed Joseph D. Coronato; sworn in October 9, 2018.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/979f7c1a-c8d7-4c33-ace2-6aa12df6e5d9
+    - https://patch.com/new-jersey/tomsriver/billhimer-sworn-ocean-county-prosecutor
+  - name: Bradley D. Billhimer
+    start: 2024-01-24
     nominated: 2023-11-30
     confirmed: 2023-12-21
     basis: official
-    notes: First nominated by Governor Murphy and confirmed September 27, 2018; sworn in for a second term January 24, 2024, which ends about January 2029.
+    notes: Renominated by Governor Murphy and confirmed December 21, 2023; sworn in for a second term January 24, 2024, which ends about January 2029.
     sources:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://ocponj.gov/?p=293

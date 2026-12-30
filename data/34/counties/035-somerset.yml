@@ -16,6 +16,8 @@ sources:
 - https://patch.com/new-jersey/bridgewater/2025-election-results-certified-see-how-bridgewater-voted
 notes: |-
   Robinson as Director and Drake as Deputy come from the county org chart dated Jan 1, 2026 and Wikipedia ('as of 2026'). A separate county '2026 assignments' document lists both roles as TBD, and I found no news report of the January 2026 reorganization, so treat the officer roles as likely but not fully confirmed. Nov 2026: Drake and Graner re-elected over Dan Gallic (R) and Rakesh 'Rocky' Ganta (R); NJ Globe puts it at about 65% to 35%. The nj.com snippet (Graner 59,370, Drake 58,732, Gallic 30,389, Ganta 29,951, '100% reporting') looks incomplete against about 134k Senate votes in the county, and I found no certified totals. Graner was appointed in June 2025 to replace Douglas Singleterry, who became a judge, won the unexpired term in Nov 2025, and has now won a full term. Nov 2025 (certified): Marano re-elected; Russo re-elected sheriff 80,547 to 54,872. The county site returns 403.
+
+  Past prosecutors (researched 2026-12-30): 1867–1877 from the 1872 Senate Journal in the State Library's DSpace; 1877–1925 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set) and the Political Graveyard; nominations and confirmations from the Senate Journals (1925–26, 1953 on) and the Legislature's nominations data (1996 on); acting prosecutors from Attorney General releases and news reports. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1867; 1931–1953, including Leon Gerofsky's first appointment (the Senate Journals of 1927–43 and 1945–52 aren't online); Nicholas L. Bissell Jr.'s reappointment (about 1988); and who led the office from Bissell's removal in September 1995 to Wayne J. Forrest's confirmation in December 1997.
 offices:
 - id: 34035-commissioner
   type: county_commissioner
@@ -84,6 +86,279 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Hugh M. Gaston
+    start: 1867-03-19
+    end: 1872-03-19
+    basis: official
+    notes: The 1872 nomination of the successor says Gaston's term would run out March 19, 1872; the start is five years before that day, inferred from the five-year term.
+    sources:
+    - https://dspace.njstatelib.org/items/7f00f3b1-7784-4478-9c7e-bc8ed3c9663f
+  - name: John V. Voorhees
+    start: 1872-03-19
+    end: 1877
+    nominated: 1872-02-27
+    confirmed: 1872-03-14
+    basis: official
+    notes: Nominated by Governor Joel Parker on February 27, 1872 to succeed Hugh M. Gaston, whose term would run out March 19, 1872, and confirmed March 14, 1872; the start is the end of Gaston's term. The end is five years on, inferred.
+    sources:
+    - https://dspace.njstatelib.org/items/7f00f3b1-7784-4478-9c7e-bc8ed3c9663f
+  - name: James J. Bergen
+    start: 1877
+    end: 1882
+    basis: official
+    notes: Listed in the 1882 Legislative Manual, the term running out in 1882; the start is five years before that, the term the 1844 Constitution set. The Political Graveyard gives Bergen 1877–83.
+    sources:
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://politicalgraveyard.com/geo/NJ/SO-officials.html
+  - name: James J. Bergen
+    start: 1882
+    end: 1883
+    basis: official
+    notes: Reappointed ad interim (while the Senate was in recess) when the previous term ran out in 1882, as the 1883 Manual lists.
+    sources:
+    - https://archive.org/details/manualoflegislat1883mull
+    - https://politicalgraveyard.com/geo/NJ/SO-officials.html
+  - name: John D. Bartine
+    start: 1883
+    end: 1884
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1884 Manual lists the appointment so, and the 1883 Manual still lists the predecessor, so the start is 1883.
+    sources:
+    - https://archive.org/details/manualoflegislat1884mull
+  - name: William V. Steele
+    start: 1884
+    end: 1889
+    basis: official
+    notes: Listed in the Legislative Manuals of 1885–1889, the term running out in 1889; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1885mull
+    - https://archive.org/details/manualoflegislat1889mull
+  - name: William V. Steele
+    start: 1889
+    end: 1894
+    basis: official
+    notes: Listed in the Legislative Manuals of 1890–1894, the term running out in 1894; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1890mull
+    - https://archive.org/details/manualoflegislat1894mull
+  - name: James J. Meehan
+    start: 1894
+    end: 1895
+    basis: official
+    notes: Listed in the 1895 Legislative Manual, the term running out in 1899; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1895mull
+  - name: Nelson Y. Dungan
+    start: 1895
+    end: 1900
+    basis: official
+    notes: Listed in the Legislative Manuals of 1896–1900, the term running out in 1900; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1896mull
+    - https://archive.org/details/manualoflegislat1900mull
+  - name: James L. Griggs
+    start: 1900
+    end: 1905
+    basis: official
+    notes: Listed in the Legislative Manuals of 1901–1905, the term running out in 1905; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1901mull
+    - https://archive.org/details/manualoflegislat1905mull
+  - name: John F. Reger
+    start: 1905
+    end: 1910
+    basis: official
+    notes: Listed in the Legislative Manuals of 1906–1910, the term running out in 1910; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1906mull
+    - https://archive.org/details/manualoflegislat1910mull
+  - name: Fred A. Pope
+    start: 1910
+    end: 1915
+    basis: official
+    notes: Listed in the Legislative Manuals of 1911–1915, the term running out in 1915; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1911mull
+    - https://archive.org/details/manualoflegislat1915mull
+  - name: Azariah M. Beekman
+    start: 1915
+    end: 1920
+    basis: official
+    notes: Listed in the Legislative Manuals of 1916–1920, the term running out in 1920; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1916mull
+    - https://archive.org/details/manualoflegislat1920mull
+  - name: Azariah M. Beekman
+    start: 1920
+    end: 1925-02-03
+    basis: official
+    notes: Listed in the Legislative Manuals of 1921–1922, the term running out in 1925; the start is five years before that, the term the 1844 Constitution set. The end is the confirmation of James I. Bowers, nominated in January 1925 "for the term prescribed by law".
+    sources:
+    - https://archive.org/details/manualoflegislat1921mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/a850b453-fadd-4b6e-92d6-1dea52854449
+  - name: James I. Bowers
+    start: 1925-02-03
+    end: 1926-03-25
+    nominated: 1925-02-02
+    confirmed: 1925-02-03
+    basis: official
+    notes: Of Bernardsville; nominated as Prosecutor of the Pleas by Governor George S. Silzer (letter dated January 26, 1925). Start taken from the Senate's confirmation. Resigned; end inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/a850b453-fadd-4b6e-92d6-1dea52854449
+    - https://dspace.njstatelib.org/items/72461dbb-c971-4dd5-8d4c-508fa71ef9dd
+  - name: Francis L. Bergen
+    start: 1926-03-25
+    end: 1931
+    nominated: 1926-03-24
+    confirmed: 1926-03-25
+    basis: official
+    notes: Of Somerville; nominated to succeed James I. Bowers, resigned. The 1929 Legislative Manual lists Bergen (Dem.) with a term expiring in 1931; end inferred from that expiry. Successor not found.
+    sources:
+    - https://dspace.njstatelib.org/items/72461dbb-c971-4dd5-8d4c-508fa71ef9dd
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Leon Gerofsky
+    start: 1953-12-21
+    end: 1959-01-26
+    nominated: 1953-12-04
+    confirmed: 1953-12-21
+    basis: official
+    notes: Of Bedminster Township; reappointed to succeed himself (his first appointment was not found; the Senate Journals for 1948–1952 are not on DSpace). Start taken from the Senate's confirmation. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/aec13828-bb12-4f56-8437-f641eee52ca9
+    - https://dspace.njstatelib.org/items/eb9b6198-0331-4783-b417-f966b6ca4392
+  - name: Arthur S. Meredith
+    start: 1959-01-26
+    end: 1964-11-16
+    nominated: 1959-01-13
+    confirmed: 1959-01-26
+    basis: official
+    notes: Of Somerville; nominated to succeed Leon Gerofsky (first submitted late in the 1958 session, resubmitted January 13, 1959). End inferred from his reappointment's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+    - https://dspace.njstatelib.org/items/eb9b6198-0331-4783-b417-f966b6ca4392
+  - name: Arthur S. Meredith
+    start: 1964-11-16
+    end: 1967-05-01
+    nominated: 1964-02-10
+    confirmed: 1964-11-16
+    basis: official
+    notes: Reappointed to succeed himself; start taken from the Senate's confirmation. On May 17, 1965 Governor Richard J. Hughes nominated Michael R. Imbriani to succeed him; that nomination was still unconfirmed on November 29, 1965. End inferred from Imbriani's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/985fd514-74fe-489c-a466-fb1486a8f802
+    - https://dspace.njstatelib.org/items/655d9fb7-d595-468e-8fc7-a654df44e815
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+  - name: Michael R. Imbriani
+    start: 1967-05-01
+    end: 1972-06-15
+    nominated: 1967-04-17
+    confirmed: 1967-05-01
+    basis: official
+    notes: Of Bound Brook; renominated to succeed Arthur Meredith (first nominated May 17, 1965). Reported by committee April 24, 1967 and confirmed May 1, 1967. The Political Graveyard gives his years as 1967–72. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+    - https://politicalgraveyard.com/geo/NJ/SO-officials.html
+  - name: Stephen R. Champi
+    start: 1972-06-15
+    end: 1977-07-18
+    confirmed: 1972-06-15
+    basis: official
+    notes: Of Bridgewater Township; nominated to succeed Michael R. Imbriani. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/e13c734e-f3fe-408f-8d03-9d60f310f4a2
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+  - name: David Linett
+    start: 1977-07-18
+    end: 1982-10-18
+    nominated: 1977-06-20
+    confirmed: 1977-07-18
+    basis: official
+    notes: Of Somerset. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+    - https://dspace.njstatelib.org/items/1419f92b-0898-448d-9555-3a606ee23219
+  - name: Nicholas L. Bissell Jr.
+    start: 1982-10-18
+    end: 1995-09
+    nominated: 1982-09-16
+    confirmed: 1982-10-18
+    basis: official
+    notes: Of Skillman; appointed by Governor Tom Kean. The 1996 State of New Jersey Official Directory lists his term as expiring January 8, 1993, which implies a reappointment about January 1988; it was not found (the Senate Journals for 1988–1989 are not on DSpace), so it is not split out. Wikipedia (citing the New York Times, not reachable) says Governor Christine Todd Whitman fired him after his federal indictment in September 1995; end given to the month.
+    sources:
+    - https://dspace.njstatelib.org/items/1419f92b-0898-448d-9555-3a606ee23219
+    - https://dspace.njstatelib.org/handle/10929/73311
+    - https://en.wikipedia.org/wiki/Nicholas_L._Bissell_Jr.
+  - name: Wayne J. Forrest
+    start: 1997-12-15
+    end: 2003-06-16
+    nominated: 1997-11-17
+    confirmed: 1997-12-15
+    basis: official
+    notes: Of Somerville; a Deputy Attorney General since 1984 when nominated by Governor Christine Todd Whitman. Start taken from the Senate's confirmation; swearing-in not found. Who led the office from September 1995 until then was not found.
+    sources:
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+    - https://dspace.njstatelib.org/items/95932f7b-193e-4f5c-be50-9e3e1fc09b63
+    - http://www.nj.gov/oag/newsreleases10/pr20100430a.html
+  - name: Wayne J. Forrest
+    start: 2003-06-16
+    end: 2010-04-30
+    nominated: 2003-06-09
+    confirmed: 2003-06-16
+    basis: official
+    notes: Of Hillsborough Township; reappointed to succeed himself, start taken from the Senate's confirmation. Governor Jon S. Corzine nominated John McDonald of Watchung on March 16, 2009; the Senate never acted. End is the day his acting successor was sworn in.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - http://www.nj.gov/oag/newsreleases10/pr20100430a.html
+  - name: A. Peter DeMarco
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2010-04-30
+    end: 2010-09-30
+    basis: official
+    notes: Appointed acting prosecutor by Attorney General Paula T. Dow and sworn in April 30, 2010. End inferred from his successor's confirmation.
+    sources:
+    - http://www.nj.gov/oag/newsreleases10/pr20100430a.html
+  - name: Geoffrey D. Soriano
+    start: 2010-09-30
+    end: 2016-03-07
+    nominated: 2010-08-23
+    confirmed: 2010-09-30
+    basis: official
+    notes: Of Bridgewater. Start taken from the Senate's confirmation; swearing-in not found. On February 18, 2016 the Governor's office said he would leave the position on March 7.
+    sources:
+    - https://pub.njleg.gov/leg-databases/2010data/dbase.zip
+    - https://dspace.njstatelib.org/items/d8936096-be70-4f3c-8e82-52017d31d21f
+    - https://nj1015.com/somerset-county-prosecutor-to-be-replaced-next-month/
+    - https://patch.com/new-jersey/baskingridge/somerset-county-prosecutor-be-replaced
+  - name: Michael H. Robertson
+    start: 2016-03-07
+    end: 2022-01-28
+    nominated: 2016-09-08
+    confirmed: 2016-12-19
+    basis: official
+    notes: Of Basking Ridge. Began March 7, 2016 (Governor's office statement), before his nomination; confirmed December 19, 2016 (swearing-in after confirmation not found). Resigned as of January 28, 2022 for private practice.
+    sources:
+    - https://nj1015.com/somerset-county-prosecutor-to-be-replaced-next-month/
+    - https://dspace.njstatelib.org/items/d14807c8-b628-4771-84f6-2ced4fc883c6
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://patch.com/new-jersey/bridgewater/new-prosecutor-takes-charge-somerset-county
+  - name: Thomas Chirichella
+    acting: true
+    start: 2022-01-28
+    end: 2022-04-01
+    basis: secondary
+    notes: Led the office as acting prosecutor from Robertson's resignation until April 1, 2022; who designated him was not stated.
+    sources:
+    - https://patch.com/new-jersey/bridgewater/new-prosecutor-takes-charge-somerset-county
+  - name: Annmarie Taggart
+    acting: true
+    start: 2022-04-01
+    end: 2022-07-01
+    basis: secondary
+    notes: Deputy Director of the Division of Criminal Justice; sworn in as acting prosecutor at noon on April 1, 2022 (Attorney General's office statement quoted by Patch). Who designated her was not stated. End is her successor's swearing-in.
+    sources:
+    - https://patch.com/new-jersey/bridgewater/new-prosecutor-takes-charge-somerset-county
+    - https://patch.com/new-jersey/bridgewater/new-prosecutor-takes-helm-somerset-county
   - name: John P. McDonald
     start: 2022-07-01
     nominated: 2022-06-09
@@ -94,3 +369,4 @@ offices:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://police.bridgewaternj.gov/departments/press/247-may-9-2026-police-standoff-results-in-bridgewater-arrest
     - https://patch.com/new-jersey/bridgewater/new-prosecutor-takes-helm-somerset-county
+    - https://news.yahoo.com/john-mcdonald-confirmed-somerset-county-090251798.html

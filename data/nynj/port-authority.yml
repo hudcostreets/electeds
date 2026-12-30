@@ -19,6 +19,8 @@ notes: |-
   The board elects its chairman, vice chairman and executive director at its annual meeting. No law assigns them to a state; by custom New Jersey's governor picks the chairman and New York's the executive director.
 
   The Port District (art. II, N.J.S.A. 32:1-3) is drawn through points of latitude and longitude, roughly 25 miles around the Statue of Liberty, and along the New York–Connecticut line; no official map of it is published. Its outline here is drawn from those points, moved about 35 metres to today's datum, and comes to 1,511 square miles, open water included (the Authority says about 1,500). By it, Hudson is the one New Jersey county wholly inside; most of Essex and Union, and parts of Bergen, Middlesex, Passaic, Monmouth, Somerset and Morris, are inside too, as are New York City and parts of Westchester, Rockland and Nassau: the Authority's "all or part of 17 counties".
+
+  Past terms go back to the first board, organized April 25, 1921. They come from the Authority's annual reports, 1923–2025 (1923–2020 from the New Jersey State Library; the 1921 and 1922 reports aren't online), the board's minutes since 2000, the New Jersey Senate's nominations records and Legislative Digests since 2000, and news reports for a few resignations. The 1972 report lists every commissioner from 1921 to 1972 with the years served and the dates of each chairman's and vice chairman's term; where no report narrates a change, a term's start or end is that list's year, or is inferred from a successor's start or from comparing yearly rosters, and the term's notes say so. Until April 1930 each state had three commissioners; the three added for each state first met with the board April 24, 1930. New York's Senate confirmations aren't recorded here, so New York terms start when the Authority's records show the commissioner joining. The Authority was The Port of New York Authority until July 1, 1972. No chief executive is listed on its staff before 1926, when John E. Ramsey was made Chief Executive Officer (later titled General Manager); the title Executive Director dates from 1942.
 offices:
 - id: nynj-port-authority-board
   type: authority_board
@@ -154,15 +156,16 @@ offices:
     - https://www.njleg.state.nj.us/senate-nominations
   - name: Jeffrey H. Lynford
     seat: new-york
-    start: 2011-06-30
+    start: 2011-06-20
     expires: 2019-07-01
-    notes: Appointed by Governor Cuomo in June 2011 (the start is the first meeting the minutes show, which welcomed the new commissioners) and reappointed in 2013 for the term ending June 30, 2019; serving until a successor qualifies. Vice Chairman since July 20, 2017, re-elected each year.
+    notes: Appointed by Governor Cuomo; joined the board June 20, 2011 (the 2010 annual report), and was reappointed in 2013 for the term ending June 30, 2019; serving until a successor qualifies. Vice Chairman since July 20, 2017, re-elected each year.
     roles:
     - role: deputy_director
       title: Vice Chairman
       start: 2017-07-20
     sources:
     - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/jeffrey-lynford.html
+    - https://dspace.njstatelib.org/bitstreams/b8099bfd-290f-4dee-96f4-cd87da602eb0/download
     - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_MINUTES_6-30-11_GatthaO.pdf
     - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_-_7-20-17_CLGxPnk.pdf
   - name: Leecia Eve
@@ -207,12 +210,2126 @@ offices:
     - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/marie-therese.html
     - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-2
     - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/PA%20Minutes%206-26-25.pdf
+  - name: J. Spencer Smith
+    seat: new-jersey
+    start: 1921
+    end: 1923-07-01
+    notes: One of New Jersey's first three commissioners. Vice Chairman from the organization meeting of April 25, 1921 to July 1, 1923 (the 1972 list), and the end is that day; Julian A. Gregory's service began July 18, 1923.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1921-04-25
+      end: 1923-07-01
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+    - https://dspace.njstatelib.org/bitstreams/5dda06fb-a4a5-403e-834b-d128cb385120/download
+  - name: Frank R. Ford
+    seat: new-jersey
+    start: 1921
+    end: 1924
+    notes: One of New Jersey's first three commissioners, "serving from 1921 to 1924" (the 1930 report). Left in 1924, by resignation or the end of his term.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/01be933b-acbd-4a45-8d33-dbb06a2cbe8b/download
+    - https://dspace.njstatelib.org/bitstreams/1b04c20d-32c1-45e0-8233-db018198e008/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: DeWitt Van Buskirk
+    seat: new-jersey
+    start: 1921
+    end: 1924-11-19
+    notes: One of New Jersey's first three commissioners. Vice Chairman from July 18, 1923 and Chairman from April 16, 1924 (the 1972 list); retired from the board at the meeting of November 19, 1924, whose minutes record his service.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1923-07-18
+      end: 1924-04-16
+    - role: director
+      title: Chairman
+      start: 1924-04-16
+      end: 1924-11-19
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/01be933b-acbd-4a45-8d33-dbb06a2cbe8b/download
+    - https://dspace.njstatelib.org/bitstreams/a382b948-f0d3-4f6d-bff3-6f2fdcd6032c/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Julian A. Gregory
+    seat: new-jersey
+    start: 1923-07-18
+    end: 1926-05
+    notes: Served from July 18, 1923, in J. Spencer Smith's place (inferred from the rosters). Chairman from November 19, 1924; the 1972 list ends his chairmanship May 20, 1926. Resigned in May 1926; the board's resolution of May 27 has the resignation "becoming effective as of this week".
+    roles:
+    - role: director
+      title: Chairman
+      start: 1924-11-19
+      end: 1926-05-20
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/5dda06fb-a4a5-403e-834b-d128cb385120/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Frank C. Ferguson
+    seat: new-jersey
+    start: 1924
+    end: 1942
+    notes: Joined in 1924 (the 1972 list), when Frank R. Ford and DeWitt Van Buskirk left. Vice Chairman from July 12, 1928 to September 6, 1934. Reappointed several times; the reports date only the fifth appointment, in 1942.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1928-07-12
+      end: 1934-09-06
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/01be933b-acbd-4a45-8d33-dbb06a2cbe8b/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Schuyler N. Rice
+    seat: new-jersey
+    start: 1924
+    end: 1932
+    notes: Joined in 1924, when Frank R. Ford and DeWitt Van Buskirk left; served to 1932 (the 1972 list). John J. Quinn took his place in 1932 (inferred from the rosters).
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/01be933b-acbd-4a45-8d33-dbb06a2cbe8b/download
+    - https://dspace.njstatelib.org/bitstreams/646c77f9-7ef4-4f40-aa3e-44949f57f55a/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: George S. Silzer
+    seat: new-jersey
+    start: 1926-05
+    end: 1928-07-01
+    notes: Took Julian A. Gregory's place in May 1926 (the 1926 report says Gregory's successor "duly qualified" that month); Chairman from May 27, 1926 to June 30, 1928 (the 1972 list). William C. Heppenheimer took his place on July 1, 1928; the end is that day.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1926-05-27
+      end: 1928-06-30
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/5dda06fb-a4a5-403e-834b-d128cb385120/download
+    - https://dspace.njstatelib.org/bitstreams/ed6baf2b-26e4-4f93-bc99-875777f00651/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: William C. Heppenheimer
+    seat: new-jersey
+    start: 1928-07-01
+    end: 1933
+    notes: Became a commissioner July 1, 1928, in George S. Silzer's place (inferred from the rosters). Died in 1933; the board adopted a tribute to him October 5, 1933.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/a382b948-f0d3-4f6d-bff3-6f2fdcd6032c/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Joseph G. Wright
+    seat: new-jersey
+    start: 1930-04-24
+    end: 1934-07
+    notes: One of three New Jersey commissioners added when the board was enlarged to six from each state (New Jersey's law approved April 21, 1930); the start is the first meeting of the enlarged board, April 24, 1930. Joseph M. Byrne Jr. took his place for the term beginning July 1934 (inferred from the rosters); the end is that month.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/1b04c20d-32c1-45e0-8233-db018198e008/download
+    - https://dspace.njstatelib.org/bitstreams/d00d04e5-3020-4d0a-b16b-079f17d2c892/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: George deB. Keim
+    seat: new-jersey
+    start: 1930-04-24
+    end: 1941
+    notes: One of three New Jersey commissioners added when the board was enlarged to six from each state (New Jersey's law approved April 21, 1930); the start is the first meeting of the enlarged board, April 24, 1930. Served to 1941 (the 1972 list); James W. Costello took his place (inferred from the rosters).
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/1b04c20d-32c1-45e0-8233-db018198e008/download
+    - https://dspace.njstatelib.org/bitstreams/bd3accbf-aa5b-4305-b901-7f44901f09fd/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Ira R. Crouse
+    seat: new-jersey
+    start: 1930-04-24
+    end: 1939
+    notes: Named "simultaneously with the enactment of legislation merging the Port Authority and the Holland Tunnel" (the board's tribute), and on the 1930 report's roster, so one of the three New Jersey commissioners added in 1930; the 1972 list gives 1931. The start is the first meeting of the enlarged board, April 24, 1930. Reappointed twice, on dates the reports don't give. Died in 1939; the board adopted a tribute to him November 30, 1939.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/1b04c20d-32c1-45e0-8233-db018198e008/download
+    - https://dspace.njstatelib.org/bitstreams/85731cd8-99b8-4e8f-9902-deb2e4f68069/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: John J. Quinn
+    seat: new-jersey
+    start: 1932
+    end: 1936
+    notes: Served 1932 to 1936 (the 1972 list); in Schuyler N. Rice's place, and Joseph A. Bower took his (inferred from the rosters).
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/646c77f9-7ef4-4f40-aa3e-44949f57f55a/download
+    - https://dspace.njstatelib.org/bitstreams/c96ea313-7180-42eb-a798-d8f11fe0c222/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: John Milton
+    seat: new-jersey
+    start: 1933
+    end: 1939
+    notes: Served 1933 to 1939 (the 1972 list); in William C. Heppenheimer's place, and Raymond M. Greer took his (inferred from the rosters). A United States Senator in 1938 (the 1974 report's list).
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/a382b948-f0d3-4f6d-bff3-6f2fdcd6032c/download
+    - https://dspace.njstatelib.org/bitstreams/85731cd8-99b8-4e8f-9902-deb2e4f68069/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+    - https://dspace.njstatelib.org/bitstreams/6bed794c-3b6f-4f91-9458-aee27d24c328/download
+  - name: Joseph M. Byrne Jr.
+    seat: new-jersey
+    start: 1934-07
+    end: 1940-07
+    notes: Appointed by Governor A. Harry Moore for the term beginning July 1934, in Joseph G. Wright's place (inferred from the rosters).
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d3cba407-adb6-4957-bf11-363309ef3e03/download
+    - https://dspace.njstatelib.org/bitstreams/1959953d-ea87-49c8-96e5-b13267872de8/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Joseph A. Bower
+    seat: new-jersey
+    start: 1936
+    end: 1938
+    notes: Served 1936 to 1938 (the 1972 list); in John J. Quinn's place, and John Borg took his (inferred from the rosters).
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c96ea313-7180-42eb-a798-d8f11fe0c222/download
+    - https://dspace.njstatelib.org/bitstreams/1a8782c1-160b-4ed0-a0ba-9e5450bc12e0/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: John Borg
+    seat: new-jersey
+    start: 1938-07
+    end: 1945-01-22
+    notes: Appointed by Governor A. Harry Moore in July 1938, and served "under appointments by Governor A. Harry Moore and Governor Walter E. Edge" (the 1951 report; Edge's isn't dated). His term had expired when Donald V. Lowe was appointed to succeed him January 22, 1945; the end is that day.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d3cba407-adb6-4957-bf11-363309ef3e03/download
+    - https://dspace.njstatelib.org/bitstreams/1959953d-ea87-49c8-96e5-b13267872de8/download
+    - https://dspace.njstatelib.org/bitstreams/f2585c1e-5144-4afb-ae32-5d6b4f2aaf3e/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Raymond M. Greer
+    seat: new-jersey
+    start: 1939
+    end: 1945-07
+    notes: Served from 1939 (the 1972 list), in John Milton's place (inferred from the rosters). His term expired in 1945, and F. Palmer Armstrong succeeded him for the term beginning July 1945; the end is that month. The 1945 report prints "Raymond F. Greer".
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/85731cd8-99b8-4e8f-9902-deb2e4f68069/download
+    - https://dspace.njstatelib.org/bitstreams/d3cba407-adb6-4957-bf11-363309ef3e03/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Frank Dorsey
+    seat: new-jersey
+    start: 1940-03
+    end: 1943-07-01
+    notes: Appointed by Governor A. Harry Moore in March 1940, to the seat left empty by Ira R. Crouse's death (inferred from the rosters). His first term expired July 1, 1943.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/85731cd8-99b8-4e8f-9902-deb2e4f68069/download
+    - https://dspace.njstatelib.org/bitstreams/82b43139-9e75-4d54-b28c-aee31a66081b/download
+    - https://dspace.njstatelib.org/bitstreams/4868f0d4-5bce-4c52-977c-be366bb013d4/download
+  - name: Joseph M. Byrne Jr.
+    seat: new-jersey
+    start: 1940-07
+    end: 1946
+    notes: Reappointed by Governor Moore for a second term in July 1940.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d3cba407-adb6-4957-bf11-363309ef3e03/download
+    - https://dspace.njstatelib.org/bitstreams/6c2f7760-a641-4325-9f88-6305ba4e39d7/download
+  - name: James W. Costello
+    seat: new-jersey
+    start: 1941
+    end: 1943
+    notes: Served from 1941 (the 1972 list), in George deB. Keim's place (inferred from the rosters). Died in 1943, "a member of the Board for two years"; Arthur Walsh was appointed to the rest of his term, to July 1, 1947.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/bd3accbf-aa5b-4305-b901-7f44901f09fd/download
+    - https://dspace.njstatelib.org/bitstreams/82b43139-9e75-4d54-b28c-aee31a66081b/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Frank C. Ferguson
+    seat: new-jersey
+    start: 1942
+    end: 1945-08-31
+    notes: Reappointed by Governor Edison to a fifth term (the 1942 report). Chairman from September 6, 1934 to February 8, 1945, when Howard S. Cullman was elected. Resigned August 31, 1945.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1934-09-06
+      end: 1945-02-08
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/80fe067f-54a8-465f-9613-9d553499b846/download
+    - https://dspace.njstatelib.org/bitstreams/d3cba407-adb6-4957-bf11-363309ef3e03/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Frank Dorsey
+    seat: new-jersey
+    start: 1943-07-01
+    end: 1944-12-16
+    notes: Reappointed by Governor Edison in 1943, when his first term expired July 1; the start is that day. Died December 16, 1944.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/82b43139-9e75-4d54-b28c-aee31a66081b/download
+    - https://dspace.njstatelib.org/bitstreams/4868f0d4-5bce-4c52-977c-be366bb013d4/download
+  - name: Arthur Walsh
+    seat: new-jersey
+    start: 1943-08-12
+    end: 1947-07-01
+    notes: Appointed by Governor Edison to the rest of James W. Costello's term, to July 1, 1947; served from August 12, 1943 (the board's tribute). Later appointed to the United States Senate (the 1943 report), and stayed on the board.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/82b43139-9e75-4d54-b28c-aee31a66081b/download
+    - https://dspace.njstatelib.org/bitstreams/cb566a12-f8d3-4514-8cef-b858b58c292c/download
+  - name: Donald V. Lowe
+    seat: new-jersey
+    start: 1945-01-22
+    end: 1950-05
+    notes: Appointed by Governor Walter E. Edge January 22, 1945, to succeed John Borg, "whose term had expired" (the 1945 report; the 1969 report says Borg's unexpired term).
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d3cba407-adb6-4957-bf11-363309ef3e03/download
+    - https://dspace.njstatelib.org/bitstreams/a2148902-6c0f-4254-9989-fdf5f34fa342/download
+  - name: Frank D. Abell
+    seat: new-jersey
+    start: 1945-01-22
+    end: 1951-05
+    notes: A former State Senator; appointed by Governor Walter E. Edge January 22, 1945, to the seat left empty by Frank Dorsey's death. John F. Sly, appointed in May 1951, took his place (inferred from the rosters); the end is that month.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d3cba407-adb6-4957-bf11-363309ef3e03/download
+    - https://dspace.njstatelib.org/bitstreams/1959953d-ea87-49c8-96e5-b13267872de8/download
+    - https://dspace.njstatelib.org/bitstreams/f2585c1e-5144-4afb-ae32-5d6b4f2aaf3e/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: F. Palmer Armstrong
+    seat: new-jersey
+    start: 1945-07
+    end: 1952-09-03
+    notes: Appointed by Governor Walter E. Edge for the term beginning July 1945, succeeding Raymond M. Greer. His term expired June 30, 1952, and he retired from the board in September; Jess Harrison Davis's appointment began September 3, 1952, and the end is that day.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d3cba407-adb6-4957-bf11-363309ef3e03/download
+    - https://dspace.njstatelib.org/bitstreams/1959953d-ea87-49c8-96e5-b13267872de8/download
+    - https://dspace.njstatelib.org/bitstreams/efce93a7-46e0-434a-9a83-06b814348ac9/download
+  - name: Howard R. Cruse
+    seat: new-jersey
+    start: 1945-09-07
+    end: 1948-05-05
+    notes: Appointed by Governor Walter E. Edge September 7, 1945, in place of Frank C. Ferguson. John Borg was appointed May 5, 1948 to the seat left by the end of Cruse's term; the end is that day.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d3cba407-adb6-4957-bf11-363309ef3e03/download
+    - https://dspace.njstatelib.org/bitstreams/f378b35d-efef-429d-865e-574df4627601/download
+  - name: Joseph M. Byrne Jr.
+    seat: new-jersey
+    start: 1946
+    end: 1953-06-30
+    notes: Reappointed by Governor Walter E. Edge in 1946 (the 1949–1951 reports). Vice Chairman from February 8, 1945, "until his term as a Commissioner ended on June 30, 1953" (the 1953 report; the 1972 list ends it May 12, 1953). The term had expired June 30, 1952; Dow H. Drukker Jr. was appointed to succeed him May 26, 1953.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1945-02-08
+      end: 1953-06-30
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/6c2f7760-a641-4325-9f88-6305ba4e39d7/download
+    - https://dspace.njstatelib.org/bitstreams/f2585c1e-5144-4afb-ae32-5d6b4f2aaf3e/download
+    - https://dspace.njstatelib.org/bitstreams/3c090cff-72b1-4f1c-a1fa-a7c24b8a57d9/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Arthur Walsh
+    seat: new-jersey
+    start: 1947-07-01
+    end: 1947-12-13
+    notes: Reappointed by Governor Alfred E. Driscoll July 1, 1947, for six years. Died December 13, 1947.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/cb566a12-f8d3-4514-8cef-b858b58c292c/download
+  - name: John Borg
+    seat: new-jersey
+    start: 1948-05-05
+    end: 1953-05-25
+    notes: Appointed again by Governor Driscoll May 5, 1948, for a term to June 30, 1954, succeeding Howard R. Cruse (the 1948 report; the 1950 and 1951 reports date this May 1950). Resigned for reasons of health; David Van Alstyne Jr. was appointed to succeed him May 25, 1953, and the end is that day.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/f378b35d-efef-429d-865e-574df4627601/download
+    - https://dspace.njstatelib.org/bitstreams/f2585c1e-5144-4afb-ae32-5d6b4f2aaf3e/download
+    - https://dspace.njstatelib.org/bitstreams/3c090cff-72b1-4f1c-a1fa-a7c24b8a57d9/download
+  - name: Horace K. Corbin
+    seat: new-jersey
+    start: 1948-05-05
+    end: 1953-06
+    notes: Appointed by Governor Driscoll May 5, 1948, to the rest of Arthur Walsh's term, to June 30, 1953.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/f378b35d-efef-429d-865e-574df4627601/download
+    - https://dspace.njstatelib.org/bitstreams/3c090cff-72b1-4f1c-a1fa-a7c24b8a57d9/download
+  - name: Donald V. Lowe
+    seat: new-jersey
+    start: 1950-05
+    end: 1963-01
+    notes: Reappointed by Governor Driscoll in May 1950. Vice Chairman from July 16, 1953 (the 1953 and 1954 reports; the 1972 list gives May 12, 1953) to May 12, 1955, and Chairman from May 12, 1955 to April 9, 1959.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1953-07-16
+      end: 1955-05-12
+    - role: director
+      title: Chairman
+      start: 1955-05-12
+      end: 1959-04-09
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/3c090cff-72b1-4f1c-a1fa-a7c24b8a57d9/download
+    - https://dspace.njstatelib.org/bitstreams/a8042c04-f74e-4f18-95af-e30e5cd836f3/download
+    - https://dspace.njstatelib.org/bitstreams/d0d716aa-93b3-472d-95f2-29357c8c2d75/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: John F. Sly
+    seat: new-jersey
+    start: 1951-05
+    end: 1955-07-01
+    notes: Appointed by Governor Driscoll in May 1951. Resigned on his appointment to the Metropolitan Rapid Transit Commission; Thorn Lord succeeded him July 1, 1955, and the end is that day.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/f2585c1e-5144-4afb-ae32-5d6b4f2aaf3e/download
+    - https://dspace.njstatelib.org/bitstreams/d0d716aa-93b3-472d-95f2-29357c8c2d75/download
+  - name: Jess Harrison Davis
+    seat: new-jersey
+    start: 1952-09-03
+    end: 1959-04
+    notes: Appointed by Governor Driscoll June 26, 1952, to succeed F. Palmer Armstrong; the appointment began September 3, 1952, for a term to July 1, 1957. Robert F. McAlevy Jr. was appointed to succeed him in April 1959; the end is that month.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/efce93a7-46e0-434a-9a83-06b814348ac9/download
+    - https://dspace.njstatelib.org/bitstreams/c99f5f09-d58c-463f-949f-c1c0c976e34c/download
+    - https://dspace.njstatelib.org/bitstreams/0228940a-a0b6-41f2-9b54-171e6dca73b7/download
+  - name: David Van Alstyne Jr.
+    seat: new-jersey
+    start: 1953-05-25
+    end: 1955-06-09
+    notes: A State Senator; appointed by Governor Driscoll May 25, 1953, to succeed John Borg. James C. Kellogg III succeeded him June 9, 1955.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/3c090cff-72b1-4f1c-a1fa-a7c24b8a57d9/download
+    - https://dspace.njstatelib.org/bitstreams/d0d716aa-93b3-472d-95f2-29357c8c2d75/download
+  - name: Horace K. Corbin
+    seat: new-jersey
+    start: 1953-06
+    end: 1959
+    notes: Reappointed by Governor Driscoll in June 1953, for a term to July 1, 1959.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/3c090cff-72b1-4f1c-a1fa-a7c24b8a57d9/download
+  - name: Dow H. Drukker Jr.
+    seat: new-jersey
+    start: 1953-06-30
+    end: 1958-05
+    notes: Appointed by Governor Driscoll May 26, 1953, to succeed Joseph M. Byrne Jr., who served until June 30, 1953; the start is that day. John J. Clancy, appointed in May 1958, took his place (inferred from the rosters); the end is that month.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/3c090cff-72b1-4f1c-a1fa-a7c24b8a57d9/download
+    - https://dspace.njstatelib.org/bitstreams/62141b17-08ab-4527-a1a1-683655070780/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: James C. Kellogg III
+    seat: new-jersey
+    start: 1955-06-09
+    end: 1960
+    notes: Appointed by Governor Robert B. Meyner June 9, 1955, succeeding David Van Alstyne Jr.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d0d716aa-93b3-472d-95f2-29357c8c2d75/download
+  - name: Thorn Lord
+    seat: new-jersey
+    start: 1955-07-01
+    end: 1960-04
+    notes: Appointed by Governor Robert B. Meyner July 1, 1955, succeeding John F. Sly. Left in 1960; W. Paul Stillman and Charles W. Engelhard were appointed in April 1960 to his seat and Horace K. Corbin's, and the end is that month (inferred from the rosters).
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d0d716aa-93b3-472d-95f2-29357c8c2d75/download
+    - https://dspace.njstatelib.org/bitstreams/02c89f36-82ab-4406-ae7c-726fe97d6352/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: John J. Clancy
+    seat: new-jersey
+    start: 1958-05
+    end: 1964-07-01
+    notes: Appointed by Governor Robert B. Meyner in May 1958, in Dow H. Drukker Jr.'s place (inferred from the rosters).
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/62141b17-08ab-4527-a1a1-683655070780/download
+    - https://dspace.njstatelib.org/bitstreams/0228940a-a0b6-41f2-9b54-171e6dca73b7/download
+  - name: Horace K. Corbin
+    seat: new-jersey
+    start: 1959
+    end: 1960-02-04
+    notes: Reappointed by Governor Robert B. Meyner in 1959. Vice Chairman from April 9, 1959 until he died, February 4, 1960 (the 1972 list ends it February 5).
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1959-04-09
+      end: 1960-02-04
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c99f5f09-d58c-463f-949f-c1c0c976e34c/download
+    - https://dspace.njstatelib.org/bitstreams/02c89f36-82ab-4406-ae7c-726fe97d6352/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Robert F. McAlevy Jr.
+    seat: new-jersey
+    start: 1959-04
+    end: 1963-04
+    notes: Appointed by Governor Robert B. Meyner in April 1959 (the 1959 and 1960 reports; the 1963 report says May), succeeding Jess Harrison Davis.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c99f5f09-d58c-463f-949f-c1c0c976e34c/download
+    - https://dspace.njstatelib.org/bitstreams/02c89f36-82ab-4406-ae7c-726fe97d6352/download
+    - https://dspace.njstatelib.org/bitstreams/24cf7cec-8a5d-4673-b1d9-dcac58d71fd9/download
+    - https://dspace.njstatelib.org/bitstreams/0228940a-a0b6-41f2-9b54-171e6dca73b7/download
+  - name: James C. Kellogg III
+    seat: new-jersey
+    start: 1960
+    end: 1966
+    notes: Reappointed by Governor Meyner in 1960.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/b3c68de7-e100-4ad1-bb96-02d12d24866b/download
+    - https://dspace.njstatelib.org/bitstreams/e10cf2e8-84e8-41e3-8219-e53407768ba6/download
+  - name: W. Paul Stillman
+    seat: new-jersey
+    start: 1960-04
+    end: 1971-05
+    notes: Appointed by Governor Robert B. Meyner in April 1960. Reappointed to a second term by Governor Hughes, on a date the reports don't give.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/02c89f36-82ab-4406-ae7c-726fe97d6352/download
+    - https://dspace.njstatelib.org/bitstreams/6bc8b7dc-04c3-45ca-95f6-8351c6c5e1ac/download
+  - name: Charles W. Engelhard Jr.
+    seat: new-jersey
+    start: 1960-04
+    end: 1967
+    notes: Appointed by Governor Robert B. Meyner in April 1960.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/02c89f36-82ab-4406-ae7c-726fe97d6352/download
+    - https://dspace.njstatelib.org/bitstreams/6bc8b7dc-04c3-45ca-95f6-8351c6c5e1ac/download
+  - name: Donald V. Lowe
+    seat: new-jersey
+    start: 1963-01
+    end: 1969-03
+    notes: Reappointed by Governor Richard J. Hughes in January 1963. The Senate confirmed Walter H. Jones to succeed him in March 1969; the end is that month. Died December 10, 1969.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/3e097128-c89c-4606-b0d0-b96dcf779632/download
+    - https://dspace.njstatelib.org/bitstreams/a2148902-6c0f-4254-9989-fdf5f34fa342/download
+  - name: Robert F. McAlevy Jr.
+    seat: new-jersey
+    start: 1963-04
+    end: 1964
+    notes: Reappointed by Governor Hughes in April 1963 to a new six-year term. Resigned in 1964 to become a Judge of the New Jersey Superior Court; Gerard F. Brill was named to the rest of his term March 23, 1965.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/24cf7cec-8a5d-4673-b1d9-dcac58d71fd9/download
+    - https://dspace.njstatelib.org/bitstreams/0228940a-a0b6-41f2-9b54-171e6dca73b7/download
+    - https://dspace.njstatelib.org/bitstreams/b5edc56e-3af7-4cbb-823c-2623b59a8867/download
+  - name: John J. Clancy
+    seat: new-jersey
+    start: 1964-07-01
+    end: 1970-06
+    notes: Reappointed by Governor Hughes July 1, 1964, for six years. His term expired at the end of June 1970, the month the Senate confirmed Andrew C. Axtell in his place.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/0228940a-a0b6-41f2-9b54-171e6dca73b7/download
+    - https://dspace.njstatelib.org/bitstreams/498f9156-4a9a-4f7e-a551-0ecea0e37f2b/download
+  - name: Gerard F. Brill
+    seat: new-jersey
+    start: 1965-03-23
+    end: 1968
+    notes: Named by Governor Hughes March 23, 1965, to the rest of Robert F. McAlevy Jr.'s term. Resigned in 1968 on his appointment to the Hudson County Board of Taxation.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/b5edc56e-3af7-4cbb-823c-2623b59a8867/download
+    - https://dspace.njstatelib.org/bitstreams/e10cf2e8-84e8-41e3-8219-e53407768ba6/download
+  - name: James C. Kellogg III
+    seat: new-jersey
+    start: 1966
+    end: 1972-07
+    notes: Reappointed by Governor Hughes in 1966. Vice Chairman from February 11, 1960 (the 1972 list and the 1960 report's biography; its narrative says April 1960) to April 11, 1968.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1960-02-11
+      end: 1968-04-11
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/e10cf2e8-84e8-41e3-8219-e53407768ba6/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Charles W. Engelhard Jr.
+    seat: new-jersey
+    start: 1967
+    end: 1971-03
+    notes: Reappointed by Governor Hughes in 1967. Died March 2, 1971 (the 1970 report; the 1971 report says March 3); the end is written as the month because his successor was confirmed that month.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/498f9156-4a9a-4f7e-a551-0ecea0e37f2b/download
+    - https://dspace.njstatelib.org/bitstreams/6bc8b7dc-04c3-45ca-95f6-8351c6c5e1ac/download
+  - name: William A. Sternkopf Jr.
+    seat: new-jersey
+    start: 1968-06
+    end: 1971-07-12
+    nominated: 1968-05
+    confirmed: 1968-06
+    notes: Vice Chairman of the New Jersey Turnpike Authority, from which he resigned after the confirmation. Nominated by Governor Hughes to succeed Gerard F. Brill; the start is the Senate's confirmation. Resigned July 12, 1971.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/e10cf2e8-84e8-41e3-8219-e53407768ba6/download
+    - https://dspace.njstatelib.org/bitstreams/6bc8b7dc-04c3-45ca-95f6-8351c6c5e1ac/download
+  - name: Walter H. Jones
+    seat: new-jersey
+    start: 1969-03
+    end: 1974
+    confirmed: 1969-03
+    notes: Nominated by Governor Hughes to succeed Donald V. Lowe; the start is the Senate's confirmation. Served to 1974 (the 1974 list).
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/a2148902-6c0f-4254-9989-fdf5f34fa342/download
+    - https://dspace.njstatelib.org/bitstreams/6bed794c-3b6f-4f91-9458-aee27d24c328/download
+  - name: Andrew C. Axtell
+    seat: new-jersey
+    start: 1970-06
+    end: 1977-02
+    confirmed: 1970-06
+    notes: Appointed by Governor Cahill in place of John J. Clancy; the start is the Senate's confirmation. Jane Engelhard succeeded him in February 1977.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/498f9156-4a9a-4f7e-a551-0ecea0e37f2b/download
+    - https://dspace.njstatelib.org/bitstreams/ee80bb0d-fb70-4a96-9d02-e157bd1ba210/download
+  - name: Philip B. Hofmann
+    seat: new-jersey
+    start: 1971-03
+    end: 1974
+    confirmed: 1971-03
+    notes: Appointed by Governor Cahill to the rest of Charles W. Engelhard's term, to 1973; the start is the Senate's confirmation. Served to 1974 (the 1974 list).
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/6bc8b7dc-04c3-45ca-95f6-8351c6c5e1ac/download
+    - https://dspace.njstatelib.org/bitstreams/6bed794c-3b6f-4f91-9458-aee27d24c328/download
+  - name: W. Paul Stillman
+    seat: new-jersey
+    start: 1971-05
+    end: 1977-07
+    confirmed: 1971-05
+    notes: Reappointed by Governor Cahill; the start is the Senate's confirmation, in May 1971. Vice Chairman from May 3, 1974, having been elected April 18. His term expired June 30, 1977, and at his request the board considered his seat vacated in July 1977.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1974-05-03
+      end: 1977-07
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/6bc8b7dc-04c3-45ca-95f6-8351c6c5e1ac/download
+    - https://dspace.njstatelib.org/bitstreams/6bed794c-3b6f-4f91-9458-aee27d24c328/download
+    - https://dspace.njstatelib.org/bitstreams/94d9ca0e-2a22-418c-9c10-401f76e57424/download
+  - name: James C. Kellogg III
+    seat: new-jersey
+    start: 1972-07
+    end: 1980-12
+    notes: Reappointed by Governor Cahill in July 1972. Chairman from April 11, 1968 until William J. Ronan took office as Chairman on May 3, 1974 (the 1974 list ends it May 2). Died in December 1980.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1968-04-11
+      end: 1974-05-03
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+    - https://dspace.njstatelib.org/bitstreams/6bed794c-3b6f-4f91-9458-aee27d24c328/download
+    - https://dspace.njstatelib.org/bitstreams/4cf4aacd-98b0-49aa-885d-237369cc217b/download
+  - name: Victor R. Yanitelli
+    seat: new-jersey
+    start: 1972-11
+    end: 1981-06-30
+    confirmed: 1972-11
+    notes: The Reverend Victor R. Yanitelli, S.J., President of Saint Peter's College. Appointed by Governor Cahill to the rest of William A. Sternkopf Jr.'s term, to 1975; the start is the Senate's confirmation. Left the board June 30, 1981.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+    - https://dspace.njstatelib.org/bitstreams/51c0d746-c3d4-4883-9544-ccf467137e74/download
+  - name: Alan Sagner
+    seat: new-jersey
+    start: 1974
+    end: 1986-04-09
+    notes: Joined in 1974 (the 1974 list, which lists him as New Jersey's Commissioner of Transportation). Chairman from 1977 until September 12, 1985, when Philip D. Kaltenbacher was elected. Robert Van Buren succeeded him on the board April 9, 1986.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1977
+      end: 1985-09-12
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/6bed794c-3b6f-4f91-9458-aee27d24c328/download
+    - https://dspace.njstatelib.org/bitstreams/94d9ca0e-2a22-418c-9c10-401f76e57424/download
+    - https://dspace.njstatelib.org/bitstreams/8db178f6-7201-42aa-beef-2d1b1306ec07/download
+    - https://dspace.njstatelib.org/bitstreams/87bb0edb-4050-4434-b6d1-de79dbf34e85/download
+  - name: Milton A. Gilbert
+    seat: new-jersey
+    start: 1974
+    end: 1980-07-01
+    notes: Joined in 1974 (the 1974 list). Robert V. Van Fossan succeeded him July 1, 1980.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/6bed794c-3b6f-4f91-9458-aee27d24c328/download
+    - https://dspace.njstatelib.org/bitstreams/4cf4aacd-98b0-49aa-885d-237369cc217b/download
+  - name: Jane Engelhard
+    seat: new-jersey
+    start: 1977-02
+    end: 1977-12
+    notes: Succeeded Andrew C. Axtell in February 1977, the first woman on the board; resigned in December 1977.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/ee80bb0d-fb70-4a96-9d02-e157bd1ba210/download
+    - https://dspace.njstatelib.org/bitstreams/94d9ca0e-2a22-418c-9c10-401f76e57424/download
+  - name: Frank R. Lautenberg
+    seat: new-jersey
+    start: 1978-02
+    end: 1982-12-24
+    notes: Succeeded Jane Engelhard in February 1978; left the board December 24, 1982.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/94d9ca0e-2a22-418c-9c10-401f76e57424/download
+    - https://dspace.njstatelib.org/bitstreams/f16b11b2-5ce7-46f7-86db-067cbc974a1c/download
+  - name: Jerry Fitzgerald English
+    seat: new-jersey
+    observed: 1979-04-12
+    end: 1988
+    notes: First listed in the 1978 report (letter of April 12, 1979), in the seat W. Paul Stillman left in 1977 (inferred from the rosters). Last listed in the 1987 report (April 14, 1988), and not in the 1988 report; the end year is inferred.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/94d9ca0e-2a22-418c-9c10-401f76e57424/download
+    - https://dspace.njstatelib.org/bitstreams/6b415f56-f761-4288-82f4-828f9ce15026/download
+    - https://dspace.njstatelib.org/bitstreams/6f25c7cf-e5f5-4cee-bd63-5fe9035509fc/download
+    - https://dspace.njstatelib.org/bitstreams/86a98ad7-43e7-44d7-9c6d-9c8cd1f1026a/download
+  - name: Robert V. Van Fossan
+    seat: new-jersey
+    start: 1980-07-01
+    end: 1988
+    notes: Succeeded Milton A. Gilbert July 1, 1980. Last listed in the 1987 report (April 14, 1988), and not in the 1988 report; the end year is inferred.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/4cf4aacd-98b0-49aa-885d-237369cc217b/download
+    - https://dspace.njstatelib.org/bitstreams/6f25c7cf-e5f5-4cee-bd63-5fe9035509fc/download
+    - https://dspace.njstatelib.org/bitstreams/86a98ad7-43e7-44d7-9c6d-9c8cd1f1026a/download
+  - name: Kenneth D. McPherson
+    seat: new-jersey
+    start: 1981-02-11
+    end: 1983-06-30
+    notes: Joined the board February 11, 1981 (the 1981 report; the 1980 report says February 12), after James C. Kellogg III's death. Resigned June 30, 1983.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/4cf4aacd-98b0-49aa-885d-237369cc217b/download
+    - https://dspace.njstatelib.org/bitstreams/51c0d746-c3d4-4883-9544-ccf467137e74/download
+    - https://dspace.njstatelib.org/bitstreams/55d40770-4a3f-46ac-bf3c-6a94a78cc55e/download
+  - name: John J. McMullen
+    seat: new-jersey
+    start: 1981-11-20
+    end: 1983-01-11
+    notes: Joined the board November 20, 1981, after Victor R. Yanitelli left. Left January 11, 1983, when Philip D. Kaltenbacher succeeded him.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/51c0d746-c3d4-4883-9544-ccf467137e74/download
+    - https://dspace.njstatelib.org/bitstreams/f16b11b2-5ce7-46f7-86db-067cbc974a1c/download
+    - https://dspace.njstatelib.org/bitstreams/55d40770-4a3f-46ac-bf3c-6a94a78cc55e/download
+  - name: Philip D. Kaltenbacher
+    seat: new-jersey
+    start: 1983-01-11
+    end: 1993-02-04
+    notes: Joined the board January 11, 1983, succeeding John J. McMullen. Chairman from September 12, 1985 (the 1985 report; the 1990 report says September 13) to April 12, 1990, when Richard C. Leone was elected. Resigned February 4, 1993 (the 1992 and 1993 reports); Kathleen A. Donovan succeeded him February 16, 1994.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1985-09-12
+      end: 1990-04-12
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/f16b11b2-5ce7-46f7-86db-067cbc974a1c/download
+    - https://dspace.njstatelib.org/bitstreams/55d40770-4a3f-46ac-bf3c-6a94a78cc55e/download
+    - https://dspace.njstatelib.org/bitstreams/8db178f6-7201-42aa-beef-2d1b1306ec07/download
+    - https://dspace.njstatelib.org/bitstreams/c5c94f0d-b328-418b-b677-6c3c93f62be6/download
+    - https://dspace.njstatelib.org/bitstreams/ce5154af-1346-4aad-9a2f-ab04f9810cac/download
+    - https://dspace.njstatelib.org/bitstreams/c321ecf8-bc06-4cd6-9028-1355269016b9/download
+  - name: William K. Hutchison
+    seat: new-jersey
+    start: 1983-06-03
+    end: 1992-01-15
+    notes: Joined the board June 3, 1983, after Frank R. Lautenberg left (no predecessor is named). Arthur M. Goldberg succeeded him January 15, 1992.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/55d40770-4a3f-46ac-bf3c-6a94a78cc55e/download
+    - https://dspace.njstatelib.org/bitstreams/c3dc9a62-6587-447a-b0f7-22d307a40bcf/download
+    - https://dspace.njstatelib.org/bitstreams/ce5154af-1346-4aad-9a2f-ab04f9810cac/download
+  - name: Henry F. Henderson Jr.
+    seat: new-jersey
+    start: 1983-09
+    end: 1997-03-31
+    notes: Joined the board in September 1983, succeeding Kenneth D. McPherson. Aubrey C. Lewis succeeded him March 31, 1997.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/55d40770-4a3f-46ac-bf3c-6a94a78cc55e/download
+    - https://dspace.njstatelib.org/bitstreams/e257bab1-3033-410b-824a-b2558a40f533/download
+    - https://dspace.njstatelib.org/bitstreams/5a914610-d513-4f13-8901-1c6c8e838731/download
+  - name: Robert Van Buren
+    seat: new-jersey
+    start: 1986-04-09
+    end: 1992-10-15
+    notes: Joined the board April 9, 1986, succeeding Alan Sagner. Robert C. Janiszewski succeeded him October 15, 1992.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/87bb0edb-4050-4434-b6d1-de79dbf34e85/download
+    - https://dspace.njstatelib.org/bitstreams/ce5154af-1346-4aad-9a2f-ab04f9810cac/download
+  - name: Richard C. Leone
+    seat: new-jersey
+    start: 1988-04-13
+    end: 1994-03-21
+    notes: A member of the board from April 13, 1988 (the 1990 report). Chairman from April 12, 1990; resigned from the board March 21, 1994.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1990-04-12
+      end: 1994-03-21
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c5c94f0d-b328-418b-b677-6c3c93f62be6/download
+    - https://dspace.njstatelib.org/bitstreams/c321ecf8-bc06-4cd6-9028-1355269016b9/download
+    - https://dspace.njstatelib.org/bitstreams/26518c43-1eb5-4ed5-a91b-7362a745dc54/download
+  - name: Hazel Frank Gluck
+    seat: new-jersey
+    observed: 1989-04-13
+    end: 1994-02-04
+    notes: First listed in the 1988 report (letter of April 13, 1989), in one of the seats Jerry Fitzgerald English and Robert V. Van Fossan left (inferred from the rosters). Lewis M. Eisenberg succeeded her February 4, 1994.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/6f25c7cf-e5f5-4cee-bd63-5fe9035509fc/download
+    - https://dspace.njstatelib.org/bitstreams/86a98ad7-43e7-44d7-9c6d-9c8cd1f1026a/download
+    - https://dspace.njstatelib.org/bitstreams/c321ecf8-bc06-4cd6-9028-1355269016b9/download
+    - https://dspace.njstatelib.org/bitstreams/26518c43-1eb5-4ed5-a91b-7362a745dc54/download
+  - name: Arthur M. Goldberg
+    seat: new-jersey
+    start: 1992-01-15
+    end: 1994-05-31
+    notes: Joined the board January 15, 1992, succeeding William K. Hutchison; resigned May 31, 1994.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c3dc9a62-6587-447a-b0f7-22d307a40bcf/download
+    - https://dspace.njstatelib.org/bitstreams/ce5154af-1346-4aad-9a2f-ab04f9810cac/download
+    - https://dspace.njstatelib.org/bitstreams/26518c43-1eb5-4ed5-a91b-7362a745dc54/download
+  - name: Robert C. Janiszewski
+    seat: new-jersey
+    start: 1992-10-15
+    end: 1999-03-01
+    notes: Hudson County Executive (the 1993 report). Joined the board October 15, 1992, succeeding Robert Van Buren. James Weinstein succeeded him March 1, 1999.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/ce5154af-1346-4aad-9a2f-ab04f9810cac/download
+    - https://dspace.njstatelib.org/bitstreams/193fe369-4c9e-42d1-b32e-a602aa5074c7/download
+  - name: Lewis M. Eisenberg
+    seat: new-jersey
+    start: 1994-02-04
+    end: 2002-01-07
+    notes: Appointed by Governor Whitman; joined the board February 4, 1994, succeeding Hazel Frank Gluck. Chairman from November 9, 1995 to December 13, 2001.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1995-11-09
+      end: 2001-12-13
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c321ecf8-bc06-4cd6-9028-1355269016b9/download
+    - https://dspace.njstatelib.org/bitstreams/fd5b718d-0ee3-455f-8285-c4418375e30e/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_2_28_02.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_12_13_01.pdf
+  - name: Kathleen A. Donovan
+    seat: new-jersey
+    start: 1994-02-16
+    end: 2001-12
+    notes: Appointed by Governor Whitman; joined the board February 16, 1994, succeeding Philip D. Kaltenbacher. Chairperson from April 14, 1994 to November 9, 1995. Her renomination, received by the Senate September 21, 2000, was withdrawn January 3, 2002; she left the board in December 2001, and Jack G. Sinagra was confirmed "to replace Kathleen Donovan".
+    roles:
+    - role: director
+      title: Chairperson
+      start: 1994-04-14
+      end: 1995-11-09
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c321ecf8-bc06-4cd6-9028-1355269016b9/download
+    - https://dspace.njstatelib.org/bitstreams/26518c43-1eb5-4ed5-a91b-7362a745dc54/download
+    - https://dspace.njstatelib.org/bitstreams/fd5b718d-0ee3-455f-8285-c4418375e30e/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_2_28_02.pdf
+    - https://dspace.njstatelib.org/bitstreams/f09c983b-9374-4f68-8fa2-4baf17c6e731/download
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Frank J. Wilson
+    seat: new-jersey
+    start: 1994-04-12
+    end: 1997-02-03
+    notes: New Jersey's Commissioner of Transportation (the 1994 report). Joined the board April 12, 1994, after Richard C. Leone resigned (no predecessor is named). John J. Haley Jr. succeeded him February 3, 1997.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/26518c43-1eb5-4ed5-a91b-7362a745dc54/download
+    - https://dspace.njstatelib.org/bitstreams/e257bab1-3033-410b-824a-b2558a40f533/download
+  - name: Alan G. Philibosian
+    seat: new-jersey
+    start: 1995-01-13
+    end: 2003-01-22
+    notes: Appointed by Governor Whitman; joined the board January 13, 1995, succeeding Commissioner Goldberg. David S. Steiner succeeded him on January 22, 2003.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/26518c43-1eb5-4ed5-a91b-7362a745dc54/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_2_20_03.pdf
+    - https://dspace.njstatelib.org/bitstreams/585c7880-e75b-4bb1-9f5d-809a48305299/download
+  - name: John J. Haley Jr.
+    seat: new-jersey
+    start: 1997-02-03
+    end: 1999-01-12
+    notes: New Jersey's Commissioner of Transportation (the 1996 report). Joined the board February 3, 1997, succeeding Frank J. Wilson. William J. Martini succeeded him January 12, 1999.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/e257bab1-3033-410b-824a-b2558a40f533/download
+    - https://dspace.njstatelib.org/bitstreams/193fe369-4c9e-42d1-b32e-a602aa5074c7/download
+  - name: Aubrey C. Lewis
+    seat: new-jersey
+    start: 1997-03-31
+    end: 1999-03-25
+    notes: Joined the board March 31, 1997, succeeding Henry F. Henderson Jr. Anthony J. Sartor succeeded him March 25, 1999.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/e257bab1-3033-410b-824a-b2558a40f533/download
+    - https://dspace.njstatelib.org/bitstreams/5a914610-d513-4f13-8901-1c6c8e838731/download
+    - https://dspace.njstatelib.org/bitstreams/193fe369-4c9e-42d1-b32e-a602aa5074c7/download
+  - name: William J. Martini
+    seat: new-jersey
+    start: 1999-01-12
+    end: 2002-11-18
+    notes: Joined the board January 12, 1999, succeeding John J. Haley Jr.; resigned November 18, 2002. Commissioned a U.S. District Judge on November 19, 2002.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/193fe369-4c9e-42d1-b32e-a602aa5074c7/download
+    - https://dspace.njstatelib.org/bitstreams/585c7880-e75b-4bb1-9f5d-809a48305299/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_2_20_03.pdf
+    - https://www.fjc.gov/history/judges/martini-william-j
+  - name: James W. Weinstein
+    seat: new-jersey
+    start: 1999-03-01
+    end: 2001-10-25
+    notes: Appointed by Governor Whitman; joined the board March 1, 1999, succeeding Robert C. Janiszewski, while New Jersey's Commissioner of Transportation. The Authority's records print "James Weinstein", the Senate's "James Weinstein, Jr." Jack G. Sinagra was nominated "to replace James Weinstein, Jr., resigned" and joined the board October 25, 2001; the end is that day.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/193fe369-4c9e-42d1-b32e-a602aa5074c7/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_2_28_02.pdf
+    - https://dspace.njstatelib.org/bitstreams/f09c983b-9374-4f68-8fa2-4baf17c6e731/download
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Anthony J. Sartor
+    seat: new-jersey
+    start: 1999-03-25
+    end: 2001-12-06
+    notes: Joined the board March 25, 1999, succeeding Aubrey C. Lewis.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/193fe369-4c9e-42d1-b32e-a602aa5074c7/download
+    - https://dspace.njstatelib.org/bitstreams/7ae0d3b3-1f9a-4f5e-9b30-f530ab113c7f/download
+  - name: Jack G. Sinagra
+    seat: new-jersey
+    start: 2001-10-25
+    end: 2001-12-17
+    nominated: 2001-09-06
+    confirmed: 2001-10-03
+    notes: Nominated by Acting Governor DiFrancesco "to replace James Weinstein, Jr., resigned"; joined the board October 25, 2001.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/bitstreams/f09c983b-9374-4f68-8fa2-4baf17c6e731/download
+  - name: Anthony J. Sartor
+    seat: new-jersey
+    start: 2001-12-06
+    end: 2008-01-03
+    nominated: 2001-09-06
+    confirmed: 2001-12-06
+    notes: Renominated "to succeed himself"; the start is the Senate's confirmation.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Jack G. Sinagra
+    seat: new-jersey
+    start: 2001-12-17
+    end: 2007-06-19
+    nominated: 2001-12-06
+    confirmed: 2001-12-17
+    notes: Renominated "to replace Kathleen Donovan"; the start is the Senate's confirmation. Chairman from December 13, 2001 to April 10, 2003. Virginia S. Bauer succeeded him on June 19, 2007.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2001-12-13
+      end: 2003-04-10
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/board_minutes_may_28_2007.pdf
+    - https://dspace.njstatelib.org/bitstreams/078a6652-bd22-4017-a0d2-d79f8054b9d5/download
+  - name: Lewis M. Eisenberg
+    seat: new-jersey
+    start: 2002-01-07
+    end: 2002-02-19
+    nominated: 2001-12-13
+    confirmed: 2002-01-07
+    notes: Renominated by Acting Governor DiFrancesco "to replace Jack G. Sinagra, resigned", when Sinagra moved to Kathleen A. Donovan's seat; the start is the Senate's confirmation. Resigned February 19, 2002; Charles Kushner and Raymond M. Pocino were each nominated "to replace Lewis Eisenberg, resigned".
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/bitstreams/585c7880-e75b-4bb1-9f5d-809a48305299/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_2_28_02.pdf
+  - name: Charles Kushner
+    seat: new-jersey
+    start: 2002-06-26
+    end: 2003-02-26
+    nominated: 2002-02-11
+    confirmed: 2002-06-20
+    notes: Nominated by Governor McGreevey "to replace Lewis Eisenberg, resigned"; joined the board June 26, 2002, and resigned February 26, 2003.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/bitstreams/585c7880-e75b-4bb1-9f5d-809a48305299/download
+  - name: Raymond M. Pocino
+    seat: new-jersey
+    start: 2002-06-26
+    end: 2003-12-11
+    nominated: 2002-02-28
+    confirmed: 2002-06-20
+    notes: Nominated by Governor McGreevey "to replace Lewis M. Eisenberg, resigned"; joined the board June 26, 2002.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/bitstreams/585c7880-e75b-4bb1-9f5d-809a48305299/download
+  - name: David S. Steiner
+    seat: new-jersey
+    start: 2003-01-22
+    end: 2011-06-09
+    nominated: 2002-09-09
+    confirmed: 2003-01-14
+    notes: Nominated by Governor McGreevey "to replace Alan George Philibosian"; joined the board January 22, 2003. A renomination received February 23, 2009 wasn't acted on.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/bitstreams/585c7880-e75b-4bb1-9f5d-809a48305299/download
+  - name: Anthony R. Coscia
+    seat: new-jersey
+    start: 2003-04-03
+    end: 2005-06-30
+    nominated: 2003-02-27
+    confirmed: 2003-03-20
+    notes: Nominated by Governor McGreevey "to replace Charles Kushner, resigned"; joined the board April 3, 2003.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/bitstreams/5d9db84b-8891-44cc-ba0c-a165c47193a6/download
+  - name: Raymond M. Pocino
+    seat: new-jersey
+    start: 2003-12-11
+    end: 2012-06-28
+    nominated: 2003-06-09
+    confirmed: 2003-12-11
+    notes: Renominated "to succeed himself"; the start is the Senate's confirmation, which the Legislature's records list under his 2002 nomination. A renomination received December 14, 2009 wasn't acted on.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Angelo J. Genova
+    seat: new-jersey
+    start: 2004-07-01
+    end: 2007-07-01
+    notes: Joined the board July 1, 2004, succeeding William J. Martini, and resigned July 1, 2007. His Senate confirmation isn't in the Legislature's online records.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/8b76b3ce-bfe5-45f0-9a5f-03b5071b961a/download
+    - https://dspace.njstatelib.org/bitstreams/078a6652-bd22-4017-a0d2-d79f8054b9d5/download
+  - name: Anthony R. Coscia
+    seat: new-jersey
+    start: 2005-06-30
+    end: 2011-07-01
+    nominated: 2005-03-21
+    confirmed: 2005-06-30
+    notes: Renominated "to succeed himself"; the start is the Senate's confirmation. Chairman from April 10, 2003 to February 3, 2011. William P. Schuber succeeded him on July 1, 2011.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2003-04-10
+      end: 2011-02-03
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/bitstreams/5d9db84b-8891-44cc-ba0c-a165c47193a6/download
+    - https://dspace.njstatelib.org/bitstreams/b8099bfd-290f-4dee-96f4-cd87da602eb0/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_MINUTES_6-30-11_GatthaO.pdf
+  - name: Virginia S. Bauer
+    seat: new-jersey
+    start: 2007-06-19
+    end: 2012-07-09
+    nominated: 2007-05-10
+    confirmed: 2007-06-18
+    notes: Nominated by Governor Corzine "to replace Honorable Jack Sinagra"; joined the board June 19, 2007. Richard H. Bagger succeeded her on July 9, 2012.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/bitstreams/078a6652-bd22-4017-a0d2-d79f8054b9d5/download
+    - https://dspace.njstatelib.org/bitstreams/bcc22f59-f815-4336-a84f-a39137147768/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/board_minutes_jun_28_2012.pdf
+  - name: Anthony J. Sartor
+    seat: new-jersey
+    start: 2008-01-03
+    end: 2014-04-14
+    nominated: 2007-11-08
+    confirmed: 2008-01-03
+    notes: Renominated "to succeed himself"; the start is the Senate's confirmation. Resigned April 14, 2014.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.cbsnews.com/newyork/news/another-new-jersey-port-authority-board-member-steps-down/
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/2014.pdf
+  - name: David Samson
+    seat: new-jersey
+    observed: 2011-02-03
+    end: 2014-03-28
+    nominated: 2011-01-11
+    confirmed: 2011-01-25
+    notes: Nominated by Governor Christie "to replace Angelo J. Genova, resigned"; elected Chairman February 3, 2011, "shortly after joining the Board". Governor Christie announced his resignation March 28, 2014.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2011-02-03
+      end: 2014-03-28
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/bitstreams/b8099bfd-290f-4dee-96f4-cd87da602eb0/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/board_minutes_feb_3_2011.pdf
+    - https://www.cbsnews.com/newyork/news/another-new-jersey-port-authority-board-member-steps-down/
+  - name: David S. Steiner
+    seat: new-jersey
+    start: 2011-06-09
+    end: 2021-06-08
+    nominated: 2011-01-25
+    confirmed: 2011-06-09
+    notes: Renominated by Governor Christie "to succeed himself"; the start is the Senate's confirmation. Kevin P. McCabe was confirmed "to replace David Steiner" and took the seat June 8, 2021.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA Minutes 5-27-21.pdf
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/annual-report-2021.pdf
+  - name: William P. Schuber
+    seat: new-jersey
+    start: 2011-07-01
+    end: 2017-07-02
+    nominated: 2011-01-25
+    confirmed: 2011-06-09
+    notes: Nominated by Governor Christie "to replace Anthony R. Coscia"; joined the board July 1, 2011. Kevin J. O'Toole succeeded him on July 2, 2017; the end is that day.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/bitstreams/b8099bfd-290f-4dee-96f4-cd87da602eb0/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_-_6-15-17_HCqRaBQ.pdf
+  - name: Raymond M. Pocino
+    seat: new-jersey
+    start: 2012-06-28
+    end: 2021-09-09
+    confirmed: 2012-06-28
+    notes: Confirmed again June 28, 2012 (the Legislature's digest); the start is that day. Resigned September 9, 2021, from this board and the Turnpike Authority's.
+    sources:
+    - https://pub.njleg.gov/publications/legislative-digest/062812.htm
+    - https://insidernj.com/murphy-resignation-raymond-m-pocino-boards-port-authority-new-york-new-jersey-new-jersey-turnpike-authority
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA Minutes 12 16 21.pdf
+  - name: Richard H. Bagger
+    seat: new-jersey
+    start: 2012-07-09
+    end: 2021-06-08
+    confirmed: 2012-06-28
+    notes: Confirmed "to replace Virginia S. Bauer" (the Legislature's digest); joined the board July 9, 2012. Michelle E. Richardson took the seat June 8, 2021.
+    sources:
+    - https://pub.njleg.gov/publications/legislative-digest/062812.htm
+    - https://dspace.njstatelib.org/bitstreams/bcc22f59-f815-4336-a84f-a39137147768/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA Minutes 5-27-21.pdf
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/annual-report-2021.pdf
+  - name: John J. Degnan
+    seat: new-jersey
+    start: 2014-07-14
+    end: 2017-08-03
+    confirmed: 2014-07-10
+    notes: Nominated by Governor Christie; the Legislature's digest lists him "to replace Anthony J. Sartor, Ph.D., resigned" (news reports said he replaced David Samson). Joined the board July 14, 2014; Chairman from July 23, 2014, until he retired from the board at the meeting of August 3, 2017.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2014-07-23
+      end: 2017-08-03
+    sources:
+    - https://pub.njleg.gov/publications/legislative-digest/071014.htm
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/2014.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_8-3-17.pdf
+  - name: George R. Laufenberg
+    seat: new-jersey
+    start: 2014-07-18
+    end: 2017-03-17
+    confirmed: 2014-07-10
+    notes: The Legislature's digest lists him "to replace David Samson, resigned" (news reports said he replaced Anthony J. Sartor). Joined the board July 18, 2014. Caren Z. Turner was confirmed to replace him and joined March 17, 2017; the end is that day.
+    sources:
+    - https://pub.njleg.gov/publications/legislative-digest/071014.htm
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/2014.pdf
+    - https://dspace.njstatelib.org/bitstreams/d04ee17f-e6eb-4244-bd90-56580982fa5f/download
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Caren Z. Turner
+    seat: new-jersey
+    start: 2017-03-17
+    end: 2018-04-20
+    nominated: 2017-02-27
+    confirmed: 2017-03-13
+    notes: Nominated by Governor Christie "to replace George R. Laufenberg"; joined the board March 17, 2017, and resigned April 20, 2018.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/bitstreams/d04ee17f-e6eb-4244-bd90-56580982fa5f/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_4-26-18_b4CukpC.pdf
+  - name: Dana M. Martinotti
+    seat: new-jersey
+    start: 2021-06-08
+    end: 2023-03-02
+    nominated: 2021-04-19
+    confirmed: 2021-06-03
+    notes: Nominated by Governor Murphy; joined the board June 8, 2021. George S. Helmy succeeded her on March 2, 2023.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/annual-report-2021.pdf
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/annual-report-2022.pdf
+  - name: Rob Menendez
+    seat: new-jersey
+    start: 2021-06-08
+    end: 2023-01-02
+    nominated: 2021-04-19
+    confirmed: 2021-06-03
+    notes: Nominated by Governor Murphy as Robert J. Menendez, Jr.; joined the board June 8, 2021, and resigned January 2, 2023, before taking his seat in the U.S. House.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/annual-report-2021.pdf
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/annual-report-2022.pdf
+  - name: Michelle E. Richardson
+    seat: new-jersey
+    start: 2021-06-08
+    end: 2025-12-21
+    nominated: 2021-04-19
+    confirmed: 2021-06-03
+    notes: Nominated by Governor Murphy; joined the board June 8, 2021, and retired December 21, 2025.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/annual-report-2021.pdf
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/annual-report-2025.pdf
+  - name: Eugenius H. Outerbridge
+    seat: new-york
+    start: 1921
+    end: 1924-03-27
+    notes: One of New York's first three commissioners; elected Chairman at the organization meeting of April 25, 1921. The minutes of March 27, 1924 record his resignation, and the 1972 list ends his chairmanship that day.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1921-04-25
+      end: 1924-03-27
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/01be933b-acbd-4a45-8d33-dbb06a2cbe8b/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Lewis H. Pounds
+    seat: new-york
+    start: 1921
+    end: 1924-06-30
+    notes: One of the first commissioners. Vice Chairman from April 16 to June 30, 1924 (the 1972 list); the end is that day. Herbert K. Twitchell joined July 1, 1924.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1924-04-16
+      end: 1924-06-30
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/01be933b-acbd-4a45-8d33-dbb06a2cbe8b/download
+    - https://dspace.njstatelib.org/bitstreams/ed6baf2b-26e4-4f93-bc99-875777f00651/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Alfred E. Smith
+    seat: new-york
+    start: 1921-04-16
+    end: 1923-01-01
+    notes: One of the first commissioners, appointed by Governor Nathan L. Miller, his successor as Governor; served from April 16, 1921 to January 1, 1923.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/4868f0d4-5bce-4c52-977c-be366bb013d4/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: John F. Galvin
+    seat: new-york
+    start: 1923
+    end: 1933-10-19
+    notes: The 1972 list gives 1923-1933, Vice Chairman from November 19, 1924 to July 12, 1928 and Chairman from July 12, 1928 to October 19, 1933, when George R. Dyer succeeded him as Chairman. The end is inferred from his chairmanship's; the 1933 report lists him on the staff, as Director of Port Development.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1924-11-19
+      end: 1928-07-12
+    - role: director
+      title: Chairman
+      start: 1928-07-12
+      end: 1933-10-19
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/59b6c9e4-a60e-446c-8f9f-42e8be4fdaad/download
+    - https://dspace.njstatelib.org/bitstreams/a382b948-f0d3-4f6d-bff3-6f2fdcd6032c/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Otto B. Shulhof
+    seat: new-york
+    start: 1924
+    end: 1927-03
+    notes: The 1972 list gives 1924-1927. Howard S. Cullman, appointed in March 1927, took his place on the roster; the end is inferred from that.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/01be933b-acbd-4a45-8d33-dbb06a2cbe8b/download
+    - https://dspace.njstatelib.org/bitstreams/2b3cb35a-9d32-45ce-a165-a26811e33e4d/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Herbert K. Twitchell
+    seat: new-york
+    start: 1924-07-01
+    end: 1928
+    notes: A member "since July 1, 1924". Died in 1928; the board's tribute of July 12, 1928 records his death, without its date.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/ed6baf2b-26e4-4f93-bc99-875777f00651/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Howard S. Cullman
+    seat: new-york
+    start: 1927-03
+    end: 1958
+    notes: First appointed by Governor Alfred E. Smith in March 1927, in Otto B. Shulhof's place on the roster; reappointed by Governors Lehman and Dewey (the reports don't date those). Vice Chairman from September 6, 1934 to February 8, 1945 (the 1973-1975 reprints of the list print 1941, against the 1972 list and the 1945 report), and Chairman from February 8, 1945 to May 12, 1955.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1934-09-06
+      end: 1945-02-08
+    - role: director
+      title: Chairman
+      start: 1945-02-08
+      end: 1955-05-12
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d3cba407-adb6-4957-bf11-363309ef3e03/download
+    - https://dspace.njstatelib.org/bitstreams/1959953d-ea87-49c8-96e5-b13267872de8/download
+    - https://dspace.njstatelib.org/bitstreams/d0d716aa-93b3-472d-95f2-29357c8c2d75/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: John F. Murray
+    seat: new-york
+    start: 1928
+    end: 1937-03-27
+    notes: The 1972 list gives 1928-1937, and his tribute says the Governor "first named" him "almost ten years ago"; the 1928 report's roster (December 31, 1928) still shows a New York vacancy, and the 1929 report lists him. Died March 27, 1937.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/ed6baf2b-26e4-4f93-bc99-875777f00651/download
+    - https://dspace.njstatelib.org/bitstreams/43c6e045-4f42-4375-b07b-591e7688009f/download
+    - https://dspace.njstatelib.org/bitstreams/bdb55a67-41cd-4ded-b72a-92689d6e9265/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: George R. Dyer
+    seat: new-york
+    start: 1930-04-24
+    end: 1934-08-31
+    notes: Appointed in 1930, when the Tunnel Commissions merged into the Port Authority and the board grew to six commissioners per state; the start is the first meeting of the enlarged board, April 24, 1930. Chairman from October 19, 1933 to August 31, 1934 (the 1972 list). The board's tribute of October 4, 1934 records his sudden death, without its date; the end is his chairmanship's.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1933-10-19
+      end: 1934-08-31
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/1b04c20d-32c1-45e0-8233-db018198e008/download
+    - https://dspace.njstatelib.org/bitstreams/d00d04e5-3020-4d0a-b16b-079f17d2c892/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: John J. Pulleyn
+    seat: new-york
+    start: 1930-04-24
+    end: 1946-03-19
+    expires: 1950-07-01
+    notes: Joined when the board grew to six commissioners per state in 1930 (the 1972 list gives 1930-1946); the start is the first meeting of the enlarged board, April 24, 1930. Resigned March 19, 1946, for ill health; the 1946 report credits him with eighteen years' service.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/1b04c20d-32c1-45e0-8233-db018198e008/download
+    - https://dspace.njstatelib.org/bitstreams/a51c11b2-0ace-4564-8a15-58439919b1f4/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Alexander J. Shamberg
+    seat: new-york
+    start: 1930-04-24
+    end: 1941
+    notes: Joined when the Tunnel Commissions merged into the Port Authority in 1930, having served "continuously on the Holland Tunnel and Port Authority commissions since 1906"; the start is the first meeting of the enlarged board, April 24, 1930. Died in office; the 1972 list ends his service in 1941, and Eugene F. Moran was named to his seat in February 1942.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/1b04c20d-32c1-45e0-8233-db018198e008/download
+    - https://dspace.njstatelib.org/bitstreams/80fe067f-54a8-465f-9613-9d553499b846/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Rudolph Reimer
+    seat: new-york
+    observed: 1933-12-31
+    end: 1944-02-23
+    notes: The 1972 list gives 1933-1944 (the 1973-1975 reprints print 1933-1934); first listed in the roster of December 31, 1933, in John F. Galvin's place. His term had expired when Bayard F. Pope was appointed to take his place, February 23, 1944.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/a382b948-f0d3-4f6d-bff3-6f2fdcd6032c/download
+    - https://dspace.njstatelib.org/bitstreams/4868f0d4-5bce-4c52-977c-be366bb013d4/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Charles S. Whitman
+    seat: new-york
+    start: 1935-02
+    end: 1947-03-29
+    expires: 1948-07-01
+    notes: A former Governor of New York. Joined the board in February 1935, in the seat left vacant by George R. Dyer's death; the 1947 report gives February 9, 1935 and its tribute February 19. Died March 29, 1947. The 1972 list's 1935-1942 is contradicted by the rosters of 1943-1946.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/db6912c8-e180-42c8-96de-8ae4d01a7ee3/download
+    - https://dspace.njstatelib.org/bitstreams/cb566a12-f8d3-4514-8cef-b858b58c292c/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Michael F. Walsh
+    seat: new-york
+    observed: 1937-12-31
+    end: 1938
+    notes: The 1972 list gives 1937-1938; first listed in the roster of December 31, 1937, in John F. Murray's place.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/bdb55a67-41cd-4ded-b72a-92689d6e9265/download
+    - https://dspace.njstatelib.org/bitstreams/1a8782c1-160b-4ed0-a0ba-9e5450bc12e0/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Frank J. Taylor
+    seat: new-york
+    start: 1938
+    end: 1949-01-08
+    expires: 1946-07-01
+    notes: The 1972 list gives 1938-1949; first listed in the 1938 report, in Michael F. Walsh's place. His term expired July 1, 1946; he held office until Charles H. Sells was appointed to replace him, January 8, 1949.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/1a8782c1-160b-4ed0-a0ba-9e5450bc12e0/download
+    - https://dspace.njstatelib.org/bitstreams/6c2f7760-a641-4325-9f88-6305ba4e39d7/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Eugene F. Moran
+    seat: new-york
+    start: 1942-02
+    end: 1948-09
+    notes: Appointed by Governor Lehman in February 1942 to the vacancy left by the death of Alexander J. Shamberg.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/80fe067f-54a8-465f-9613-9d553499b846/download
+    - https://dspace.njstatelib.org/bitstreams/1959953d-ea87-49c8-96e5-b13267872de8/download
+  - name: Bayard F. Pope
+    seat: new-york
+    start: 1944-02-23
+    end: 1950-01
+    notes: Appointed by Governor Dewey on February 23, 1944, to take the place of Rudolph Reimer, whose term had expired.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/4868f0d4-5bce-4c52-977c-be366bb013d4/download
+    - https://dspace.njstatelib.org/bitstreams/f2585c1e-5144-4afb-ae32-5d6b4f2aaf3e/download
+  - name: S. Sloan Colt
+    seat: new-york
+    start: 1946-04-10
+    end: 1950-02
+    expires: 1950-07-01
+    notes: Appointed by Governor Dewey on April 10, 1946, to take the place of John J. Pulleyn; first at a board meeting in May 1946.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/a51c11b2-0ace-4564-8a15-58439919b1f4/download
+    - https://dspace.njstatelib.org/bitstreams/e10cf2e8-84e8-41e3-8219-e53407768ba6/download
+  - name: Charles S. Hamilton Jr.
+    seat: new-york
+    start: 1947-06-26
+    end: 1954
+    expires: 1948-07-01
+    notes: Appointed by Governor Dewey on June 26, 1947, to the vacancy left by the death of Charles S. Whitman. The 1972 list's "Charles S. Hamilton, 1942-1960" is contradicted by the rosters of 1942-1946.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/cb566a12-f8d3-4514-8cef-b858b58c292c/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Eugene F. Moran
+    seat: new-york
+    start: 1948-09
+    end: 1954
+    notes: Reappointed by Governor Dewey in September 1948.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/1959953d-ea87-49c8-96e5-b13267872de8/download
+  - name: Charles H. Sells
+    seat: new-york
+    start: 1949-01-08
+    end: 1953-03
+    expires: 1952-07-01
+    notes: Appointed by Governor Dewey on January 8, 1949, to replace Frank J. Taylor, for a term to July 1, 1952. The reports print "Chas. H. Sells", the 1972 list "Charles H. Sells".
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/6c2f7760-a641-4325-9f88-6305ba4e39d7/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Bayard F. Pope
+    seat: new-york
+    start: 1950-01
+    end: 1955-07-01
+    notes: Reappointed by Governor Dewey in January 1950. Vice Chairman from May 12 to July 1, 1955 (the 1972 list), when his term had expired; the end is that day.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1955-05-12
+      end: 1955-07-01
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/f2585c1e-5144-4afb-ae32-5d6b4f2aaf3e/download
+    - https://dspace.njstatelib.org/bitstreams/d0d716aa-93b3-472d-95f2-29357c8c2d75/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: S. Sloan Colt
+    seat: new-york
+    start: 1950-02
+    end: 1956
+    notes: Reappointed by Governor Dewey in February 1950.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/f2585c1e-5144-4afb-ae32-5d6b4f2aaf3e/download
+  - name: Charles H. Sells
+    seat: new-york
+    start: 1953-03
+    end: 1958-08
+    expires: 1958-07
+    notes: Reappointed by Governor Dewey in March 1953, for a term to July 1958. Joseph A. Martino, appointed in August 1958, took his place on the roster; the end is inferred from that.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/3c090cff-72b1-4f1c-a1fa-a7c24b8a57d9/download
+    - https://dspace.njstatelib.org/bitstreams/a8042c04-f74e-4f18-95af-e30e5cd836f3/download
+    - https://dspace.njstatelib.org/bitstreams/62141b17-08ab-4527-a1a1-683655070780/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Eugene F. Moran
+    seat: new-york
+    start: 1954
+    end: 1959-07-01
+    expires: 1959-07-01
+    notes: Reappointed by Governor Dewey in 1954, for a term to July 1, 1959. Vice Chairman from September 15, 1955 (the 1973-1975 reprints of the list print September 5), succeeding Bayard F. Pope, to April 9, 1959. The end is inferred from his term's; the 1972 list ends his service in 1959, and Bayard F. Pope, reappointed that year, took his place.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1955-09-15
+      end: 1959-04-09
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/a8042c04-f74e-4f18-95af-e30e5cd836f3/download
+    - https://dspace.njstatelib.org/bitstreams/d0d716aa-93b3-472d-95f2-29357c8c2d75/download
+    - https://dspace.njstatelib.org/bitstreams/c99f5f09-d58c-463f-949f-c1c0c976e34c/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Charles S. Hamilton Jr.
+    seat: new-york
+    start: 1954
+    end: 1960-10
+    expires: 1960-07-01
+    notes: Reappointed by Governor Dewey in 1954, for a term to July 1, 1960. Alexander Halpern, appointed in October 1960, took his place on the roster; the end is inferred from that.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/a8042c04-f74e-4f18-95af-e30e5cd836f3/download
+    - https://dspace.njstatelib.org/bitstreams/02c89f36-82ab-4406-ae7c-726fe97d6352/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: N. Baxter Jackson
+    seat: new-york
+    start: 1955-07-01
+    end: 1963
+    notes: Appointed by Governor Harriman on June 24, 1955, to the vacancy left by the retirement of Bayard F. Pope, whose term had expired; the start is inferred from the end of Pope's vice chairmanship, July 1, 1955. Ben Regan was appointed to succeed him in 1963.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d0d716aa-93b3-472d-95f2-29357c8c2d75/download
+    - https://dspace.njstatelib.org/bitstreams/24cf7cec-8a5d-4673-b1d9-dcac58d71fd9/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: S. Sloan Colt
+    seat: new-york
+    start: 1956
+    end: 1962
+    notes: Appointed to a third term by Governor Harriman in 1956.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c99f5f09-d58c-463f-949f-c1c0c976e34c/download
+  - name: Howard S. Cullman
+    seat: new-york
+    start: 1958
+    end: 1969-07-31
+    notes: Appointed in 1958 by Governor Harriman to another six-year term; the 1964 report adds a reappointment by Governor Rockefeller, undated. Honorary Chairman, a newly created post, from May 12, 1955. Retired July 31, 1969, when the board voted him Honorary Chairman Emeritus.
+    roles:
+    - title: Honorary Chairman
+      start: 1955-05-12
+      end: 1969-07-31
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d0d716aa-93b3-472d-95f2-29357c8c2d75/download
+    - https://dspace.njstatelib.org/bitstreams/62141b17-08ab-4527-a1a1-683655070780/download
+    - https://dspace.njstatelib.org/bitstreams/0228940a-a0b6-41f2-9b54-171e6dca73b7/download
+    - https://dspace.njstatelib.org/bitstreams/a2148902-6c0f-4254-9989-fdf5f34fa342/download
+  - name: Joseph A. Martino
+    seat: new-york
+    start: 1958-08
+    end: 1959-01
+    notes: Appointed by Governor Harriman in August 1958, for an ad interim term, in Charles H. Sells's place on the roster.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/62141b17-08ab-4527-a1a1-683655070780/download
+  - name: Joseph A. Martino
+    seat: new-york
+    start: 1959-01
+    end: 1965
+    notes: Reappointed by Governor Rockefeller in January 1959.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/62141b17-08ab-4527-a1a1-683655070780/download
+    - https://dspace.njstatelib.org/bitstreams/c99f5f09-d58c-463f-949f-c1c0c976e34c/download
+  - name: Bayard F. Pope
+    seat: new-york
+    observed: 1959-12-31
+    end: 1967-12-07
+    notes: Reappointed by Governor Rockefeller in 1959, the month not given, in Eugene F. Moran's place; the 1959 report records it. On December 7, 1967, Governor Rockefeller announced that he had accepted Pope's resignation.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c99f5f09-d58c-463f-949f-c1c0c976e34c/download
+    - https://dspace.njstatelib.org/bitstreams/3048c958-e2a1-4c1b-9a93-17f3de5ada6e/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Alexander Halpern
+    seat: new-york
+    start: 1960-10
+    end: 1966
+    notes: Appointed by Governor Rockefeller in October 1960, in Charles S. Hamilton Jr.'s place on the roster.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/02c89f36-82ab-4406-ae7c-726fe97d6352/download
+  - name: S. Sloan Colt
+    seat: new-york
+    start: 1962
+    end: 1968-12
+    notes: Reappointed by Governor Rockefeller in 1962 (the 1962, 1963 and 1965 reports; the 1968 report says 1963). Chairman from April 9, 1959 to April 11, 1968, when he asked to conclude his term as Chairman. Served on as a commissioner until December 1968, when Hoyt Ammidon was appointed to succeed him.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1959-04-09
+      end: 1968-04-11
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/3e097128-c89c-4606-b0d0-b96dcf779632/download
+    - https://dspace.njstatelib.org/bitstreams/b5edc56e-3af7-4cbb-823c-2623b59a8867/download
+    - https://dspace.njstatelib.org/bitstreams/e10cf2e8-84e8-41e3-8219-e53407768ba6/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Ben Regan
+    seat: new-york
+    start: 1963
+    end: 1967
+    expires: 1967-07-01
+    notes: Appointed by Governor Rockefeller in 1963 to succeed N. Baxter Jackson, for a term to July 1, 1967.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/24cf7cec-8a5d-4673-b1d9-dcac58d71fd9/download
+    - https://dspace.njstatelib.org/bitstreams/498f9156-4a9a-4f7e-a551-0ecea0e37f2b/download
+  - name: Joseph A. Martino
+    seat: new-york
+    start: 1965
+    end: 1968-11-27
+    notes: Reappointed by Governor Rockefeller in 1965 (the 1965 report; the 1968 report says 1964, and the 1964 report mentions no reappointment). Vice Chairman from April 11, 1968 until November 27, 1968, when he resigned from the board.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1968-04-11
+      end: 1968-11-27
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/0228940a-a0b6-41f2-9b54-171e6dca73b7/download
+    - https://dspace.njstatelib.org/bitstreams/b5edc56e-3af7-4cbb-823c-2623b59a8867/download
+    - https://dspace.njstatelib.org/bitstreams/e10cf2e8-84e8-41e3-8219-e53407768ba6/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Alexander Halpern
+    seat: new-york
+    start: 1966
+    end: 1970-03-20
+    notes: Reappointed by Governor Rockefeller in 1966, for the term to 1972. Died March 20, 1970.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/498f9156-4a9a-4f7e-a551-0ecea0e37f2b/download
+  - name: Ben Regan
+    seat: new-york
+    start: 1967
+    end: 1970-03-14
+    notes: Reappointed by Governor Rockefeller in 1967, for the term expiring in 1973. Vice Chairman from April 10, 1969 until his death, March 14, 1970.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1969-04-10
+      end: 1970-03-14
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/a2148902-6c0f-4254-9989-fdf5f34fa342/download
+    - https://dspace.njstatelib.org/bitstreams/498f9156-4a9a-4f7e-a551-0ecea0e37f2b/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: William J. Ronan
+    seat: new-york
+    start: 1967-12-07
+    end: 1971-05
+    notes: On December 7, 1967, Governor Rockefeller announced that Ronan would succeed Bayard F. Pope, for the term to 1971; the start is that day.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/3048c958-e2a1-4c1b-9a93-17f3de5ada6e/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Hoyt Ammidon
+    seat: new-york
+    start: 1968-12
+    end: 1972-05-26
+    expires: 1974-07-01
+    notes: Appointed by Governor Rockefeller in December 1968 to succeed S. Sloan Colt, for a term to July 1, 1974. Vice Chairman from April 9, 1970; resigned from the board in May 1972, and the 1972 list ends his vice chairmanship May 26, 1972, the end here.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1970-04-09
+      end: 1972-05-26
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/e10cf2e8-84e8-41e3-8219-e53407768ba6/download
+    - https://dspace.njstatelib.org/bitstreams/498f9156-4a9a-4f7e-a551-0ecea0e37f2b/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Bernard J. Lasker
+    seat: new-york
+    start: 1969-04
+    end: 1971-01
+    confirmed: 1969-04
+    notes: Nominated by Governor Rockefeller to succeed Joseph A. Martino, for the rest of his term; confirmed by the State Senate in April 1969.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/a2148902-6c0f-4254-9989-fdf5f34fa342/download
+    - https://dspace.njstatelib.org/bitstreams/498f9156-4a9a-4f7e-a551-0ecea0e37f2b/download
+  - name: Sidney S. Hein
+    seat: new-york
+    observed: 1969-12-31
+    end: 1972-04-01
+    notes: Appointed by Governor Rockefeller in 1969, on the retirement of Howard S. Cullman (July 31, 1969); the reports don't give the date. Died April 1, 1972.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/a2148902-6c0f-4254-9989-fdf5f34fa342/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+  - name: Gustave L. Levy
+    seat: new-york
+    start: 1970-04
+    end: 1976-11
+    confirmed: 1970-04
+    notes: Appointed by Governor Rockefeller to the rest of Alexander Halpern's term, to 1972; confirmed by the State Senate in April 1970. Died in November 1976; Lewis L. Glucksman succeeded him.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/498f9156-4a9a-4f7e-a551-0ecea0e37f2b/download
+    - https://dspace.njstatelib.org/bitstreams/ee80bb0d-fb70-4a96-9d02-e157bd1ba210/download
+  - name: James G. Hellmuth
+    seat: new-york
+    start: 1970-04
+    end: 1997-08-08
+    confirmed: 1970-04
+    notes: Appointed by Governor Rockefeller to the rest of Ben Regan's term, to 1973; confirmed by the State Senate in April 1970. Later reappointments aren't dated in the reports. David S. Mack succeeded him on August 8, 1997.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/498f9156-4a9a-4f7e-a551-0ecea0e37f2b/download
+    - https://dspace.njstatelib.org/bitstreams/5a914610-d513-4f13-8901-1c6c8e838731/download
+  - name: Bernard J. Lasker
+    seat: new-york
+    start: 1971-01
+    end: 1974
+    confirmed: 1971-01
+    notes: Reappointed by Governor Rockefeller with the Senate's consent early in January 1971, for a six-year term to 1976. The list in the 1974 report ends his service in 1974, and George F. Berlinger took his place on the roster.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/498f9156-4a9a-4f7e-a551-0ecea0e37f2b/download
+    - https://dspace.njstatelib.org/bitstreams/6bed794c-3b6f-4f91-9458-aee27d24c328/download
+  - name: William J. Ronan
+    seat: new-york
+    start: 1971-05
+    end: 1990-12-29
+    confirmed: 1971-05
+    notes: Reappointed by Governor Rockefeller to a full six-year term, confirmed by the State Senate in May 1971; later reappointments aren't dated in the reports. Vice Chairman from June 1, 1972, and Chairman from May 3, 1974 (elected April 18), until 1977, when Alan Sagner took the chair (the date isn't given). The 1974 report calls him a former Chairman of the Metropolitan Transportation Authority. Resigned December 29, 1990.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1972-06-01
+      end: 1974-05-03
+    - role: director
+      title: Chairman
+      start: 1974-05-03
+      end: 1977
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/6bc8b7dc-04c3-45ca-95f6-8351c6c5e1ac/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+    - https://dspace.njstatelib.org/bitstreams/6bed794c-3b6f-4f91-9458-aee27d24c328/download
+    - https://dspace.njstatelib.org/bitstreams/94d9ca0e-2a22-418c-9c10-401f76e57424/download
+    - https://dspace.njstatelib.org/bitstreams/8db178f6-7201-42aa-beef-2d1b1306ec07/download
+    - https://dspace.njstatelib.org/bitstreams/c5c94f0d-b328-418b-b677-6c3c93f62be6/download
+  - name: Jerry Finkelstein
+    seat: new-york
+    start: 1972-05
+    end: 1975
+    confirmed: 1972-05
+    notes: Appointed by Governor Rockefeller to the rest of Sidney S. Hein's term; confirmed by the State Senate in May 1972. The list in the 1975 report ends his service in 1975, and Matthew Nimetz took his place on the roster.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+    - https://dspace.njstatelib.org/bitstreams/76bb159d-0b08-4069-be6f-f8541dd43d15/download
+  - name: Robert R. Douglass
+    seat: new-york
+    start: 1972-11
+    end: 1976-10
+    confirmed: 1973-01
+    notes: Appointed by Governor Rockefeller in November 1972 to the rest of Hoyt Ammidon's term, to 1974; confirmed by the State Senate in January 1973. Resigned in October 1976; Robert F. Wagner Jr. succeeded him.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+    - https://dspace.njstatelib.org/bitstreams/ee80bb0d-fb70-4a96-9d02-e157bd1ba210/download
+  - name: George F. Berlinger
+    seat: new-york
+    start: 1974
+    end: 1976-08
+    notes: The list in the 1974 report gives 1974 for his start. Joseph F. Cullman 3rd succeeded him in August 1976.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/6bed794c-3b6f-4f91-9458-aee27d24c328/download
+    - https://dspace.njstatelib.org/bitstreams/ee80bb0d-fb70-4a96-9d02-e157bd1ba210/download
+  - name: Matthew Nimetz
+    seat: new-york
+    start: 1975
+    end: 1977-01
+    notes: The list in the 1975 report gives 1975 for his start. Resigned in January 1977.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/76bb159d-0b08-4069-be6f-f8541dd43d15/download
+    - https://dspace.njstatelib.org/bitstreams/ee80bb0d-fb70-4a96-9d02-e157bd1ba210/download
+  - name: Joseph F. Cullman 3rd
+    seat: new-york
+    start: 1976-08
+    end: 1983-11-25
+    notes: Succeeded George F. Berlinger in August 1976. Howard Schulman rejoined the board in his place on November 25, 1983.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/ee80bb0d-fb70-4a96-9d02-e157bd1ba210/download
+    - https://dspace.njstatelib.org/bitstreams/55d40770-4a3f-46ac-bf3c-6a94a78cc55e/download
+  - name: Lewis L. Glucksman
+    seat: new-york
+    start: 1976-12
+    end: 1985-01-31
+    notes: Succeeded Gustave L. Levy in December 1976. H. Carl McCall succeeded him on January 31, 1985.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/ee80bb0d-fb70-4a96-9d02-e157bd1ba210/download
+    - https://dspace.njstatelib.org/bitstreams/d0542428-716d-4273-af62-7577119d16dd/download
+  - name: Robert F. Wagner Jr.
+    seat: new-york
+    start: 1976-12
+    end: 1991-02-12
+    notes: The reports print "Robert F. Wagner"; the 1990 report calls him "Mayor Robert F. Wagner of New York". Succeeded Robert R. Douglass in December 1976. Vice Chairman from 1977 (the reports don't give the date; the 1977 report lists him so) until his death, February 12, 1991.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1977
+      end: 1991-02-12
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/ee80bb0d-fb70-4a96-9d02-e157bd1ba210/download
+    - https://dspace.njstatelib.org/bitstreams/94d9ca0e-2a22-418c-9c10-401f76e57424/download
+    - https://dspace.njstatelib.org/bitstreams/c5c94f0d-b328-418b-b677-6c3c93f62be6/download
+    - https://dspace.njstatelib.org/bitstreams/c3dc9a62-6587-447a-b0f7-22d307a40bcf/download
+  - name: Howard Schulman
+    seat: new-york
+    observed: 1978-04-13
+    end: 1982-12-24
+    notes: His appointment isn't dated in the reports; first listed in the 1977 report (April 13, 1978), after Matthew Nimetz resigned in January 1977. Left the board December 24, 1982.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/94d9ca0e-2a22-418c-9c10-401f76e57424/download
+    - https://dspace.njstatelib.org/bitstreams/f16b11b2-5ce7-46f7-86db-067cbc974a1c/download
+  - name: John G. McGoldrick
+    seat: new-york
+    start: 1982-12-24
+    end: 1993-07-14
+    notes: Joined the board December 24, 1982, the day Howard Schulman left it. Melvin L. Schweitzer succeeded him on July 14, 1993.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/f16b11b2-5ce7-46f7-86db-067cbc974a1c/download
+    - https://dspace.njstatelib.org/bitstreams/c321ecf8-bc06-4cd6-9028-1355269016b9/download
+  - name: Howard Schulman
+    seat: new-york
+    start: 1983-11-25
+    end: 1991-07-09
+    notes: Rejoined the board November 25, 1983, succeeding Joseph F. Cullman 3rd. Tonio Burgos succeeded him on July 9, 1991.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/55d40770-4a3f-46ac-bf3c-6a94a78cc55e/download
+    - https://dspace.njstatelib.org/bitstreams/c3dc9a62-6587-447a-b0f7-22d307a40bcf/download
+  - name: H. Carl McCall
+    seat: new-york
+    start: 1985-01-31
+    end: 1989-07-17
+    notes: Joined the board January 31, 1985, succeeding Lewis L. Glucksman. Resigned; Basil A. Paterson succeeded him on July 17, 1989, and the end is that day.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d0542428-716d-4273-af62-7577119d16dd/download
+    - https://dspace.njstatelib.org/bitstreams/8db178f6-7201-42aa-beef-2d1b1306ec07/download
+    - https://dspace.njstatelib.org/bitstreams/d0d03546-4c47-4ac6-8508-9d711883a77f/download
+  - name: Basil A. Paterson
+    seat: new-york
+    start: 1989-07-17
+    end: 1995-04-06
+    notes: Joined the board July 17, 1989, succeeding H. Carl McCall. Peter S. Kalikow succeeded him on April 6, 1995.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/d0d03546-4c47-4ac6-8508-9d711883a77f/download
+    - https://dspace.njstatelib.org/bitstreams/fd5b718d-0ee3-455f-8285-c4418375e30e/download
+  - name: Tonio Burgos
+    seat: new-york
+    start: 1991-07-09
+    end: 1995-04-06
+    notes: Joined the board July 9, 1991, succeeding Howard Schulman. Charles A. Gargano succeeded him on April 6, 1995.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c3dc9a62-6587-447a-b0f7-22d307a40bcf/download
+    - https://dspace.njstatelib.org/bitstreams/fd5b718d-0ee3-455f-8285-c4418375e30e/download
+  - name: George D. O'Neill
+    seat: new-york
+    start: 1991-07-09
+    end: 1999-04-05
+    notes: Joined the board July 9, 1991, succeeding William J. Ronan. Michael J. Chasanoff succeeded him on April 5, 1999.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c3dc9a62-6587-447a-b0f7-22d307a40bcf/download
+    - https://dspace.njstatelib.org/bitstreams/193fe369-4c9e-42d1-b32e-a602aa5074c7/download
+  - name: Vincent Tese
+    seat: new-york
+    start: 1991-07-15
+    end: 1995-12-19
+    notes: Joined the board July 15, 1991, succeeding Robert F. Wagner Jr. Vice Chairman from January 7, 1992 to April 6, 1995. Madelon DeVoe Talley succeeded him on December 19, 1995.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1992-01-07
+      end: 1995-04-06
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c3dc9a62-6587-447a-b0f7-22d307a40bcf/download
+    - https://dspace.njstatelib.org/bitstreams/fd5b718d-0ee3-455f-8285-c4418375e30e/download
+  - name: Melvin L. Schweitzer
+    seat: new-york
+    start: 1993-07-14
+    end: 1999-08-05
+    notes: Joined the board July 14, 1993, succeeding John G. McGoldrick. Bradford J. Race Jr. succeeded him on August 5, 1999.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c321ecf8-bc06-4cd6-9028-1355269016b9/download
+    - https://dspace.njstatelib.org/bitstreams/7ae0d3b3-1f9a-4f5e-9b30-f530ab113c7f/download
+  - name: Charles A. Gargano
+    seat: new-york
+    start: 1995-04-06
+    end: 2007-08-15
+    notes: Appointed by Governor Pataki; joined the board April 6, 1995, succeeding Tonio Burgos. Vice Chairman from April 6, 1995 to May 24, 2007. Resigned August 15, 2007.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1995-04-06
+      end: 2007-05-24
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/fd5b718d-0ee3-455f-8285-c4418375e30e/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1007_minutes.pdf
+    - https://dspace.njstatelib.org/bitstreams/078a6652-bd22-4017-a0d2-d79f8054b9d5/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/Final_PA_Board_Minutes_0507.pdf
+  - name: Peter S. Kalikow
+    seat: new-york
+    start: 1995-04-06
+    end: 2001-06-06
+    notes: Appointed by Governor Pataki; joined the board April 6, 1995, succeeding Basil A. Paterson. Bruce A. Blakeman succeeded him on June 6, 2001; the end is that day.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/fd5b718d-0ee3-455f-8285-c4418375e30e/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_7_26_01.pdf
+    - https://dspace.njstatelib.org/bitstreams/f09c983b-9374-4f68-8fa2-4baf17c6e731/download
+  - name: Madelon DeVoe Talley
+    seat: new-york
+    start: 1995-12-19
+    end: 1997-07-18
+    notes: Joined the board December 19, 1995, succeeding Vincent Tese. Died July 18, 1997.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/fd5b718d-0ee3-455f-8285-c4418375e30e/download
+    - https://dspace.njstatelib.org/bitstreams/5a914610-d513-4f13-8901-1c6c8e838731/download
+  - name: David S. Mack
+    seat: new-york
+    start: 1997-08-08
+    end: 2009-09-11
+    notes: Joined the board August 8, 1997, succeeding James G. Hellmuth; resigned September 11, 2009.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/5a914610-d513-4f13-8901-1c6c8e838731/download
+    - https://dspace.njstatelib.org/bitstreams/cdf74085-ad8f-4f03-a10d-3a36979f7e9c/download
+  - name: Anastasia M. Song
+    seat: new-york
+    start: 1998-03-25
+    end: 2004-06-15
+    notes: Joined the board March 25, 1998, succeeding Madelon DeVoe Talley. Christine A. Ferer succeeded her on June 15, 2004; the end is that day.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/5a914610-d513-4f13-8901-1c6c8e838731/download
+    - https://dspace.njstatelib.org/bitstreams/8b76b3ce-bfe5-45f0-9a5f-03b5071b961a/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/Board_minutes_(W_Conf_Incl)_12-19-17_o9OiMWJ.pdf
+  - name: Michael J. Chasanoff
+    seat: new-york
+    start: 1999-04-05
+    end: 2010-12-09
+    notes: Joined the board April 5, 1999, succeeding George D. O'Neill; retired December 9, 2010.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/193fe369-4c9e-42d1-b32e-a602aa5074c7/download
+    - https://dspace.njstatelib.org/bitstreams/b8099bfd-290f-4dee-96f4-cd87da602eb0/download
+  - name: Bradford J. Race Jr.
+    seat: new-york
+    start: 1999-08-05
+    end: 2002-02-26
+    notes: Appointed by Governor Pataki; joined the board August 5, 1999, succeeding Melvin L. Schweitzer. Resigned February 26, 2002.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/7ae0d3b3-1f9a-4f5e-9b30-f530ab113c7f/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_2_28_02.pdf
+    - https://dspace.njstatelib.org/bitstreams/585c7880-e75b-4bb1-9f5d-809a48305299/download
+  - name: Bruce A. Blakeman
+    seat: new-york
+    start: 2001-06-06
+    end: 2008-12-16
+    notes: Joined the board June 6, 2001, succeeding Peter S. Kalikow. Stanley E. Grayson succeeded him on December 16, 2008.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/f09c983b-9374-4f68-8fa2-4baf17c6e731/download
+    - https://dspace.njstatelib.org/bitstreams/e9284dfe-ef05-4fb9-8c51-2b84fa5071d3/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Board_Minutes_(w_conf_incl)_12-13-17_KS4wujP.pdf
+  - name: Henry R. Silverman
+    seat: new-york
+    start: 2002-06-25
+    end: 2012-06-21
+    notes: Joined the board June 25, 2002, succeeding Bradford J. Race Jr. Vice Chairman from May 24, 2007 to May 18, 2010. James P. Rubin succeeded him on June 21, 2012.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 2007-05-24
+      end: 2010-05-18
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/585c7880-e75b-4bb1-9f5d-809a48305299/download
+    - https://dspace.njstatelib.org/bitstreams/bcc22f59-f815-4336-a84f-a39137147768/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/Final_PA_Board_Minutes_0507.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/board_minutes_may_18_2010.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/board_minutes_jun_28_2012.pdf
+  - name: Christine A. Ferer
+    seat: new-york
+    start: 2004-06-15
+    end: 2008-08-21
+    notes: Joined the board June 15, 2004, succeeding Anastasia M. Song. Fred P. Hochberg succeeded her on August 21, 2008.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/8b76b3ce-bfe5-45f0-9a5f-03b5071b961a/download
+    - https://dspace.njstatelib.org/bitstreams/e9284dfe-ef05-4fb9-8c51-2b84fa5071d3/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/october_2_2008_board_minutes.pdf
+  - name: H. Sidney Holmes III
+    seat: new-york
+    start: 2008-05-21
+    end: 2013-04-15
+    notes: Appointed by Governor Paterson; joined the board May 21, 2008, succeeding Charles A. Gargano. Died April 15, 2013.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/e9284dfe-ef05-4fb9-8c51-2b84fa5071d3/download
+    - https://dspace.njstatelib.org/bitstreams/bcc22f59-f815-4336-a84f-a39137147768/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/pa_minutes_april_2013.pdf
+  - name: Fred P. Hochberg
+    seat: new-york
+    start: 2008-08-21
+    end: 2009-05-16
+    notes: Joined the board August 21, 2008, succeeding Christine A. Ferer. Resigned May 16, 2009.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/e9284dfe-ef05-4fb9-8c51-2b84fa5071d3/download
+    - https://dspace.njstatelib.org/bitstreams/cdf74085-ad8f-4f03-a10d-3a36979f7e9c/download
+  - name: Stanley E. Grayson
+    seat: new-york
+    start: 2008-12-16
+    end: 2011-09
+    notes: Joined the board December 16, 2008, succeeding Bruce A. Blakeman. Vice Chairman from May 18, 2010; left the board in September 2011, before the meeting of September 22.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 2010-05-18
+      end: 2011-09
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/e9284dfe-ef05-4fb9-8c51-2b84fa5071d3/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/board_minutes_may_18_2010.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/board_minutes_sept_22_2011.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_10-20-11_(w_declass_res)_RzbaG1g.pdf
+  - name: Jeffrey A. Moerdler
+    seat: new-york
+    start: 2010-04-14
+    end: 2015-07
+    notes: Joined the board April 14, 2010, succeeding David S. Mack. Attended last on June 25, 2015, when the board adopted a tribute to him; gone by July 8, when the third of three new New York commissioners joined. The end month is inferred.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/cdf74085-ad8f-4f03-a10d-3a36979f7e9c/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA-Minutes-6-25-15.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_7-23-15_(w_add_disclosure).pdf
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/2015.pdf
+  - name: Scott H. Rechler
+    seat: new-york
+    start: 2011-06-20
+    end: 2016-10
+    notes: Joined the board June 20, 2011. Vice Chairman from September 22, 2011 to May 26, 2016. Resigned from the board in October 2016; the board's tribute of October 20 marked his retirement.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 2011-09-22
+      end: 2016-05-26
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/b8099bfd-290f-4dee-96f4-cd87da602eb0/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/board_minutes_sept_22_2011.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_10-20-16_0Gv24Em.pdf
+    - https://commercialobserver.com/2016/11/port-authority-vice-chairs-exit-marks-second-ny-vacancy-for-the-powerful-agency
+  - name: Rossana Rosado
+    seat: new-york
+    start: 2012-06-21
+    end: 2015-05-28
+    notes: Served "from June 21, 2012 through May 28, 2015" (the board's tribute).
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/bcc22f59-f815-4336-a84f-a39137147768/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA-Minutes-6-25-15.pdf
+  - name: James P. Rubin
+    seat: new-york
+    start: 2012-06-21
+    end: 2013-06-01
+    notes: Appointed by Governor Cuomo; joined the board June 21, 2012, succeeding Henry R. Silverman, and retired June 1, 2013.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/bcc22f59-f815-4336-a84f-a39137147768/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/pa_minutes_may29_2013.pdf
+  - name: Kenneth Lipper
+    seat: new-york
+    start: 2013-06-21
+    end: 2017-06-15
+    notes: Appointed by Governor Cuomo; joined the board June 21, 2013. The end is the meeting whose tribute marked his retirement.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/e5c742a5-3602-4125-98d3-05f174e24340/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_-_6-15-17_HCqRaBQ.pdf
+  - name: Basil A. Paterson
+    seat: new-york
+    observed: 2013-07-24
+    end: 2014-04-16
+    notes: Appointed again in 2013; first at a meeting July 24, 2013. He had served on the board before. Died April 16, 2014.
+    sources:
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/pa_minutes_7_24_2013.pdf
+    - https://dspace.njstatelib.org/bitstreams/e5c742a5-3602-4125-98d3-05f174e24340/download
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/2014.pdf
+  - name: Hamilton E. James
+    seat: new-york
+    start: 2015-06-25
+    end: 2017-06-15
+    notes: Appointed by Governor Cuomo; joined the board June 25, 2015. The end is the meeting whose tribute marked his retirement.
+    sources:
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/2015.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_-_6-15-17_HCqRaBQ.pdf
+  - name: Michael D. Fascitelli
+    seat: new-york
+    start: 2015-07-06
+    end: 2017-06-15
+    notes: Appointed by Governor Cuomo; joined the board July 6, 2015. The end is the meeting whose tribute marked his retirement.
+    sources:
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/2015.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_-_6-15-17_HCqRaBQ.pdf
+  - name: Steven M. Cohen
+    seat: new-york
+    start: 2015-07-08
+    end: 2016-11
+    notes: Joined the board July 8, 2015. Vice Chairman from May 26, 2016; his resignation was made official in November 2016.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 2016-05-26
+      end: 2016-11
+    sources:
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/2015.pdf
+    - https://dspace.njstatelib.org/bitstreams/d04ee17f-e6eb-4244-bd90-56580982fa5f/download
+    - https://commercialobserver.com/2016/11/port-authority-vice-chairs-exit-marks-second-ny-vacancy-for-the-powerful-agency
+  - name: Daniel J. Horwitz
+    seat: new-york
+    observed: 2017-07-20
+    end: 2023-06-29
+    notes: Welcomed on his "recent appointment" at the meeting of July 20, 2017. Winston C. Fisher succeeded him; the 2022 annual report dates that June 9, 2023, "subject to filing of oath of office", and the end here is Fisher's start.
+    sources:
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_-_7-20-17_CLGxPnk.pdf
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/annual-report-2022.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/PA Minutes 9-21-2023.pdf
+  - name: George T. McDonald
+    seat: new-york
+    observed: 2017-07-20
+    end: 2021-01-26
+    notes: Welcomed on his "recent appointment" at the meeting of July 20, 2017. Died January 26, 2021.
+    sources:
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_-_7-20-17_CLGxPnk.pdf
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/annual-report-2021.pdf
+  - name: Rossana Rosado
+    seat: new-york
+    observed: 2017-07-20
+    end: 2025-06-15
+    notes: Appointed again; welcomed on her "recent appointment" at the meeting of July 20, 2017. Retired June 15, 2025.
+    sources:
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_-_7-20-17_CLGxPnk.pdf
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/annual-report-2025.pdf
+  - name: Steven M. Cohen
+    seat: new-york
+    start: 2021-06-16
+    end: 2024-06-13
+    notes: Appointed again; joined the board June 16, 2021. Elizabeth R. Fine succeeded him; the end is her start.
+    sources:
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/annual-report-2021.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/PA Minutes  6-27-24.pdf
 - id: nynj-port-authority-executive-director
   type: authority_executive
   name: Port Authority Executive Director
   selection: hired
   appointed_by: nynj-port-authority-board
   terms:
+  - name: John E. Ramsey
+    start: 1926
+    end: 1942-07
+    notes: Made Chief Executive Officer in the staff reorganization of 1926, after serving as chief of its bureau of statistics and accounts; titled General Manager from the 1930 report on, after the reorganization adopted May 1, 1930. Returned to private life in July 1942.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/5dda06fb-a4a5-403e-834b-d128cb385120/download
+    - https://dspace.njstatelib.org/bitstreams/1b04c20d-32c1-45e0-8233-db018198e008/download
+    - https://dspace.njstatelib.org/bitstreams/80fe067f-54a8-465f-9613-9d553499b846/download
+  - name: Austin J. Tobin
+    start: 1942-07
+    end: 1971-12-13
+    notes: Formerly Assistant General Counsel; appointed Executive Director in 1942 "to succeed the General Manager", who left in July 1942 (the month is that of Ramsey's departure; the report gives no date of its own). Re-elected by the board each year. Announced on December 12, 1971 his retirement as of March 31, 1972; the board designated an Acting Executive Director the next day, and the end is that day.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/80fe067f-54a8-465f-9613-9d553499b846/download
+    - https://dspace.njstatelib.org/bitstreams/3048c958-e2a1-4c1b-9a93-17f3de5ada6e/download
+    - https://dspace.njstatelib.org/bitstreams/6bc8b7dc-04c3-45ca-95f6-8351c6c5e1ac/download
+  - name: Matthias E. Lukens
+    acting: true
+    start: 1971-12-13
+    end: 1973-08
+    appointed_by: nynj-port-authority-board
+    notes: Deputy Executive Director since 1961; designated Acting Executive Director by the board December 13, 1971. Retired in August 1973.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/6bc8b7dc-04c3-45ca-95f6-8351c6c5e1ac/download
+    - https://dspace.njstatelib.org/bitstreams/4556345a-6424-44e6-87d8-c65e88acb169/download
+    - https://dspace.njstatelib.org/bitstreams/b0d66fbd-262f-4405-90b5-d6a708c95019/download
+  - name: A. Gerdes Kuhbach
+    acting: true
+    start: 1973-08
+    end: 1974-08
+    appointed_by: nynj-port-authority-board
+    notes: Director of Finance since 1962; appointed Acting Executive Director by the Commissioners in August 1973, succeeding Matthias E. Lukens.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/b0d66fbd-262f-4405-90b5-d6a708c95019/download
+    - https://dspace.njstatelib.org/bitstreams/6bed794c-3b6f-4f91-9458-aee27d24c328/download
+  - name: A. Gerdes Kuhbach
+    start: 1974-08
+    end: 1977
+    notes: Appointed Executive Director in August 1974. Still listed as Executive Director in the 1976 report (its auditors' letter is dated February 10, 1977); the 1977 report lists him as Senior Financial Advisor. The end year is his successor's; the reports give no month.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/6bed794c-3b6f-4f91-9458-aee27d24c328/download
+    - https://dspace.njstatelib.org/bitstreams/ee80bb0d-fb70-4a96-9d02-e157bd1ba210/download
+    - https://dspace.njstatelib.org/bitstreams/94d9ca0e-2a22-418c-9c10-401f76e57424/download
+  - name: Peter C. Goldmark Jr.
+    start: 1977
+    end: 1985-08
+    notes: Former New York State Budget Director; Executive Director in the 1977 report, which gives no start date. Roger H. Gilman, formerly Director of Planning and Development, served as Acting Executive Director in 1977 before retiring in July; the reports give no dates for his acting service. Resigned in August 1985.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/94d9ca0e-2a22-418c-9c10-401f76e57424/download
+    - https://dspace.njstatelib.org/bitstreams/8db178f6-7201-42aa-beef-2d1b1306ec07/download
+  - name: Stephen Berger
+    start: 1985-10-01
+    end: 1990-07-13
+    notes: Named Executive Director effective October 1, 1985, succeeding Peter C. Goldmark Jr. Left office July 13, 1990.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/8db178f6-7201-42aa-beef-2d1b1306ec07/download
+    - https://dspace.njstatelib.org/bitstreams/c5c94f0d-b328-418b-b677-6c3c93f62be6/download
+  - name: Stanley Brezenoff
+    start: 1990-09-17
+    end: 1995-02-03
+    notes: Appointed effective September 17, 1990; resigned February 3, 1995.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c5c94f0d-b328-418b-b677-6c3c93f62be6/download
+    - https://dspace.njstatelib.org/bitstreams/26518c43-1eb5-4ed5-a91b-7362a745dc54/download
+  - name: George J. Marlin
+    start: 1995-02-27
+    end: 1997-03-01
+    notes: Appointed February 27, 1995. Robert E. Boyle succeeded him on March 1, 1997; the end is that day.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/26518c43-1eb5-4ed5-a91b-7362a745dc54/download
+    - https://dspace.njstatelib.org/bitstreams/e257bab1-3033-410b-824a-b2558a40f533/download
+  - name: Robert E. Boyle
+    start: 1997-03-01
+    end: 2001-04-05
+    notes: Took office March 1, 1997, succeeding George J. Marlin; retired early in 2001, before the board appointed Neil D. Levin on April 5.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/e257bab1-3033-410b-824a-b2558a40f533/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_7_26_01.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_4_5_01.pdf
+  - name: Neil D. Levin
+    start: 2001-04-05
+    end: 2001-09-11
+    notes: Appointed by the board April 5, 2001; lost in the destruction of the World Trade Center on September 11, 2001.
+    sources:
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_4_5_01.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_9_20_01.pdf
+  - name: Ronald H. Shiftan
+    acting: true
+    observed: 2001-10-25
+    end: 2002-01-03
+    notes: The Deputy Executive Director; first listed as Acting Executive Director in the minutes of October 25, 2001, and so through December 13.
+    sources:
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_10_25_01.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_12_13_01.pdf
+  - name: Joseph J. Seymour
+    start: 2002-01-03
+    end: 2004-10-27
+    notes: Elected December 13, 2001, effective January 3, 2002; retired in 2004, and his successor began October 27, 2004.
+    sources:
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/1_pa_board_minutes_12_13_01.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/111804_minutes.pdf
+  - name: Kenneth J. Ringler Jr.
+    start: 2004-10-27
+    end: 2007-01-04
+    notes: Elected October 21, 2004; joined October 27, 2004, and served through January 3, 2007.
+    sources:
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/102104_minutes.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/0207_minutes.pdf
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/2006.pdf
+  - name: Anthony E. Shorris
+    start: 2007-01-04
+    end: 2008-05-19
+    notes: Appointed effective January 4, 2007. The board's tribute of April 24, 2008 marked his departure; the end is his successor's start.
+    sources:
+    - https://www.panynj.gov/content/dam/corporate/annual-reports/2006.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/April_2008_PA_Board_Minutes.pdf
+  - name: Christopher O. Ward
+    start: 2008-05-19
+    end: 2011-11
+    notes: Took office May 19, 2008; elected May 22, 2008. His successor was to begin "on or about November 1, 2011".
+    sources:
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/May_2008_PA_Board_Minutes.pdf
+    - https://dspace.njstatelib.org/bitstreams/e9284dfe-ef05-4fb9-8c51-2b84fa5071d3/download
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_10-20-11_(w_declass_res)_RzbaG1g.pdf
+  - name: Patrick J. Foye
+    start: 2011-11
+    end: 2017-08-14
+    notes: Elected October 20, 2011, to begin "on or about November 1, 2011"; served until 8 a.m. on August 14, 2017.
+    sources:
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_10-20-11_(w_declass_res)_RzbaG1g.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/board_minutes_nov_15_2011.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_8-3-17.pdf
   - name: Rick Cotton
     start: 2017-08-14
     end: 2026-02-09

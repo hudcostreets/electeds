@@ -16,6 +16,8 @@ sources:
 - https://en.wikipedia.org/wiki/Salem_County,_New_Jersey
 notes: |-
   2026 (clerk's official summary, 11/18/2026), two Democratic flips: 3-year seat Hassler (D, former freeholder) 11,039 (52.7%) to Ramsay 9,865; 1-year unexpired seat Ayars (D) 10,780 (50.83%) to Collier 10,399. Board goes 5-0 R to 3R-2D. No sheriff race in 2026: Miller won a 7th term in Nov 2024 (NJ Globe search snippet), term ends 2027; the sheriff site's 'sixth term' line is stale. Nov 2025: Cordy Taylor and Timmerman (R) won; Commissioner Gordon 'Mickey' Ostrum won Surrogate and resigned his seat; a GOP convention picked Collier (33-16 over Wayne Pelura) for Ostrum's term. Jan 7, 2026 reorganization: Laury Director, Taylor Deputy Director, both 5-0.
+
+  Past prosecutors (researched 2026-12-30): 1860–1880 from the Senate Journals in the State Library's DSpace; 1880–1925 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1925–26, 1944 on) and the Legislature's nominations data (1996 on). Starts are Senate confirmations where no swearing-in date was found; Thomas L. Smith's (1958) and Gerard J. DiNicola's (1967) are nomination years, as their confirmations weren't found. Missing: before 1860, and any reappointment of William A. W. Grier between 1926 and 1944 (the Senate Journals of 1927–43 aren't online). The county office's own list starts with George Farrell III (1973), which it calls the first full-time prosecutor.
 offices:
 - id: 34033-commissioner
   type: county_commissioner
@@ -99,6 +101,271 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Andrew Sinnickson
+    start: 1860-03-14
+    end: 1865-03-14
+    confirmed: 1860-03-14
+    basis: official
+    notes: Confirmed March 14, 1860; the start is the confirmation. The 1865 Senate Journal gives the term's end as March 14, 1865. Who held the office before 1860 wasn't found.
+    sources:
+    - https://dspace.njstatelib.org/items/d85772df-3821-49f3-a37d-26c0b0d2165f
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+  - name: Albert H. Slape
+    start: 1865-03-14
+    end: 1870-03-15
+    confirmed: 1865-03-08
+    basis: official
+    notes: Confirmed March 8, 1865, "in place of Andrew Sinnickson, whose term of office will expire on the 14th day of March, 1865"; the start is that day. The end is inferred from the 1875 reappointment's term, which began March 15, 1875.
+    sources:
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+    - https://dspace.njstatelib.org/items/4c6123da-afa1-43eb-81d2-c9f348471a7b
+  - name: Albert H. Slape
+    start: 1870-03-15
+    end: 1875-03-15
+    confirmed: 1870-02-08
+    basis: official
+    notes: Reappointed; confirmed February 8, 1870. The dates are inferred from the 1875 reappointment's term, which began March 15, 1875.
+    sources:
+    - https://dspace.njstatelib.org/items/5433d8f3-7156-4604-bf9c-d978ca932b15
+    - https://dspace.njstatelib.org/items/4c6123da-afa1-43eb-81d2-c9f348471a7b
+  - name: Albert H. Slape
+    start: 1875-03-15
+    end: 1880
+    nominated: 1875-02-16
+    confirmed: 1875-02-23
+    basis: official
+    notes: Reappointed, "term to commence March 15, 1875"; confirmed February 23, 1875. The end is five years on.
+    sources:
+    - https://dspace.njstatelib.org/items/4c6123da-afa1-43eb-81d2-c9f348471a7b
+  - name: Albert H. Slape
+    start: 1880
+    end: 1885
+    basis: official
+    notes: Listed in the Legislative Manuals of 1882–1885, the term running out in 1885; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1885mull
+  - name: Albert H. Slape
+    start: 1885
+    end: 1890
+    basis: official
+    notes: Listed in the Legislative Manuals of 1886–1890, the term running out in 1890; the start is five years before that, the term the 1844 Constitution set. The 1890 Manual gives the term's end as March 31, 1890.
+    sources:
+    - https://archive.org/details/manualoflegislat1886mull
+    - https://archive.org/details/manualoflegislat1890mull
+  - name: Jonathan W. Acton
+    start: 1890
+    end: 1895
+    basis: official
+    notes: Listed in the Legislative Manuals of 1891–1895, the term running out in 1895; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1891mull
+    - https://archive.org/details/manualoflegislat1895mull
+  - name: Jonathan W. Acton
+    start: 1895
+    end: 1900
+    basis: official
+    notes: Listed in the Legislative Manuals of 1896–1900, the term running out in 1900; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1896mull
+    - https://archive.org/details/manualoflegislat1900mull
+  - name: J. Forman Sinnickson
+    start: 1900
+    end: 1905
+    basis: official
+    notes: Listed in the Legislative Manuals of 1901–1905, the term running out in 1905; the start is five years before that, the term the 1844 Constitution set. The Manuals of 1901–1908 print "J. Furman Sinnickson", those of 1909–1915 "J. Forman Sinnickson".
+    sources:
+    - https://archive.org/details/manualoflegislat1901mull
+    - https://archive.org/details/manualoflegislat1905mull
+  - name: J. Forman Sinnickson
+    start: 1905
+    end: 1910
+    basis: official
+    notes: Listed in the Legislative Manuals of 1906–1910, the term running out in 1910; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1906mull
+    - https://archive.org/details/manualoflegislat1910mull
+  - name: J. Forman Sinnickson
+    start: 1910
+    end: 1915
+    basis: official
+    notes: Listed in the Legislative Manuals of 1911–1915, the term running out in 1915; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1911mull
+    - https://archive.org/details/manualoflegislat1915mull
+  - name: Daniel V. Summerill Jr.
+    start: 1915
+    end: 1920
+    basis: official
+    notes: Listed in the Legislative Manuals of 1916–1920, the term running out in 1920; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1916mull
+    - https://archive.org/details/manualoflegislat1920mull
+  - name: Daniel W. Beckley
+    start: 1920
+    end: 1926-03-08
+    basis: official
+    notes: 'Listed in the Legislative Manuals of 1921–1922, the term running out in 1925; the start is five years before that, the term the 1844 Constitution set. Gloucester County''s prosecutor ad interim in 1916–17. Held over past the term: Governor Silzer''s nomination of F. Newlin Acton to succeed Beckley (March 9, 1925) was never confirmed. The end is the successor''s confirmation.'
+    sources:
+    - https://archive.org/details/manualoflegislat1921mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/a850b453-fadd-4b6e-92d6-1dea52854449
+    - https://dspace.njstatelib.org/items/72461dbb-c971-4dd5-8d4c-508fa71ef9dd
+  - name: Daniel V. Summerill Jr.
+    start: 1926-03-08
+    end: 1926-07-26
+    nominated: 1926-03-01
+    confirmed: 1926-03-08
+    basis: official
+    notes: 'Of Penns Grove; nominated by Governor Moore to succeed Daniel W. Beckley; the start is the confirmation. Died in office: Governor Moore''s nomination of a successor, dated July 26, 1926, names Summerill "deceased". The death date wasn''t found; the end is that letter''s date.'
+    sources:
+    - https://dspace.njstatelib.org/items/72461dbb-c971-4dd5-8d4c-508fa71ef9dd
+  - name: William A. W. Grier
+    start: 1926-11-15
+    end: 1944-02-28
+    confirmed: 1926-11-15
+    basis: official
+    notes: Of Salem; nominated to succeed Daniel V. Summerill Jr. (the Governor's letter is dated July 26, 1926) and confirmed November 15, 1926; the start is the confirmation. The 1929 Legislative Manual lists the term running out in 1931. Any reappointments weren't found (the Senate Journals of 1927–43 aren't online); William R. Smith was confirmed to succeed Grier on February 28, 1944, the end here.
+    sources:
+    - https://dspace.njstatelib.org/items/72461dbb-c971-4dd5-8d4c-508fa71ef9dd
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+    - https://dspace.njstatelib.org/items/e649bd80-c7bf-4556-9d62-59f3a2f8bc3b
+  - name: William R. Smith
+    start: 1944-02-28
+    end: 1954-06-10
+    nominated: 1944-02-28
+    confirmed: 1944-02-28
+    basis: official
+    notes: Nominated by Governor Edge to succeed William A. W. Grier; confirmed the same day. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/e649bd80-c7bf-4556-9d62-59f3a2f8bc3b
+    - https://dspace.njstatelib.org/items/c86b3560-1255-4e81-b2e7-82dfa2f2f9e9
+  - name: Alvin R. Featherer
+    start: 1954-06-10
+    end: 1958
+    nominated: 1954-04-05
+    confirmed: 1954-06-10
+    basis: official
+    notes: Nominated to succeed William R. Smith. Resigned; his successor was nominated March 3, 1958.
+    sources:
+    - https://dspace.njstatelib.org/items/c86b3560-1255-4e81-b2e7-82dfa2f2f9e9
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+  - name: Thomas L. Smith
+    start: 1958
+    end: 1963-03
+    nominated: 1958-03-03
+    basis: official
+    notes: Nominated to succeed Alvin R. Featherer, resigned, and reported favorably; the confirmation vote was not found in the journal's OCR.
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+  - name: Thomas L. Smith
+    start: 1963-03
+    end: 1967
+    nominated: 1963-03-11
+    confirmed: 1963-03
+    basis: official
+    notes: Renominated to succeed himself March 11, 1963; reported favorably and confirmed in a vote printed on a page dated March 18, 1963. Resigned; his successor was nominated November 27, 1967.
+    sources:
+    - https://dspace.njstatelib.org/items/86d36e3d-0062-4838-91ed-c89c93716ecd
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+  - name: Gerard J. DiNicola
+    start: 1967
+    end: 1973-03
+    nominated: 1967-11-27
+    basis: official
+    notes: Nominated to succeed Thomas L. Smith, resigned, and referred to committee; the confirmation was not found in the 1967 or 1968 journals. The 1973 journal spells 'Di Nicola'. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+    - https://dspace.njstatelib.org/items/32743fd1-db4d-4cca-9f87-dc0e22f5a183
+  - name: George Farrell III
+    start: 1973-03
+    end: 1978-01-05
+    nominated: 1973-03-19
+    confirmed: 1973-03
+    basis: official
+    notes: Nominated to succeed Gerard J. Di Nicola; reported favorably March 22, 1973 and listed again March 26, 1973; the vote's day is not clear in the OCR. The office's list calls him the first full-time county prosecutor, 1973–1978.
+    sources:
+    - https://dspace.njstatelib.org/items/32743fd1-db4d-4cca-9f87-dc0e22f5a183
+    - https://www.salemcountyprosecutor.org/about-the-scpo/
+  - name: Willard Bernstein
+    start: 1978-01-05
+    end: 1983-05-23
+    nominated: 1978-01-05
+    confirmed: 1978-01-05
+    basis: official
+    notes: Nominated and confirmed the same day as an emergency matter. The office's list gives 1978–1983. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+    - https://www.salemcountyprosecutor.org/about-the-scpo/
+  - name: Frank J. Hoerst
+    start: 1983-05-23
+    end: 1989
+    nominated: 1983-04-25
+    confirmed: 1983-05-23
+    basis: official
+    notes: The office's list gives 1983–1989.
+    sources:
+    - https://dspace.njstatelib.org/items/204307da-9ae3-4cc2-9d7c-9635bd10edb9
+    - https://www.salemcountyprosecutor.org/about-the-scpo/
+  - name: Alvin G. Shpeen
+    start: 1989
+    end: 1992-01-09
+    basis: official
+    notes: Years from the office's list, which gives his name as 'Alvin S. Shpeen'; the 1989 journal was not available. End inferred from his successor's confirmation.
+    sources:
+    - https://www.salemcountyprosecutor.org/about-the-scpo/
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+  - name: Ronald A. Epstein
+    start: 1992-01-09
+    end: 1998-06-29
+    nominated: 1992-01-06
+    confirmed: 1992-01-09
+    basis: official
+    notes: The 1996 State Official Directory gives his term expiry as 03/06/1997. The office's list gives 1992–1998. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+    - https://www.salemcountyprosecutor.org/about-the-scpo/
+  - name: John E. Bergh
+    start: 1998-06-29
+    end: 2003-06-30
+    nominated: 1998-06-25
+    confirmed: 1998-06-29
+    basis: official
+    notes: Of Alloway; Salem County Counsel since April 1995 (Governor's release, June 25, 1998). End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/725d60a0-1fc3-4ec3-881b-4e3fe6e56e34
+    - https://pub.njleg.gov/leg-databases/9899data/DBASE.ZIP
+    - https://www.salemcountyprosecutor.org/about-the-scpo/
+  - name: John T. Lenahan
+    start: 2003-06-30
+    end: 2009-05-04
+    nominated: 2003-06-16
+    confirmed: 2003-06-30
+    basis: official
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2003data/dbase.zip
+  - name: John T. Lenahan
+    start: 2009-05-04
+    end: 2014-06-23
+    nominated: 2009-02-23
+    confirmed: 2009-05-04
+    basis: official
+    notes: Renominated to succeed himself.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2009data/dbase.zip
+  - name: John T. Lenahan
+    start: 2014-06-23
+    end: 2021-09-01
+    nominated: 2014-06-02
+    confirmed: 2014-06-23
+    basis: official
+    notes: Served through August 31, 2021 and retired in September 2021 (office's 2021 annual report).
+    sources:
+    - https://pub.njleg.gov/leg-databases/2014data/DB2014_TEXT.zip
+    - https://www.salemcountyprosecutor.org/wp-content/uploads/2025/12/2021-Annual-Report-min.pdf
   - name: Kristin J. Telsey
     start: 2021-09-01
     nominated: 2021-12-09

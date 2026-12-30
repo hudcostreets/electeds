@@ -18,6 +18,8 @@ notes: |-
   Nov 2026, certified Nov 18: DeGroot re-elected 30,591 (54.99%) to 24,968 for Philip DeStefano (D). NJ Globe's 30,241/24,387 (election night) and 30,481/24,790 (Nov 16) were earlier counts. Carney (R) was elected County Clerk 30,436 to 26,216 over Clare Golden. His commissioner seat opens in January 2027, and the GOP county committee will choose an interim replacement then; no name yet. That seat and Henderson's are on the 2027 ballot. Space as 2026 Director comes from the Township Journal (Jan 13, 2026). DeGroot as Deputy Director comes from search snippets of a Feb 2026 Township Journal article and a DeGroot press release; I did not load either page. Nov 2025: Space re-elected; Silverthorne elected, replacing William Hayden; Strada re-elected unopposed. Stale: Wikipedia lists Carney as Director and Space as Deputy (those were the 2025 roles); the Board of Commissioners Wikipedia page is far older.
 
   Pending (at-large, Chris Carney): Carney (R) was elected Sussex County Clerk on 2026-11-03 (30,436 to 26,216) and leaves the board when he takes that office in Jan 2027; the Republican county committee will pick an interim replacement (not yet named as of 2026-12-16); the seat is on the Nov 2027 ballot.
+
+  Past prosecutors (researched 2026-12-30): 1861–1879 from the Senate Journals in the State Library's DSpace; 1879–1922 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1922, 1944 on) and the Legislature's nominations data (1996 on); acting prosecutors from Attorney General releases and news reports. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1861; 1864–1868 (Cyrus S. Leport died in office in 1868, his start not found); 1932–1944 (the Senate Journals of 1927–43 aren't online; Charles T. Downing preceded Adrien B. Hommell, his years not found).
 offices:
 - id: 34037-commissioner
   type: county_commissioner
@@ -99,6 +101,288 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Henry Ogden Ryerson
+    start: 1861-01-30
+    end: 1864
+    nominated: 1861-01-30
+    confirmed: 1861-01-30
+    basis: official
+    notes: 'Nominated in place of Whitfield S. Johnson, resigned, and confirmed the same day. End inferred: the county''s five-year terms ran from March 25 (1874 journal), so Johnson''s unexpired term ran to March 25, 1864; no 1864 Sussex nomination was found, and Cyrus S. Leport held the office by 1868 (his start not found).'
+    sources:
+    - https://dspace.njstatelib.org/items/1be8a919-2cfc-4db8-a742-4d77cc9639a2
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+  - name: Robert Hamilton
+    start: 1868-04-16
+    end: 1869-03-25
+    nominated: 1868-04-16
+    confirmed: 1868-04-16
+    basis: official
+    notes: Nominated in place of Cyrus S. Leport, deceased; confirmed 19–0 the same day. End inferred from his successor's term, which ran from March 25, 1869.
+    sources:
+    - https://dspace.njstatelib.org/items/b5c494a4-a187-4310-a120-fe2c4743a40c
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+  - name: Lewis Van Blarcom
+    start: 1869-03-25
+    end: 1874-03-25
+    basis: official
+    notes: 'Known from the 1874 journal: his successor was nominated "to succeed Lewis Van Blarcom, whose term expires March 25, 1874"; start is five years earlier. The 1869 journal is not online.'
+    sources:
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+  - name: Lewis Cochran
+    start: 1874-03-25
+    end: 1879-03-25
+    nominated: 1874-01-29
+    confirmed: 1874-02-02
+    basis: official
+    notes: Nominated to succeed Lewis Van Blarcom for the term beginning March 25, 1874; confirmed 19–0.
+    sources:
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+  - name: Lewis Cochran
+    start: 1879-03-25
+    end: 1883
+    nominated: 1879-01-20
+    confirmed: 1879-01-22
+    basis: official
+    notes: Reappointed (the 1879 journal spells "Lewis Cochrane"); nominated January 20 and confirmed January 22, 1879; the start is inferred from the county's March 25 term cycle. Listed in the Legislative Manuals of 1882–1883, the term running out in 1884; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://dspace.njstatelib.org/items/4274c7fc-4f63-40f4-a5b2-f4fd41d0aae0
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1883mull
+  - name: Theodore Simonson
+    start: 1883
+    end: 1888
+    basis: official
+    notes: Listed in the Legislative Manuals of 1884–1888, the term running out in 1888; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1884mull
+    - https://archive.org/details/manualoflegislat1888mull
+  - name: Theodore Simonson
+    start: 1888
+    end: 1893
+    basis: official
+    notes: Listed in the Legislative Manuals of 1889–1893, the term running out in 1893; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1889mull
+    - https://archive.org/details/manualoflegislat1893mull
+  - name: Theodore Simonson
+    start: 1893
+    end: 1898
+    basis: official
+    notes: Listed in the Legislative Manuals of 1894–1898, the term running out in 1898; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1894mull
+    - https://archive.org/details/manualoflegislat1898mull
+  - name: John L. Swayze
+    start: 1898
+    end: 1902
+    basis: official
+    notes: Listed in the Legislative Manuals of 1899–1902, the term running out in 1903; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1899mull
+    - https://archive.org/details/manualoflegislat1902mull
+  - name: Henry Huston
+    start: 1902
+    end: 1907
+    basis: official
+    notes: Listed in the Legislative Manuals of 1903–1907, the term running out in 1907; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1903mull
+    - https://archive.org/details/manualoflegislat1907mull
+  - name: Henry Huston
+    start: 1907
+    end: 1912
+    basis: official
+    notes: Listed in the Legislative Manuals of 1908–1912, the term running out in 1912; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1908mull
+    - https://archive.org/details/manualoflegislat1912mull
+  - name: William A. Dolan
+    start: 1912
+    end: 1917
+    basis: official
+    notes: Listed in the Legislative Manuals of 1913–1917, the term running out in 1917; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1913mull
+    - https://archive.org/details/manualoflegislat1917mull
+  - name: Lewis Van Blarcom
+    person: lewis-van-blarcom-1917
+    start: 1917
+    end: 1922-03-17
+    basis: official
+    notes: Listed in the Legislative Manuals of 1918–1922, the term running out in 1922; the start is five years before that, the term the 1844 Constitution set. The end is the confirmation of Theodore E. Dennis. Whether this is the Lewis Van Blarcom whose term ran out in 1874 wasn't found, so the two are kept apart.
+    sources:
+    - https://archive.org/details/manualoflegislat1918mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/ef4007c2-9b42-4ed4-86dd-8b081c0b8531
+  - name: Theodore E. Dennis
+    start: 1922-03-17
+    end: 1927
+    nominated: 1922-03-17
+    confirmed: 1922-03-17
+    basis: official
+    notes: Of Hamburg; nominated by Governor Edward I. Edwards (letter of March 17, 1922) "for the term prescribed by law" and confirmed the same day, 19–0; the start is the confirmation. The end is the start of George R. Vaughan's term, inferred from the 1929 Legislative Manual.
+    sources:
+    - https://dspace.njstatelib.org/items/ef4007c2-9b42-4ed4-86dd-8b081c0b8531
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: George R. Vaughan
+    start: 1927
+    end: 1932
+    basis: official
+    notes: The 1929 Manual lists "George R Vaughan, Dem," with a term running out in 1932; start inferred as five years earlier. The Senate Journals of 1927–1943 are not online, so his appointment and his successor (before Charles T. Downing) were not found.
+    sources:
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Adrien B. Hommell
+    start: 1944-03-06
+    end: 1951
+    nominated: 1944-03-06
+    confirmed: 1944-03-06
+    basis: official
+    notes: Of Sussex; nominated to succeed Charles T. Downing and confirmed the same day. End inferred from Vito A. Concilio's start.
+    sources:
+    - https://dspace.njstatelib.org/items/e649bd80-c7bf-4556-9d62-59f3a2f8bc3b
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+  - name: Vito A. Concilio
+    start: 1951
+    end: 1956-02-09
+    nominated: 1954-03-22
+    confirmed: 1954-03-29
+    basis: official
+    notes: Of Newton. A 1967 Senate resolution says he was "named to that office in 1951"; the Senate confirmed him to succeed Adrien B. Hommell only in March 1954. Resigned to become a District Court judge (1956). End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/c86b3560-1255-4e81-b2e7-82dfa2f2f9e9
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+    - https://dspace.njstatelib.org/items/c3f314c7-ae04-4a61-9353-1d3dc6441340
+  - name: Frank A. Dolan
+    start: 1956-02-09
+    end: 1961-06-02
+    confirmed: 1956-02-09
+    basis: official
+    notes: Of Newton; nominated to succeed Vito A. Concilio, resigned. Resigned; end inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/c3f314c7-ae04-4a61-9353-1d3dc6441340
+    - https://dspace.njstatelib.org/items/ac15cef3-6bad-494a-87a2-f04119b34a48
+  - name: Philip J. Kelly
+    start: 1961-06-02
+    end: 1973-03-29
+    confirmed: 1961-06-02
+    basis: official
+    notes: Of Stanhope; nominated to succeed Frank A. Dolan, resigned. Renominated November 20, 1967; that confirmation was not found in the 1967 or 1968 journals, so this is one term to his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/ac15cef3-6bad-494a-87a2-f04119b34a48
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+    - https://dspace.njstatelib.org/items/8feeb1b4-c7ae-4409-8ffb-fedf8b7b571c
+    - https://dspace.njstatelib.org/items/32743fd1-db4d-4cca-9f87-dc0e22f5a183
+  - name: George T. Daggett
+    start: 1973-03-29
+    end: 1978-05-25
+    confirmed: 1973-03-29
+    basis: official
+    notes: Of Sparta; nominated to succeed Philip J. Kelly. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/32743fd1-db4d-4cca-9f87-dc0e22f5a183
+    - https://dspace.njstatelib.org/items/6c4b6911-31c5-4a39-9abe-f08475df953a
+  - name: Brian M. Laddey
+    start: 1978-05-25
+    end: 1983-12-08
+    nominated: 1978-05-01
+    confirmed: 1978-05-25
+    basis: official
+    notes: Of Sparta. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/6c4b6911-31c5-4a39-9abe-f08475df953a
+    - https://dspace.njstatelib.org/items/204307da-9ae3-4cc2-9d7c-9635bd10edb9
+  - name: Richard E. Honig
+    start: 1983-12-08
+    end: 1991-01-14
+    confirmed: 1983-12-08
+    basis: official
+    notes: Of Franklin. Held over past 1988; end inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/204307da-9ae3-4cc2-9d7c-9635bd10edb9
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+  - name: Dennis O'Leary
+    start: 1991-01-14
+    end: 1997-12-15
+    nominated: 1990-12-13
+    confirmed: 1991-01-14
+    basis: official
+    notes: Of Sussex. The 1996 State directory gives his term as running out February 1, 1996; held over until his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/e6038837-3af8-48cb-a313-f6d10c3734f1
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+  - name: Dolores M. Blackburn
+    start: 1997-12-15
+    end: 2003-05-19
+    nominated: 1997-11-17
+    confirmed: 1997-12-15
+    basis: official
+    notes: Of Sparta; nominated by Governor Whitman. End inferred from her successor's confirmation.
+    sources:
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+    - https://dspace.njstatelib.org/items/95932f7b-193e-4f5c-be50-9e3e1fc09b63
+  - name: David J. Weaver
+    start: 2003-05-19
+    end: 2009-06-25
+    nominated: 2003-05-08
+    confirmed: 2003-05-19
+    basis: official
+    notes: Of Sparta; start is the confirmation (swearing-in not found). In office by May 2004, when he named Fitzgibbons first assistant.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2002data/dbase.zip
+    - https://advertisernewssouth.com/news/fitzgibbons-named-first-assistant-prosecutor-LHAS20040601306019990
+  - name: David J. Weaver
+    start: 2009-06-25
+    end: 2014-06-23
+    nominated: 2009-05-04
+    confirmed: 2009-06-25
+    basis: official
+    notes: 'Reappointed to succeed himself. Became a Superior Court judge: his assignment order, effective on his oath, is dated June 30, 2014; end is his successor''s confirmation.'
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2008data/dbase.zip
+    - https://dspace.njstatelib.org/items/ca3bd78e-de26-412c-b776-80a582aa60a3
+  - name: Francis A. Koch
+    start: 2014-06-23
+    end: 2022-07
+    nominated: 2014-06-02
+    confirmed: 2014-06-23
+    basis: official
+    notes: Of Hardyston; start is the confirmation (swearing-in not found). Held over past 2019 and retired in 2022; end inferred from Taggart's start as acting prosecutor in July 2022.
+    sources:
+    - https://pub.njleg.gov/leg-databases/2014data/DB2014_TEXT.zip
+    - https://advertisernewsnorth.com/news/local-news/sussex-county-prosecutor-KD1858279
+    - https://njoag.gov/?p=121452
+  - name: Annmarie Taggart
+    acting: true
+    start: 2022-07
+    end: 2023-12-01
+    basis: official
+    notes: A Division of Criminal Justice prosecutor, acting Somerset County prosecutor April–July 2022; "has served as Acting Sussex County Prosecutor since July 2022" (Attorney General's release). Who designated her was not found. Retired as acting prosecutor effective December 1, 2023.
+    sources:
+    - https://njoag.gov/?p=121452
+    - https://advertisernewssouth.com/home/murray-appointed-acting-prosecutor-AC2884727
+  - name: Carolyn A. Murray
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2023-12-01
+    end: 2025-02-01
+    basis: official
+    notes: Appointed by Attorney General Matthew J. Platkin (announced November 14, 2023). Retired February 1, 2025. The release says Murray had been acting Essex County prosecutor from 2011 until becoming a Superior Court judge in 2017; the Essex office writes her name "Carolyn A. Murray".
+    sources:
+    - https://njoag.gov/?p=121452
+    - https://advertisernewssouth.com/home/murray-appointed-acting-prosecutor-AC2884727
+    - https://wrnjradio.com/ag-platkin-announces-carolyn-murray-to-retire-as-acting-sussex-county-prosecutor-after-distinguished-career-in-public-service/
+  - name: Sahil K. Kabse
+    acting: true
+    start: 2025-02-01
+    end: 2026-02-02
+    basis: secondary
+    notes: Acting first assistant prosecutor from February 2024; Attorney General Platkin announced he would succeed Murray. Whether he was designated by the Attorney General or acted as first assistant is not stated.
+    sources:
+    - https://wrnjradio.com/ag-platkin-announces-carolyn-murray-to-retire-as-acting-sussex-county-prosecutor-after-distinguished-career-in-public-service/
+    - https://advertisernewssouth.com/home/acting-prosecutor-retires-YD4162331
   - name: Daniel M. Perez
     start: 2026-02-02
     nominated: 2025-12-22

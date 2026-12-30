@@ -15,6 +15,8 @@ sources:
 - https://en.wikipedia.org/wiki/Morris_County,_New_Jersey
 notes: |-
   The 2026 roster and officers are from the county's Jan 2, 2026 reorganization release. Only one commissioner seat was up in 2026. Russo, a Morristown councilman, beat Selen 104,665 to 83,938 (unofficial USA Today/Yahoo snapshot, Nov 4; NJ Globe says 56-44). It is the first Democratic countywide win in Morris since 1973, and Russo will be the board's only Democrat. No certified totals found. Nov 2025: Cabana, Mastrangelo and Myers re-elected; Gannon re-elected unopposed and sworn in Jan 2026 for a 4th term (Wikipedia: term ends 2028). Discard one search summary that claimed other Morris races (Marcellus/Gornick at-large seats, Healey over Parker in a '3rd District'). Its cited source, McCarter, mentions only Russo and Selen, and Morris has no districts.
+
+  Past prosecutors (researched 2026-12-30): every appointment from the office's creation in 1824 to 1880 from Munsell's History of Morris County (1882), checked against the 1872 Senate Journal in the State Library's DSpace; 1880–1923 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1923, 1956 on) and the Legislature's nominations data (1996 on); the 1929 Legislative Manual; county, Governor's and news releases. Starts are Senate confirmations where no swearing-in date was found. Missing: 1930–1956 (William A. Hegarty held the office until Howard F. Barrett was confirmed on June 16, 1944, and John D. Collins until Frank C. Scerbo in 1956, their other dates not found; the Senate Journals of 1927–43 and 1945–52 aren't online); and the exact change from W. Michael Murphy Jr. to John B. Dangler around 1995.
 offices:
 - id: 34027-commissioner
   type: county_commissioner
@@ -93,6 +95,298 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: George K. Drake
+    start: 1824-12-20
+    end: 1825-12-07
+    basis: secondary
+    notes: The county's first prosecutor of the pleas. Munsell's History of Morris County (1882) says that before 1824 the Attorney General acted for the State, with the court appointing a lawyer in his absence, and lists the appointments since, starting with Drake's on December 20, 1824; the county's bicentennial release gives the same date.
+    sources:
+    - https://archive.org/details/cu31924028828386
+    - https://www.morriscountynj.gov/Morris-County-News/The-Morris-County-Prosecutor’s-Office-Celebrates-its-Bicentennial
+  - name: George K. Drake
+    start: 1825-12-07
+    end: 1826-12-27
+    basis: secondary
+    notes: Reappointed December 7, 1825 (Munsell).
+    sources:
+    - https://archive.org/details/cu31924028828386
+  - name: Jacob W. Miller
+    start: 1826-12-27
+    end: 1832-03-14
+    basis: secondary
+    notes: Appointed December 27, 1826 (Munsell).
+    sources:
+    - https://archive.org/details/cu31924028828386
+  - name: Henry A. Ford
+    start: 1832-03-14
+    end: 1837-10-27
+    basis: secondary
+    notes: Appointed March 14, 1832 (Munsell).
+    sources:
+    - https://archive.org/details/cu31924028828386
+  - name: James A. Scofield
+    start: 1837-10-27
+    end: 1842-10-28
+    basis: secondary
+    notes: Appointed October 27, 1837 (Munsell).
+    sources:
+    - https://archive.org/details/cu31924028828386
+  - name: James A. Scofield
+    start: 1842-10-28
+    end: 1847
+    basis: secondary
+    notes: Reappointed October 28, 1842 (Munsell).
+    sources:
+    - https://archive.org/details/cu31924028828386
+  - name: James A. Scofield
+    start: 1847
+    end: 1852
+    basis: secondary
+    notes: Reappointed February 4, 1847 (Munsell). Munsell's dates from 1847 are appointment dates; the 1872 nomination below shows terms then running from late October, so the years are used here.
+    sources:
+    - https://archive.org/details/cu31924028828386
+  - name: Vancleve Dalrymple
+    start: 1852
+    end: 1857
+    basis: secondary
+    notes: Appointed March 12, 1852 (Munsell).
+    sources:
+    - https://archive.org/details/cu31924028828386
+  - name: Augustus W. Cutler
+    start: 1857
+    end: 1862
+    basis: secondary
+    notes: Appointed March 17, 1857 (Munsell).
+    sources:
+    - https://archive.org/details/cu31924028828386
+  - name: Henry C. Pitney
+    start: 1862
+    end: 1867
+    basis: secondary
+    notes: Appointed February 6, 1862 (Munsell).
+    sources:
+    - https://archive.org/details/cu31924028828386
+  - name: Alfred Mills
+    start: 1867
+    end: 1872-10-28
+    basis: secondary
+    notes: Appointed February 6, 1867 (Munsell). Governor Parker's 1872 nomination of DeMott gives the end of his term as October 28, 1872.
+    sources:
+    - https://archive.org/details/cu31924028828386
+    - https://dspace.njstatelib.org/items/7f00f3b1-7784-4478-9c7e-bc8ed3c9663f
+  - name: Frederick A. DeMott
+    start: 1872-10-28
+    end: 1877
+    nominated: 1872-02-06
+    confirmed: 1872-02-06
+    basis: official
+    notes: Nominated by Governor Parker "vice Alfred Mills, whose term will expire on the twenty-eighth day of October, 1872", and confirmed the same day under suspended rules (Senate Journal; Munsell dates the appointment February 6, 1872). The start is the end of Mills's term.
+    sources:
+    - https://dspace.njstatelib.org/items/7f00f3b1-7784-4478-9c7e-bc8ed3c9663f
+    - https://archive.org/details/cu31924028828386
+  - name: Frederick A. DeMott
+    start: 1877
+    end: 1880
+    basis: secondary
+    notes: Reappointed February 21, 1877 (Munsell). George W. Forsyth was appointed January 27, 1880 (Munsell); the Legislative Manual runs carry on from him.
+    sources:
+    - https://archive.org/details/cu31924028828386
+  - name: George W. Forsyth
+    start: 1880
+    end: 1883
+    basis: official
+    notes: Listed in the 1882 Legislative Manual, the term running out in 1885; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start. Printed "Geo. W. Forsyth".
+    sources:
+    - https://archive.org/details/manualoflegislat1882mull
+  - name: Willard W. Cutler
+    start: 1883
+    end: 1888
+    basis: official
+    notes: Listed in the Legislative Manuals of 1885–1888, the term running out in 1888; the start is five years before that, the term the 1844 Constitution set. The 1883 and 1884 Manuals give 1885 as the term's end; the 1885–1888 Manuals, and the 1887 Manual's list of appointments due in 1888, give 1888.
+    sources:
+    - https://archive.org/details/manualoflegislat1885mull
+    - https://archive.org/details/manualoflegislat1888mull
+  - name: Willard W. Cutler
+    start: 1888
+    end: 1893
+    basis: official
+    notes: Listed in the Legislative Manuals of 1889–1893, the term running out in 1893; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1889mull
+    - https://archive.org/details/manualoflegislat1893mull
+  - name: Joshua S. Salmon
+    start: 1893
+    end: 1898
+    basis: official
+    notes: Listed in the Legislative Manuals of 1894–1898, the term running out in 1898; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1894mull
+    - https://archive.org/details/manualoflegislat1898mull
+  - name: Alfred Elmer Mills
+    start: 1898
+    end: 1903
+    basis: official
+    notes: Listed in the Legislative Manuals of 1899–1903, the term running out in 1903; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1899mull
+    - https://archive.org/details/manualoflegislat1903mull
+  - name: Charles A. Rathbun
+    start: 1903
+    end: 1908
+    basis: official
+    notes: Listed in the Legislative Manuals of 1904–1908, the term running out in 1908; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1904mull
+    - https://archive.org/details/manualoflegislat1908mull
+  - name: Charles A. Rathbun
+    start: 1908
+    end: 1913
+    basis: official
+    notes: Listed in the Legislative Manuals of 1909–1913, the term running out in 1913; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1909mull
+    - https://archive.org/details/manualoflegislat1913mull
+  - name: Charlton A. Reed
+    start: 1913
+    end: 1918
+    basis: official
+    notes: Listed in the Legislative Manuals of 1914–1918, the term running out in 1918; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1914mull
+    - https://archive.org/details/manualoflegislat1918mull
+  - name: John M. Mills
+    start: 1918
+    end: 1923-03-13
+    basis: official
+    notes: Listed in the Legislative Manuals of 1920–1922, the term running out in 1923; the start is five years before that, the term the 1844 Constitution set. The 1919 Manual's county directory isn't legible in the scan. The end is the confirmation of James H. Bolitho.
+    sources:
+    - https://archive.org/details/manualoflegislat1920mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+  - name: James H. Bolitho
+    start: 1923-03-13
+    end: 1925
+    nominated: 1923-03-05
+    confirmed: 1923-03-13
+    basis: official
+    notes: Nominated by Governor Silzer and confirmed March 13, 1923 (Senate Journal). The end is inferred from the 1929 Legislative Manual, which gives his successor Orville V. Meslar's term as running to 1930 (so from 1925); no record of how or when Bolitho left was found.
+    sources:
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Orville V. Meslar
+    start: 1925
+    end: 1930
+    basis: official
+    notes: The 1929 Legislative Manual lists him (Dem) as prosecutor with a term to 1930; the start is five years before that, inferred (his appointment isn't in the 1924–26 Senate Journals). The end is the term's expiry; who held the office from 1930 until William A. Hegarty's successor in 1944 isn't covered. Confirmed as a Morris County district court judge in 1923.
+    sources:
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+  - name: Frank C. Scerbo
+    start: 1956-05-17
+    end: 1961-11-20
+    nominated: 1956-05-10
+    confirmed: 1956-05-17
+    basis: official
+    notes: Nominated by Governor Meyner to succeed John D. Collins (Senate Journal).
+    sources:
+    - https://dspace.njstatelib.org/items/c3f314c7-ae04-4a61-9353-1d3dc6441340
+  - name: Frank C. Scerbo
+    start: 1961-11-20
+    end: 1967-12-14
+    nominated: 1961-05-01
+    confirmed: 1961-11-20
+    basis: official
+    notes: Reappointed; nominated May 1 and confirmed November 20, 1961 (Senate Journal). The end is Egan's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/ac15cef3-6bad-494a-87a2-f04119b34a48
+  - name: Charles M. Egan Jr.
+    start: 1967-12-14
+    end: 1971-12-06
+    nominated: 1967-12-11
+    confirmed: 1967-12-14
+    basis: official
+    notes: Nominated by Governor Hughes (Senate Journal). The end is Collester's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+  - name: Donald G. Collester Jr.
+    start: 1971-12-06
+    end: 1977-03-21
+    nominated: 1971-11-15
+    confirmed: 1971-12-06
+    basis: official
+    notes: Nominated by Governor Cahill; reported December 2 and confirmed December 6, 1971 (Senate Journal). The county calls him its first full-time prosecutor, serving until 1977, when he became a Superior Court judge. The end is Manahan's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/fe3409ac-d442-4d4f-b1bb-f3756e0b4af5
+    - https://www.morriscountynj.gov/Morris-County-News/The-Morris-County-Prosecutor’s-Office-Celebrates-its-Bicentennial
+  - name: Peter D. Manahan
+    start: 1977-03-21
+    end: 1982-07-22
+    nominated: 1977-03-21
+    confirmed: 1977-03-21
+    basis: official
+    notes: Nominated and confirmed March 21, 1977 (Senate Journal). The end is Trumball's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+  - name: Levi S. Trumball Jr.
+    start: 1982-07-22
+    end: 1990-04-30
+    nominated: 1982-07-12
+    confirmed: 1982-07-22
+    basis: official
+    notes: Nominated by Governor Kean to succeed Peter D. Manahan (Senate Journal). No reappointment appears in the 1983–87 journals (1988–89 aren't online). The end is Murphy's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/1419f92b-0898-448d-9555-3a606ee23219
+  - name: W. Michael Murphy Jr.
+    start: 1990-04-30
+    end: 1995
+    nominated: 1990-04-26
+    confirmed: 1990-04-30
+    basis: official
+    notes: Nominated by Governor Florio (Senate Journal). The State's Official Directory (1996 edition, compiled in 1995) still lists him, with a term expiring December 14, 1995; Political Graveyard gives his years as 1990–95. The end is 1995, from those two.
+    sources:
+    - https://dspace.njstatelib.org/items/e6038837-3af8-48cb-a313-f6d10c3734f1
+    - https://dspace.njstatelib.org/handle/10929/73311
+    - https://politicalgraveyard.com/families/12468.html
+  - name: John B. Dangler
+    start: 1995
+    end: 2001-12-17
+    basis: official
+    notes: Prosecutor in 1996 and in February 2000 (a 2019 Attorney General's Advocacy Institute bio of a Morris assistant prosecutor hired by him). His nomination isn't in the Legislature's data from 1996, so he may have been confirmed in 1995 (that year's Senate Journal isn't online) or have served as acting prosecutor; the start is inferred from Murphy's end. The end is Rubbinaccio's confirmation (inferred).
+    sources:
+    - https://www.nj.gov/oag/advocacy_institute/2019-1028_BPC_DAY-4.pdf
+  - name: Michael M. Rubbinaccio
+    start: 2001-12-17
+    end: 2007-06-22
+    nominated: 2001-11-19
+    confirmed: 2001-12-17
+    basis: official
+    notes: Nominated by Governor DiFrancesco; swearing-in date not found, so the start is the confirmation. The end is the start of Bianchi's term.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Robert A. Bianchi
+    start: 2007-06-22
+    end: 2012-12-14
+    nominated: 2007-05-10
+    confirmed: 2007-06-18
+    basis: official
+    notes: Nominated by Governor Corzine; his five-year appointment ended June 22, 2012 (Patch), so the term ran from June 22, 2007. Held over until the Attorney General superseded the office on December 14, 2012, after the Senate voted down Christie's nominee; he resigned effective February 8, 2013 (WHYY).
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://patch.com/new-jersey/madison/prosecutor-still-active-successor-remains-in-limbo
+    - https://whyy.org/articles/robert-bianchi-former-nj-prosecutor-to-resign-ends-legal-battle
+  - name: Fredric M. Knapp
+    start: 2012-12-14
+    end: 2020-10-14
+    nominated: 2014-06-02
+    confirmed: 2014-06-23
+    basis: official
+    notes: Sworn in as a deputy attorney general and placed in charge of the office December 14, 2012 (the county says appointed acting prosecutor by Governor Christie that day). Christie's first nomination (received June 7, 2012) was voted down ("No Consent") December 20, 2012; he was renominated June 2, 2014 and confirmed June 23, 2014 (the county's releases say June 27). His last day was October 13, 2020.
+    sources:
+    - https://pub.njleg.gov/leg-databases/2012data/dbase.zip
+    - https://pub.njleg.gov/leg-databases/2014data/DB2014_TEXT.zip
+    - https://patch.com/new-jersey/easthanover-florhampark/morris-county-stops-paying-ex-prosecutor
+    - https://www.morriscountynj.gov/Departments/Prosecutor/Prosecutor-Press-Releases/Morris-County-Prosecutor-Fredric-Knapp-Announces-Retirement
+    - https://www.morriscountynj.gov/Departments/Prosecutor/Prosecutor-Press-Releases/Walkout-Ceremony-Held-for-Outgoing-Morris-County-Prosecutor-Fredric-M.-Knapp
   - name: Robert J. Carroll
     start: 2020-10-14
     nominated: 2021-04-26
@@ -105,3 +399,4 @@ offices:
     - https://www.morriscountynj.gov/Morris-County-News/Robert-J.-Carroll-of-Roseland-Appointed-Acting-Morris-County-Prosecutor
     - https://www.morriscountynj.gov/Morris-County-News/Robert-J.-Carroll-Formally-Sworn-In-As-Morris-County-Prosecutor
     - https://www.nj.gov/governor/news/2026/20261015c.shtml
+    - https://dspace.njstatelib.org/items/6e302f93-a703-4124-ab87-3b0a79848290

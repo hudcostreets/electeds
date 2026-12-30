@@ -15,6 +15,8 @@ sources:
 - https://en.wikipedia.org/wiki/Warren_County,_New_Jersey
 notes: |-
   Three-member board, one seat up each year. Nov 2026: Ciesla re-elected unopposed (NJ Globe); an nj.com snippet shows 27,098 votes. Nov 2025: Sarnoski re-elected (sworn in Jan 2026 for a 6th term); McDonald re-elected (sworn in Jan 2026 for a 4th three-year term). Kern is up in 2027. Ignore search results from the 'Warren County Record': that is Warren County, Missouri. Wikipedia lists Sarnoski as Director (the 2025 role), which is stale. The clerk's results site returns 403.
+
+  Past prosecutors (researched 2026-12-30): 1855–1879 from the Senate Journals in the State Library's DSpace; 1881–1921 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1921, 1953 on) and the Legislature's nominations data (1996 on); Saul N. Schechter's years from a 1962 Senate resolution; acting prosecutors from Attorney General releases. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1855; 1879–1881 (Joseph Vliet's leaving and his successor); and 1933–1943 (the Senate Journals of 1927–43 aren't online).
 offices:
 - id: 34041-commissioner
   type: county_commissioner
@@ -76,6 +78,281 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Joseph Vliet
+    start: 1855-03-23
+    end: 1860-03-23
+    nominated: 1855-03-21
+    confirmed: 1855-03-23
+    basis: official
+    notes: Confirmed 19–0. The county's five-year terms ran from March 23 (1865 and 1875 journals).
+    sources:
+    - https://dspace.njstatelib.org/items/9484ab67-bfa3-42c3-8c4d-41d6192d0409
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+  - name: James M. Robeson
+    start: 1860-03-23
+    end: 1865-03-23
+    nominated: 1860-03-07
+    confirmed: 1860-03-14
+    basis: official
+    notes: 'Start inferred from the term''s end: the 1865 journal says his term would expire March 23, 1865.'
+    sources:
+    - https://dspace.njstatelib.org/items/d85772df-3821-49f3-a37d-26c0b0d2165f
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+  - name: Joseph Vliet
+    start: 1865-03-23
+    end: 1870-03-23
+    nominated: 1865-03-21
+    confirmed: 1865-03-23
+    basis: official
+    notes: Nominated in place of James M. Robeson, whose term expired March 23, 1865.
+    sources:
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+  - name: Joseph Vliet
+    start: 1870-03-23
+    end: 1875-03-23
+    nominated: 1870-03-03
+    confirmed: 1870-03-03
+    basis: official
+    notes: Reappointed; confirmed 15–0. Start inferred from the March 23 term cycle.
+    sources:
+    - https://dspace.njstatelib.org/items/5433d8f3-7156-4604-bf9c-d978ca932b15
+    - https://dspace.njstatelib.org/items/4c6123da-afa1-43eb-81d2-c9f348471a7b
+  - name: Joseph Vliet
+    start: 1875-03-23
+    end: 1879
+    nominated: 1875-02-17
+    confirmed: 1875-02-23
+    basis: official
+    notes: Reappointed, "term to commence March 23, 1875"; confirmed 19–0. He was President Judge of the Warren Common Pleas when he died, before January 20, 1879, when his successor as judge was nominated. When he left the prosecutor's office is not stated (the 1876–1877 journals are not online, and no Warren prosecutor nomination appears in 1878 or 1879); the end is the upper bound.
+    sources:
+    - https://dspace.njstatelib.org/items/4c6123da-afa1-43eb-81d2-c9f348471a7b
+    - https://dspace.njstatelib.org/items/4274c7fc-4f63-40f4-a5b2-f4fd41d0aae0
+  - name: Sylvester C. Smith
+    start: 1881
+    end: 1886
+    basis: official
+    notes: Listed in the Legislative Manuals of 1882–1886, the term running out in 1886; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1886mull
+  - name: Sylvester C. Smith
+    start: 1886
+    end: 1891
+    basis: official
+    notes: Listed in the Legislative Manuals of 1887–1890, the term running out in 1891; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1887mull
+    - https://archive.org/details/manualoflegislat1890mull
+  - name: William A. Stryker
+    start: 1891
+    end: 1896
+    basis: official
+    notes: Listed in the Legislative Manuals of 1892–1895, the term running out in 1896; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1892mull
+    - https://archive.org/details/manualoflegislat1895mull
+  - name: George A. Angle
+    start: 1896
+    end: 1901
+    basis: official
+    notes: Listed in the Legislative Manuals of 1897–1901, the term running out in 1901; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1897mull
+    - https://archive.org/details/manualoflegislat1901mull
+  - name: George A. Angle
+    start: 1901
+    end: 1906
+    basis: official
+    notes: Listed in the Legislative Manuals of 1902–1906, the term running out in 1906; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1902mull
+    - https://archive.org/details/manualoflegislat1906mull
+  - name: John I. Blair Reiley
+    start: 1906
+    end: 1911
+    basis: official
+    notes: Listed in the Legislative Manuals of 1907–1911, the term running out in 1911; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1907mull
+    - https://archive.org/details/manualoflegislat1911mull
+  - name: William A. Stryker
+    start: 1911
+    end: 1916
+    basis: official
+    notes: Listed in the Legislative Manuals of 1912–1916, the term running out in 1916; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1912mull
+    - https://archive.org/details/manualoflegislat1916mull
+  - name: William A. Stryker
+    start: 1916
+    end: 1921-04-06
+    basis: official
+    notes: Listed in the Legislative Manuals of 1917–1921, the term running out in 1921; the start is five years before that, the term the 1844 Constitution set. The end is the successor's confirmation.
+    sources:
+    - https://archive.org/details/manualoflegislat1917mull
+    - https://archive.org/details/manualoflegislat1921mull
+    - https://dspace.njstatelib.org/items/c38b73fc-a58c-4176-a838-5eb83ea91bfb
+  - name: Sylvester C. Smith Jr.
+    start: 1921-04-06
+    end: 1928
+    nominated: 1921-04-05
+    confirmed: 1921-04-06
+    basis: official
+    notes: Of Phillipsburg; nominated by Governor Edward I. Edwards on April 5, 1921 to succeed William A. Stryker, and confirmed April 6, 1921; the start is the confirmation. Listed in the 1922 Legislative Manual. The 1926 Senate Journal has no Warren nomination; the 1929 Manual lists Smith with a term running out in 1933, so the end is that term's start, inferred.
+    sources:
+    - https://dspace.njstatelib.org/items/c38b73fc-a58c-4176-a838-5eb83ea91bfb
+    - https://archive.org/details/manualoflegislat1922mull
+  - name: Sylvester C. Smith Jr.
+    start: 1928
+    end: 1933
+    basis: official
+    notes: The 1929 Manual lists "S C Smith, Jr," with a term running out in 1933; start inferred as five years earlier. The Manuals list a Sylvester C. Smith in 1922. The Senate Journals of 1927–1943 are not online.
+    sources:
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Saul N. Schechter
+    start: 1943
+    end: 1948
+    basis: official
+    notes: '"Warren County Prosecutor from 1943 to 1948" (1962 Senate resolution).'
+    sources:
+    - https://dspace.njstatelib.org/items/ed788fd9-2f4b-4887-ab4a-afe8fa779b00
+  - name: Wilbur M. Rush
+    start: 1948
+    end: 1953-09-10
+    basis: official
+    notes: Start inferred from his reappointment "to succeed himself" in September 1953 and Schechter's 1948 end; the 1948 journal is not online.
+    sources:
+    - https://dspace.njstatelib.org/items/aec13828-bb12-4f56-8437-f641eee52ca9
+    - https://dspace.njstatelib.org/items/ed788fd9-2f4b-4887-ab4a-afe8fa779b00
+  - name: Wilbur M. Rush
+    start: 1953-09-10
+    end: 1958-07-31
+    confirmed: 1953-09-10
+    basis: official
+    notes: Of Washington Township; reappointed to succeed himself.
+    sources:
+    - https://dspace.njstatelib.org/items/aec13828-bb12-4f56-8437-f641eee52ca9
+  - name: Charles F. Paulis Jr.
+    start: 1958-07-31
+    end: 1962-12-03
+    nominated: 1958-07-31
+    confirmed: 1958-07-31
+    basis: official
+    notes: Of Stewartsville; nominated to succeed Wilbur M. Rush. The 1958 journal omits "Jr."; the 1962 journal names him Charles F. Paulis, Jr. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+    - https://dspace.njstatelib.org/items/ed788fd9-2f4b-4887-ab4a-afe8fa779b00
+  - name: Robert E. Frederick
+    start: 1962-12-03
+    end: 1973-04-09
+    confirmed: 1962-12-03
+    basis: official
+    notes: Of Phillipsburg; nominated to succeed Charles F. Paulis, Jr. Renominated to succeed himself November 20, 1967; that confirmation was not found in the 1967 or 1968 journals. Still prosecutor in January 1969 (a committee report). One term to his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/ed788fd9-2f4b-4887-ab4a-afe8fa779b00
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+    - https://dspace.njstatelib.org/items/8feeb1b4-c7ae-4409-8ffb-fedf8b7b571c
+    - https://dspace.njstatelib.org/items/32743fd1-db4d-4cca-9f87-dc0e22f5a183
+  - name: James A. Tirrell Jr.
+    start: 1973-04-09
+    end: 1980-10-06
+    nominated: 1973-02-22
+    confirmed: 1973-04-09
+    basis: official
+    notes: Of Phillipsburg; nominated to succeed Robert E. Frederick. Held over past 1978; end inferred from the next confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/32743fd1-db4d-4cca-9f87-dc0e22f5a183
+    - https://dspace.njstatelib.org/items/23cc996f-8abe-40b7-923f-5916fcb7a873
+  - name: John F. Kingfield
+    start: 1980-10-06
+    end: 1981-03-23
+    nominated: 1980-06-23
+    confirmed: 1980-10-06
+    basis: official
+    notes: Of Lopatcong Township. Howard A. McGinn was confirmed five months later; why, and whether Kingfield took office, was not found. End inferred.
+    sources:
+    - https://dspace.njstatelib.org/items/23cc996f-8abe-40b7-923f-5916fcb7a873
+    - https://dspace.njstatelib.org/items/65850e8a-4de7-428a-aac7-299ce20ebbac
+  - name: Howard A. McGinn
+    start: 1981-03-23
+    end: 1986-12-15
+    confirmed: 1981-03-23
+    basis: official
+    notes: Of Washington; nominated and confirmed March 23, 1981. Listed as "Former Prosecutor, Warren County" in the October 1988 Prosecutor's Manual. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/65850e8a-4de7-428a-aac7-299ce20ebbac
+    - https://dspace.njstatelib.org/items/a70cfd5a-f0f6-42b3-83c5-8093119445f8
+  - name: Richard C. Hare
+    start: 1986-12-15
+    end: 1992
+    nominated: 1986-10-20
+    confirmed: 1986-12-15
+    basis: official
+    notes: Of Hackettstown. End inferred from his successor's term (the 1996 directory has it running out September 11, 1997).
+    sources:
+    - https://dspace.njstatelib.org/items/dd50ffa1-fa24-4d4a-aa23-29a536ccb37a
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+  - name: John J. O'Reilly
+    start: 1992
+    end: 1998-06-22
+    basis: official
+    notes: The 1996 State directory lists "John O'Reiley" with a term running out September 11, 1997; start inferred as five years earlier. A search summary of his law firm biography (the page itself did not render) gives John J. O'Reilly, Warren County Prosecutor 1992–1998, after ten years as Morris County first assistant prosecutor. End is his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+  - name: John G. Laky
+    start: 1998-06-22
+    end: 2003-12-11
+    nominated: 1998-06-04
+    confirmed: 1998-06-22
+    basis: official
+    notes: Of Hackettstown; announced by Governor Whitman May 18, 1998. Start is the confirmation (swearing-in not found).
+    sources:
+    - https://pub.njleg.gov/leg-databases/9899data/DBASE.ZIP
+    - https://dspace.njstatelib.org/items/6d099e2a-5ace-426e-b1a3-4851b6ffe989
+  - name: Thomas S. Ferguson
+    start: 2003-12-11
+    end: 2012-03-30
+    nominated: 2003-06-16
+    confirmed: 2003-12-11
+    basis: official
+    notes: Of Phillipsburg; start is the confirmation (swearing-in not found). Held over past 2008 until his successor took office.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2002data/dbase.zip
+    - https://www.nj.gov/oag/newsreleases19/pr20191021a.html
+  - name: Richard T. Burke
+    start: 2012-03-30
+    end: 2019-11-01
+    nominated: 2011-12-01
+    confirmed: 2012-03-15
+    basis: official
+    notes: Of Hackettstown; "has served as Warren County Prosecutor since March 30, 2012" (Attorney General's 2019 release). Left to become an Assistant Attorney General in the Office of Public Integrity and Accountability.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2012data/dbase.zip
+    - https://www.nj.gov/oag/newsreleases19/pr20191021a.html
+  - name: James L. Pfeiffer
+    start: 2019-11-01
+    end: 2024-04-05
+    nominated: 2020-03-05
+    confirmed: 2020-06-15
+    basis: official
+    notes: Acting prosecutor from November 1, 2019, appointed by Attorney General Gurbir S. Grewal; nominated November 7, 2019, renominated March 5, 2020 to succeed Richard Burke, and confirmed June 15, 2020 (swearing-in not found). The Senate list spells "James Lewis Pfeiffer". Resigned effective April 5, 2024.
+    sources:
+    - https://www.nj.gov/oag/newsreleases19/pr20191021a.html
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2018data/DB2018_TEXT.zip
+    - https://pub.njleg.gov/leg-databases/2020data/DB2020_TEXT.zip
+    - https://www.njoag.gov/?p=129654
+  - name: Anthony Picione
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2024-04-05
+    end: 2024-09-30
+    basis: official
+    notes: Deputy director of the Office of Public Integrity and Accountability; appointed acting prosecutor by Attorney General Matthew J. Platkin on Pfeiffer's resignation.
+    sources:
+    - https://www.njoag.gov/?p=129654
   - name: Jessica L. Cardone
     start: 2024-09-30
     nominated: 2024-09-19

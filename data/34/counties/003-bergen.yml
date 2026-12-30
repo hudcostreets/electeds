@@ -15,6 +15,8 @@ sources:
 - https://bergencountynj.gov/wp-content/uploads/2025/05/BCSO_Newsletter_Jan_Mar_2025.pdf
 notes: |-
   Bergen's board uses Chair / Vice Chair / Chair Pro Tempore, not Director / Deputy Director. 2026 officers are confirmed on the county's board page. The individual bio pages for Tanelli and Zur still show older 'Vice-Chair' titles (stale). Wikipedia spells Zur's middle name 'Sina'. Nov 2026: incumbents Voss (192,595) and Marte (189,856) re-elected over Republicans John Dinice (114,154) and Maria Soledad Laman (113,106). Tedesco re-elected to a 4th term, 200,917 (64.6%) to 110,335 for Todd Hennessey (R). These are unofficial county clerk numbers as of Nov 16, compiled in the NJ Globe PDF; I found no certified totals. No sheriff race in 2026: Cureton was re-elected in Nov 2024, sworn in Jan 2025 for a 3rd term, and is next up in 2027. Nov 2025: Amoroso, Ortiz and Sullivan re-elected; the board stays 7-0 D. Out of scope: Linda Schwager (D) won the open Surrogate seat, and Clerk John Hogan was re-elected.
+
+  Past prosecutors (researched 2026-12-30): 1836–1880 from W. Woodford Clayton's History of Bergen and Passaic Counties (1882), checked against the Senate Journals of 1856–75 in the State Library's DSpace; 1880–1925 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1925, 1944 on) and the Legislature's nominations data (1996 on); acting prosecutors from the 1996 State Official Directory, Attorney General releases and news reports. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1836; 1930–1944 (John J. Breslin held the office until Walter G. Winne's appointment in 1944, his start not found; the Senate Journals of 1927–43 aren't online); and who designated Charles Buckley (1995–97) and Dennis Calo (2018–19) as acting prosecutors.
 offices:
 - id: 34003-commissioner
   type: county_commissioner
@@ -108,12 +110,362 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Lewis D. Hardenbergh
+    start: 1836
+    end: 1842
+    basis: secondary
+    notes: Clayton's History of Bergen and Passaic Counties (1882) lists the county's prosecutors of the pleas with the year each was appointed (both scans read 1836; the OCR spells him Hardenburgh). The end is his successor's year. Hudson County's file has him as its first prosecutor from 1840, when Hudson was formed from Bergen.
+    sources:
+    - https://archive.org/details/historyofbergen00clay
+    - https://archive.org/details/historybergenan00nelsgoog
+  - name: Abraham O. Zabriskie
+    start: 1842
+    end: 1850
+    basis: secondary
+    notes: Clayton's list gives 1842. Clayton's biography of Manning M. Knapp says Zabriskie vacated the office about 1850, when he moved to Jersey City; the end is that year. Clayton says he later became Chancellor (1866).
+    sources:
+    - https://archive.org/details/historyofbergen00clay
+  - name: Manning M. Knapp
+    acting: true
+    start: 1850
+    end: 1851-02
+    basis: secondary
+    notes: Appointed by Chief Justice Green, presiding at the Bergen Circuit, "to prosecute for the State until the office should be filled by executive action", after Zabriskie left (Clayton's biography of Knapp). A court appointment, not the Attorney General's.
+    sources:
+    - https://archive.org/details/historyofbergen00clay
+  - name: Manning M. Knapp
+    start: 1851-02
+    end: 1856
+    basis: secondary
+    notes: Appointed by Governor Fort in February 1851 (Clayton).
+    sources:
+    - https://archive.org/details/historyofbergen00clay
+  - name: Manning M. Knapp
+    start: 1856
+    end: 1861-02
+    nominated: 1856-02-13
+    basis: official
+    notes: Renominated by Governor Price (letter of February 13, 1856); the confirmation isn't legible in the journal's OCR. Clayton says he held the office "under that and subsequent appointments until February, 1861".
+    sources:
+    - https://dspace.njstatelib.org/items/bdd0f0ea-4fa1-4a32-8fe8-8b567487b301
+    - https://archive.org/details/historyofbergen00clay
+  - name: William S. Banta
+    start: 1861-02
+    end: 1867
+    nominated: 1861-01-16
+    confirmed: 1861-01-16
+    basis: official
+    notes: Nominated by Governor Olden and confirmed January 16, 1861, 19–0 (Senate Journal). The start is February 1861, when Clayton says Knapp's tenure ended. Clayton's biography of Banta says he was appointed in 1860 and resigned in 1867; the end is that year.
+    sources:
+    - https://dspace.njstatelib.org/items/1be8a919-2cfc-4db8-a742-4d77cc9639a2
+    - https://archive.org/details/historyofbergen00clay
+  - name: Garret G. Ackerson Jr.
+    start: 1867
+    end: 1870-08-07
+    basis: secondary
+    notes: Clayton's biography says he was appointed in 1866 and resigned "after some two years"; Campbell's biography says Campbell filled the vacancy left by "the resignation of Col. Ackerson, Jr." on August 7, 1870. The start is the year Banta resigned (inferred); Ackerson's year in Clayton's list is illegible in both scans.
+    sources:
+    - https://archive.org/details/historyofbergen00clay
+  - name: Abraham D. Campbell
+    acting: true
+    start: 1870-08-07
+    end: 1870-09-01
+    basis: secondary
+    notes: Appointed by the court on August 7, 1870 to fill the vacancy left by Ackerson's resignation (Clayton).
+    sources:
+    - https://archive.org/details/historyofbergen00clay
+  - name: Abraham D. Campbell
+    start: 1870-09-01
+    end: 1871-04-05
+    basis: secondary
+    notes: Appointed by Governor Randolph on September 1, 1870, until the end of the next session of the Legislature (Clayton).
+    sources:
+    - https://archive.org/details/historyofbergen00clay
+  - name: Abraham D. Campbell
+    start: 1871-04-05
+    end: 1874-11-10
+    nominated: 1871-03-08
+    confirmed: 1871-04-05
+    basis: official
+    notes: Nominated by Governor Randolph, his "present term of office" to expire at the end of the session; reported March 23 and confirmed April 5, 1871 (Senate Journal). Clayton dates this full-term appointment April 6, 1871, and says he resigned November 10, 1874.
+    sources:
+    - https://dspace.njstatelib.org/items/fdd7ba4a-13a5-41f4-adec-24ed25671c6a
+    - https://archive.org/details/historyofbergen00clay
+  - name: Abraham D. Campbell
+    start: 1874-12-07
+    end: 1875-03-18
+    basis: secondary
+    notes: Reappointed December 7, 1874, after resigning on November 10 (Clayton); the office had no holder in between as far as Clayton says.
+    sources:
+    - https://archive.org/details/historyofbergen00clay
+  - name: Abraham D. Campbell
+    start: 1875-03-18
+    end: 1880-03-18
+    nominated: 1875-02-24
+    confirmed: 1875-02-24
+    basis: official
+    notes: Nominated by Governor Bedle and confirmed the same day under suspended rules (Senate Journal); Clayton dates the reappointment March 18, 1875, the start here.
+    sources:
+    - https://dspace.njstatelib.org/items/4c6123da-afa1-43eb-81d2-c9f348471a7b
+    - https://archive.org/details/historyofbergen00clay
+  - name: Abraham D. Campbell
+    start: 1880-03-18
+    end: 1885
+    basis: official
+    notes: Reappointed March 18, 1880 (Clayton's History of Bergen and Passaic Counties); the start is that day. Listed in the Legislative Manuals of 1882–1885, the term running out in 1885; the start is five years before that, the term the 1844 Constitution set. The county directories print "A. D. Campbell"; the 1890 Manual's list of appointments due gives "Abraham D. Campbell".
+    sources:
+    - https://archive.org/details/historyofbergen00clay
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1885mull
+  - name: Abraham D. Campbell
+    start: 1885
+    end: 1890
+    basis: official
+    notes: Listed in the Legislative Manuals of 1886–1890, the term running out in 1890; the start is five years before that, the term the 1844 Constitution set. The 1890 Manual gives the term's end as March 18, 1890.
+    sources:
+    - https://archive.org/details/manualoflegislat1886mull
+    - https://archive.org/details/manualoflegislat1890mull
+  - name: Abraham D. Campbell
+    start: 1890
+    end: 1895
+    basis: official
+    notes: Listed in the Legislative Manuals of 1891–1895, the term running out in 1895; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1891mull
+    - https://archive.org/details/manualoflegislat1895mull
+  - name: Peter W. Stagg
+    start: 1895
+    end: 1900
+    basis: official
+    notes: Listed in the Legislative Manuals of 1896–1900, the term running out in 1900; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1896mull
+    - https://archive.org/details/manualoflegislat1900mull
+  - name: Ernest Koester
+    start: 1900
+    end: 1905
+    basis: official
+    notes: Listed in the Legislative Manuals of 1901–1905, the term running out in 1905; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1901mull
+    - https://archive.org/details/manualoflegislat1905mull
+  - name: Ernest Koester
+    start: 1905
+    end: 1909
+    basis: official
+    notes: Listed in the Legislative Manuals of 1906–1909, the term running out in 1910; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1906mull
+    - https://archive.org/details/manualoflegislat1909mull
+  - name: Wendell J. Wright
+    start: 1909
+    end: 1915
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1910 Manual lists the appointment so, and the 1909 Manual still lists the predecessor, so the start is 1909. Confirmed for a term running out in 1915; the Legislative Manuals of 1911–1915 list it.
+    sources:
+    - https://archive.org/details/manualoflegislat1910mull
+    - https://archive.org/details/manualoflegislat1911mull
+    - https://archive.org/details/manualoflegislat1915mull
+  - name: Thomas J. Huckin
+    start: 1915
+    end: 1920
+    basis: official
+    notes: Listed in the Legislative Manuals of 1916–1920, the term running out in 1920; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1916mull
+    - https://archive.org/details/manualoflegislat1920mull
+  - name: Archibald C. Hart
+    start: 1920
+    end: 1925-02-02
+    basis: official
+    notes: Listed in the Legislative Manuals of 1921–1922, without a term; the start is the year the previous holder left. Thomas J. Huckin's term ran out in 1920. The end is the confirmation of Hart's reappointment ("to succeed himself").
+    sources:
+    - https://archive.org/details/manualoflegislat1921mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/a850b453-fadd-4b6e-92d6-1dea52854449
+  - name: Archibald C. Hart
+    start: 1925-02-02
+    end: 1930
+    nominated: 1925-01-26
+    confirmed: 1925-02-02
+    basis: official
+    notes: Renominated "to succeed himself" by Governor Silzer; confirmed February 2, 1925 (Senate Journal). His first appointment (about 1920) is in the Legislative Manuals. The 1929 Legislative Manual lists him (Dem) with a term to 1930, and John J. Breslin, Jr. as assistant prosecutor; the end is that term's expiry, inferred, since the Senate Journals for 1927–43 aren't online.
+    sources:
+    - https://dspace.njstatelib.org/items/a850b453-fadd-4b6e-92d6-1dea52854449
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Walter G. Winne
+    start: 1944-04-05
+    end: 1954-06-28
+    nominated: 1944-04-05
+    confirmed: 1944-04-05
+    basis: official
+    notes: Nominated by Governor Edge "to succeed John J. Breslin" and confirmed the same day under suspended rules (Senate Journal). A 1949 reappointment would be in the 1949 journal, which isn't online. The end is his successor's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/e649bd80-c7bf-4556-9d62-59f3a2f8bc3b
+  - name: Guy W. Calissi
+    start: 1954-06-28
+    end: 1959-05-25
+    nominated: 1954-06-10
+    confirmed: 1954-06-28
+    basis: official
+    notes: Nominated by Governor Meyner to succeed Walter G. Winne (Senate Journal).
+    sources:
+    - https://dspace.njstatelib.org/items/c86b3560-1255-4e81-b2e7-82dfa2f2f9e9
+  - name: Guy W. Calissi
+    start: 1959-05-25
+    end: 1965-01-25
+    nominated: 1959-05-21
+    confirmed: 1959-05-25
+    basis: official
+    notes: Reappointed (Senate Journal). A renomination of May 18, 1964 wasn't acted on that year.
+    sources:
+    - https://dspace.njstatelib.org/items/eb9b6198-0331-4783-b417-f966b6ca4392
+    - https://dspace.njstatelib.org/items/985fd514-74fe-489c-a466-fb1486a8f802
+  - name: Guy W. Calissi
+    start: 1965-01-25
+    end: 1970-03-23
+    nominated: 1965-01-18
+    confirmed: 1965-01-25
+    basis: official
+    notes: Reappointed by Governor Hughes (Senate Journal). A renomination of April 2, 1969 has no recorded vote. The end is Dilts's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/655d9fb7-d595-468e-8fc7-a654df44e815
+    - https://dspace.njstatelib.org/items/7415fb93-c717-4a91-8ef8-4ed00099b7e1
+  - name: Robert Dilts
+    start: 1970-03-23
+    end: 1972-11-20
+    nominated: 1970-03-23
+    confirmed: 1970-03-23
+    basis: official
+    notes: Nominated by Governor Cahill to succeed Guy W. Calissi and confirmed the same day (Senate Journal). The end is Lester's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/1a5b6dac-8c7e-431e-a4a2-e83f01b1edbb
+  - name: Sherwin D. Lester
+    start: 1972-11-20
+    end: 1973-11-29
+    nominated: 1972-11-13
+    confirmed: 1972-11-20
+    basis: official
+    notes: Nominated to succeed Robert Dilts (Senate Journal). The end is Woodcock's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/e13c734e-f3fe-408f-8d03-9d60f310f4a2
+  - name: Joseph C. Woodcock Jr.
+    start: 1973-11-29
+    end: 1977-07-18
+    nominated: 1973-11-19
+    confirmed: 1973-11-29
+    basis: official
+    notes: Then a state senator (the journals list him as a member). Nominated November 19 and confirmed November 29, 1973 (Senate Journal). The end is Breslin's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/32743fd1-db4d-4cca-9f87-dc0e22f5a183
+  - name: Roger W. Breslin Jr.
+    start: 1977-07-18
+    end: 1982-12-16
+    nominated: 1977-05-16
+    confirmed: 1977-07-18
+    basis: official
+    notes: Nominated by Governor Byrne (Senate Journal). The end is McClure's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+  - name: Larry J. McClure
+    start: 1982-12-16
+    end: 1990-05-17
+    nominated: 1982-09-16
+    confirmed: 1982-12-16
+    basis: official
+    notes: Nominated by Governor Kean (Senate Journal). No reappointment appears in the 1983–87 journals (1988–89 aren't online). The end is Fahy's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/1419f92b-0898-448d-9555-3a606ee23219
+  - name: John J. Fahy
+    start: 1990-05-17
+    end: 1995-03
+    nominated: 1990-05-14
+    confirmed: 1990-05-17
+    basis: official
+    notes: Nominated by Governor Florio; reported May 14 and confirmed May 17, 1990 (Senate Journal). Resigned in March 1995, per the courts' opinions in DeLisa v. County of Bergen, seen only in search-engine excerpts (CourtListener and Justia refused automated requests).
+    sources:
+    - https://dspace.njstatelib.org/items/e6038837-3af8-48cb-a313-f6d10c3734f1
+    - https://www.courtlistener.com/opinion/1517431/delisa-v-county-of-bergen/
+    - https://law.justia.com/cases/new-jersey/supreme-court/2000/a-71-99-opn.html
+  - name: Charles Buckley
+    acting: true
+    start: 1995-03
+    end: 1997-03-10
+    basis: official
+    notes: The State's Official Directory (1996 edition, compiled in 1995) lists him as Acting Prosecutor. DeLisa v. County of Bergen (search excerpts only) says he became Acting Prosecutor after Fahy resigned in March 1995; a law.com excerpt calls him then a deputy attorney general. No source found says who designated him. The end is Schmidt's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/handle/10929/73311
+    - https://www.courtlistener.com/opinion/1517431/delisa-v-county-of-bergen/
+  - name: William H. Schmidt
+    start: 1997-03-10
+    end: 2002-05-16
+    nominated: 1997-01-29
+    confirmed: 1997-03-10
+    basis: official
+    notes: Nominated by Governor Whitman; swearing-in date not found, so the start is the confirmation. Still prosecutor in February 2001 (The Record, via Police1). The end is Molinelli's confirmation (inferred).
+    sources:
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+    - https://www.police1.com/archive/articles/one-cop-fails-passaic-drug-screening-301-tests-performed-under-new-policybrsmallpaterson-njsmall-gZGuq77GBhNZARd7/
+  - name: John L. Molinelli
+    start: 2002-05-16
+    end: 2008-01-07
+    nominated: 2002-05-09
+    confirmed: 2002-05-16
+    basis: official
+    notes: Nominated by Governor McGreevey; swearing-in date not found, so the start is the confirmation.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2002data/dbase.zip
+    - https://pricemeese.com/?p=375
+  - name: John L. Molinelli
+    start: 2008-01-07
+    end: 2016-01-04
+    nominated: 2007-06-07
+    confirmed: 2008-01-07
+    basis: official
+    notes: Renominated "to succeed himself" by Governor Corzine. Announced on October 27, 2015 that he would leave at Governor Christie's request; Patch reported on January 4, 2016 that he had stepped down the previous Thursday (December 31, 2015). The end is Grewal's first day.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2006data/dbase.zip
+    - https://patch.com/new-jersey/newmilford-nj/update-bergen-county-prosecutor-resign
+    - https://patch.com/new-jersey/wayne/glen-rock-attorney-be-sworn-acting-bergen-county-prosecutor-today-0
+  - name: Gurbir S. Grewal
+    start: 2016-01-04
+    end: 2018-01-16
+    nominated: 2016-09-12
+    confirmed: 2016-11-14
+    basis: official
+    notes: Acting prosecutor from January 4, 2016 (sworn in that day as an assistant attorney general and as acting prosecutor); confirmed November 14, 2016; a later swearing-in date wasn't found. Governor Christie had first nominated him in September 2013; the Senate didn't act. Left to become Attorney General on January 16, 2018.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://patch.com/new-jersey/wayne/glen-rock-attorney-be-sworn-acting-bergen-county-prosecutor-today-0
+    - https://sikhnet.com/node/64132
+    - https://nj.gov/oag/newsreleases18/pr20180116a.html
+  - name: Dennis Calo
+    acting: true
+    start: 2018-01-19
+    end: 2019-05-20
+    basis: secondary
+    notes: First assistant prosecutor; sworn in as acting prosecutor January 19, 2018, after Grewal became Attorney General on January 16. The source doesn't say who designated him. The Governor's release of May 20, 2019 says he served as acting prosecutor "since January 2018".
+    sources:
+    - https://thepressgroup.net/acting-bergen-county-prosecutor-to-be-sworn-in-today/
+    - https://dspace.njstatelib.org/items/1f88f6a0-836b-4aba-b8ee-edea73b81f90
   - name: Mark Musella
     start: 2019-05-20
+    end: 2024-03-18
+    nominated: 2019-03-25
+    confirmed: 2019-05-13
+    basis: official
+    notes: Nominated by Governor Murphy; sworn in May 20, 2019 by Assignment Judge Bonnie J. Mizdol.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/1f88f6a0-836b-4aba-b8ee-edea73b81f90
+  - name: Mark Musella
+    start: 2024-03-18
     nominated: 2024-01-25
     confirmed: 2024-03-18
     basis: official
-    notes: First nominated by Governor Murphy and confirmed May 13, 2019; renominated, and confirmed for a second five-year term in March 2024.
+    notes: Renominated by Governor Murphy "to succeed himself" and confirmed March 18, 2024, for a second five-year term; the start is the confirmation (a swearing-in date wasn’t found).
     sources:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://www.bcpo.net/meet-the-prosecutor/

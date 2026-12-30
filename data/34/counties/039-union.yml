@@ -15,6 +15,8 @@ sources:
 - https://en.wikipedia.org/wiki/Union_County,_New_Jersey
 notes: |-
   Union's titles are Chairman and Vice Chair, mapped here to Director and Deputy Director; Bodek and Williams have been in those roles since Jan 1, 2026. The county site lists no parties. All nine are D per NJ Globe (no Republican elected since 1995) and Wikipedia. Nov 2026, three seats (Clarity, 434/434 precincts): incumbents Leon 120,852, Bodek 120,247 and Delisfort 119,950 were re-elected over Republicans Rodriguez 48,317, Bacey 48,299 and Jakositz 48,139. Sheriff Corvelli was re-elected to a 4th term, 124,574 to 47,439 over Gerardo Napolitano (R). Jan 2026 changes: Neron and Signorello (D, elected Nov 2025) replaced Sergio Granados (left to run for Assembly) and Bette Jane Kowalski (retired); which of them took which seat is inferred from NJ Globe's Feb 2025 report. Williams was re-elected in Nov 2025. No county executive; Union has an appointed County Manager. Aside, not researched: a new County Clerk, Tai Cooper (D), was elected in Nov 2026.
+
+  Past prosecutors (researched 2026-12-30): 1866–1876 from the Political Graveyard and the 1871 Senate Journal in the State Library's DSpace; 1881–1923 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1923, 1944, 1953 on) and the Legislature's nominations data (1996 on); acting prosecutors from Attorney General and Governor releases. Starts are Senate confirmations where no swearing-in date was found. Missing: 1876–1881; 1944–1953 (Donald H. McLean was confirmed April 5, 1944 to succeed Abe J. David, and Edward Cohn preceded H. Russell Morss Jr. in 1953, but neither's other dates were found; the Senate Journals of 1927–43 and 1945–52 aren't online); David's reappointments; March 1990 to June 1991, after John H. Stamler's death; and July 12–14, 2021, between Lyndsay V. Ruotolo's leaving and William A. Daniel's swearing-in.
 offices:
 - id: 34039-commissioner
   type: county_commissioner
@@ -105,12 +107,308 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: William J. Magie
+    start: 1866
+    end: 1871-04-05
+    basis: secondary
+    notes: Listed by the Political Graveyard as Prosecutor of the Pleas of Union County, 1866–71. The 1871 nomination of the successor says Magie's term ran out March 8, 1871; the end is the successor's confirmation.
+    sources:
+    - https://politicalgraveyard.com/geo/NJ/UN-officials.html
+    - https://dspace.njstatelib.org/items/fdd7ba4a-13a5-41f4-adec-24ed25671c6a
+  - name: J. Augustus Fay Jr.
+    start: 1871-04-05
+    end: 1876
+    nominated: 1871-03-08
+    confirmed: 1871-04-05
+    basis: official
+    notes: Nominated by Governor Theodore F. Randolph on March 8, 1871 to succeed William J. Magie, and confirmed April 5, 1871; the start is the confirmation. The end is five years on, inferred; who held the office from 1876 to 1881 wasn't found.
+    sources:
+    - https://dspace.njstatelib.org/items/fdd7ba4a-13a5-41f4-adec-24ed25671c6a
+  - name: William R. Wilson
+    start: 1881
+    end: 1886
+    basis: official
+    notes: Listed in the Legislative Manuals of 1882–1886, the term running out in 1886; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1886mull
+  - name: William R. Wilson
+    start: 1886
+    end: 1891
+    basis: official
+    notes: Listed in the Legislative Manuals of 1887–1891, the term running out in 1891; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1887mull
+    - https://archive.org/details/manualoflegislat1891mull
+  - name: Frederick C. Marsh
+    acting: true
+    start: 1891
+    end: 1893
+    basis: official
+    notes: Appointed by the court, not the Governor, the Legislative Manuals of 1892–1893 say; the start is the year the previous holder left.
+    sources:
+    - https://archive.org/details/manualoflegislat1892mull
+    - https://archive.org/details/manualoflegislat1893mull
+  - name: Frederick C. Marsh
+    start: 1893
+    end: 1898
+    basis: official
+    notes: Listed in the Legislative Manuals of 1894–1898, the term running out in 1898; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1894mull
+    - https://archive.org/details/manualoflegislat1898mull
+  - name: Nicholas C. J. English
+    start: 1898
+    end: 1903
+    basis: official
+    notes: Listed in the Legislative Manuals of 1899–1903, the term running out in 1903; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1899mull
+    - https://archive.org/details/manualoflegislat1903mull
+  - name: Nicholas C. J. English
+    start: 1903
+    end: 1908
+    basis: official
+    notes: Listed in the Legislative Manuals of 1904–1908, the term running out in 1908; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1904mull
+    - https://archive.org/details/manualoflegislat1908mull
+  - name: Charles Addison Swift
+    start: 1908
+    end: 1913
+    basis: official
+    notes: Listed in the Legislative Manuals of 1909–1913, the term running out in 1913; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1909mull
+    - https://archive.org/details/manualoflegislat1913mull
+  - name: Alfred Stein
+    start: 1913
+    end: 1918
+    basis: official
+    notes: Listed in the Legislative Manuals of 1914–1917, the term running out in 1918; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1914mull
+    - https://archive.org/details/manualoflegislat1917mull
+  - name: Walter L. Hetfield Jr.
+    start: 1918
+    end: 1923-03
+    basis: official
+    notes: Listed in the Legislative Manuals of 1918–1922, the term running out in 1923; the start is five years before that, the term the 1844 Constitution set. The biography in the 1929 Legislative Manual says Hetfield served until March 1923; Abe J. David was confirmed to succeed him on February 12, 1923.
+    sources:
+    - https://archive.org/details/manualoflegislat1918mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Abe J. David
+    start: 1923-03
+    end: 1944
+    nominated: 1923-02-05
+    confirmed: 1923-02-12
+    basis: official
+    notes: Of Elizabeth; nominated to succeed Walter L. Hetfield, whose biography in the 1929 Legislative Manual says he served until March 1923. The 1929 Manual lists David (Dem.) with a term expiring in 1933. Reappointments not found (the Senate Journals for 1927–1943 are not on DSpace). End inferred from the March 31, 1944 nomination of his successor, which calls him deceased; date of death not found.
+    sources:
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+    - https://dspace.njstatelib.org/items/e649bd80-c7bf-4556-9d62-59f3a2f8bc3b
+  - name: H. Russell Morss Jr.
+    start: 1953-02-16
+    end: 1958-03-31
+    nominated: 1953-02-09
+    confirmed: 1953-02-16
+    basis: official
+    notes: Of Summit; nominated to succeed Edward Cohn. Start taken from the Senate's confirmation; swearing-in not found. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/aec13828-bb12-4f56-8437-f641eee52ca9
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+  - name: H. Douglas Stine
+    start: 1958-03-31
+    end: 1964-11-16
+    nominated: 1958-03-03
+    confirmed: 1958-03-31
+    basis: official
+    notes: Of Plainfield; nominated to succeed H. Russell Morss, Jr. Renominated to succeed himself on March 25, 1963 and referred to committee; no confirmation appears in the 1963 journal, so he held over. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+    - https://dspace.njstatelib.org/items/86d36e3d-0062-4838-91ed-c89c93716ecd
+    - https://dspace.njstatelib.org/items/985fd514-74fe-489c-a466-fb1486a8f802
+  - name: Leo Kaplowitz
+    start: 1964-11-16
+    end: 1970-03-16
+    nominated: 1964-11-16
+    confirmed: 1964-11-16
+    basis: official
+    notes: Of Linden; nominated to succeed H. Douglas Stine and confirmed the same day. Governor Richard J. Hughes renominated him on March 11 and March 18, 1968, then on March 25, 1968 asked for the nomination back, writing that the term actually expires November 16, 1969. Renominated April 2, 1969; no confirmation appears in the 1969 journal, so he held over. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/985fd514-74fe-489c-a466-fb1486a8f802
+    - https://dspace.njstatelib.org/items/8feeb1b4-c7ae-4409-8ffb-fedf8b7b571c
+    - https://dspace.njstatelib.org/items/7415fb93-c717-4a91-8ef8-4ed00099b7e1
+  - name: Karl Asch
+    start: 1970-03-16
+    end: 1975-04-21
+    nominated: 1970-03-09
+    confirmed: 1970-03-16
+    basis: official
+    notes: Of Linden. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/1a5b6dac-8c7e-431e-a4a2-e83f01b1edbb
+    - https://dspace.njstatelib.org/items/6ba9b03d-53ca-408b-ade6-8ab876de64b0
+  - name: Edward W. McGrath
+    start: 1975-04-21
+    end: 1977-05-02
+    confirmed: 1975-04-21
+    basis: official
+    notes: Of Elizabeth; reported by committee and confirmed April 21, 1975. End inferred from his successor's confirmation; Wikipedia names Michael Evans as John H. Stamler's predecessor, which was not found in the journals.
+    sources:
+    - https://dspace.njstatelib.org/items/6ba9b03d-53ca-408b-ade6-8ab876de64b0
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+  - name: John H. Stamler
+    start: 1977-05-02
+    end: 1982-10-18
+    nominated: 1977-03-21
+    confirmed: 1977-05-02
+    basis: official
+    notes: Of Scotch Plains. Start taken from the Senate's confirmation; swearing-in not found.
+    sources:
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+  - name: John H. Stamler
+    start: 1982-10-18
+    end: 1990-03-25
+    nominated: 1982-09-23
+    confirmed: 1982-10-18
+    basis: official
+    notes: Reappointed to succeed himself. Wikipedia (citing a New York Times obituary of March 27, 1990, which was not reachable) says he was reappointed twice by a Republican governor and died in office March 25, 1990; the second reappointment's date was not found (the Senate Journals for 1988–1989 are not on DSpace), so it is not split out. The 1988 Prosecutors Manual names him Union County Prosecutor.
+    sources:
+    - https://dspace.njstatelib.org/items/1419f92b-0898-448d-9555-3a606ee23219
+    - https://dspace.njstatelib.org/bitstreams/5aa5857c-f7d0-4dd8-836a-44bfad68ca6e/download
+    - https://en.wikipedia.org/wiki/John_H._Stamler
+  - name: Andrew K. Ruotolo Jr.
+    start: 1991-06-20
+    end: 1995
+    nominated: 1991-06-13
+    confirmed: 1991-06-20
+    basis: official
+    notes: Of Westfield; appointed by Governor Jim Florio after Stamler's death. Who led the office from March 1990 to June 1991 was not found. The 1996 State of New Jersey Official Directory lists his term as expiring June 26, 1996. Died September 21, 1995 (Wikipedia, citing a New York Times obituary of September 22, 1995, which was not reachable).
+    sources:
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+    - https://dspace.njstatelib.org/handle/10929/73311
+    - https://en.wikipedia.org/wiki/Andrew_Ruotolo
+  - name: Edward M. Neafsey
+    acting: true
+    start: 1995
+    end: 1997-06-16
+    basis: official
+    notes: Governor Christine Todd Whitman's September 28, 1998 release, nominating him Insurance Fraud Prosecutor, says he served as acting prosecutor for Union County from 1995 to 1997. Who designated him was not stated. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/9c063904-c419-4f2a-a583-1939aba8e77d/download
+  - name: Thomas V. Manahan
+    start: 1997-06-16
+    end: 2002-07
+    nominated: 1997-03-03
+    confirmed: 1997-06-16
+    basis: official
+    notes: Of Westfield. Start taken from the Senate's confirmation; swearing-in not found. End inferred from his successor's start. Became a Superior Court judge in the Morris/Sussex Vicinage in 2003.
+    sources:
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+    - https://www.morriscountynj.gov/Departments/Prosecutor/Prosecutor-Press-Releases/The-Honorable-Thomas-V.-Manahan-J.A.D.-of-the-MorrisSussex-Vicinage-Retires
+  - name: Theodore J. Romankow
+    start: 2002-07
+    end: 2008-01-07
+    nominated: 2002-06-20
+    confirmed: 2002-06-27
+    basis: official
+    notes: Of Berkeley Heights. The Attorney General's 2013 release says he was appointed in July 2002 and reappointed in January 2008.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://nj.gov/oag/newsreleases13/pr20130523e.html
+  - name: Theodore J. Romankow
+    start: 2008-01-07
+    end: 2013-06-17
+    nominated: 2007-12-03
+    confirmed: 2008-01-07
+    basis: official
+    notes: Reappointed to succeed himself; start taken from the Senate's confirmation. Announced his resignation in June 2013; end is his acting successor's effective date.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://nj.gov/oag/newsreleases13/pr20130523e.html
+  - name: Grace H. Park
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2013-06-17
+    end: 2017-09-13
+    basis: official
+    notes: Appointed acting prosecutor by Attorney General Jeffrey S. Chiesa, effective June 17, 2013. Left the office September 13, 2017.
+    sources:
+    - https://nj.gov/oag/newsreleases13/pr20130523e.html
+    - https://ucnj.org/prosecutor/wp-content/uploads/sites/6/2014/11/2013.pdf
+    - https://dspace.njstatelib.org/items/d06865ac-2181-4b65-9bee-a8c7962965fa
+  - name: Thomas K. Isenhour
+    acting: true
+    start: 2017-09-13
+    end: 2017-12-31
+    basis: official
+    notes: Governor Chris Christie and Attorney General Christopher S. Porrino announced his appointment as acting prosecutor on September 8, 2017; sworn in September 13. Left office December 31, 2017 on his retirement.
+    sources:
+    - https://dspace.njstatelib.org/items/d06865ac-2181-4b65-9bee-a8c7962965fa
+    - https://www.nj.gov/oag/newsreleases18/pr20180103a.html
+  - name: Ann M. Luvera
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2017-12-31
+    end: 2018-01
+    basis: official
+    notes: Appointed acting prosecutor by Attorney General Christopher S. Porrino; sworn in December 31, 2017. End inferred from her successor's start (January 2018).
+    sources:
+    - https://www.nj.gov/oag/newsreleases18/pr20180103a.html
+    - https://newjerseyglobe.com/state-government/grewal-sends-top-aide-to-union-county-tells-elizabeth-police-director-to-resign/
+  - name: Michael A. Monahan
+    acting: true
+    start: 2018-01
+    end: 2019-04-26
+    basis: secondary
+    notes: Acting prosecutor since January 2018 (New Jersey Globe); who designated him was not stated. Replaced April 26, 2019, when Attorney General Gurbir S. Grewal put First Assistant Attorney General Jennifer Davenport in charge of the office.
+    sources:
+    - https://newjerseyglobe.com/state-government/grewal-sends-top-aide-to-union-county-tells-elizabeth-police-director-to-resign/
+    - https://www.rlsmedia.com/node/21696
+    - https://www.nj.gov/oag/newsreleases19/pr20190426c.html
+  - name: Jennifer Davenport
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2019-04-26
+    end: 2019-07-11
+    basis: official
+    notes: First Assistant Attorney General; Attorney General Gurbir S. Grewal named her acting prosecutor effective immediately on April 26, 2019. Returned to her full-time role as First Assistant on her successor's appointment.
+    sources:
+    - https://www.nj.gov/oag/newsreleases19/pr20190426c.html
+    - https://www.nj.gov/oag/newsreleases19/pr20190711c.html
+  - name: Lyndsay V. Ruotolo
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2019-07-11
+    end: 2021-07-12
+    basis: official
+    notes: Appointment as acting prosecutor announced by Attorney General Gurbir S. Grewal on July 11, 2019. Left to become Director of the Division of Criminal Justice on July 12, 2021.
+    sources:
+    - https://www.nj.gov/oag/newsreleases19/pr20190711c.html
+    - https://patch.com/new-jersey/clark/union-county-prosecutor-named-njs-criminal-justice-director
+    - https://newjerseyglobe.com/state-government/ruotolo-named-director-of-criminal-justice/
   - name: William A. Daniel
     start: 2021-07-14
+    end: 2025-12-18
+    nominated: 2021-06-10
+    confirmed: 2021-06-21
+    basis: official
+    notes: Of Linden; sworn in July 14, 2021 (Union County Prosecutor's Office page).
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://ucnj.org/new-home-page-for-theme
+    - https://patch.com/new-jersey/clark/former-linden-judge-nominated-union-county-prosecutor
+    - https://newjerseyglobe.com/governor/judge-will-be-new-union-county-prosecutor-sources-say/
+  - name: William A. Daniel
+    start: 2025-12-18
     nominated: 2025-11-24
     confirmed: 2025-12-18
     basis: secondary
-    notes: First nominated by Governor Murphy and confirmed June 21, 2021; sworn in July 14 or 15, 2021 (sources differ). Renominated and confirmed for a second five-year term in December 2025.
+    notes: Renominated to succeed himself and confirmed December 18, 2025, for a second five-year term; the start is the confirmation (a swearing-in date wasn’t found).
     sources:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://newjerseyglobe.com/fr/murphy-launches-final-nominations-push-as-time-dwindles/

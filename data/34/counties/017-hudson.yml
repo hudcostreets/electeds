@@ -19,6 +19,8 @@ notes: |-
   Titles are Chair/Vice Chair/Chair Pro Tempore (2026: Romano, Cedeño, O'Dea, per Hudson County View; that article is undated in search results but references the Nov 2025 Jersey City election, so it is the Jan 2026 reorganization; it labels Cedeño 'D-7', which conflicts with the official 6th-district listing). All nine seats were on the Nov 2026 ballot (Clarity 127495, updated 2026-11-20); all Democrats won, mostly unopposed: re-elected Kopacz, O'Dea, Aponte-Lipski (10,864 to Aaron Weiner 3,746), Cedeño, Rodriguez, Baselice; new: Pam Johnson (D3), Ron Bautista (D5; Romano did not run), Alex Valdez (D9; 10,657 to Anmol Gopalak (R) 3,394). Sheriff Davis (former Bayonne mayor) unseated Frank Schillari in the June 2025 primary, won the Nov 2025 general, and was sworn in 2026-01-01; the precinct layer spells him 'James A. Davis', but the sheriff's office and Ballotpedia use James M. Davis. Executive Craig Guy (D) was elected 2023; term ends 2027-12-31 (Ballotpedia says 2028-01-03). The county layers spell Cedeño's middle initial inconsistently ('Fanny E.' vs 'Fanny J.').
 
   Commissioner-district boundaries: Hudson County GIS (ArcGIS Online org Stu7jwuXrnM0myT0). One polygon per district: NAME = district number as a string ('1'-'9'), Commissioner = 2026 member (data last edited 2026-02-06; will need updating for the 3 Jan 2027 changes). Same 2022 geometry also in Commissioner_Districts/FeatureServer/14 (no names; last edited 2022-09-14) and as precinct polygons with an HCCD field in HC_Wards_and_Committee_Person_Districts/FeatureServer/17 (476 features; the layer this project already uses). That precinct layer's FH_Dist field is the OLD freeholder district and disagrees with HCCD for some precincts; use HCCD. NJOGIS's statewide ED layer also has Hudson COCOM_DIST values but they are pre-2022 and should not be used. Checked against the Nov 2026 ballots (Clarity 127495, precincts by commissioner race): Commissioner_Districts/FeatureServer/4 puts every voting district where it voted, except small pieces of four in Jersey City (A-1, C-14, C-15 and D-1, which the layer splits between two districts but which each voted in one race). The precinct layer's HCCD is wrong for two more: Jersey City A-5 (says 1; voted in 2) and D-15 (says 4; voted in 9).
+
+  Past prosecutors (researched 2026-12-30): 1840–1874 from Charles H. Winfield's History of the County of Hudson (1874), with dates from the Senate Journals of 1855–1878 in the State Library's DSpace; 1883–1923 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations 1923–1994 from the Senate Journals, and since 1996 from the Legislature's nominations data. Starts are Senate confirmations where no swearing-in date was found. Missing: 1934–1953 (Daniel T. O'Regan held the office in 1943 and Horace K. Roberson until 1953, but no start dates were found; the Senate Journals of 1927–43 and 1945–52 aren't online); 1973–74, between Geoffrey Gaulkin's move to the bench and James T. O'Halloran's confirmation; and Aloysius McMahon's acting stint before John Drewen's 1929 nomination.
 areas:
 - id: 34017-commissioner-district-1
   kind: commissioner_district
@@ -208,6 +210,326 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Lewis D. Hardenbergh
+    start: 1840-02-27
+    end: 1845
+    basis: secondary
+    notes: The county's first prosecutor of the pleas, appointed by the Legislature in joint meeting on February 27, 1840, when Hudson was formed (the 1844 Constitution gave the appointment to the Governor). Winfield's county history gives 1840–45; the end is the successor's year.
+    sources:
+    - https://archive.org/details/historyofcountyo0000char
+  - name: Isaac W. Scudder
+    start: 1845
+    end: 1850
+    basis: secondary
+    notes: Winfield's county history gives 1845–50.
+    sources:
+    - https://archive.org/details/historyofcountyo0000char
+  - name: Edwin R. V. Wright
+    start: 1850
+    end: 1855-04
+    basis: secondary
+    notes: Winfield's county history gives 1850–55. The end is the successor's start.
+    sources:
+    - https://archive.org/details/historyofcountyo0000char
+  - name: J. Dunn Littell
+    start: 1855-04
+    end: 1860-04-06
+    nominated: 1855-04-04
+    basis: secondary
+    notes: Governor Price first nominated Peter Bentley, whom the Senate rejected in March 1855; Littell, nominated April 4, was confirmed at the next session, whose date is illegible in the scan (the Senate Journal prints the name "J. Dunn Little"). The term ran to April 6, 1860, when the successor's began. Winfield's county history gives 1855–60, and says Littell died in office.
+    sources:
+    - https://dspace.njstatelib.org/items/9484ab67-bfa3-42c3-8c4d-41d6192d0409
+    - https://archive.org/details/historyofcountyo0000char
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+  - name: Isaac W. Scudder
+    start: 1860-04-06
+    end: 1865-04-06
+    confirmed: 1860-03-14
+    basis: secondary
+    notes: A second appointment, confirmed March 14, 1860. The 1865 Senate Journal gives the term's end as April 6, 1865, so the start is five years before. Winfield's county history gives 1860–65.
+    sources:
+    - https://dspace.njstatelib.org/items/d85772df-3821-49f3-a37d-26c0b0d2165f
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+    - https://archive.org/details/historyofcountyo0000char
+  - name: Richard D. McClelland
+    start: 1865-04-06
+    end: 1868
+    confirmed: 1865-03-22
+    basis: secondary
+    notes: Confirmed March 22, 1865, "vice Isaac W. Scudder, whose term will expire on the 6th day of April, 1865"; the start is that day. Winfield's county history gives 1865–68, and says McClelland died in office.
+    sources:
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+    - https://archive.org/details/historyofcountyo0000char
+  - name: J. Harvey Lyon
+    start: 1868
+    end: 1869
+    basis: secondary
+    notes: Winfield's county history gives 1868–69.
+    sources:
+    - https://archive.org/details/historyofcountyo0000char
+  - name: Abram Q. Garretson
+    start: 1869
+    end: 1874-02-02
+    basis: secondary
+    notes: Winfield's county history (1874) gives 1869–74. The end is the start of the reappointment's term.
+    sources:
+    - https://archive.org/details/historyofcountyo0000char
+  - name: Abram Q. Garretson
+    start: 1874-02-02
+    end: 1878-01-24
+    nominated: 1874-01-29
+    confirmed: 1874-02-02
+    basis: official
+    notes: Reappointed, "term to commence February second, eighteen hundred and seventy-four"; confirmed that day. Left when confirmed President Judge of the Hudson Court of Common Pleas on January 24, 1878, the day the Senate confirmed the successor.
+    sources:
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+    - https://dspace.njstatelib.org/items/b99774da-bd42-496c-ae4b-4f4b3f6eb240
+  - name: Alexander T. McGill
+    start: 1878-01-24
+    end: 1883
+    nominated: 1878-01-22
+    confirmed: 1878-01-24
+    basis: official
+    notes: Nominated "vice Abraham Q. Garretson" and confirmed January 24, 1878; the start is the confirmation. The Legislative Manuals of 1882 and 1883 list the term running out in 1883. Political Graveyard gives 1877–82.
+    sources:
+    - https://dspace.njstatelib.org/items/b99774da-bd42-496c-ae4b-4f4b3f6eb240
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1883mull
+    - https://politicalgraveyard.com/geo/NJ/HU-officials.html
+  - name: Charles H. Winfield
+    start: 1883
+    end: 1888
+    basis: official
+    notes: Listed in the Legislative Manuals of 1884–1888, the term running out in 1888; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1884mull
+    - https://archive.org/details/manualoflegislat1888mull
+  - name: Charles H. Winfield
+    start: 1888
+    end: 1893
+    basis: official
+    notes: Listed in the Legislative Manuals of 1889–1893, the term running out in 1893; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1889mull
+    - https://archive.org/details/manualoflegislat1893mull
+  - name: Charles H. Winfield
+    start: 1893
+    end: 1898
+    basis: official
+    notes: Listed in the Legislative Manuals of 1894–1898, the term running out in 1898; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1894mull
+    - https://archive.org/details/manualoflegislat1898mull
+  - name: James S. Irwin
+    start: 1898
+    end: 1903
+    basis: official
+    notes: Listed in the Legislative Manuals of 1899–1903, the term running out in 1903; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1899mull
+    - https://archive.org/details/manualoflegislat1903mull
+  - name: William H. Speer
+    start: 1903
+    end: 1908
+    basis: official
+    notes: Listed in the Legislative Manuals of 1904–1907, the term running out in 1908; the start is five years before that, the term the 1844 Constitution set. The 1908 Manual lists the office as vacant.
+    sources:
+    - https://archive.org/details/manualoflegislat1904mull
+    - https://archive.org/details/manualoflegislat1907mull
+  - name: Pierre P. Garven
+    start: 1908
+    end: 1913
+    basis: official
+    notes: Listed in the Legislative Manuals of 1909–1913, the term running out in 1913; the start is five years before that, the term the 1844 Constitution set. The 1909 and 1910 Manuals print "Garvan".
+    sources:
+    - https://archive.org/details/manualoflegislat1909mull
+    - https://archive.org/details/manualoflegislat1913mull
+  - name: Robert S. Hudspeth
+    start: 1913
+    end: 1918
+    basis: official
+    notes: Listed in the Legislative Manuals of 1914–1917, the term running out in 1918; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1914mull
+    - https://archive.org/details/manualoflegislat1917mull
+  - name: Pierre P. Garven
+    start: 1918
+    end: 1923-03-23
+    basis: official
+    notes: Listed in the Legislative Manuals of 1919–1922, the term running out in 1923; the start is five years before that, the term the 1844 Constitution set. The 1918 Manual's entry refers to its addenda. The end is the successor's confirmation; Governor Silzer had nominated John J. Fallon to succeed Garven on January 29, 1923, and withdrew the nomination in March.
+    sources:
+    - https://archive.org/details/manualoflegislat1919mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+  - name: John Milton
+    start: 1923-03-23
+    end: 1928
+    nominated: 1923-03-23
+    confirmed: 1923-03-23
+    basis: secondary
+    notes: Nominated by Governor Silzer and confirmed unanimously the same day (Senate Journal); the start is the confirmation. Political Graveyard gives 1923–28 for the end. By the 1929 Legislative Manual Aloysius McMahon was acting prosecutor.
+    sources:
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+    - https://politicalgraveyard.com/geo/NJ/HU-officials.html
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: John Drewen
+    start: 1929
+    end: 1934
+    nominated: 1929-01-28
+    basis: secondary
+    notes: Nominated by Governor Larson on January 28, 1929, "to fill an ad interim vacancy" (the 1929 Legislative Manual, which lists Aloysius McMahon as acting prosecutor meanwhile). Political Graveyard gives 1929–34. The Senate Journals for 1927–43 aren't online, and no source found gives the next holders' dates until 1953 (Daniel T. O'Regan held the office in 1943; Horace K. Roberson until 1953).
+    sources:
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+    - https://politicalgraveyard.com/geo/NJ/HU-officials.html
+  - name: Horace K. Roberson
+    end: 1953-02-16
+    basis: official
+    notes: Frederick T. Law was nominated "to succeed Horace K. Roberson" and confirmed February 16, 1953; the end is that day. When Roberson took office wasn't found (Daniel T. O'Regan held the office in 1943; the Senate Journals of 1927–43 and 1945–52 aren't online).
+    sources:
+    - https://dspace.njstatelib.org/items/aec13828-bb12-4f56-8437-f641eee52ca9
+  - name: Frederick T. Law
+    start: 1953-02-16
+    end: 1958-03-10
+    nominated: 1953-02-09
+    confirmed: 1953-02-16
+    basis: official
+    notes: Nominated by Governor Driscoll "to succeed Horace K. Roberson"; the start is the Senate's confirmation, the end the successor's.
+    sources:
+    - https://dspace.njstatelib.org/items/aec13828-bb12-4f56-8437-f641eee52ca9
+  - name: Lawrence A. Whipple
+    start: 1958-03-10
+    end: 1963-01-28
+    nominated: 1958-02-10
+    confirmed: 1958-03-10
+    basis: official
+    notes: The start is the Senate's confirmation, the end the successor's.
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+    - https://dspace.njstatelib.org/items/86d36e3d-0062-4838-91ed-c89c93716ecd
+  - name: James A. Tumulty Jr.
+    start: 1963-01-28
+    end: 1970-06-08
+    nominated: 1963-01-14
+    confirmed: 1963-01-28
+    basis: official
+    notes: Nominated "to succeed Lawrence A. Whipple"; the start is the Senate's confirmation. Held over past the term while two nominations of a successor went unconfirmed (Governor Hughes's of Kenneth D. McPherson, February 3, 1969; Governor Cahill's of Raymond W. Young, April 9, 1970, recalled June 8). The end is the successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/86d36e3d-0062-4838-91ed-c89c93716ecd
+    - https://dspace.njstatelib.org/items/7415fb93-c717-4a91-8ef8-4ed00099b7e1
+    - https://dspace.njstatelib.org/items/1a5b6dac-8c7e-431e-a4a2-e83f01b1edbb
+  - name: Geoffrey Gaulkin
+    start: 1970-06-08
+    end: 1973
+    nominated: 1970-06-08
+    confirmed: 1970-06-08
+    basis: official
+    notes: Nominated by Governor Cahill "to succeed James A. Tumulty, Jr." and confirmed the same day; the start is the confirmation. Nominated to the Superior Court on April 26, 1973; the day Gaulkin left isn't published, and no source found names who led the office until June 1974.
+    sources:
+    - https://dspace.njstatelib.org/items/1a5b6dac-8c7e-431e-a4a2-e83f01b1edbb
+    - https://dspace.njstatelib.org/items/32743fd1-db4d-4cca-9f87-dc0e22f5a183
+    - https://newjerseyglobe.com/in-memoriam/judge-geoffrey-gauklin-ex-hudson-prosecutor-who-challenged-musto-guarini-dies-at-85/
+  - name: James T. O'Halloran
+    start: 1974-06-13
+    end: 1980-10-06
+    confirmed: 1974-06-13
+    basis: official
+    notes: The start is the Senate's confirmation, the end the successor's.
+    sources:
+    - https://dspace.njstatelib.org/items/ce27bb60-02c6-427b-94c5-e956468040e8
+    - https://newjerseyglobe.com/in-memoriam/harold-ruvoldt-former-hudson-prosecutor-dies-at-81/
+  - name: Harold J. Ruvoldt Jr.
+    start: 1980-10-06
+    end: 1986-06-12
+    nominated: 1980-09-22
+    confirmed: 1980-10-06
+    basis: official
+    notes: Nominated by Governor Byrne to succeed James T. O'Halloran; the start is the Senate's confirmation, the end the successor's.
+    sources:
+    - https://dspace.njstatelib.org/items/23cc996f-8abe-40b7-923f-5916fcb7a873
+    - https://newjerseyglobe.com/in-memoriam/harold-ruvoldt-former-hudson-prosecutor-dies-at-81/
+  - name: Paul M. DePascale
+    start: 1986-06-12
+    end: 1991-09-26
+    nominated: 1986-06-02
+    confirmed: 1986-06-12
+    basis: official
+    notes: The start is the Senate's confirmation, the end the successor's. Confirmed as a Superior Court judge in 1991.
+    sources:
+    - https://dspace.njstatelib.org/items/dd50ffa1-fa24-4d4a-aa23-29a536ccb37a
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+  - name: Carmen Messano
+    start: 1991-09-26
+    end: 1997-06-26
+    nominated: 1991-09-23
+    confirmed: 1991-09-26
+    basis: official
+    notes: The start is the Senate's confirmation. The Senate confirmed Messano as a Superior Court judge on June 26, 1997, the day it confirmed the successor; the end is that day.
+    sources:
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+  - name: Frederick J. Theemling Jr.
+    start: 1997-06-26
+    end: 2002-06-27
+    nominated: 1997-06-26
+    confirmed: 1997-06-26
+    basis: official
+    notes: Nominated by Governor Whitman and confirmed June 26, 1997; the start is the confirmation (the day Theemling took office isn't published). Left when the Senate confirmed Theemling as a Superior Court judge on June 27, 2002, the day it confirmed the successor.
+    sources:
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Edward J. De Fazio
+    start: 2002-06-27
+    end: 2007-06-18
+    nominated: 2002-06-20
+    confirmed: 2002-06-27
+    basis: official
+    notes: Earlier the office's first assistant prosecutor, then a Superior Court judge; left the bench in 2002 to become prosecutor (The Observer, 2023). The start is the Senate's confirmation. Also written "DeFazio".
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://theobserver.com/2023/03/02/former-hudson-prosecutor-ed-defazio-joins-hccc-board
+  - name: Edward J. De Fazio
+    start: 2007-06-18
+    end: 2012
+    nominated: 2007-05-21
+    confirmed: 2007-06-18
+    basis: official
+    notes: Renominated by Governor Corzine "to succeed himself". The Senate confirmed De Fazio as a Superior Court judge on June 28, 2012; news reports put the departure in June or August 2012.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2012data/dbase.zip
+    - https://theobserver.com/2015/09/22/new-prosecutor-pledges-reforms
+  - name: Gaetano T. Gregory
+    acting: true
+    start: 2012
+    end: 2015-07
+    basis: secondary
+    notes: Acting prosecutor from 2012, when Edward J. De Fazio left for the bench, until Esther Suarez took office in July 2015. Known as Guy Gregory; the Attorney General's 2013 release spells the name "Gatano T. Gregory". The sources found don't say who made the designation.
+    sources:
+    - https://www.nj.gov/lps/newsreleases13/pr20130716a.html
+    - https://theobserver.com/2015/09/22/new-prosecutor-pledges-reforms
+    - https://newjerseyglobe.com/local/esther-suarez-will-retire-as-hudson-county-prosecutor/
+  - name: Esther Suarez
+    start: 2015-07
+    end: 2021-06-24
+    nominated: 2015-06-22
+    confirmed: 2015-06-29
+    basis: secondary
+    notes: The county's first woman prosecutor; a Passaic County Superior Court judge before. Officially appointed in July 2015 (the day isn't published) and ceremonially sworn in September 17, 2015.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://theobserver.com/2015/09/22/new-prosecutor-pledges-reforms
+    - https://www.fox5ny.com/news/first-female-hispanic-prosecutor-in-hudson-county
+  - name: Esther Suarez
+    start: 2021-06-24
+    end: 2025-07-31
+    nominated: 2021-06-10
+    confirmed: 2021-06-24
+    basis: official
+    notes: Renominated by Governor Murphy "to succeed herself"; the start is the Senate's confirmation. The Attorney General's release says she retired effective August 1, 2025, and that her successor started July 31; the end is his start.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.njoag.gov/attorney-general-platkin-announces-new-acting-prosecutor-to-lead-hudson-county-prosecutors-office/
+    - https://newjerseyglobe.com/local/esther-suarez-will-retire-as-hudson-county-prosecutor/
   - name: Wayne L. Mello
     start: 2025-07-31
     nominated: 2025-12-22

@@ -11,9 +11,15 @@ notes: |-
 
   The Executive Director is the authority's chief executive (by-laws art. III.F), appointed by the board under N.J.S.A. 27:23-5(m).
 
-  Members' start dates are their first board meeting where the minutes show one, since oath dates aren't published. The vacant seat is the Senate President's: Ulises Diaz held it from 2016 until moving to a Senate-confirmed seat in 2024, and the board has had seven members since (the 2026-10-20 minutes list the seven here).
+  Members' start dates are their first board meeting where the minutes show one, since oath dates aren't published; before 2007 they are the appointment or oath dates the annual reports give. The vacant seat is the Senate President's: Ulises Diaz held it from 2016 until moving to a Senate-confirmed seat in 2024, and the board has had seven members since (the 2026-10-20 minutes list the seven here).
 
   The minutes are scanned on njta.gov; the State Library's copies (dspace.njstatelib.org) have text.
+
+  How the board was made up: P.L.1948, c.454 created the Authority with three members appointed by the Governor with the Senate's consent, the Governor designating the chairman and vice chairman and the members electing a treasurer (1949 annual report). A 1970 law raised the membership to five (1970 annual report). P.L.1988, c.177 (approved December 27, 1988) added the Commissioner of Transportation as an ex officio voting member, making six (legislative history at https://repo.njstatelib.org/items/3aca4fa3-64cf-4aa3-9915-8f2fd1c1516e; the six-member text is in S2352 of 2002 as introduced, https://pub.njleg.gov/bills/2002/S2500/2352_I1.HTM). P.L.2003, c.79 merged the New Jersey Highway Authority (Garden State Parkway) into the Turnpike Authority and set today's eight seats; the Highway Authority members' terms ended on the transfer date, July 9, 2003, and that authority's board isn't listed here. Every Senate-confirmed member since 1949 is on the `public` seat, which never had more than five at once, so no seat for an older category is needed.
+
+  History coverage: members, officers and executive directors from 1949 through early 1988 are from the annual reports in the State Library (none there for 1962, 1963, 1972 or 1988–1996); 1997–2007 from the annual reports; 2007 on from the board minutes; Senate nominations since 2000. For 1988–1996 only legislative hearing transcripts and the New Jersey Register were found: they name the chairman (David J. Goldberg, 1990–1994 per P.L.2002, c.66) and the executive directors, but not the other members, so the five members of March 1988 are given an inferred end of 1990 (the year the minutes of a May 16, 1990 hearing speak of "the new Commissioners"), and members appointed between 1988 and 1994 are missing. The ex officio seat's terms are the commissioners' terms in `34/state.yml`, from P.L.1988, c.177's effective date; for 1989–1996 no Turnpike record of them was found.
+
+  Highway Authority members on this board: J. Edward Crabiel left this board in 1981 for the Highway Authority; Joseph P. Miele was a Highway Authority member from 1985 to 1990 and joined this board in 1995; Harry Larrison, Jr. resigned from the Highway Authority and joined this board in December 2002; Ronald Gravino, a Highway Authority member in 2000, joined this board in 2011.
 offices:
 - id: 34-turnpike-board
   type: authority_board
@@ -41,7 +47,7 @@ offices:
   - name: Priya Jain
     seat: transportation-commissioner
     observed: 2026-02-11
-    notes: A member while she is commissioner (the date is when she is first recorded as acting commissioner); chair by the Governor's designation (N.J.S.A. 27:23-3(C)), not ex officio. Her first board meeting, as chair, was March 4, 2026. Joseph Bertoni, interim commissioner, presided in January 2026, after Francis O'Connor.
+    notes: A member while she is commissioner (the date is when she is first recorded as acting commissioner); chair by the Governor's designation (N.J.S.A. 27:23-3(C)), not ex officio. Her first board meeting, as chair, was March 4, 2026. Joseph D. Bertoni, interim commissioner, presided in January 2026, after Francis K. O'Connor.
     roles:
     - role: director
       title: Chair
@@ -52,12 +58,12 @@ offices:
     - https://www.njta.gov/about/leadership/
   - name: Ulises E. Diaz
     seat: public
-    start: 2009-03-31
+    start: 2009-03-18
     end: 2016-06-23
-    notes: Confirmed by the Senate March 16, 2009, "to replace Joseph P. Miele, resigned"; the start is the first meeting the minutes show Diaz at. The end is the date of Governor Christie's release moving Diaz to the Senate President's seat and nominating John Visceglia for this one.
+    notes: Confirmed by the Senate March 16, 2009, "to replace Joseph P. Miele, resigned"; the March 18, 2009 minutes welcome Diaz as the newest commissioner. The end is the date of Governor Christie's release moving Diaz to the Senate President's seat and nominating John Visceglia for this one.
     sources:
     - https://www.njleg.state.nj.us/senate-nominations
-    - https://dspace.njstatelib.org/items/c6ea31b6-ae9a-4657-8368-72bc0074526c
+    - https://dspace.njstatelib.org/items/2b5d5677-9b8e-423c-882c-c0b36bb27ffa
     - https://dspace.njstatelib.org/items/42abb725-0702-4df0-b5ce-bcd24d59a5ce
   - name: Ulises E. Diaz
     seat: senate-president
@@ -84,16 +90,16 @@ offices:
     - https://www.njta.gov/about/leadership/
   - name: Michael R. DuPont
     seat: public
-    observed: 2009-05-04
+    start: 2005-06-27
     nominated: 2022-11-03
     confirmed: 2023-05-22
-    notes: On the board since about 2005 (first listed in the 2005 annual report; the date DuPont joined isn't published, so the date here is the 2009 reconfirmation). Reconfirmed again in 2023, "to succeed himself ... currently set to expire Febuary 14, 2023" [sic], so whether DuPont is a holdover depends on which term that meant. The authority's treasurer, elected by the board, since about 2006.
+    notes: Confirmed June 27, 2005, "to replace Harry Larrison, Jr., deceased"; the start is the confirmation (no minutes before 2007 were found). Reconfirmed "to succeed himself" May 4, 2009 (term to February 14, 2013) and May 22, 2023, "currently set to expire Febuary 14, 2023" [sic], so whether DuPont is a holdover depends on which term that meant. The authority's treasurer, elected by the board, since 2006 (the 2006 annual report).
     roles:
     - title: Treasurer
-      observed: 2026-12-29
+      start: 2006
     sources:
     - https://www.njleg.state.nj.us/senate-nominations
-    - https://dspace.njstatelib.org/items/ecf2c95e-350e-4d21-b498-56b65490c391
+    - https://dspace.njstatelib.org/items/8905fc15-c29c-440b-bb49-2d30786dd3dc
     - https://dspace.njstatelib.org/items/0d33db4d-0093-443a-9cd7-e7bb06ad12fa
     - https://www.njta.gov/about/leadership/
   - name: Ronald Gravino
@@ -102,23 +108,29 @@ offices:
     nominated: 2017-02-27
     confirmed: 2017-06-29
     expires: 2022-02-14
-    notes: The start is the meeting that introduced Gravino as a new commissioner. Vice Chair from February 2011 to about December 2019. The 2017 term's end isn't stated; the next term in the seat runs to February 14, 2027 (per the nominations of a replacement), so this one ended February 14, 2022, and Gravino has served since until a successor qualifies. Governor Murphy nominated Gregory Lalevee (2022) and Michael Delamater (2025) as successors; the Senate voted on neither.
+    notes: The start is the meeting that introduced Gravino as a new commissioner, succeeding David G. Evans; this 2011 appointment isn't in the Senate's nomination listings. Formerly a member of the New Jersey Highway Authority (reconfirmed to it June 26, 2000). Vice Chair from February 2011 to about December 2019, and acting chairman from June to October 2014, between James S. Simpson and Jamie Fox. Confirmed in 2017 "to replace Daniel Becht"; that term's end isn't stated; the next term in the seat runs to February 14, 2027 (per the nominations of a replacement), so this one ended February 14, 2022, and Gravino has served since until a successor qualifies. Governor Murphy nominated Gregory Lalevee (2022) and Michael Delamater (2025) as successors; the Senate voted on neither.
     roles:
     - role: deputy_director
       title: Vice Chair
       start: 2011-02-23
       end: 2020-01-28
+    - role: director
+      title: Acting Chairman
+      start: 2014-06-24
+      end: 2014-10-21
     sources:
     - https://dspace.njstatelib.org/items/fa1085a3-9082-484a-86a6-42a14d0c03de
     - https://dspace.njstatelib.org/items/6cf3996d-bf7d-4554-a4db-90a639a9ac39
     - https://dspace.njstatelib.org/items/53bf4090-af87-4d5b-8890-99ba5dbb49b9
+    - https://dspace.njstatelib.org/items/e77736b6-1e01-40d2-a14a-65935f716270
+    - https://dspace.njstatelib.org/items/3097c439-e773-472c-ac71-6e302e8e2f2e
     - https://www.njleg.state.nj.us/senate-nominations
   - name: Raphael Salermo
     seat: public
     start: 2017-07-25
     nominated: 2025-11-20
     confirmed: 2025-12-22
-    notes: First confirmed June 29, 2017; the start is Salermo's first board meeting. Reconfirmed in 2023 and, "to succeed himself", in December 2025, for a term to about February 2029.
+    notes: First confirmed June 29, 2017, "to replace Ronald Gravino" (Gravino was confirmed the same day "to replace Daniel Becht"); the start is Salermo's first board meeting. Reconfirmed in 2023 and, "to succeed himself", in December 2025, for a term to about February 2029.
     sources:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://dspace.njstatelib.org/items/bbb058b0-6297-4d25-90b3-6271bb76ae23
@@ -128,35 +140,889 @@ offices:
     nominated: 2022-11-03
     confirmed: 2023-03-20
     expires: 2026-02-14
-    notes: Confirmed "to replace Raymond Pocino" (who resigned in 2021) for the term ending February 14, 2026; no successor has been nominated. The start is Maldonado-Ramírez's first board meeting.
+    notes: Confirmed "to replace Raymond Pocino" (who left in 2021) for the term ending February 14, 2026; no successor has been nominated. The start is Maldonado-Ramírez's first board meeting.
     sources:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://dspace.njstatelib.org/items/82f81a54-99cd-44ab-b046-40583f2a0dc8
   - name: John S. Wisniewski
     seat: speaker
     start: 2024-02-27
-    notes: Appointed by Governor Murphy on Assembly Speaker Craig Coughlin's recommendation, which needs no Senate vote; succeeded John Minella. The start is Wisniewski's first board meeting; the appointment's date wasn't found. A former Assembly member.
+    notes: Appointed by Governor Murphy on Assembly Speaker Craig Coughlin's recommendation, which needs no Senate vote; succeeded John D. Minella. The start is Wisniewski's first board meeting; the appointment's date wasn't found. A former Assembly member.
     sources:
     - https://www.njta.gov/document/board-meeting-minutes-2-27-2024/
     - https://dspace.njstatelib.org/items/afe30219-7126-4bb0-abfe-2d949949e663
     - https://newjerseyglobe.com/legislature/wisniewski-rejoins-government-as-turnpike-authority-commissioner/
+  # Past members of the ex officio seat (from P.L.1988, c.177), newest first. Dates are their terms as commissioner, as in data/34/state.yml, except where a note says otherwise.
+  - name: Joseph D. Bertoni
+    seat: transportation-commissioner
+    acting: true
+    start: 2026-01-20
+    end: 2026-02-11
+    notes: Interim commissioner from Governor Sherrill's inauguration; chaired the January 27, 2026 meeting (addressed as Chairman in the agenda's correspondence). The end is the first date Priya Jain is recorded as acting commissioner; when Bertoni's interim service ended isn't published.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2026-01-27
+      end: 2026-02-11
+    sources:
+    - https://dspace.njstatelib.org/items/558b9fce-557f-40a0-aab9-451cfcbbdb13
+    - https://www.njta.gov/document/minutes-bm-1-27-2026/
+  - name: Francis K. O'Connor
+    seat: transportation-commissioner
+    start: 2024-02-12
+    end: 2026-01-20
+    notes: Chair from his first meeting, February 27, 2024, until Governor Murphy's term ended. Confirmed as commissioner June 28, 2024 "to replace Diane Gutierrez-Scaccetti".
+    roles:
+    - role: director
+      title: Chair
+      start: 2024-02-27
+      end: 2026-01-20
+    sources:
+    - https://dspace.njstatelib.org/items/026a2965-7bf8-41e5-8abe-f0c606185da7
+    - https://dspace.njstatelib.org/items/558b9fce-557f-40a0-aab9-451cfcbbdb13
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Diane Gutierrez-Scaccetti
+    seat: transportation-commissioner
+    start: 2018-01-16
+    end: 2024-02-12
+    notes: Acting commissioner from January 2018, confirmed June 7, 2018. Chair from her first meeting, January 30, 2018; she last chaired in December 2023, and a speaker at the January 30, 2024 meeting called her "former Chair". Earlier the authority's executive director (2008–2010) and deputy executive director.
+    roles:
+    - role: director
+      title: Chair
+      start: 2018-01-30
+      end: 2024-02-12
+    sources:
+    - https://www.nj.gov/transportation/about/press/2018/060718a.shtm
+    - https://dspace.njstatelib.org/items/f9751ef0-0a4d-4a4c-b896-e2ee491e5786
+    - https://dspace.njstatelib.org/items/6c813f0d-ce66-443e-b112-c48af7fbc2c4
+    - https://dspace.njstatelib.org/items/afe30219-7126-4bb0-abfe-2d949949e663
+  - name: Richard T. Hammer
+    seat: transportation-commissioner
+    start: 2015-11-01
+    end: 2018-01-16
+    notes: Chairman from his first meeting, November 24, 2015, through December 2017. Nominated December 14, 2015 and again February 16, 2016 "to replace the Honorable Jamie Fox, resigned"; confirmed August 1, 2016.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2015-11-24
+      end: 2018-01-16
+    sources:
+    - https://dspace.njstatelib.org/items/0ebbeb0b-7fa3-44a6-8d7a-3207b2dd412a
+    - https://dspace.njstatelib.org/items/e75e0ab0-6763-4a3f-94bd-7d3676b796fe
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Jamie Fox
+    seat: transportation-commissioner
+    start: 2014-09-22
+    end: 2015-10-31
+    notes: Chairman from his first meeting, October 21, 2014; the October 17, 2015 minutes say he was leaving the Department of Transportation on October 31, 2015, which is the end here. Also commissioner in 2002, as James P. Fox.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2014-10-21
+      end: 2015-10-31
+    sources:
+    - https://dspace.njstatelib.org/items/3097c439-e773-472c-ac71-6e302e8e2f2e
+    - https://dspace.njstatelib.org/items/e31b18e5-5a9f-4a06-b947-beda55cd99e5
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Joseph D. Bertoni
+    seat: transportation-commissioner
+    acting: true
+    observed: 2014-06-11
+    end: 2014-09-22
+    notes: Welcomed as acting commissioner at the June 24, 2014 meeting and listed as a commissioner through August 21, 2014; Ronald Gravino was acting chairman.
+    sources:
+    - https://dspace.njstatelib.org/items/e77736b6-1e01-40d2-a14a-65935f716270
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: James S. Simpson
+    seat: transportation-commissioner
+    observed: 2010-01-26
+    end: 2014-06-06
+    notes: Acting chairman at his first meeting, January 26, 2010 (the first date found for him as commissioner), and chairman from April 2010; last chaired May 28, 2014.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2010-01-26
+      end: 2014-06-06
+    sources:
+    - https://dspace.njstatelib.org/items/0c55d314-8c7f-455f-8433-e4f72c55535c
+    - https://dspace.njstatelib.org/items/f004da27-131e-48b5-b4a9-c2f7afb5c4a6
+    - https://dspace.njstatelib.org/items/ed68b90b-1516-49db-8560-11137a25b194
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Stephen Dilts
+    seat: transportation-commissioner
+    observed: 2008-12-04
+    end: 2010-01-19
+    notes: Sworn in as commissioner in December 2008, becoming chairman (the board's January 26, 2010 resolution in his honor); chaired from December 4, 2008 (the first date found for him as commissioner) to December 2009. Earlier the authority's chief of staff and deputy executive director for operations.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2008-12-04
+      end: 2010-01-19
+    sources:
+    - https://dspace.njstatelib.org/items/0c55d314-8c7f-455f-8433-e4f72c55535c
+    - https://dspace.njstatelib.org/items/5920a533-9d33-44d8-88de-53a84c54856f
+    - https://dspace.njstatelib.org/items/cd0528c4-2f31-4b3b-a63f-b45f22c9a8d4
+  - name: Kris Kolluri
+    seat: transportation-commissioner
+    start: 2006-01-31
+    end: 2008-12-01
+    notes: Listed as the ex officio member in the 2005 and 2006 annual reports; chairman by the time the 2006 report was sent (it lists Joseph Simunovich as chairman during 2006) and through October 2008.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2007
+      end: 2008-12-01
+    sources:
+    - https://dspace.njstatelib.org/items/ecf2c95e-350e-4d21-b498-56b65490c391
+    - https://dspace.njstatelib.org/items/0d33db4d-0093-443a-9cd7-e7bb06ad12fa
+    - https://dspace.njstatelib.org/items/7eefe07f-6f4e-49e5-bcd4-98d0a85e9979
+    - https://dspace.njstatelib.org/items/754d077a-f602-4714-8a14-1ff7ba8d00fc
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: John F. Lettiere Jr.
+    seat: transportation-commissioner
+    observed: 2003-01-03
+    end: 2006-01-31
+    notes: Nominated January 16, 2003 "to replace James P. Fox, resigned", confirmed February 27, 2003; the ex officio member in the 2003–2005 annual reports.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/74347eba-b9d9-4890-ab5b-a47094ab3641
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Jamie Fox
+    seat: transportation-commissioner
+    observed: 2002-02-21
+    end: 2003-01-03
+    notes: Nominated as James P. Fox February 25, 2002 "to replace James Weinstein", confirmed March 21, 2002; the ex officio member in the 2002 annual report.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/1cdaf416-0517-49f2-958a-dbe46efa443d
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: James W. Weinstein
+    seat: transportation-commissioner
+    start: 1998-12-07
+    end: 2002-01-15
+    notes: Acting commissioner by December 11, 1998; the ex officio member in the 1998–2000 annual reports.
+    sources:
+    - https://www.nj.gov/transportation/about/press/1998/121198.shtm
+    - https://dspace.njstatelib.org/items/0332c430-0b7e-4cd8-8881-0b7c9316a588
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: John J. Haley Jr.
+    seat: transportation-commissioner
+    start: 1997-01-06
+    end: 1998-12-07
+    notes: The ex officio member in the 1997 annual report.
+    sources:
+    - https://dspace.njstatelib.org/items/b1fc366c-f6df-4730-b504-5232ec37a426
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Frank J. Wilson
+    seat: transportation-commissioner
+    start: 1994-04-06
+    end: 1996-12-31
+    notes: No Turnpike record of these years was found.
+    sources:
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: W. Dennis Keck
+    seat: transportation-commissioner
+    acting: true
+    start: 1994
+    end: 1994-04-06
+    notes: Acting commissioner. No Turnpike record of these months was found.
+    sources:
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Kathy A. Stanwick
+    seat: transportation-commissioner
+    acting: true
+    start: 1993-12-07
+    end: 1993-12-31
+    notes: Acting commissioner. No Turnpike record of these weeks was found.
+    sources:
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Thomas M. Downs
+    seat: transportation-commissioner
+    start: 1990-03-26
+    end: 1993-12-07
+    notes: Listed as commissioner in a May 1, 1991 hearing with Turnpike chairman David J. Goldberg.
+    sources:
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+    - https://dspace.njstatelib.org/items/654883d8-1548-41cd-a45d-9a0cee563f91
+  - name: Robert A. Innocenzi
+    seat: transportation-commissioner
+    acting: true
+    start: 1989-07-07
+    end: 1990-03-26
+    notes: Acting commissioner.
+    sources:
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Hazel Frank Gluck
+    seat: transportation-commissioner
+    start: 1988-12-27
+    end: 1989-07-07
+    notes: Commissioner since 1986; a member from P.L.1988, c.177, approved and effective December 27, 1988, which made the commissioner an ex officio voting member.
+    sources:
+    - https://repo.njstatelib.org/items/3aca4fa3-64cf-4aa3-9915-8f2fd1c1516e
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  # Past members recommended by the Senate President and the Assembly Speaker (since P.L.2003, c.79), newest first.
+  - name: John D. Minella
+    seat: speaker
+    start: 2014-07-29
+    end: 2024-02-27
+    notes: Welcomed at the July 29, 2014 meeting, succeeding Jan Walden. Last attended in December 2023; the end is his successor's first meeting, at which he is called "former Commissioner". The seat is inferred from the succession (Walden filled Troy Singleton's seat; John S. Wisniewski, recommended by the Speaker, succeeded Minella).
+    sources:
+    - https://dspace.njstatelib.org/items/2d9b6066-f048-43e5-9e4f-c67f7aedea73
+    - https://dspace.njstatelib.org/items/6c813f0d-ce66-443e-b112-c48af7fbc2c4
+    - https://dspace.njstatelib.org/items/026a2965-7bf8-41e5-8abe-f0c606185da7
+  - name: Jan Walden
+    seat: speaker
+    start: 2013-03-26
+    end: 2014-07-29
+    notes: Appointed by Governor Christie on March 5, 2013 "to fill Commissioner Singleton's resignation"; the start is her first meeting. Thanked for her service at the July 29, 2014 meeting, where her successor was welcomed.
+    sources:
+    - https://dspace.njstatelib.org/items/3715483b-5a1d-494d-8389-673b361d5f13
+    - https://dspace.njstatelib.org/items/2d9b6066-f048-43e5-9e4f-c67f7aedea73
+  - name: Troy Singleton
+    seat: speaker
+    start: 2009-01-28
+    end: 2011-11-29
+    notes: Appointed by Governor Corzine's letter of December 22, 2008; the start is his first meeting. Resigned on becoming an Assembly member; the end is the meeting that recognized the resignation (he last attended October 25, 2011). The seat is inferred from the succession.
+    sources:
+    - https://dspace.njstatelib.org/items/5f5550c7-c115-4cf9-a8e6-5b3d542913ad
+    - https://dspace.njstatelib.org/items/10d4478e-fdf3-4f28-a836-883f88ae51ff
+    - https://dspace.njstatelib.org/items/b5885937-b84d-4e8b-998b-364b210d6363
+  - name: Luis Fernandez
+    seat: speaker
+    observed: 2004
+    end: 2007
+    notes: One of the two members in the 2003 annual report (sent in 2004) who weren't confirmed by the Senate, so one of the two seats P.L.2003, c.79 created; listed among the 2006 commissioners but not 2007's, so the end is inferred. Which of the two seats he held is inferred from the succession (Harold L. Hodes's seat went to Ulises E. Diaz, recommended by the Senate President).
+    sources:
+    - https://dspace.njstatelib.org/items/74347eba-b9d9-4890-ab5b-a47094ab3641
+    - https://dspace.njstatelib.org/items/0d33db4d-0093-443a-9cd7-e7bb06ad12fa
+    - https://dspace.njstatelib.org/items/7eefe07f-6f4e-49e5-bcd4-98d0a85e9979
+  - name: Harold L. Hodes
+    seat: senate-president
+    start: 2003-11
+    end: 2015-01
+    notes: Named a commissioner in November 2003 and reappointed by Governor Corzine's letter of February 18, 2009 (no Senate vote). Resigned shortly before the January 29, 2015 meeting, which adopted a resolution in his honor; he last attended December 16, 2014. The seat is inferred from the succession.
+    sources:
+    - https://dspace.njstatelib.org/items/c6dc42d1-f9b2-4333-85f6-a16b10faff21
+    - https://dspace.njstatelib.org/items/d7717c3f-074d-4601-84d2-3000acead1ea
+    - https://dspace.njstatelib.org/items/faa71ccc-0d4f-46d8-ab7b-1a75e89a718a
+  # Past Senate-confirmed members, newest first.
+  - name: Raymond M. Pocino
+    seat: public
+    start: 2007-05-14
+    end: 2021-09
+    notes: Confirmed May 14, 2007 "to replace John Hibbs, resigned"; the start is the confirmation. Renominated in 2018 (no Senate vote). Last attended August 31, 2021; the September 28, 2021 minutes say he had left this board and the Port Authority's. Also a member from the 1990s to 2002.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/b9527cd9-07c4-4194-b39d-3f514a3d9c32
+    - https://dspace.njstatelib.org/items/a1588396-3361-45fb-bfba-4a058955e640
+  - name: Daniel Becht
+    seat: public
+    start: 2011-07-26
+    end: 2017-06-29
+    notes: Confirmed June 29, 2011 "to replace Clive S. Cummis, deceased"; the start is his first meeting. Still listed as a commissioner in the agenda of June 27, 2017; the end is the day Ronald Gravino was confirmed "to replace Daniel Becht".
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/f01e2ce1-69ca-4368-98fb-17789f78a665
+    - https://dspace.njstatelib.org/items/22770a33-8391-486b-963a-d3f16902ac1a
+  - name: David G. Evans
+    seat: public
+    start: 2003-12-15
+    end: 2011-01-25
+    notes: Of Sicklerville. Confirmed December 15, 2003 "to replace Frank McDermott, resigned"; the start is the confirmation. Renominated December 14, 2009 (no Senate vote). Last attended December 15, 2010; the end is the meeting that thanked him for six years and introduced Ronald Gravino.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/e8437375-3273-46be-955f-0ace293152c9
+    - https://dspace.njstatelib.org/items/fa1085a3-9082-484a-86a6-42a14d0c03de
+  - name: Clive S. Cummis
+    seat: public
+    start: 2008-01-22
+    end: 2010-02-09
+    notes: Appointed by Governor Corzine's letter of January 7, 2008 and confirmed that day, "to replace Joseph Simunovich, resigned"; the start is his first meeting. Died February 9, 2010.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/72542cd5-c7ee-45cf-91fa-0a0af3c57721
+    - https://dspace.njstatelib.org/items/be7d6e70-3669-46b8-865d-9d1338a60b15
+    - https://www.legacy.com/us/obituaries/nytimes/name/clive-cummis-obituary?id=9569828
+  - name: Joseph P. Miele
+    seat: public
+    start: 1995
+    end: 2008-01-25
+    notes: Appointed by Governor Whitman in 1995 (New Jersey Globe obituary); reconfirmed "to succeed himself" February 28, 2000. Vice Chairman from 2002 (the 2001 annual report, sent in 2002, is the first to list him so). Resigned by letter of January 25, 2008; he last attended January 22, 2008.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 2002-04
+      end: 2008-01-25
+    sources:
+    - https://newjerseyglobe.com/in-memoriam/j-p-miele-former-new-jersey-highway-turnpike-authority-commissioner-dies-at-81/
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/567c21b7-4835-4b9e-b2d3-53108be917d7
+    - https://dspace.njstatelib.org/items/72542cd5-c7ee-45cf-91fa-0a0af3c57721
+  - name: Joseph Simunovich
+    seat: public
+    start: 2002-04
+    end: 2007
+    notes: Of Norwood. Confirmed March 21, 2002 "to replace Jerome Amedeo", who left in April 2002 (the 2002 annual report); the start month is Amedeo's. Chairman from then; listed as chairman among the 2006 commissioners, but not among 2007's, so the end is inferred. Clive S. Cummis was nominated November 8, 2007 to replace him, "resigned".
+    roles:
+    - role: director
+      title: Chairman
+      start: 2002-04
+      end: 2007
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/567c21b7-4835-4b9e-b2d3-53108be917d7
+    - https://dspace.njstatelib.org/items/1cdaf416-0517-49f2-958a-dbe46efa443d
+    - https://dspace.njstatelib.org/items/0d33db4d-0093-443a-9cd7-e7bb06ad12fa
+    - https://dspace.njstatelib.org/items/7eefe07f-6f4e-49e5-bcd4-98d0a85e9979
+  - name: John Hibbs
+    seat: public
+    start: 2002-09-12
+    end: 2006
+    notes: Of Millstone. Confirmed September 12, 2002 "to replace Raymond Pocino, resigned"; the start is the confirmation. Treasurer in the 2002–2005 annual reports; listed among the 2005 commissioners but not 2006's, so the end is inferred. Raymond M. Pocino was nominated January 25, 2007 to replace him, "resigned".
+    roles:
+    - title: Treasurer
+      observed: 2003
+      end: 2006
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/1cdaf416-0517-49f2-958a-dbe46efa443d
+    - https://dspace.njstatelib.org/items/ecf2c95e-350e-4d21-b498-56b65490c391
+    - https://dspace.njstatelib.org/items/0d33db4d-0093-443a-9cd7-e7bb06ad12fa
+  - name: Harry Larrison Jr.
+    seat: public
+    start: 2002-12-16
+    end: 2005-05-29
+    notes: Confirmed December 16, 2002 "to replace Nancy Becker, resigned", and again December 15, 2003 "to succeed himself"; the start is the confirmation. He had resigned from the New Jersey Highway Authority. Died May 29, 2005 (Wikipedia, citing news reports not checked here); Michael R. DuPont was nominated June 9, 2005 to replace him, "deceased".
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/2d256e01-f760-4859-b7fb-4785fc770827
+    - https://en.wikipedia.org/wiki/Harry_Larrison_Jr.
+  - name: Frank X. McDermott
+    seat: public
+    observed: 1998-04-01
+    end: 2003-12-15
+    notes: Chairman in the 1997 annual report (its letter is dated April 1, 1998) until Joseph Simunovich became chairman in 2002 (McDermott was chairman on November 5, 2001). When he joined isn't in the sources found. The end is the confirmation of David G. Evans "to replace Frank McDermott, resigned"; he is still listed in the 2003 annual report.
+    roles:
+    - role: director
+      title: Chairman
+      observed: 1998-04-01
+      end: 2002-04
+    sources:
+    - https://dspace.njstatelib.org/items/b1fc366c-f6df-4730-b504-5232ec37a426
+    - https://dspace.njstatelib.org/items/567c21b7-4835-4b9e-b2d3-53108be917d7
+    - https://dspace.njstatelib.org/items/74347eba-b9d9-4890-ab5b-a47094ab3641
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Nancy H. Becker
+    seat: public
+    observed: 1998-02-27
+    end: 2002-11
+    notes: Of Princeton. Renominated by Governor Whitman February 27, 1998 (when she joined isn't in the sources found). Vice Chair in the 1997–2000 annual reports; Joseph P. Miele is vice chairman in the 2001 report, sent in 2002, so the end of her vice chairmanship is inferred. Left in November 2002 (the 2002 annual report).
+    roles:
+    - role: deputy_director
+      title: Vice Chair
+      observed: 1998-04-01
+      end: 2002-04
+    sources:
+    - https://dspace.njstatelib.org/items/272f9ddd-9646-49c7-a970-8ddaa984eeae
+    - https://dspace.njstatelib.org/items/b1fc366c-f6df-4730-b504-5232ec37a426
+    - https://dspace.njstatelib.org/items/567c21b7-4835-4b9e-b2d3-53108be917d7
+    - https://dspace.njstatelib.org/items/1cdaf416-0517-49f2-958a-dbe46efa443d
+  - name: Raymond M. Pocino
+    seat: public
+    observed: 1998-04-01
+    end: 2002-09
+    notes: Treasurer in the 1997 annual report (letter dated April 1, 1998); when he joined isn't in the sources found. Reconfirmed "to succeed himself" January 7, 2002. Left in September 2002 (the 2002 annual report); John Hibbs was confirmed to replace him, "resigned".
+    roles:
+    - title: Treasurer
+      observed: 1998-04-01
+      end: 2002-09
+    sources:
+    - https://dspace.njstatelib.org/items/b1fc366c-f6df-4730-b504-5232ec37a426
+    - https://dspace.njstatelib.org/items/1cdaf416-0517-49f2-958a-dbe46efa443d
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Jerome P. Amedeo
+    seat: public
+    observed: 1999
+    end: 2002-04
+    notes: Listed in the 1998 annual report, sent in 1999, after Lawrence F. Kramer left in November 1998; the date he joined isn't in the sources found. Left in April 2002 (the 2002 annual report).
+    sources:
+    - https://dspace.njstatelib.org/items/0332c430-0b7e-4cd8-8881-0b7c9316a588
+    - https://dspace.njstatelib.org/items/1cdaf416-0517-49f2-958a-dbe46efa443d
+  - name: Lawrence F. Kramer
+    seat: public
+    start: 1994-09
+    end: 1998-11
+    notes: Listed in the 1998 annual report as "Lawrence F. Pat Kramer, Commissioner, From Sept. 1994 to Nov. 1998".
+    sources:
+    - https://dspace.njstatelib.org/items/0332c430-0b7e-4cd8-8881-0b7c9316a588
+  - name: David J. Goldberg
+    seat: public
+    start: 1990
+    end: 1994
+    notes: Chairman from 1990 to 1994 (P.L.2002, c.66, naming the Department of Transportation's building for him; he had been the first Commissioner of Transportation, 1966–1970). A May 16, 1990 hearing speaks of "the new administration of the Turnpike Authority, under the Chairmanship of David Goldberg"; he testified as chairman through October 22, 1993. That he held a Senate-confirmed seat is inferred.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1990
+      end: 1994
+    sources:
+    - https://pub.njleg.gov/Bills/2002/PL02/66_.PDF
+    - https://dspace.njstatelib.org/items/3b474fbb-2c04-4af5-a91f-0990c66d668e
+    - https://dspace.njstatelib.org/items/30a06e36-758c-4e6d-ab57-4286584b6b28
+  - name: Richard Tissiere
+    seat: public
+    start: 1986-10-22
+    end: 1990
+    notes: Sworn in October 22, 1986, to Louis Slater's seat. Listed in the 1987 annual report (March 1, 1988), the last found before 1997; the end is inferred from the change of chairman in 1990.
+    sources:
+    - https://dspace.njstatelib.org/items/6bc1e29f-dbe7-4929-8910-9dc63bdddaaf
+    - https://dspace.njstatelib.org/items/f99e5a49-2d9c-4d38-8ffe-e8516c5c1feb
+    - https://dspace.njstatelib.org/items/3b474fbb-2c04-4af5-a91f-0990c66d668e
+  - name: Michael Kardon
+    seat: public
+    start: 1985-02-14
+    end: 1990
+    notes: Sworn in February 14, 1985, to David M. Mandelbaum's seat; Vice Chairman in the 1987 annual report (March 1, 1988), the last found before 1997. The end is inferred from the change of chairman in 1990.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      observed: 1988-03-01
+      end: 1990
+    sources:
+    - https://dspace.njstatelib.org/items/54c74a91-9f7d-4197-9ba3-6978f7e90463
+    - https://dspace.njstatelib.org/items/f99e5a49-2d9c-4d38-8ffe-e8516c5c1feb
+    - https://dspace.njstatelib.org/items/3b474fbb-2c04-4af5-a91f-0990c66d668e
+  - name: Frank E. Rodgers
+    seat: public
+    start: 1984-11-21
+    end: 1990
+    notes: Sworn in November 21, 1984, to Francis G. Fitzpatrick's seat. Listed in the 1987 annual report (March 1, 1988), the last found before 1997; the end is inferred from the change of chairman in 1990.
+    sources:
+    - https://dspace.njstatelib.org/items/4486d530-0e1f-419f-94a8-c2b2d799ae3f
+    - https://dspace.njstatelib.org/items/f99e5a49-2d9c-4d38-8ffe-e8516c5c1feb
+    - https://dspace.njstatelib.org/items/3b474fbb-2c04-4af5-a91f-0990c66d668e
+  - name: Dolores T. Prideaux
+    seat: public
+    start: 1983-04-05
+    end: 1990
+    notes: Sworn in April 5, 1983, to Robert F. O'Brien's seat, and elected treasurer. Listed in the 1987 annual report (March 1, 1988), the last found before 1997; the end is inferred from the change of chairman in 1990.
+    roles:
+    - title: Treasurer
+      observed: 1984-03-01
+      end: 1990
+    sources:
+    - https://dspace.njstatelib.org/items/641e3c57-39d8-4d5d-aea4-cfe228b41004
+    - https://dspace.njstatelib.org/items/f99e5a49-2d9c-4d38-8ffe-e8516c5c1feb
+    - https://dspace.njstatelib.org/items/3b474fbb-2c04-4af5-a91f-0990c66d668e
+  - name: Joseph A. Sullivan
+    seat: public
+    start: 1982-05-14
+    end: 1990
+    notes: Called "Bo" Sullivan. Appointed by Governor Kean and sworn in as chairman May 14, 1982, to William F. Taggart's seat ("the Authority's 5th Chairman"). Chairman in the 1987 annual report (March 1, 1988), the last found before 1997; David J. Goldberg was chairman from 1990, so the ends are inferred.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1982-05-14
+      end: 1990
+    sources:
+    - https://dspace.njstatelib.org/items/3c50f7b4-e676-4915-b641-b6708d4991ae
+    - https://dspace.njstatelib.org/items/f99e5a49-2d9c-4d38-8ffe-e8516c5c1feb
+    - https://pub.njleg.gov/Bills/2002/PL02/66_.PDF
+  - name: Louis Slater
+    seat: public
+    start: 1981-07-21
+    end: 1986-02
+    notes: Reappointed by Governor Byrne to the rest of J. Edward Crabiel's term; completed the term in February 1986 and retired from the board.
+    sources:
+    - https://dspace.njstatelib.org/items/6635f80f-4d13-42f8-8b03-efbec71d880b
+    - https://dspace.njstatelib.org/items/6bc1e29f-dbe7-4929-8910-9dc63bdddaaf
+  - name: David M. Mandelbaum
+    seat: public
+    start: 1981-01-20
+    confirmed: 1981-01-12
+    end: 1985-02-14
+    notes: Appointed by Governor Byrne to Louis Slater's vacancy; joined at the January 20, 1981 meeting. Completed his term in February 1985; the end is his successor's oath.
+    sources:
+    - https://dspace.njstatelib.org/items/6635f80f-4d13-42f8-8b03-efbec71d880b
+    - https://dspace.njstatelib.org/items/54c74a91-9f7d-4197-9ba3-6978f7e90463
+  - name: Robert F. O'Brien
+    seat: public
+    start: 1979-03-20
+    end: 1983-02
+    expires: 1983-02-14
+    notes: Of Camden. Took the oath March 20, 1979 to fill Robert J. Citrino, Jr.'s vacancy; completed his term in February 1983. Vice Chairman in the 1981 annual report (March 1, 1982), after J. Edward Crabiel left.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      observed: 1982-03-01
+      end: 1983-02
+    sources:
+    - https://dspace.njstatelib.org/items/8609368a-1632-4e95-a079-5b491ee8ed3c
+    - https://dspace.njstatelib.org/items/6635f80f-4d13-42f8-8b03-efbec71d880b
+    - https://dspace.njstatelib.org/items/641e3c57-39d8-4d5d-aea4-cfe228b41004
+  - name: J. Edward Crabiel
+    seat: public
+    start: 1977-11-29
+    nominated: 1977-11-21
+    confirmed: 1977-11-28
+    end: 1981-07-21
+    notes: Of Milltown. Sworn in November 29, 1977. Vice Chairman in the 1978 annual report (March 15, 1979). Left in 1981 to join the New Jersey Highway Authority; the end is the day Louis Slater took the rest of his term.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      observed: 1979-03-15
+      end: 1981-07-21
+    sources:
+    - https://dspace.njstatelib.org/items/d563399b-96af-4995-b6b4-6cbe7a80cc5a
+    - https://dspace.njstatelib.org/items/e4ec4af4-dd14-49f0-a5f9-7ca36b5fcdea
+    - https://dspace.njstatelib.org/items/6635f80f-4d13-42f8-8b03-efbec71d880b
+  - name: Louis Slater
+    seat: public
+    start: 1977-01-20
+    end: 1980-07-15
+    notes: Joined January 20, 1977; resigned July 15, 1980.
+    sources:
+    - https://dspace.njstatelib.org/items/bc29812e-dfae-4f6b-adc6-a806b1afdb62
+    - https://dspace.njstatelib.org/items/bf353bb2-70f5-495e-8dbb-74a3db33dfc3
+  - name: Francis G. Fitzpatrick
+    seat: public
+    start: 1974-05-13
+    end: 1984-02
+    notes: Former mayor of Bayonne. Appointed May 13, 1974. Chairman from July 31, 1975, by Governor Byrne's appointment, until Joseph A. Sullivan was sworn in as chairman May 14, 1982. Completed his term in February 1984.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1975-07-31
+      end: 1982-05-14
+    sources:
+    - https://dspace.njstatelib.org/items/976e67e4-7dea-401f-8cae-b7e5d403e2b3
+    - https://dspace.njstatelib.org/items/241ed8b1-db0b-45cd-8b08-233fc23fa439
+    - https://dspace.njstatelib.org/items/3c50f7b4-e676-4915-b641-b6708d4991ae
+    - https://dspace.njstatelib.org/items/4486d530-0e1f-419f-94a8-c2b2d799ae3f
+  - name: William R. Kiely Jr.
+    seat: public
+    start: 1973-06-26
+    end: 1974-05-13
+    notes: Appointed to the rest of Frederick M. Adams's term (to March 14, 1974); listed as "Served 1973-1974". The end is Francis G. Fitzpatrick's appointment, inferred as his successor.
+    sources:
+    - https://dspace.njstatelib.org/items/518d5002-00db-4cc0-8501-a4ede59e6fdb
+    - https://dspace.njstatelib.org/items/976e67e4-7dea-401f-8cae-b7e5d403e2b3
+  - name: Richard D. Ilnicki
+    seat: public
+    start: 1973-06-26
+    end: 1977-11-29
+    notes: Succeeded Angus M. Harris. His term expired November 29, 1977, when J. Edward Crabiel was sworn in.
+    sources:
+    - https://dspace.njstatelib.org/items/518d5002-00db-4cc0-8501-a4ede59e6fdb
+    - https://dspace.njstatelib.org/items/d563399b-96af-4995-b6b4-6cbe7a80cc5a
+  - name: Frederick M. Adams
+    seat: public
+    start: 1972-03-14
+    end: 1973-05-08
+    expires: 1974-03-14
+    notes: Former mayor of Woodbridge. Sworn in March 14, 1972 to the vacancy left by Joseph Morecraft, Jr.'s death; died May 8, 1973.
+    sources:
+    - https://dspace.njstatelib.org/items/7608f71d-4139-4a48-80cf-f4241429525c
+    - https://dspace.njstatelib.org/items/518d5002-00db-4cc0-8501-a4ede59e6fdb
+  - name: William F. Taggart
+    seat: public
+    start: 1972-03-14
+    end: 1982-01
+    notes: Of Bedminster. Appointed by Governor Cahill to succeed Theodore Doll, Jr. and sworn in March 14, 1972, for a term expiring March 14, 1976; Treasurer in the 1973 annual report (March 12, 1974) on. Left in January 1982 on appointment to the New Jersey Sports and Exposition Authority.
+    roles:
+    - title: Treasurer
+      observed: 1974-03-12
+      end: 1982-01
+    sources:
+    - https://dspace.njstatelib.org/items/7608f71d-4139-4a48-80cf-f4241429525c
+    - https://dspace.njstatelib.org/items/518d5002-00db-4cc0-8501-a4ede59e6fdb
+    - https://dspace.njstatelib.org/items/3c50f7b4-e676-4915-b641-b6708d4991ae
+  - name: Robert J. Citrino Jr.
+    seat: public
+    start: 1970
+    end: 1977-08-15
+    notes: Of Nutley. Appointed in 1970, when the board grew to five, and named vice chairman; reappointed in 1973. Acting chairman after Alfred E. Driscoll's death on March 9, 1975, until Francis G. Fitzpatrick took the chair July 31, 1975. Resigned August 15, 1977 to become a magistrate in Nutley.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1970
+      end: 1977-08-15
+    - role: director
+      title: Acting Chairman
+      start: 1975-03-09
+      end: 1975-07-31
+    sources:
+    - https://dspace.njstatelib.org/items/b602d2a6-2d03-4c7f-a1e3-f97231bce75b
+    - https://dspace.njstatelib.org/items/241ed8b1-db0b-45cd-8b08-233fc23fa439
+    - https://dspace.njstatelib.org/items/d563399b-96af-4995-b6b4-6cbe7a80cc5a
+    - https://dspace.njstatelib.org/items/8609368a-1632-4e95-a079-5b491ee8ed3c
+  - name: Alfred E. Driscoll
+    seat: public
+    start: 1970
+    end: 1975-03-09
+    notes: Former Governor. Appointed in 1970, when the board grew to five, and chairman from then until his death on March 9, 1975.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1970
+      end: 1975-03-09
+    sources:
+    - https://dspace.njstatelib.org/items/b602d2a6-2d03-4c7f-a1e3-f97231bce75b
+    - https://dspace.njstatelib.org/items/976e67e4-7dea-401f-8cae-b7e5d403e2b3
+    - https://dspace.njstatelib.org/items/241ed8b1-db0b-45cd-8b08-233fc23fa439
+  - name: Theodore Doll Jr.
+    seat: public
+    start: 1968-06-13
+    end: 1972-03-14
+    notes: Of North Bergen. Took the oath June 13, 1968, succeeding William A. Sternkopf, Jr. as member and vice chairman; Robert J. Citrino, Jr. is vice chairman from 1970. Succeeded by William F. Taggart, sworn in March 14, 1972.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1968-06-13
+      end: 1970
+    sources:
+    - https://dspace.njstatelib.org/items/5d24a5a6-8c77-4e77-9ab1-f5b53b5f3c69
+    - https://dspace.njstatelib.org/items/b602d2a6-2d03-4c7f-a1e3-f97231bce75b
+    - https://dspace.njstatelib.org/items/7608f71d-4139-4a48-80cf-f4241429525c
+  - name: William A. Sternkopf Jr.
+    seat: public
+    start: 1961-02-14
+    end: 1968-06-13
+    notes: Of Jersey City. Appointed by Governor Meyner February 14, 1961 to succeed Cornelius E. Gallagher; named vice chairman by Governor Hughes September 10, 1962; sworn in to a second term June 9, 1966. Theodore Doll, Jr. succeeded him June 13, 1968.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1962-09-10
+      end: 1968-06-13
+    sources:
+    - https://dspace.njstatelib.org/items/929d4109-46e4-4611-8066-8025c9df5179
+    - https://dspace.njstatelib.org/items/5d24a5a6-8c77-4e77-9ab1-f5b53b5f3c69
+  - name: Angus M. Harris
+    seat: public
+    start: 1957-05-06
+    end: 1973-06-26
+    notes: Of Saddle River. Appointed May 6, 1957 to succeed Paul L. Troast; elected treasurer July 1, 1957; reappointed April 11, 1962. Succeeded by Richard D. Ilnicki, sworn in June 26, 1973.
+    roles:
+    - title: Treasurer
+      start: 1957-07-01
+      end: 1973-06-26
+    sources:
+    - https://dspace.njstatelib.org/items/91126fdf-c2c3-464f-9a90-2d93ca705ad3
+    - https://dspace.njstatelib.org/items/7608f71d-4139-4a48-80cf-f4241429525c
+    - https://dspace.njstatelib.org/items/518d5002-00db-4cc0-8501-a4ede59e6fdb
+  - name: Cornelius E. Gallagher
+    seat: public
+    start: 1956-07-19
+    end: 1960-08-26
+    notes: Of Bayonne. Appointed and confirmed July 19, 1956, succeeding Maxwell Lester, Jr.; designated vice chairman July 1, 1957; resigned August 26, 1960.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1957-07-01
+      end: 1960-08-26
+    sources:
+    - https://dspace.njstatelib.org/items/3ede2d40-c257-458b-8f50-e8c3cbd7ca68
+    - https://dspace.njstatelib.org/items/91126fdf-c2c3-464f-9a90-2d93ca705ad3
+    - https://dspace.njstatelib.org/items/45c7fe87-609d-4e44-80b7-d9c339929889
+  - name: Joseph Morecraft Jr.
+    seat: public
+    start: 1954-08-02
+    confirmed: 1954-08-09
+    end: 1972-01-04
+    notes: Mayor of Dunellen. Appointed by Governor Meyner August 2, 1954 to succeed George F. Smith; reappointed in 1959 and 1964. Treasurer in the 1956 annual report, after Maxwell Lester, Jr. left; designated chairman June 21, 1957, until Alfred E. Driscoll's chairmanship began in 1970. Died January 4, 1972.
+    roles:
+    - title: Treasurer
+      observed: 1957
+      end: 1957-06-21
+    - role: director
+      title: Chairman
+      start: 1957-06-21
+      end: 1970
+    sources:
+    - https://dspace.njstatelib.org/items/a3665c81-ebbc-40e2-b56a-62a1207f5cf9
+    - https://dspace.njstatelib.org/items/3ede2d40-c257-458b-8f50-e8c3cbd7ca68
+    - https://dspace.njstatelib.org/items/91126fdf-c2c3-464f-9a90-2d93ca705ad3
+    - https://dspace.njstatelib.org/items/b602d2a6-2d03-4c7f-a1e3-f97231bce75b
+    - https://dspace.njstatelib.org/items/7608f71d-4139-4a48-80cf-f4241429525c
+  - name: Paul L. Troast
+    seat: public
+    start: 1949-02-14
+    end: 1957-05-06
+    expires: 1952-02-14
+    notes: Of Clifton. One of the three original members, appointed February 14, 1949 for the term ending February 14, 1952; designated chairman March 31, 1949 and served as chairman "for more than eight years". The end is the appointment of his successor, Angus M. Harris.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1949-03-31
+      end: 1957-05-06
+    sources:
+    - https://dspace.njstatelib.org/items/678a6ba1-c814-45c9-a484-74b57d421dd8
+    - https://dspace.njstatelib.org/items/91126fdf-c2c3-464f-9a90-2d93ca705ad3
+  - name: Maxwell Lester Jr.
+    seat: public
+    start: 1949-03-31
+    end: 1956-07-19
+    notes: Of Summit. One of the three original members, appointed March 31, 1949 for the term ending March 31, 1951 and reappointed April 25, 1951 for five years; elected treasurer April 5, 1949 (and secretary December 28, 1949). Served until his successor, Cornelius E. Gallagher, was appointed July 19, 1956.
+    roles:
+    - title: Treasurer
+      start: 1949-04-05
+      end: 1956-07-19
+    sources:
+    - https://dspace.njstatelib.org/items/678a6ba1-c814-45c9-a484-74b57d421dd8
+    - https://dspace.njstatelib.org/items/3ede2d40-c257-458b-8f50-e8c3cbd7ca68
+  - name: George F. Smith
+    seat: public
+    start: 1949-03-31
+    end: 1954-07-29
+    expires: 1954-03-31
+    notes: Of Metuchen. One of the three original members, appointed March 31, 1949 for the term ending March 31, 1954, and designated vice chairman that day; resigned July 29, 1954.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 1949-03-31
+      end: 1954-07-29
+    sources:
+    - https://dspace.njstatelib.org/items/678a6ba1-c814-45c9-a484-74b57d421dd8
+    - https://dspace.njstatelib.org/items/a3665c81-ebbc-40e2-b56a-62a1207f5cf9
 - id: 34-turnpike-executive-director
   type: authority_executive
   name: New Jersey Turnpike Authority Executive Director
   selection: hired
   appointed_by: 34-turnpike-board
   terms:
-  - name: James D. Carone
-    start: 2023-07-25
-    end: 2026-02-09
-    notes: Acting executive director from spring 2023; the appointment was announced at the July 25, 2023 meeting. Retired.
-    sources:
-    - https://dspace.njstatelib.org/items/c1d12945-596c-48d1-b4fb-ea300c4aef3e
-    - https://www.njta.gov/document/minutes-bm-1-27-2026/
   - name: Kris Kolluri
     start: 2026-02-09
-    notes: Appointed by the board on January 27, 2026 (Resolution 2026-01-034), on Governor Sherrill's recommendation, effective February 9, at a salary of one dollar. Also President and CEO of NJ TRANSIT.
+    notes: Appointed by the board on January 27, 2026 (Resolution 2026-01-034), on Governor Sherrill's recommendation, effective February 9, at a salary of one dollar. Also President and CEO of NJ TRANSIT; earlier Commissioner of Transportation and the board's chairman (2006–2008).
     sources:
     - https://www.njta.gov/document/minutes-bm-1-27-2026/
     - https://www.njta.gov/about/leadership/kris-kolluri-esq-executive-director/
     - https://www.nj.gov/govelect/news/20260108b.shtml
+  - name: James D. Carone
+    start: 2023-07-25
+    end: 2026-02-09
+    notes: Appointed executive director at the July 25, 2023 meeting, after serving as acting executive director. Retired.
+    sources:
+    - https://dspace.njstatelib.org/items/c1d12945-596c-48d1-b4fb-ea300c4aef3e
+    - https://www.njta.gov/document/minutes-bm-1-27-2026/
+  - name: James D. Carone
+    acting: true
+    start: 2023-06-30
+    end: 2023-07-25
+    notes: Listed as acting executive director from the May 23, 2023 meeting, while John M. Keller, who retired June 30, 2023, was on leave; the start is Keller's last day.
+    sources:
+    - https://dspace.njstatelib.org/items/fc91d55e-711c-4a90-a278-411a8697844f
+    - https://dspace.njstatelib.org/items/82f81a54-99cd-44ab-b046-40583f2a0dc8
+    - https://dspace.njstatelib.org/items/c1d12945-596c-48d1-b4fb-ea300c4aef3e
+  - name: John M. Keller
+    start: 2018-04-09
+    end: 2023-06-30
+    notes: The board approved his appointment on March 24, 2018 (minutes dated so), "effective April 9, 2018 or consistent with the expiration of the veto period". Announced March 28, 2023 that he would step down and retire as of June 30, 2023.
+    sources:
+    - https://dspace.njstatelib.org/items/d6c755eb-119d-4e26-9fb1-ffef7d723291
+    - https://dspace.njstatelib.org/items/9079f2f2-0aea-4630-badb-07736af05587
+    - https://dspace.njstatelib.org/items/82f81a54-99cd-44ab-b046-40583f2a0dc8
+  - name: John O'Hern
+    acting: true
+    start: 2018-01-01
+    end: 2018-04-09
+    notes: Chief operating officer, named acting executive director effective January 1, 2018 (December 19, 2017 minutes).
+    sources:
+    - https://dspace.njstatelib.org/items/e75e0ab0-6763-4a3f-94bd-7d3676b796fe
+    - https://dspace.njstatelib.org/items/d6c755eb-119d-4e26-9fb1-ffef7d723291
+  - name: Joseph W. Mrozek
+    observed: 2014-03-25
+    end: 2018-01-01
+    notes: Named in the personnel agenda of February 25, 2014 to succeed Veronique Hakim; executive director at the March 25, 2014 meeting (the start date isn't in the minutes). Succeeded by an acting executive director from January 1, 2018.
+    sources:
+    - https://dspace.njstatelib.org/items/6f9ccbcb-d863-4c87-b15c-96a6fbd12ed1
+    - https://dspace.njstatelib.org/items/96d7b741-ed60-4b7b-b56b-be6ac6be8ed5
+    - https://dspace.njstatelib.org/items/e75e0ab0-6763-4a3f-94bd-7d3676b796fe
+  - name: Veronique Hakim
+    start: 2010-09-01
+    end: 2014-03-01
+    notes: Called Ronnie Hakim. Hired June 29, 2010 to replace Diane Gutierrez-Scaccetti, who stayed through August 31, 2010; the start is inferred from that. Left to become NJ TRANSIT's executive director, effective March 1, 2014 (NJ TRANSIT's February 24, 2014 minutes).
+    sources:
+    - https://dspace.njstatelib.org/items/45a8e73c-d8de-44f4-b098-c89c7112bab0
+    - https://dspace.njstatelib.org/items/4b819828-7efd-47f2-b448-fc7bad21c8ad
+    - https://dspace.njstatelib.org/items/6f9ccbcb-d863-4c87-b15c-96a6fbd12ed1
+    - https://dspace.njstatelib.org/items/18b53832-c2ca-4d3d-9dd2-eaeb90be5c06
+  - name: Diane Gutierrez-Scaccetti
+    start: 2008-09-09
+    end: 2010-09-01
+    notes: Deputy executive director, named executive director effective September 9, 2008. Her departure was announced June 29, 2010; she stayed through August 31, 2010. Later Commissioner of Transportation and the board's chair (2018–2024).
+    sources:
+    - https://dspace.njstatelib.org/items/c8d046c3-7735-4518-8c17-6fc4a2ba44ae
+    - https://dspace.njstatelib.org/items/45a8e73c-d8de-44f4-b098-c89c7112bab0
+  - name: Kenneth Rotter
+    acting: true
+    start: 2008-06-30
+    end: 2008-09-09
+    notes: Acting executive director from June 30, 2008 until Diane Gutierrez-Scaccetti's appointment (September 9, 2008 minutes).
+    sources:
+    - https://dspace.njstatelib.org/items/7bb97296-4419-4995-b40f-d2fa3c0fb798
+    - https://dspace.njstatelib.org/items/c8d046c3-7735-4518-8c17-6fc4a2ba44ae
+  - name: Michael Lapolla
+    start: 2002
+    end: 2008-06-30
+    notes: Executive director in the 2001 annual report, sent in 2002, after Governor McGreevey removed Edward Gross; the start year is inferred. Resigned by letter of July 2, 2008, effective July 5; an acting executive director served from June 30, 2008.
+    sources:
+    - https://dspace.njstatelib.org/items/567c21b7-4835-4b9e-b2d3-53108be917d7
+    - https://www.southjersey.com/article/6055/NJ-Appoints-EZPass-Manager-
+    - https://dspace.njstatelib.org/items/7bb97296-4419-4995-b40f-d2fa3c0fb798
+    - https://dspace.njstatelib.org/items/c8d046c3-7735-4518-8c17-6fc4a2ba44ae
+  - name: Edward Gross
+    observed: 1998-04-01
+    end: 2002
+    notes: Executive director in the 1997–2000 annual reports (the 1997 report's letter is dated April 1, 1998); when he started isn't in the sources found (he was acting Commissioner of Insurance in June 1994). Removed by Governor McGreevey in 2002 (South Jersey Magazine, May 1, 2002).
+    sources:
+    - https://dspace.njstatelib.org/items/b1fc366c-f6df-4730-b504-5232ec37a426
+    - https://dspace.njstatelib.org/items/d69a4e43-2142-4d92-8bec-2da47d741f1f
+    - https://dspace.njstatelib.org/items/5ed7cc5f-1953-42ab-b165-7e3c0288140b
+    - https://www.southjersey.com/article/6055/NJ-Appoints-EZPass-Manager-
+  - name: Donald L. Watson
+    observed: 1990-05-16
+    end: 1994
+    notes: Executive director under chairman David J. Goldberg at a May 16, 1990 hearing, and in hearings and New Jersey Register notices through October 22, 1993. When he left isn't in the sources found; the end is inferred from the end of Goldberg's chairmanship.
+    sources:
+    - https://dspace.njstatelib.org/items/3b474fbb-2c04-4af5-a91f-0990c66d668e
+    - https://dspace.njstatelib.org/items/b206b906-227c-47ba-bc17-ec24697fa740
+    - https://dspace.njstatelib.org/items/30a06e36-758c-4e6d-ab57-4286584b6b28
+  - name: Frank B. Holman
+    start: 1988-02-05
+    end: 1990
+    notes: Hired December 7, 1987 as senior executive, to become executive director when William J. Flanagan retired February 5, 1988. Signed the authority's New Jersey Register notices through the issue of January 16, 1990; Donald L. Watson was executive director by May 16, 1990, so the end is inferred.
+    sources:
+    - https://dspace.njstatelib.org/items/f99e5a49-2d9c-4d38-8ffe-e8516c5c1feb
+    - https://dspace.njstatelib.org/items/f7d21844-83f2-4258-acea-89799447abc7
+    - https://dspace.njstatelib.org/items/3b474fbb-2c04-4af5-a91f-0990c66d668e
+  - name: William J. Flanagan
+    start: 1962-04-12
+    end: 1988-02-05
+    notes: Former Hudson County sheriff and deputy mayor of Jersey City. Assumed the post April 12, 1962; retired February 5, 1988.
+    sources:
+    - https://dspace.njstatelib.org/items/929d4109-46e4-4611-8066-8025c9df5179
+    - https://dspace.njstatelib.org/items/f99e5a49-2d9c-4d38-8ffe-e8516c5c1feb
+  - name: W. W. Wanamaker
+    start: 1954-04-12
+    end: 1962-04-12
+    notes: Executive director again "from April 12, 1954"; last listed in the 1961 annual report. The end is William J. Flanagan's start.
+    sources:
+    - https://dspace.njstatelib.org/items/a3665c81-ebbc-40e2-b56a-62a1207f5cf9
+    - https://dspace.njstatelib.org/items/002026e4-ee3f-4577-9758-ec34ea77655c
+    - https://dspace.njstatelib.org/items/929d4109-46e4-4611-8066-8025c9df5179
+  - name: Thomas R. Lowrie
+    acting: true
+    start: 1951-12-05
+    end: 1954-04-12
+    notes: The authority's real estate consultant; acting executive director from December 5, 1951 until W. W. Wanamaker returned April 12, 1954.
+    sources:
+    - https://dspace.njstatelib.org/items/f903330a-5892-4417-a2ce-27e95f71c344
+    - https://dspace.njstatelib.org/items/a3665c81-ebbc-40e2-b56a-62a1207f5cf9
+    - https://dspace.njstatelib.org/items/91126fdf-c2c3-464f-9a90-2d93ca705ad3
+  - name: W. W. Wanamaker
+    start: 1949-12-05
+    end: 1951-12-05
+    notes: General W. W. Wanamaker, the first executive director, appointed December 5, 1949; resigned at the close of 1951 for private industry (the 1951 report's chart says "Until Dec. 5, 1951").
+    sources:
+    - https://dspace.njstatelib.org/items/678a6ba1-c814-45c9-a484-74b57d421dd8
+    - https://dspace.njstatelib.org/items/f903330a-5892-4417-a2ce-27e95f71c344

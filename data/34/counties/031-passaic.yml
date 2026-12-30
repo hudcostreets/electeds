@@ -21,6 +21,8 @@ notes: |-
   Changes during 2026: Bartlett resigned in June to become general counsel of the Gateway Development Commission, and Veliky was appointed to his seat. James had already declined to run again, then died Aug 27. Tasić became eligible to take office after certification but chose to wait until Jan 1 (NJ Globe, Dec 2) so Veliky can finish the year in Bartlett's seat. Nov 2026: Cruz re-elected. Approximate totals from a TAPinto search snippet (the page returns 403): Cruz 82,205, Veliky 81,931, Ed Leonard (R) 45,105, John Rodriguez (R) 44,945. Unexpired term: Tasić 81,294 to 44,858 for Marko Kopec (R; also spelled Kopic). No certified totals found; NJ Globe confirms the D sweep. Conflict: one Globe item says Veliky ran for the 'remaining two years' of James's term, but the Jul 22 preview and Dec 2 Globe articles say a full three-year term; I used full term. Nov 2025: Ramaglia and Schratz were elected, replacing Pat Lepore (retired) and Terry Duffy (lost party support); sworn in Jan 7, 2026. Lazzara (Director) and Cruz (Deputy Director) are from the Jan 2026 InsiderNJ release. Adamo was elected in 2024 to the open seat after Richard Berdnik's death; term ends 2027. Wikipedia is stale: it still lists James. The county site returns 403.
 
   Vacancy (at-large): James (who had already declined to seek re-election) died 2026-08-27; Democrats chose not to appoint a caretaker; Nick Veliky fills the seat for a full term from 2027-01-01.
+
+  Past prosecutors (researched 2026-12-30): 1858–1881 from the Senate Journals in the State Library's DSpace and the biographies in Clayton's History of Bergen and Passaic Counties (1882); 1881–1921 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1921, 1926, 1955 on) and the Legislature's nominations data (1996 on); the 1929 Legislative Manual and 1996 State Official Directory; news reports. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1858 (Clayton names Elias B. D. Ogden and Aaron S. Pennington without dates); 1931–1955 (Arthur C. Dunn held the office until Manfield G. Amlicke was named on March 27, 1944, and Donald G. Collester until Bernard L. Stafford in 1955, their other dates not found; the Senate Journals of 1927–43 and 1945–52 aren't online); and the exact dates of the 1995 change from Joseph A. Falcone to Ronald S. Fava and of Fava's leaving in 2001.
 offices:
 - id: 34031-commissioner
   type: county_commissioner
@@ -111,13 +113,254 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Absalom B. Woodruff
+    start: 1858
+    end: 1863-03-18
+    basis: secondary
+    notes: Clayton's History of Bergen and Passaic Counties (1882) says he was appointed by Governor Newell and served five years, declining reappointment (the scan garbles the years as "1868 to 1868"). The 1863 nomination of John Hopper gives the end of his term as March 18, 1863.
+    sources:
+    - https://archive.org/details/historybergenan00nelsgoog
+    - https://dspace.njstatelib.org/items/c59fc6a4-e298-4518-9bd1-c4dc27985953
+  - name: John Hopper
+    start: 1863-03-18
+    end: 1868-04-07
+    nominated: 1863-02-19
+    confirmed: 1863-02-19
+    basis: official
+    notes: Nominated by Governor Parker "vice Absalom B. Woodruff, whose term will expire on the 18th day of March, 1863", and confirmed the same day, 19–0 (Senate Journal). The 1868 nomination of his successor says his term had expired; he held over until Williams's confirmation (end inferred). Clayton's civil list has him in the State Senate in 1867–69.
+    sources:
+    - https://dspace.njstatelib.org/items/c59fc6a4-e298-4518-9bd1-c4dc27985953
+    - https://dspace.njstatelib.org/items/b5c494a4-a187-4310-a120-fe2c4743a40c
+  - name: Henry A. Williams
+    start: 1868-04-07
+    end: 1871-04-05
+    nominated: 1868-03-17
+    confirmed: 1868-04-07
+    basis: official
+    notes: Nominated by Governor Ward (letter of March 16, read March 17, 1868) "vice John Hopper, whose term of office has expired"; confirmed April 7, 1868 (Senate Journal). Clayton's biography says he held the office three years and left on his election to the State Senate. The end is Hopper's confirmation "vice Henry A. Williams" (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/b5c494a4-a187-4310-a120-fe2c4743a40c
+    - https://archive.org/details/historybergenan00nelsgoog
+  - name: John Hopper
+    start: 1871-04-05
+    end: 1874-02-02
+    nominated: 1871-03-08
+    confirmed: 1871-04-05
+    basis: official
+    notes: Nominated by Governor Randolph "vice Henry A. Williams"; reported March 23 and confirmed April 5, 1871 (Senate Journal). Left on his election to the State Senate (the 1874 nomination of Woodruff "in place of John Hopper, who has been elected to the State Senate, and has been admitted as a member thereof").
+    sources:
+    - https://dspace.njstatelib.org/items/fdd7ba4a-13a5-41f4-adec-24ed25671c6a
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+  - name: Absalom B. Woodruff
+    start: 1874-02-02
+    end: 1879-01-22
+    nominated: 1874-01-29
+    confirmed: 1874-02-02
+    basis: official
+    notes: Nominated by Governor Parker in place of John Hopper; confirmed February 2, 1874 (Senate Journal).
+    sources:
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+  - name: Absalom B. Woodruff
+    start: 1879-01-22
+    end: 1881
+    nominated: 1879-01-20
+    confirmed: 1879-01-22
+    basis: official
+    notes: Renominated ("re-appointed") by Governor McClellan and confirmed January 22, 1879 (Senate Journal). The 1882 Legislative Manual lists Eugene Stevenson with a term to 1886, i.e. from 1881; the end is inferred from that (the Legislative Manual runs carry on from Stevenson).
+    sources:
+    - https://dspace.njstatelib.org/items/4274c7fc-4f63-40f4-a5b2-f4fd41d0aae0
+    - https://archive.org/details/manualoflegislat1882mull
+  - name: Eugene Stevenson
+    start: 1881
+    end: 1886
+    basis: official
+    notes: Listed in the Legislative Manuals of 1882–1886, the term running out in 1886; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1886mull
+  - name: William B. Gourley
+    start: 1886
+    end: 1891
+    basis: official
+    notes: Listed in the Legislative Manuals of 1887–1891, the term running out in 1891; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1887mull
+    - https://archive.org/details/manualoflegislat1891mull
+  - name: William B. Gourley
+    start: 1891
+    end: 1896
+    basis: official
+    notes: Listed in the Legislative Manuals of 1892–1896, the term running out in 1896; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1892mull
+    - https://archive.org/details/manualoflegislat1896mull
+  - name: Eugene Emley
+    start: 1896
+    end: 1901
+    basis: official
+    notes: Listed in the Legislative Manuals of 1897–1901, the term running out in 1901; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1897mull
+    - https://archive.org/details/manualoflegislat1901mull
+  - name: Eugene Emley
+    start: 1901
+    end: 1906
+    basis: official
+    notes: Listed in the Legislative Manuals of 1902–1906, the term running out in 1906; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1902mull
+    - https://archive.org/details/manualoflegislat1906mull
+  - name: Eugene Emley
+    start: 1906
+    end: 1911
+    basis: official
+    notes: Listed in the Legislative Manuals of 1908–1911, the term running out in 1911; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1908mull
+    - https://archive.org/details/manualoflegislat1911mull
+  - name: Michael Dunn
+    start: 1911
+    end: 1916
+    basis: official
+    notes: Listed in the Legislative Manuals of 1912–1916, the term running out in 1916; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1912mull
+    - https://archive.org/details/manualoflegislat1916mull
+  - name: Michael Dunn
+    start: 1916
+    end: 1921-04-06
+    basis: official
+    notes: Listed in the Legislative Manuals of 1917–1921, the term running out in 1921; the start is five years before that, the term the 1844 Constitution set. The end is the confirmation of J. Willard De Yoe, nominated "to succeed Michael Dunn".
+    sources:
+    - https://archive.org/details/manualoflegislat1917mull
+    - https://archive.org/details/manualoflegislat1921mull
+    - https://dspace.njstatelib.org/items/c38b73fc-a58c-4176-a838-5eb83ea91bfb
+  - name: J. Willard De Yoe
+    start: 1921-04-06
+    end: 1926-04-01
+    nominated: 1921-04-04
+    confirmed: 1921-04-06
+    basis: official
+    notes: Nominated by Governor Edwards "to succeed Michael Dunn" (letter of April 4) and confirmed April 6, 1921, 17–0 (Senate Journal). The end is Barnitt's confirmation "to succeed J. Willard De Yoe" (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/c38b73fc-a58c-4176-a838-5eb83ea91bfb
+  - name: J. Vincent Barnitt
+    start: 1926-04-01
+    end: 1931
+    nominated: 1926-03-31
+    confirmed: 1926-04-01
+    basis: official
+    notes: Governor Moore's first nominee to succeed De Yoe, Bernard L. Stafford (nominated March 8, 1926), was withdrawn March 17. Barnitt was nominated March 31 and confirmed April 1, 1926 (Senate Journal). The 1929 Legislative Manual gives his term as running to 1931; the end is that year, inferred (Senate Journals for 1927–43 aren't online).
+    sources:
+    - https://dspace.njstatelib.org/items/72461dbb-c971-4dd5-8d4c-508fa71ef9dd
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Bernard L. Stafford
+    start: 1955-01-31
+    end: 1958-05-12
+    nominated: 1955-01-11
+    confirmed: 1955-01-31
+    basis: official
+    notes: Nominated by Governor Meyner "to succeed Donald G. Collester" (Senate Journal). Died in office; Thevos was nominated in May 1958 "to succeed Bernard L. Stafford (deceased)". The date of death isn't given; the end is Thevos's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/fe2a2366-3718-4c69-8906-f4d43f93ffe5
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+  - name: John G. Thevos
+    start: 1958-05-12
+    end: 1963-04-22
+    nominated: 1958-05-12
+    confirmed: 1958-05-12
+    basis: official
+    notes: Nominated and confirmed May 12, 1958, "to succeed Bernard L. Stafford (deceased)" (Senate Journal).
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+  - name: John G. Thevos
+    start: 1963-04-22
+    end: 1970-03-16
+    nominated: 1963-03-25
+    confirmed: 1963-04-22
+    basis: official
+    notes: Reappointed (Senate Journal). Renominated April 8, 1968 and April 2, 1969, with no vote recorded; nominated a Superior Court judge on August 6, 1969, effective January 1, 1970 (confirmation not checked). The end is Gourley's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/86d36e3d-0062-4838-91ed-c89c93716ecd
+    - https://dspace.njstatelib.org/items/8feeb1b4-c7ae-4409-8ffb-fedf8b7b571c
+    - https://dspace.njstatelib.org/items/7415fb93-c717-4a91-8ef8-4ed00099b7e1
+  - name: Joseph D. J. Gourley
+    start: 1970-03-16
+    end: 1975-05-27
+    nominated: 1970-03-09
+    confirmed: 1970-03-16
+    basis: official
+    notes: Nominated by Governor Cahill; reported March 12 and confirmed March 16, 1970 (Senate Journal). The end is Humphreys's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/1a5b6dac-8c7e-431e-a4a2-e83f01b1edbb
+  - name: Burrell Ives Humphreys
+    start: 1975-05-27
+    end: 1980-08-04
+    nominated: 1975-04-21
+    confirmed: 1975-05-27
+    basis: official
+    notes: Nominated by Governor Byrne; reported and confirmed May 27, 1975 (Senate Journal). The end is Falcone's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/6ba9b03d-53ca-408b-ade6-8ab876de64b0
+  - name: Joseph A. Falcone
+    start: 1980-08-04
+    end: 1995
+    nominated: 1980-06-23
+    confirmed: 1980-08-04
+    basis: official
+    notes: Nominated by Governor Byrne; reported July 28 and confirmed August 4, 1980 (Senate Journal). No reappointment appears in the 1983–87 journals. The end is Fava's start (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/23cc996f-8abe-40b7-923f-5916fcb7a873
+  - name: Ronald S. Fava
+    start: 1995
+    end: 2001
+    nominated: 1994-10-13
+    basis: official
+    notes: Nominated by Governor Whitman October 13, 1994 and reported November 21, 1994; the 1994 Senate Journal has no vote on him, and the 1995 journal isn't online. The State's Official Directory (1996 edition, compiled in 1995) lists him with a term expiring May 31, 2000, which puts the start around May 31, 1995. Still prosecutor in February 2001 (The Record, via Police1); named acting Passaic County Sheriff in 2001 when Sheriff Edwin Englehardt resigned in March (New Jersey Globe).
+    sources:
+    - https://dspace.njstatelib.org/items/1212b710-4678-42e3-8684-eba80f88837f
+    - https://dspace.njstatelib.org/handle/10929/73311
+    - https://www.police1.com/archive/articles/one-cop-fails-passaic-drug-screening-301-tests-performed-under-new-policybrsmallpaterson-njsmall-gZGuq77GBhNZARd7/
+    - https://newjerseyglobe.com/in-memoriam/ed-englehardt-longtime-passaics-sheriff-and-gop-leader-dies-at-93/
+    - https://newjerseyglobe.com/local/fava-wins-gop-primary-for-county-clerk/
+  - name: Boris Moczula
+    acting: true
+    start: 2001
+    end: 2002-09-12
+    basis: secondary
+    notes: First assistant prosecutor, acting by operation of law after Fava left (his Indiana University faculty bio says he held "the positions of Passaic County First Assistant Prosecutor and Acting Prosecutor"). Appellate Division opinions of November 2001 and 2002 name him Acting Passaic County Prosecutor (seen only in search excerpts; Justia and the Rutgers law library didn't serve them). Both dates are inferred, from Fava's leaving and Avigliano's confirmation.
+    sources:
+    - https://bcahs.indiana.edu/alcoholcourse/faculty/moczula-boris.html
+    - https://law.justia.com/cases/new-jersey/appellate-division-published/2001/a0591-99-opn.html
+    - https://law.justia.com/cases/new-jersey/appellate-division-published/2002/a3633-99-opn.html
+  - name: James F. Avigliano
+    start: 2002-09-12
+    end: 2009-06-25
+    nominated: 2002-09-09
+    confirmed: 2002-09-12
+    basis: official
+    notes: Nominated by Governor McGreevey; swearing-in date not found, so the start is the confirmation. Held over after his term until Valdes's confirmation (end inferred).
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2002data/dbase.zip
   - name: Camelia M. Valdes
     start: 2009-06-25
+    end: 2015-06-25
+    nominated: 2009-03-16
+    confirmed: 2009-06-25
+    basis: official
+    notes: Nominated by Governor Corzine and confirmed June 25, 2009; her swearing-in date wasn't found, so the start is the confirmation (Seton Hall's bio says she became prosecutor in 2009).
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2008data/dbase.zip
+    - https://www.shu.edu/documents/valdes-bio.pdf
+  - name: Camelia M. Valdes
+    start: 2015-06-25
     nominated: 2015-06-15
     confirmed: 2015-06-25
     expires: 2020-06-25
     basis: official
-    notes: Nominated by Governor Corzine and confirmed June 25, 2009 (the start here; her swearing-in date wasn’t found), and reappointed by Governor Christie in 2015. That term ran out in mid-2020 (the date here counts from her confirmation). Governor Murphy renominated her in 2021 and 2022, but the Senate never took the nominations up.
+    notes: Reappointed by Governor Christie (nominated June 15, confirmed June 25, 2015); the start is the confirmation. That term ran out in mid-2020 (the date here counts from her confirmation). Governor Murphy renominated her in 2021 and 2022, but the Senate never took the nominations up.
     sources:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://www.rlsmedia.com/article/orange-nj-man-charged-deadly-route-21-crash-near-passaic-school

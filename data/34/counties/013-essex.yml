@@ -19,6 +19,8 @@ notes: |-
   Board titles are President/Vice President. Murray-Thomas elected 2026 Vice President (Jersey Bee, 2026-01-21); Pomares is described as board president in June 2026 NJ Globe coverage (no direct report of the Jan 2026 vote found). All nine seats (concurrent 3-year terms) and the County Executive were on the Nov 2026 ballot (Clarity 127486, updated 2026-11-18): DiVincenzo re-elected to a 7th term 187,540 to 34,355 over Maritza Mathews (R); at-large McGrath 171,681, Engel 169,331, Richardson 165,848 (incumbent), Yasin 165,090 beat four Republicans (~36-40k each); D1 Pichardo and D2 Murray-Thomas and D3 Muhammad unopposed; D4 Luciano 40,487 to Adam Kraemer 21,861; D5 Pomares 41,850 to Frank Contella 11,418. Retiring/not returning: Mercado, Cooper, Gill, Graham, Sebold. Sheriff Jones (D) term ends 2027 (not on the 2026 ballot). The Essex Clerk's district page (ecfnj.com) lists outdated members (e.g. Richardson in D2). The Essex Clerk's results page did not yet link the 2026 general (Clarity ID found by probing).
 
   Commissioner-district boundaries: No Essex County GIS service with commissioner districts was found. NJOGIS's statewide election-district layer has a COCOM_DIST field (filter where=COUNTY='Essex', dissolve on COCOM_DIST '01'-'05'; 550 EDs; data last edited 2021-11-24). Its composition matches the Essex Clerk's district listing exactly (D1 Newark 78 EDs; D2 Newark 53 + Irvington + Maplewood; D3 Newark West Ward 31 + East Orange + Orange + South Orange; D4 Caldwell, Cedar Grove, Essex Fells, Fairfield, Livingston, Millburn, North Caldwell, Roseland, Verona, West Caldwell, West Orange; D5 Belleville, Bloomfield, Glen Ridge, Montclair, Nutley), and D4/D5 are whole municipalities, so the outer lines are reliable. Checked against the Nov 2026 ballots (Clarity 127486, precincts by commissioner race): every voting district in both has the same commissioner district, except Newark's Central Ward 41 (District 1 in the layer, 2 on the ballot; it may have been renumbered). The 2026 ballot has 25 more voting districts than the layer (splits in Newark, East Orange, Montclair and North Caldwell).
+
+  Past prosecutors (researched 2026-12-30): 1852–1883 from William H. Shaw's History of Essex and Hudson Counties (1884), checked against the 1872 Senate Journal in the State Library's DSpace; 1883–1922 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1922, 1953 on) and the Legislature's nominations data (1996 on); the 1929 Legislative Manual; acting prosecutors from the office's history page and Governor's and Attorney General's releases. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1852 (Shaw's list goes back to 1812, but the scan's dates before 1852 are unreadable); 1946–1953 (Edward Gaulkin was prosecutor in 1951, and Charles V. Webb Jr.'s first appointment isn't dated; the Senate Journals of 1945–52 aren't online); and any acting prosecutor in 1967 and 1977–78.
 areas:
 - id: 34013-commissioner-district-1
   kind: commissioner_district
@@ -184,6 +186,317 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: J. Van Arsdale
+    start: 1852-02-18
+    end: 1857
+    basis: secondary
+    notes: Shaw's History of Essex and Hudson Counties (1884) lists him "commissioned February 18, 1852", with only his first initial. The end is Cortlandt Parker's year (inferred).
+    sources:
+    - https://archive.org/details/historyofessexh01shaw
+  - name: Cortlandt Parker
+    start: 1857
+    end: 1862-03-14
+    basis: secondary
+    notes: Shaw's biography says he entered the office in 1857 and retired from it in 1867; Shaw's list gives his commissions as March 19 (the year is garbled in both scans) and March 14, 1862.
+    sources:
+    - https://archive.org/details/historyofessexh01shaw
+    - https://archive.org/details/historyofessexhu01shaw_0
+  - name: Cortlandt Parker
+    start: 1862-03-14
+    end: 1867-03
+    basis: secondary
+    notes: Recommissioned March 14, 1862 (Shaw's list). The end is Titsworth's start.
+    sources:
+    - https://archive.org/details/historyofessexh01shaw
+  - name: Caleb S. Titsworth
+    start: 1867-03
+    end: 1872-03-19
+    basis: secondary
+    notes: Shaw's biography says he resigned as Newark city counsel in March 1867 to take up the office, served a full five-year term, and was then superseded. Governor Parker's 1872 nomination of Abeel gives the end of his term as March 19, 1872 (the Senate Journal's OCR spells him "Caleb G."; Shaw writes Caleb S. throughout).
+    sources:
+    - https://archive.org/details/historyofessexh01shaw
+    - https://dspace.njstatelib.org/items/7f00f3b1-7784-4478-9c7e-bc8ed3c9663f
+  - name: Gustavus N. Abeel
+    start: 1872-03-19
+    end: 1877
+    nominated: 1872-02-06
+    confirmed: 1872-02-06
+    basis: official
+    notes: Nominated by Governor Parker "vice Caleb G. Titsworth, whose term will expire on the nineteenth day of March, 1872", and confirmed the same day under suspended rules, 19–0 (Senate Journal). The start is the end of Titsworth's term.
+    sources:
+    - https://dspace.njstatelib.org/items/7f00f3b1-7784-4478-9c7e-bc8ed3c9663f
+  - name: Gustavus N. Abeel
+    start: 1877
+    end: 1883-01-16
+    basis: secondary
+    notes: Reappointed in 1877 (Shaw). Renominated in 1882 when the term ran out; the Senate didn't confirm, and Judge Depue continued him in office until his successor, Oscar Keen, was commissioned January 16, 1883 (Shaw's biography and list). The Legislative Manual runs carry on from Keen.
+    sources:
+    - https://archive.org/details/historyofessexh01shaw
+  - name: Oscar Keen
+    start: 1883-01-16
+    end: 1888
+    basis: official
+    notes: Commissioned January 16, 1883 (Shaw's History of Essex and Hudson Counties); the start is that day. Listed in the Legislative Manuals of 1884–1888, the term running out in 1888; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/historyofessexh01shaw
+    - https://archive.org/details/manualoflegislat1884mull
+    - https://archive.org/details/manualoflegislat1888mull
+  - name: Elvin W. Crane
+    start: 1888
+    end: 1894
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1889 Manual lists the appointment so, and the 1888 Manual still lists the predecessor, so the start is 1888. Confirmed for a term running out in 1894; the Legislative Manuals of 1890–1894 list it.
+    sources:
+    - https://archive.org/details/manualoflegislat1889mull
+    - https://archive.org/details/manualoflegislat1890mull
+    - https://archive.org/details/manualoflegislat1894mull
+  - name: Elvin W. Crane
+    start: 1894
+    end: 1899
+    basis: official
+    notes: Listed in the Legislative Manuals of 1895–1899, the term running out in 1899; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1895mull
+    - https://archive.org/details/manualoflegislat1899mull
+  - name: Chandler W. Riker
+    start: 1899
+    end: 1904
+    basis: official
+    notes: Listed in the Legislative Manuals of 1900–1904, the term running out in 1904; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1900mull
+    - https://archive.org/details/manualoflegislat1904mull
+  - name: Henry Young
+    start: 1904
+    end: 1908
+    basis: official
+    notes: Listed in the Legislative Manuals of 1905–1908, the term running out in 1909; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1905mull
+    - https://archive.org/details/manualoflegislat1908mull
+  - name: Wilbur A. Mott
+    start: 1908
+    end: 1913
+    basis: official
+    notes: Listed in the Legislative Manuals of 1909–1913, the term running out in 1913; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1909mull
+    - https://archive.org/details/manualoflegislat1913mull
+  - name: Louis Hood
+    start: 1913
+    end: 1914
+    basis: official
+    notes: Listed in the 1914 Legislative Manual, the term running out in 1918; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1914mull
+  - name: Frederick F. Guild
+    start: 1914
+    end: 1916
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1915 Manual lists the appointment so, and the 1914 Manual still lists the predecessor, so the start is 1914. Confirmed for a term running out in 1920, as the 1916 Legislative Manual lists. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1915mull
+    - https://archive.org/details/manualoflegislat1916mull
+  - name: Jacob L. Newman
+    start: 1916
+    end: 1917
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1917 Manual lists the appointment so, and the 1916 Manual still lists the predecessor, so the start is 1916.
+    sources:
+    - https://archive.org/details/manualoflegislat1917mull
+  - name: J. Henry Harrison
+    start: 1917
+    end: 1922-02-06
+    basis: official
+    notes: Listed in the Legislative Manuals of 1918–1922, the term running out in 1922; the start is five years before that, the term the 1844 Constitution set. The end is the confirmation of John O. Bigelow.
+    sources:
+    - https://archive.org/details/manualoflegislat1918mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/ef4007c2-9b42-4ed4-86dd-8b081c0b8531
+  - name: John O. Bigelow
+    start: 1922-02-06
+    end: 1927
+    nominated: 1922-01-30
+    confirmed: 1922-02-06
+    basis: official
+    notes: Governor Edwards's first nominee, James R. Nugent (nominated January 16, 1922), was rejected 3–17 on January 23. Bigelow was nominated January 30 and confirmed February 6, 1922, 17–0 (Senate Journal). The 1929 Legislative Manual's biography says he resigned in 1927 to become counsel to the Public Utility Commission; the end is that year.
+    sources:
+    - https://dspace.njstatelib.org/items/ef4007c2-9b42-4ed4-86dd-8b081c0b8531
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Joseph L. Smith
+    start: 1927
+    end: 1933
+    basis: official
+    notes: The 1929 Legislative Manual lists him (Dem) with a term to 1932. The start is the year Bigelow resigned and the end the year Wachenfeld took over; both inferred (Senate Journals for 1927–43 aren't online).
+    sources:
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: William A. Wachenfeld
+    start: 1933
+    end: 1946
+    basis: official
+    notes: The Senate's 1969 resolution on his death says he was Prosecutor of Essex County from 1933 to 1946, when he was appointed to the Supreme Court (after serving as assistant prosecutor 1921–24).
+    sources:
+    - https://dspace.njstatelib.org/items/7415fb93-c717-4a91-8ef8-4ed00099b7e1
+  - name: Charles V. Webb Jr.
+    start: 1953-12-21
+    end: 1959-07-27
+    nominated: 1953-12-04
+    confirmed: 1953-12-21
+    basis: official
+    notes: Renominated "to succeed himself" (Senate Journal); his first appointment isn't in the journals online (1948–52 are missing). The end is Byrne's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/aec13828-bb12-4f56-8437-f641eee52ca9
+  - name: Brendan T. Byrne
+    start: 1959-07-27
+    end: 1964-08-17
+    nominated: 1959-05-25
+    confirmed: 1959-07-27
+    basis: official
+    notes: Nominated by Governor Meyner to succeed Charles V. Webb, Jr. (Senate Journal); the office's history calls him the 25th Prosecutor of Essex County.
+    sources:
+    - https://dspace.njstatelib.org/items/eb9b6198-0331-4783-b417-f966b6ca4392
+    - https://njecpo.org/our-history/
+  - name: Brendan T. Byrne
+    start: 1964-08-17
+    end: 1967
+    nominated: 1964-04-20
+    confirmed: 1964-08-17
+    basis: official
+    notes: Reappointed (Senate Journal). The office's history says he served until 1967; who held the office between his leaving and Lordi's confirmation in January 1968 isn't known.
+    sources:
+    - https://dspace.njstatelib.org/items/985fd514-74fe-489c-a466-fb1486a8f802
+    - https://njecpo.org/our-history/
+  - name: Joseph P. Lordi
+    start: 1968-01-09
+    end: 1974-03-25
+    nominated: 1968-01-08
+    confirmed: 1968-01-09
+    basis: official
+    notes: Nominated by Governor Hughes to succeed Brendan T. Byrne; confirmed January 9, 1968 (Senate Journal, 1967 volume).
+    sources:
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+  - name: Joseph P. Lordi
+    start: 1974-03-25
+    end: 1977
+    nominated: 1974-03-18
+    confirmed: 1974-03-25
+    basis: official
+    notes: Reappointed (Senate Journal). Nominated chairman of the new Casino Control Commission on July 11, 1977 (Senate Journal); the end is that year, the day he left not found. Who acted until Coburn's confirmation in May 1978 isn't known.
+    sources:
+    - https://dspace.njstatelib.org/items/ce27bb60-02c6-427b-94c5-e956468040e8
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+  - name: Donald S. Coburn
+    start: 1978-05-18
+    end: 1981-03-23
+    nominated: 1978-05-11
+    confirmed: 1978-05-18
+    basis: official
+    notes: Nominated by Governor Byrne (Senate Journal). The end is Schneider's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/6c4b6911-31c5-4a39-9abe-f08475df953a
+  - name: George L. Schneider
+    start: 1981-03-23
+    end: 1986-07-31
+    nominated: 1981-03-23
+    confirmed: 1981-03-23
+    basis: official
+    notes: Nominated and confirmed March 23, 1981 (Senate Journal); the office's history gives his years as 1981 to 1986. The end is Tate's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/65850e8a-4de7-428a-aac7-299ce20ebbac
+    - https://njecpo.org/our-history/
+  - name: Herbert H. Tate Jr.
+    start: 1986-07-31
+    end: 1992
+    nominated: 1986-06-16
+    confirmed: 1986-07-31
+    basis: official
+    notes: Nominated by Governor Kean; reported July 24 and confirmed July 31, 1986 (Senate Journal). The office's history names Clifford J. Minor as his successor; the end is Minor's year (inferred; the 1992 journal isn't online).
+    sources:
+    - https://dspace.njstatelib.org/items/dd50ffa1-fa24-4d4a-aa23-29a536ccb37a
+    - https://njecpo.org/our-history/
+  - name: Clifford J. Minor
+    start: 1992
+    end: 1997-10-31
+    basis: official
+    notes: Nominated by Governor Florio in 1992 (New Jersey Globe); the State's Official Directory (1996 edition) gives his term's expiry as December 11, 1997, which puts the appointment around December 1992. Left office Friday, October 31, 1997 (Governor Whitman's release of October 28, 1997).
+    sources:
+    - https://newjerseyglobe.com/in-memoriam/clifford-minor-who-ran-against-cory-booker-in-2010-dies/
+    - https://dspace.njstatelib.org/handle/10929/73311
+    - https://dspace.njstatelib.org/items/96652acc-3f59-40f4-8dfa-07ee8c5083f8
+  - name: Donald C. Campolo
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 1997-10-31
+    end: 1998-01-12
+    basis: official
+    notes: An attorney in the Division of Criminal Justice, named interim prosecutor by Attorney General Peter Verniero until the Senate voted on Patricia A. Hurt; took over when Minor left on October 31, 1997. The end is Hurt's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/96652acc-3f59-40f4-8dfa-07ee8c5083f8
+  - name: Patricia A. Hurt
+    start: 1998-01-12
+    end: 1999-07-26
+    nominated: 1997-11-17
+    confirmed: 1998-01-12
+    basis: official
+    notes: Nominated by Governor Whitman; swearing-in date not found, so the start is the confirmation. Governor Whitman's statement of July 27, 1999 says she had directed Attorney General John J. Farmer, Jr. "last night" to supersede the Essex County Prosecutor.
+    sources:
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+    - https://dspace.njstatelib.org/items/95932f7b-193e-4f5c-be50-9e3e1fc09b63
+    - https://dspace.njstatelib.org/items/b42017d4-b0c9-4c72-a38b-486769a83284
+  - name: Donald C. Campolo
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 1999-07-26
+    end: 2003-10
+    basis: official
+    notes: Assistant Attorney General, named Acting Essex County Prosecutor by Attorney General John J. Farmer, Jr. when the Attorney General superseded the office (the Attorney General's 1999 report). Served until Paula T. Dow became acting prosecutor in October 2003 (the office's history lists Campolo, then Dow).
+    sources:
+    - https://dspace.njstatelib.org/handle/10929/31590
+    - https://dspace.njstatelib.org/items/b42017d4-b0c9-4c72-a38b-486769a83284
+    - https://njecpo.org/our-history/
+  - name: Paula T. Dow
+    start: 2003-10
+    end: 2010-01
+    nominated: 2004-03-08
+    confirmed: 2005-06-30
+    basis: official
+    notes: Acting prosecutor from October 2003; sworn in as prosecutor by Governor Codey in 2005 (the office's history; day not given). Left to become acting Attorney General on January 19, 2010.
+    sources:
+    - https://pub.njleg.gov/leg-databases/2004data/dbase.zip
+    - https://dspace.njstatelib.org/items/bcd60983-3c04-499e-85a7-e4adfaa26d10
+    - https://njecpo.org/our-history/
+    - https://www.nj.gov/oag/oag/ag_2010-2012_dow_bio.htm
+  - name: Robert D. Laurino
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2010-01
+    end: 2011-02-22
+    basis: official
+    notes: Chief assistant prosecutor, appointed acting prosecutor by Attorney General Paula T. Dow in January 2010 (the office's release on Murray's swearing-in).
+    sources:
+    - https://njecpo.org/carolyn-murray-sworn-in-as-acting-essex-prosecutor-2/
+    - https://njecpo.org/our-history/
+  - name: Carolyn A. Murray
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2011-02-22
+    end: 2017-06-20
+    basis: official
+    notes: Sworn in as acting prosecutor February 22, 2011; the office's history says Governor Christie and Attorney General Paula T. Dow appointed her. Confirmed as a Superior Court judge June 19, 2017; Laurino was sworn in June 20.
+    sources:
+    - https://njecpo.org/carolyn-murray-sworn-in-as-acting-essex-prosecutor-2/
+    - https://njecpo.org/our-history/
+    - https://patch.com/new-jersey/montclair/essex-county-welcomes-new-prosecutor-laurino-replaces-murray
+  - name: Robert D. Laurino
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2017-06-20
+    end: 2018-09-04
+    basis: secondary
+    notes: Sworn in as acting prosecutor June 20, 2017, announced by the Office of the Attorney General under Attorney General Christopher S. Porrino (Patch, citing the release).
+    sources:
+    - https://patch.com/new-jersey/montclair/essex-county-welcomes-new-prosecutor-laurino-replaces-murray
+    - https://patch.com/new-jersey/bloomfield/essex-county-prosecutors-change-guard-stephens-laurino-out
   - name: Theodore N. Stephens II
     start: 2018-09-04
     nominated: 2024-01-25
@@ -194,3 +507,4 @@ offices:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://njecpo.org/the-prosecutor/
     - https://njecpo.org/2024/02/20/
+    - https://dspace.njstatelib.org/items/5fe8224f-4a54-49fe-ba82-dce8f9779160

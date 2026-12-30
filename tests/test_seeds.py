@@ -159,6 +159,20 @@ def test_appointed(tmp_path):
     ]
 
 
+@pytest.mark.parametrize("nominated, appointer", [
+    ("2025-12", "phil-murphy"),  # Murphy held the office all of December 2025
+    ("2025", "phil-murphy"),  # and all of 2025
+    ("2026-01", None),  # not all of January 2026: Sherrill took office on the 20th
+    ("2026", None),
+    ("2026-02", "mikie-sherrill"),
+])
+def test_appointer_partial_date(tmp_path, nominated, appointer):
+    """A date known only to its month or year credits the appointer only if one person held the office all of it."""
+    state = APPOINTED.replace("        nominated: 2025-12-09\n", f"        nominated: '{nominated}'\n")
+    seeds = load(write(tmp_path, {"34/state.yml": state}))
+    assert [t.appointer_id for t in seeds.terms if t.person_id == "jennifer-davenport"] == [appointer]
+
+
 def test_appointed_errors(tmp_path):
     state = APPOINTED.replace("      appointed_by: 34-governor\n      confirmed_by", "      confirmed_by")
     state = state.replace("        acting: true", "        acting: yes please")

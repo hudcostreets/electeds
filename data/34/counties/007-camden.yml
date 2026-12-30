@@ -16,6 +16,8 @@ sources:
 - https://newjerseyglobe.com/local/wardlow-hurley-is-new-camden-county-commissioner/
 notes: |-
   2026 (official canvass, 11/17/2026): Cappelli 131,380 and Young 129,806 re-elected over Republican Robert Stone 44,989. No sheriff race in 2026: Billingham was elected Nov 2024 to succeed the retiring Gilbert 'Whip' Wilson; term ends 2027 (the county's Wilson contact page is stale). Nov 2025: McDonnell re-elected; Bianco Bezich replaced Virginia Betteridge (retired); Fleisher won the unexpired term of Melinda Kane, who resigned Feb 2025 to join the Assembly (Rhonda Wardlow-Hurley held the seat in the interim per NJ Globe Feb 2025, but NJ Globe's Nov 2025 story calls Fleisher the incumbent, so the 2025 sequence is unclear). Conflict: the county site gives Fleisher's term as Jan 2026-Dec 2028, but an unexpired Kane term should end Dec 2027. 2026 Director/Deputy Director come from the county site only (no Jan 2026 minutes found). Wikipedia's roster ('as of 2025') is stale.
+
+  Past prosecutors (researched 2026-12-30): 1844–1884 from Prowell's History of Camden County (1886; the county was split from Gloucester in 1844, and had no prosecutor 1852–54); 1879–1926 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals in the State Library's DSpace (1923, 1958 on) and the Legislature's nominations data (1996 on); the 1996 State Official Directory for the acting prosecutor of 1995–96. Missing: who held the office between Ethan P. Wescott (acting in 1929) and Mitchell H. Cohen (until 1958; start not found), as the Senate Journals of 1927–43 and 1948–52 aren't online; September 1966 to June 1967, between Norman Heine's confirmation as a judge and A. Donald Bigley's; and part of June 2002, between Lee A. Solomon's leaving and Vincent P. Sarubbi's confirmation.
 offices:
 - id: 34007-commissioner
   type: county_commissioner
@@ -90,12 +92,311 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Abraham Browning
+    start: 1844
+    end: 1849
+    basis: secondary
+    notes: Prowell's History of Camden County (1886) lists him as Prosecutor of the Pleas 1844–1849.
+    sources:
+    - https://usgenwebsites.org/NJCamden/history_of_camden_county/chapter_13.html
+  - name: Edward N. Jeffers
+    start: 1849
+    end: 1852
+    basis: secondary
+    notes: Prowell gives 1849–1852; he died in 1852 and the county was without a prosecutor until 1854.
+    sources:
+    - https://usgenwebsites.org/NJCamden/history_of_camden_county/chapter_13.html
+  - name: Thomas W. Mulford
+    start: 1854
+    end: 1859
+    basis: secondary
+    notes: Prowell gives 1854–1859.
+    sources:
+    - https://usgenwebsites.org/NJCamden/history_of_camden_county/chapter_13.html
+  - name: George M. Robeson
+    start: 1859
+    end: 1864-03-01
+    basis: secondary
+    notes: Appointed in 1859 by Governor Newell (Prowell); Prowell's list gives 1859–1864. The end is the successor's confirmation.
+    sources:
+    - https://usgenwebsites.org/NJCamden/history_of_camden_county/chapter_13.html
+  - name: Richard S. Jenkins
+    start: 1864-03-01
+    end: 1869-03-17
+    nominated: 1864-03-01
+    confirmed: 1864-03-01
+    basis: official
+    notes: 'Nominated by Governor Parker and confirmed March 1, 1864; the start is the confirmation. The end is inferred: the 1874 reappointment''s term began March 17, 1874, at the end of the previous five-year term. Prowell''s History of Camden County (1886) says Jenkins held the office twenty years from 1864.'
+    sources:
+    - https://dspace.njstatelib.org/items/6b0d9d43-809d-4f99-b54e-c52d9bfa3648
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+    - https://usgenwebsites.org/NJCamden/history_of_camden_county/chapter_13.html
+  - name: Richard S. Jenkins
+    start: 1869-03-17
+    end: 1874-03-17
+    basis: secondary
+    notes: 'Reappointed; no Senate Journal of 1869 is online. The dates are inferred: the 1874 reappointment''s term began March 17, 1874, "at the expiration of his present term".'
+    sources:
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+    - https://usgenwebsites.org/NJCamden/history_of_camden_county/chapter_13.html
+  - name: Richard S. Jenkins
+    start: 1874-03-17
+    end: 1879-03-17
+    nominated: 1874-01-29
+    confirmed: 1874-02-02
+    basis: official
+    notes: Reappointed, "to take effect March seventeenth, eighteen hundred and seventy-four, at the expiration of his present term"; confirmed February 2, 1874.
+    sources:
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+  - name: Richard S. Jenkins
+    start: 1879-03-17
+    end: 1884
+    nominated: 1879-01-20
+    confirmed: 1879-01-22
+    basis: official
+    notes: Reappointed; nominated January 20 and confirmed January 22, 1879. The start is five years after the previous term's, March 17, 1874; the Legislative Manuals of 1882–1884 list the term running out in 1884. Prowell says Jenkins held the office twenty years from 1864.
+    sources:
+    - https://dspace.njstatelib.org/items/4274c7fc-4f63-40f4-a5b2-f4fd41d0aae0
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1884mull
+    - https://usgenwebsites.org/NJCamden/history_of_camden_county/chapter_13.html
+  - name: Wilson H. Jenkins
+    start: 1884
+    end: 1889
+    basis: official
+    notes: Listed in the Legislative Manuals of 1885–1889, the term running out in 1889; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1885mull
+    - https://archive.org/details/manualoflegislat1889mull
+  - name: Wilson H. Jenkins
+    start: 1889
+    end: 1894
+    basis: official
+    notes: Listed in the Legislative Manuals of 1890–1894, the term running out in 1894; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1890mull
+    - https://archive.org/details/manualoflegislat1894mull
+  - name: Wilson H. Jenkins
+    start: 1894
+    end: 1899
+    basis: official
+    notes: Reappointed ad interim (while the Senate was in recess) when the previous term ran out in 1894, as the 1895 Manual lists. Confirmed for a term running out in 1900; the Legislative Manuals of 1896–1899 list it. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1895mull
+    - https://archive.org/details/manualoflegislat1896mull
+    - https://archive.org/details/manualoflegislat1899mull
+  - name: Frank T. Lloyd
+    start: 1899
+    end: 1905
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1900 Manual lists the appointment so, and the 1899 Manual still lists the predecessor, so the start is 1899. Confirmed for a term running out in 1905; the Legislative Manuals of 1901–1905 list it.
+    sources:
+    - https://archive.org/details/manualoflegislat1900mull
+    - https://archive.org/details/manualoflegislat1901mull
+    - https://archive.org/details/manualoflegislat1905mull
+  - name: Frank T. Lloyd
+    start: 1905
+    end: 1906
+    basis: official
+    notes: Listed in the 1906 Legislative Manual, the term running out in 1910; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1906mull
+  - name: Henry S. Scovel
+    start: 1906
+    end: 1912
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1907 Manual lists the appointment so, and the 1906 Manual still lists the predecessor, so the start is 1906. Confirmed for a term running out in 1912; the Legislative Manuals of 1908–1912 list it.
+    sources:
+    - https://archive.org/details/manualoflegislat1907mull
+    - https://archive.org/details/manualoflegislat1908mull
+    - https://archive.org/details/manualoflegislat1912mull
+  - name: William T. Boyle
+    start: 1912
+    end: 1913
+    basis: official
+    notes: Listed in the 1913 Legislative Manual, the term running out in 1917; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1913mull
+  - name: William J. Kraft
+    start: 1913
+    end: 1918
+    basis: official
+    notes: Listed in the Legislative Manuals of 1914–1918, the term running out in 1918; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1914mull
+    - https://archive.org/details/manualoflegislat1918mull
+  - name: Charles A. Wolverton
+    start: 1918
+    end: 1923-03-16
+    basis: official
+    notes: Listed in the Legislative Manuals of 1919–1922, the term running out in 1923; the start is five years before that, the term the 1844 Constitution set. The end is the successor's confirmation.
+    sources:
+    - https://archive.org/details/manualoflegislat1919mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+  - name: Ethan P. Wescott
+    start: 1923-03-16
+    end: 1929
+    nominated: 1923-03-14
+    confirmed: 1923-03-16
+    basis: official
+    notes: Of Haddonfield; nominated by Governor Silzer and confirmed March 16, 1923; the start is the confirmation. The 1929 Legislative Manual lists Wescott as acting, the term having run out in 1928; when Wescott left wasn't found, so the end is that year, inferred.
+    sources:
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Mitchell H. Cohen
+    end: 1958-05-12
+    basis: official
+    notes: Norman Heine was nominated and confirmed to succeed Cohen on May 12, 1958; the end is that day. When Cohen took office wasn't found (the Senate Journals of 1927–43 and 1948–52 aren't online).
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+  - name: Norman Heine
+    start: 1958-05-12
+    end: 1966-09
+    nominated: 1958-05-12
+    confirmed: 1958-05-12
+    basis: official
+    notes: Nominated to succeed Mitchell H. Cohen and confirmed the same day. Renominated to succeed himself May 6, 1963 and reported favorably May 10, 1963; no confirmation vote found in the journal's OCR. Confirmed as a Superior Court judge September 21, 1966; end inferred from that.
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+    - https://dspace.njstatelib.org/items/86d36e3d-0062-4838-91ed-c89c93716ecd
+    - https://dspace.njstatelib.org/items/135dff05-0e0d-4545-a53e-763f0e0fdf85
+  - name: A. Donald Bigley
+    start: 1967-06-26
+    end: 1972-06-15
+    nominated: 1967-06-26
+    confirmed: 1967-06-26
+    basis: official
+    notes: Nominated to succeed Norman Heine; confirmed the same day under suspension of the rules. Served until 1972, when Governor Cahill replaced him (New Jersey Globe); end inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+    - https://newjerseyglobe.com/in-memoriam/donald-bigley-former-nj-senator-dies-at-93/
+  - name: Thomas J. Shusted
+    start: 1972-06-15
+    end: 1979-01-25
+    nominated: 1972-06-15
+    confirmed: 1972-06-15
+    basis: official
+    notes: Nominated to succeed A. Donald Bigley; confirmed the same day. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/e13c734e-f3fe-408f-8d03-9d60f310f4a2
+  - name: John B. Mariano
+    start: 1979-01-25
+    end: 1984-11-29
+    nominated: 1979-01-09
+    confirmed: 1979-01-25
+    basis: official
+    notes: End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/ab207025-e221-4c27-b8f4-54dfa7727a6a
+  - name: Samuel Asbell
+    start: 1984-11-29
+    end: 1990-06-28
+    nominated: 1984-11-19
+    confirmed: 1984-11-29
+    basis: official
+    notes: Listed as Prosecutor, Camden County, in the October 1988 revision of the County Prosecutors manual. End inferred from his successor's confirmation; no 1989 renomination checked (1988–89 journals not available).
+    sources:
+    - https://dspace.njstatelib.org/items/880281b2-4be2-4303-b3c0-275dbbac16bf
+    - https://dspace.njstatelib.org/server/api/core/bitstreams/5aa5857c-f7d0-4dd8-836a-44bfad68ca6e/content
+    - https://www.inquirer.com/philly/obituaries/20101019_Joseph_Asbell__85__former_Camden_prosecutor.html
+  - name: Edward F. Borden Jr.
+    start: 1990-06-28
+    end: 1995
+    nominated: 1990-06-14
+    confirmed: 1990-06-28
+    basis: official
+    notes: His Martindale profile gives 1990 to 1995. The 1996 State Official Directory gives the office's term expiry as 09/25/1995.
+    sources:
+    - https://dspace.njstatelib.org/items/e6038837-3af8-48cb-a313-f6d10c3734f1
+    - https://www.martindale.com/attorney/edward-f-borden-jr-1129695
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+  - name: Joseph F. Audino
+    acting: true
+    start: 1995
+    end: 1996
+    basis: official
+    notes: Listed as Acting Prosecutor in the 1996 State Official Directory (OCR 'Joseph Uudino'), compiled while Lee A. Solomon was still listed as an Assemblyman. Who designated him is not found. Start and end inferred from Borden's 1995 departure and Solomon's 1996 acting appointment. The 1988 prosecutors' manual lists Joseph F. Audino as a Camden assistant prosecutor.
+    sources:
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+    - https://dspace.njstatelib.org/server/api/core/bitstreams/5aa5857c-f7d0-4dd8-836a-44bfad68ca6e/content
+  - name: Lee A. Solomon
+    start: 1996
+    end: 2002-06
+    nominated: 1996-01-18
+    confirmed: 1997-06-26
+    basis: official
+    notes: Acting prosecutor from 1996; confirmed June 26, 1997. His BPU biography says he served one year as Acting Prosecutor and five years as Prosecutor, and was sworn in as Deputy U.S. Attorney on June 4, 2002. Who designated him acting is not found.
+    sources:
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+    - https://nj.gov/bpu/about/commissioners/solomon.html
+  - name: Vincent P. Sarubbi
+    start: 2002-06
+    end: 2006
+    nominated: 2002-06-13
+    confirmed: 2002-06-24
+    basis: official
+    notes: Senate record spells the name 'Vince P. Sarubbi'. Confirmed June 24, 2002. Resigned more than two years before June 2008 (Inquirer, 2008). Refused sources put his tenure at July 2002 to March 2006.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2002data/dbase.zip
+    - https://www.inquirer.com/philly/news/homepage/20080429_Sources_say_Corzine_poised_to_nominate_new_Camden_County_prosecutor.html
+  - name: James Lynch
+    acting: true
+    start: 2006
+    end: 2006-12-01
+    basis: official
+    notes: Acting prosecutor after Sarubbi resigned; announced his resignation in October 2006 and resigned to join the U.S. Attorney's office (Inquirer, 2008). Who designated him is not found. End inferred from his successor's start.
+    sources:
+    - https://www.nj.gov/oag/newsreleases06/pr20061106b.html
+    - https://www.inquirer.com/philly/news/homepage/20080429_Sources_say_Corzine_poised_to_nominate_new_Camden_County_prosecutor.html
+  - name: Joshua M. Ottenberg
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2006-12-01
+    end: 2008-06-12
+    basis: official
+    notes: Named acting prosecutor by Attorney General Stuart Rabner on November 6, 2006, to take office December 1, 2006. End inferred from his successor's confirmation.
+    sources:
+    - https://www.nj.gov/oag/newsreleases06/pr20061106b.html
+    - https://www.inquirer.com/philly/news/homepage/20080429_Sources_say_Corzine_poised_to_nominate_new_Camden_County_prosecutor.html
+  - name: Warren W. Faulk
+    start: 2008-06-12
+    end: 2014-06
+    nominated: 2008-05-19
+    confirmed: 2008-06-12
+    basis: official
+    notes: Swearing-in not found; on August 4, 2008 he had been serving about a month (Inquirer, 2014). His term ran into a sixth year pending a new appointment (Inquirer, June 20, 2014). Stepped down on the Friday before the Inquirer's June 29, 2014 article.
+    sources:
+    - https://pub.njleg.gov/leg-databases/2008data/dbase.zip
+    - https://www.inquirer.com/philly/news/local/20140629_Prosecutor__looking_back_as_he_leaves__recalls__challenging__times.html
+    - https://www.inquirer.com/philly/news/politics/20140620_N_J__Senate_confirms_Mary_Colalillo_as_Camden_County_prosecutor.html
+  - name: Mary Eva Colalillo
+    start: 2014-06
+    end: 2019-10-01
+    nominated: 2014-06-02
+    confirmed: 2014-06-23
+    basis: official
+    notes: Confirmed June 23, 2014; 'appointed Camden County Prosecutor in June 2014' (Attorney General, 2019). Retired at the end of September 2019.
+    sources:
+    - https://pub.njleg.gov/leg-databases/2014data/DB2014_TEXT.zip
+    - https://www.nj.gov/oag/newsreleases19/pr20190919b.html
+  - name: Jill S. Mayer
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2019-10-01
+    end: 2021-12-01
+    basis: official
+    notes: Appointed acting prosecutor by Attorney General Gurbir S. Grewal, effective October 1, 2019. Retired effective December 1, 2021 (Patch).
+    sources:
+    - https://www.nj.gov/oag/newsreleases19/pr20190919b.html
+    - https://patch.com/new-jersey/gloucestertownship/acting-camden-county-prosecutor-jill-mayer-retires
   - name: Grace C. MacAulay
-    start: 2022-01-06
+    start: 2021-12-01
     nominated: 2021-12-09
     confirmed: 2021-12-20
     basis: official
-    notes: Acting prosecutor from December 2021; sworn in January 6, 2022. Her five-year term ends about the turn of 2027. Governor Sherrill renominated her on November 30, 2026; the Senate hasn’t acted yet.
+    notes: Acting prosecutor from December 1, 2021; sworn in January 6, 2022, after the Senate confirmed her. Her five-year term ends about the turn of 2027. Governor Sherrill renominated her on November 30, 2026; the Senate hasn’t acted yet.
     sources:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://camdencounty.com/contact/prosecutor-jill-s-mayer

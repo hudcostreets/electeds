@@ -16,6 +16,8 @@ sources:
 - https://en.wikipedia.org/wiki/Burlington_County,_New_Jersey
 notes: |-
   Hopson (6th year as Director) and Eckel (Deputy Director) were chosen Jan 7, 2026. Wikipedia's 'As of 2026' roster matches. Nov 2026, two seats (Clarity, 400/445 precincts, updated 11/18/2026): Brolo (D, incumbent) 110,125 and Chebra (D) 109,506 beat James Melton (R) 55,975 and Joseph Abegg (R) 55,768. Brolo won a full term. Chebra takes the open seat of Pullion, who retired after three terms. The board stays 5-0 D. The sheriff seat was not up: Kostoplis was re-elected in Nov 2025 (59-41), term to 2028; one article spells him 'Kostopolis'. Nov 2025: Eckel was re-elected to a full term, and Brolo won the unexpired term of Balvir Singh, who left for the Assembly; Brolo had been named at a special party convention in early 2025. Both were sworn in Jan 7, 2026. Out of scope: Surrogate Brian Carlin (D) was re-elected. No county executive.
+
+  Past prosecutors (researched 2026-12-30): 1855–1880 from the Senate Journals in the State Library's DSpace; 1880–1925 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1925, 1955 on) and the Legislature's nominations data (1996 on); the 1929 Legislative Manual. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1855; 1930–1955 (Harold T. Parker held the office before 1955, but no dates were found; the Senate Journals of 1927–43 and 1945–52 aren't online); 1973–1977, between Domenick J. Ferrelli's move to the County Court and Cornelius P. Sullivan's confirmation; and any confirmation of Stephen G. Raymond's 1987 renomination. The office's site (burlpros.org) serves no readable text to automated requests.
 offices:
 - id: 34005-commissioner
   type: county_commissioner
@@ -89,6 +91,221 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Garret S. Cannon
+    start: 1855-03-23
+    end: 1860-03-23
+    nominated: 1855-03-21
+    confirmed: 1855-03-23
+    basis: official
+    notes: Nominated March 21, 1855 and confirmed March 23 (the journal's text also spells the first name "Garrit"). End is the start of his successor's term (March 23, 1860, from the 1865 nomination saying that term would expire March 23, 1865).
+    sources:
+    - https://dspace.njstatelib.org/items/9484ab67-bfa3-42c3-8c4d-41d6192d0409
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+  - name: Mahlon Hutchinson
+    start: 1860-03-23
+    end: 1865-03-23
+    nominated: 1860-03-07
+    confirmed: 1860-03-14
+    basis: official
+    notes: Nominated March 7, 1860 and confirmed March 14, 1860. His term expired March 23, 1865 (the 1865 nomination of his successor); start inferred as five years earlier.
+    sources:
+    - https://dspace.njstatelib.org/items/d85772df-3821-49f3-a37d-26c0b0d2165f
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+  - name: Garret S. Cannon
+    start: 1865-03-23
+    end: 1870-02-23
+    nominated: 1865-03-21
+    confirmed: 1865-03-22
+    basis: official
+    notes: Nominated (letter of March 21, 1865) to succeed Mahlon Hutchinson, whose term expired March 23, 1865, and confirmed March 22, 17 to 1; start is that expiry. End inferred from his successor's confirmation (his five-year term would have run to March 1870).
+    sources:
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+  - name: Charles E. Hendrickson
+    start: 1870-02-23
+    end: 1875-03-23
+    nominated: 1870-02-23
+    confirmed: 1870-02-23
+    basis: official
+    notes: Nominated by Governor Theodore F. Randolph and confirmed the same day; the start is the confirmation. The end is the 1875 reappointment's start. (The 1870 journal's index lists James R. Hoagland under Burlington, but the nomination page shows Hoagland was named for Cumberland County.)
+    sources:
+    - https://dspace.njstatelib.org/items/5433d8f3-7156-4604-bf9c-d978ca932b15
+  - name: Charles E. Hendrickson
+    start: 1875-03-23
+    end: 1880
+    nominated: 1875-02-16
+    confirmed: 1875-02-23
+    basis: official
+    notes: Reappointed, "term to commence March 23, 1875"; confirmed February 23, 1875. The end is five years on.
+    sources:
+    - https://dspace.njstatelib.org/items/4c6123da-afa1-43eb-81d2-c9f348471a7b
+  - name: Charles E. Hendrickson
+    start: 1880
+    end: 1885
+    basis: official
+    notes: Listed in the Legislative Manuals of 1882–1885, the term running out in 1885; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1885mull
+  - name: Charles E. Hendrickson
+    start: 1885
+    end: 1890
+    basis: official
+    notes: Listed in the Legislative Manuals of 1886–1890, the term running out in 1890; the start is five years before that, the term the 1844 Constitution set. The 1890 Manual gives the term's end as April 4, 1890.
+    sources:
+    - https://archive.org/details/manualoflegislat1886mull
+    - https://archive.org/details/manualoflegislat1890mull
+  - name: Eckard P. Budd
+    start: 1890
+    end: 1895
+    basis: official
+    notes: Listed in the Legislative Manuals of 1891–1895, the term running out in 1895; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1891mull
+    - https://archive.org/details/manualoflegislat1895mull
+  - name: Eckard P. Budd
+    start: 1895
+    end: 1900
+    basis: official
+    notes: Listed in the Legislative Manuals of 1897–1900, the term running out in 1900; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1897mull
+    - https://archive.org/details/manualoflegislat1900mull
+  - name: Samuel A. Atkinson
+    start: 1900
+    end: 1905
+    basis: official
+    notes: Listed in the Legislative Manuals of 1901–1905, the term running out in 1905; the start is five years before that, the term the 1844 Constitution set. Printed "Samuel Atkinson" until 1910.
+    sources:
+    - https://archive.org/details/manualoflegislat1901mull
+    - https://archive.org/details/manualoflegislat1905mull
+  - name: Samuel A. Atkinson
+    start: 1905
+    end: 1910
+    basis: official
+    notes: Listed in the Legislative Manuals of 1906–1910, the term running out in 1910; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1906mull
+    - https://archive.org/details/manualoflegislat1910mull
+  - name: Samuel A. Atkinson
+    start: 1910
+    end: 1915
+    basis: official
+    notes: Listed in the Legislative Manuals of 1911–1915, the term running out in 1915; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1911mull
+    - https://archive.org/details/manualoflegislat1915mull
+  - name: Jonathan H. Kelsey
+    start: 1915
+    end: 1920
+    basis: official
+    notes: Listed in the Legislative Manuals of 1916–1920, the term running out in 1920; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1916mull
+    - https://archive.org/details/manualoflegislat1920mull
+  - name: Jonathan H. Kelsey
+    start: 1920
+    end: 1925-02-03
+    basis: official
+    notes: Listed in the Legislative Manuals of 1921–1922, the term running out in 1925; the start is five years before that, the term the 1844 Constitution set. The end is the successor's confirmation.
+    sources:
+    - https://archive.org/details/manualoflegislat1921mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/a850b453-fadd-4b6e-92d6-1dea52854449
+  - name: George M. Hillman
+    start: 1925-02-03
+    end: 1930
+    confirmed: 1925-02-03
+    basis: official
+    notes: Of Mount Holly; nominated by Governor George S. Silzer (letter read January 26, 1925) to succeed Jonathan H. Kelsey. The 1929 Legislative Manual lists him with a term expiring in 1930; end inferred from that (successor not found).
+    sources:
+    - https://dspace.njstatelib.org/items/a850b453-fadd-4b6e-92d6-1dea52854449
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Martin J. Queenan
+    start: 1955-06-01
+    end: 1970-03-12
+    nominated: 1955-05-16
+    confirmed: 1955-06-01
+    basis: official
+    notes: Of Burlington; nominated by Governor Robert B. Meyner to succeed Harold T. Parker. A 1960 reappointment could not be checked (the 1960 Senate Journal is not in the State Library's text collection). Governor Richard J. Hughes renominated him March 22, 1965 (withdrawn November 29, 1965) and November 20, 1967, and nominated Maurice Dembo to succeed him June 24, 1968 and January 23, 1969; none of these was confirmed in the journals. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/fe2a2366-3718-4c69-8906-f4d43f93ffe5
+    - https://dspace.njstatelib.org/items/655d9fb7-d595-468e-8fc7-a654df44e815
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+    - https://dspace.njstatelib.org/items/8feeb1b4-c7ae-4409-8ffb-fedf8b7b571c
+    - https://dspace.njstatelib.org/items/7415fb93-c717-4a91-8ef8-4ed00099b7e1
+  - name: Domenick J. Ferrelli
+    start: 1970-03-12
+    end: 1973
+    nominated: 1970-03-09
+    confirmed: 1970-03-12
+    basis: official
+    notes: Of Mount Holly; nominated by Governor William T. Cahill and confirmed under suspension of the rules. Nominated Judge of the Burlington County Court on November 19, 1973 (the journals there write "Dominick"); end inferred from that.
+    sources:
+    - https://dspace.njstatelib.org/items/1a5b6dac-8c7e-431e-a4a2-e83f01b1edbb
+    - https://dspace.njstatelib.org/items/32743fd1-db4d-4cca-9f87-dc0e22f5a183
+  - name: Cornelius P. Sullivan
+    start: 1977-03-21
+    end: 1982-06-24
+    nominated: 1977-02-17
+    confirmed: 1977-03-21
+    basis: official
+    notes: Of Mount Laurel; nominated by Governor Brendan T. Byrne on February 4, 1975, January 13, 1976 and February 17, 1977, and confirmed March 21, 1977. Whether he led the office before his confirmation was not found. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/6ba9b03d-53ca-408b-ade6-8ab876de64b0
+    - https://dspace.njstatelib.org/items/715f7376-1f1c-4a49-82c6-abe14c06ce63
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+  - name: Stephen G. Raymond
+    start: 1982-06-24
+    end: 1999-06-21
+    nominated: 1982-06-17
+    confirmed: 1982-06-24
+    basis: official
+    notes: Of Moorestown; nominated by Governor Thomas H. Kean to succeed Cornelius P. Sullivan. Renominated September 10, 1987 (no confirmation in the 1987 journal; the 1988 journal is not in the collection) and by Governor Christine Todd Whitman on February 15, 1996 "to succeed himself" (of Medford; never confirmed), so he held over. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/1419f92b-0898-448d-9555-3a606ee23219
+    - https://dspace.njstatelib.org/items/19b1dea7-6f38-462d-b5ad-3c6dd36b1677
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+  - name: Robert D. Bernardi
+    start: 1999-06-21
+    end: 2005-12-15
+    nominated: 1999-05-10
+    confirmed: 1999-06-21
+    basis: official
+    notes: Of Mount Laurel; nominated by Governor Whitman (release of May 11, 1999). Start is the Senate's confirmation (swearing-in not found).
+    sources:
+    - https://pub.njleg.gov/leg-databases/9899data/DBASE.ZIP
+    - https://dspace.njstatelib.org/bitstreams/6ce5d594-e3c2-4629-979f-cc5155e439c6/download
+  - name: Robert D. Bernardi
+    start: 2005-12-15
+    end: 2011-12-15
+    nominated: 2005-12-01
+    confirmed: 2005-12-15
+    basis: official
+    notes: Reappointed by Acting Governor Richard J. Codey.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Robert D. Bernardi
+    start: 2011-12-15
+    end: 2017-03-31
+    nominated: 2011-11-10
+    confirmed: 2011-12-15
+    basis: official
+    notes: Reappointed by Governor Chris Christie. Retired and left office Friday, March 31, 2017, after 17 years (Inquirer). No acting prosecutor between him and Scott A. Coffina was found.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.inquirer.com/philly/news/new_jersey/NJ-prosecutor-saw-it-all-in-17-yrs-A-body-inside-a-wall-DNA-that-freed-a-lifer-and-more-.html
+  - name: Scott A. Coffina
+    start: 2017-03-31
+    end: 2022-06-01
+    nominated: 2017-02-27
+    confirmed: 2017-03-13
+    basis: official
+    notes: Of Marlton; nominated by Governor Christie to succeed Robert D. Bernardi. Took the oath March 29, 2017 from Assignment Judge Ronald E. Bookbinder (Pine Barrens Tribune) or March 31 (South Jersey Observer), both seen only as search excerpts; start is Bernardi's departure. Ceremonially sworn in June 14, 2017. End is his successor's start.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/bitstreams/7e771f95-6c9a-45ef-ac94-d6885032b113/download
+    - https://www.mmwr.com/5-things-know-burlington-countys-new-prosecutor/
+    - https://www.cbsnews.com/philadelphia/news/new-burlington-county-prosecutor-is-formally-sworn-in
   - name: LaChia L. Bradshaw
     start: 2022-06-01
     nominated: 2022-05-16
@@ -98,3 +315,4 @@ offices:
     sources:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://patch.com/new-jersey/cinnaminson/woman-makes-history-burlington-county
+    - https://dspace.njstatelib.org/bitstreams/30640db4-52b9-4555-85b5-d08ac9cd162d/download

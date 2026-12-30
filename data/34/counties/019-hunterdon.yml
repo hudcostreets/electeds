@@ -14,6 +14,8 @@ sources:
 - https://en.wikipedia.org/wiki/Hunterdon_County,_New_Jersey
 notes: |-
   The Jan 6, 2026 reorganization kept Lanza as Director and named Kuhl Deputy Director; Rich was sworn in. Nov 2026: Van Doren narrowly re-elected over Jason Blazakis (D), 30,680 to 29,971 (709 votes, unofficial, NJ Globe Nov 11). A Nov 25 Globe article gives a 560-vote margin, probably the final count, but I found no certified totals. The board stays all-R, as it has been since 1982. Nov 2025: Rich re-elected; Lanza's term also ran through 2025 and he remains Director in 2026, but I didn't see his 2025 result directly. Brown won a 6th term in 2025 over Viriyah Hodges (D); that comes from a search snippet. Soloway (term through 2027) appears in 2026 news. Stale: Wikipedia lists Kuhl as Director and Soloway as Deputy (2025 roles). Out of scope: Clerk Mary Melfi re-elected 33,442 to 27,710.
+
+  Past prosecutors (researched 2026-12-30): 1856–1877 from the Senate Journals of 1856, 1863, 1868 and 1872 in the State Library's DSpace; 1881–1922 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1922, 1958 on) and the Legislature's nominations data (1996 on); acting prosecutors from Attorney General releases. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1856; when Octavius P. Chamberlain first took office (by 1872) and Edward R. Bullock left; 1877–1881; 1932–1958 (Herbert T. Heisel Jr. preceded Clyde C. Jefferson, but no dates were found; the Senate Journals of 1927–43 and 1945–52 aren't online); and the exact day of the 1967 change from William R. Stem to Oscar W. Rittenhouse.
 offices:
 - id: 34019-commissioner
   type: county_commissioner
@@ -81,6 +83,272 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Marston D. Trefren
+    start: 1856-03-14
+    end: 1858-03-11
+    nominated: 1856-03-14
+    confirmed: 1856-03-14
+    basis: official
+    notes: Nominated "in place of John F. Dumont, resigned" and confirmed March 14, 1856; the start is the confirmation. The end is the start of Charles A. Skillman's term, inferred.
+    sources:
+    - https://dspace.njstatelib.org/items/bdd0f0ea-4fa1-4a32-8fe8-8b567487b301
+  - name: Charles A. Skillman
+    start: 1858-03-11
+    end: 1863-03-24
+    basis: official
+    notes: The 1863 nomination of the successor says Skillman's term ran out on March 11, 1863; the start is five years before that day, inferred from the five-year term. The end is the successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/c59fc6a4-e298-4518-9bd1-c4dc27985953
+  - name: John T. Bird
+    start: 1863-03-24
+    end: 1868-04-07
+    nominated: 1863-03-24
+    confirmed: 1863-03-24
+    basis: official
+    notes: Nominated by Governor Joel Parker on March 24, 1863 to succeed Charles A. Skillman, and confirmed the same day, the Senate suspending its rule that nominations lie over a day; the start is the confirmation. The end is the successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/c59fc6a4-e298-4518-9bd1-c4dc27985953
+    - https://dspace.njstatelib.org/items/b5c494a4-a187-4310-a120-fe2c4743a40c
+  - name: Edward R. Bullock
+    start: 1868-04-07
+    end: 1872
+    nominated: 1868-03-04
+    confirmed: 1868-04-07
+    basis: official
+    notes: 'Nominated by Governor Marcus L. Ward on March 4, 1868 to succeed John T. Bird, whose term ran out March 25, 1868, and confirmed April 7, 1868; the start is the confirmation. When Bullock left wasn''t found: Octavius P. Chamberlain held the office by March 1872, when he was nominated for reappointment. The end is that year, inferred.'
+    sources:
+    - https://dspace.njstatelib.org/items/b5c494a4-a187-4310-a120-fe2c4743a40c
+    - https://dspace.njstatelib.org/items/7f00f3b1-7784-4478-9c7e-bc8ed3c9663f
+  - name: Octavius P. Chamberlain
+    start: 1872-03-14
+    end: 1877
+    nominated: 1872-03-06
+    confirmed: 1872-03-14
+    basis: official
+    notes: Nominated by Governor Joel Parker for reappointment on March 6, 1872 and confirmed March 14, 1872; the start is the confirmation. When Chamberlain was first appointed wasn't found. The end is five years on, inferred; who held the office from 1877 to 1881 wasn't found.
+    sources:
+    - https://dspace.njstatelib.org/items/7f00f3b1-7784-4478-9c7e-bc8ed3c9663f
+  - name: Edward P. Conkling
+    start: 1881
+    end: 1886
+    basis: official
+    notes: Listed in the Legislative Manuals of 1882–1886, the term running out in 1886; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1886mull
+  - name: Octavius P. Chamberlain
+    start: 1886
+    end: 1891
+    basis: official
+    notes: Listed in the Legislative Manuals of 1887–1891, the term running out in 1891; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1887mull
+    - https://archive.org/details/manualoflegislat1891mull
+  - name: Harlem G. Chamberlain
+    start: 1891
+    end: 1896
+    basis: official
+    notes: Listed in the Legislative Manuals of 1892–1896, the term running out in 1896; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1892mull
+    - https://archive.org/details/manualoflegislat1896mull
+  - name: Walter F. Hayhurst
+    start: 1896
+    end: 1901
+    basis: official
+    notes: Listed in the Legislative Manuals of 1897–1901, the term running out in 1901; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1897mull
+    - https://archive.org/details/manualoflegislat1901mull
+  - name: H. Burdett Herr
+    start: 1901
+    end: 1906
+    basis: official
+    notes: Listed in the Legislative Manuals of 1902–1906, the term running out in 1906; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1902mull
+    - https://archive.org/details/manualoflegislat1906mull
+  - name: George K. Large
+    start: 1906
+    end: 1911
+    basis: official
+    notes: Listed in the Legislative Manuals of 1907–1911, the term running out in 1911; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1907mull
+    - https://archive.org/details/manualoflegislat1911mull
+  - name: Harlem G. Chamberlain
+    start: 1911
+    end: 1912
+    basis: official
+    notes: Listed in the 1912 Legislative Manual, the term running out in 1916; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1912mull
+  - name: Richard S. Kuhl
+    start: 1912
+    end: 1917
+    basis: official
+    notes: Listed in the Legislative Manuals of 1913–1917, the term running out in 1917; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1913mull
+    - https://archive.org/details/manualoflegislat1917mull
+  - name: Harry J. Able
+    start: 1917
+    end: 1922-02-20
+    basis: official
+    notes: Listed in the Legislative Manuals of 1918–1922, the term running out in 1922; the start is five years before that, the term the 1844 Constitution set. The end is the confirmation of Marshall Miller.
+    sources:
+    - https://archive.org/details/manualoflegislat1918mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/ef4007c2-9b42-4ed4-86dd-8b081c0b8531
+  - name: Marshall Miller
+    start: 1922-02-20
+    end: 1927
+    confirmed: 1922-02-20
+    basis: official
+    notes: Of Bloomsbury; nominated Prosecutor of the Pleas by Governor Edward I. Edwards, reported by committee and confirmed February 20, 1922. Start taken from the Senate's confirmation. End inferred from the five-year term and from the 1929 Legislative Manual, which lists Johnson V. Aller with a term expiring in 1932.
+    sources:
+    - https://dspace.njstatelib.org/items/ef4007c2-9b42-4ed4-86dd-8b081c0b8531
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Johnson V. Aller
+    start: 1927
+    end: 1932
+    basis: official
+    notes: Listed in the 1929 Legislative Manual as Prosecutor of the Pleas (Dem.) with a term expiring in 1932; start and end inferred from that five-year term's expiry. Successor not found.
+    sources:
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Clyde C. Jefferson
+    start: 1958-03-10
+    end: 1963-06-28
+    nominated: 1958-02-10
+    confirmed: 1958-03-10
+    basis: official
+    notes: Of Flemington; nominated to succeed Herbert T. Heisel, Jr. (Arthur L. Alexander of Lebanon had been nominated to succeed Heisel on June 3, 1957; no confirmation was found.) End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+    - https://dspace.njstatelib.org/items/ebf52242-65c8-4b84-a87f-8947c7d14dfd
+    - https://dspace.njstatelib.org/items/86d36e3d-0062-4838-91ed-c89c93716ecd
+  - name: William R. Stem
+    start: 1963-06-28
+    end: 1967
+    nominated: 1963-06-28
+    confirmed: 1963-06-28
+    basis: official
+    notes: Of Holland Township; nominated to succeed Clyde C. Jefferson and confirmed the same day. Resigned (his successor's December 1967 nomination says so); date of resignation not found, so end is given to the year.
+    sources:
+    - https://dspace.njstatelib.org/items/86d36e3d-0062-4838-91ed-c89c93716ecd
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+  - name: Oscar W. Rittenhouse
+    start: 1967
+    end: 1975-05-08
+    nominated: 1967-12-11
+    confirmed: 1967-12-11
+    basis: official
+    notes: Of Clinton; nominated to succeed William R. Stem, resigned, and confirmed December 11, 1967 (start given to the year to meet Stem's end).
+    sources:
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+  - name: Oscar W. Rittenhouse
+    start: 1975-05-08
+    end: 1980-01-29
+    nominated: 1975-05-05
+    confirmed: 1975-05-08
+    basis: official
+    notes: Of Milford; renominated "for the term prescribed by law" and confirmed May 8, 1975; start taken from the Senate's confirmation. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/6ba9b03d-53ca-408b-ade6-8ab876de64b0
+    - https://dspace.njstatelib.org/items/23cc996f-8abe-40b7-923f-5916fcb7a873
+  - name: William B. Palleria
+    start: 1980-01-29
+    end: 1985-06-17
+    nominated: 1980-01-14
+    confirmed: 1980-01-29
+    basis: official
+    notes: Of Milford. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/23cc996f-8abe-40b7-923f-5916fcb7a873
+    - https://dspace.njstatelib.org/items/0a6629b6-6baf-457e-8f40-c8ad7ceb3835
+  - name: Roger F. Mahon
+    start: 1985-06-17
+    end: 1991-01-14
+    nominated: 1985-05-02
+    confirmed: 1985-06-17
+    basis: official
+    notes: Of Raritan Township. A reappointment was not found (the Senate Journals for 1988–1989 are not on DSpace). End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/0a6629b6-6baf-457e-8f40-c8ad7ceb3835
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+  - name: Sharon B. Ransavage
+    start: 1991-01-14
+    end: 1997-01-14
+    nominated: 1990-12-13
+    confirmed: 1991-01-14
+    basis: official
+    notes: Of Flemington. The 1996 State of New Jersey Official Directory lists her term as expiring February 6, 1996. End inferred from her successor's confirmation; whether she served until then was not found.
+    sources:
+    - https://dspace.njstatelib.org/items/e6038837-3af8-48cb-a313-f6d10c3734f1
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+    - https://dspace.njstatelib.org/handle/10929/73311
+  - name: Stephen B. Rubin
+    start: 1997-01-14
+    end: 2003
+    nominated: 1996-12-16
+    confirmed: 1997-01-14
+    basis: official
+    notes: Of Flemington. Start taken from the Senate's confirmation; swearing-in not found. End given to the year, matching his successor's start.
+    sources:
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+  - name: J. Patrick Barnes
+    start: 2003
+    end: 2010-05-07
+    nominated: 2002-12-09
+    confirmed: 2002-12-16
+    basis: official
+    notes: Of Annandale. Confirmed December 16, 2002; the Attorney General's 2010 release says he served from 2003, and his obituary says he was appointed in 2003. Stepped down when his acting successor was sworn in May 7, 2010.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - http://www.nj.gov/oag/newsreleases10/pr20100430a.html
+    - https://obits.nj.com/us/obituaries/starledger/name/john-barnes-obituary?id=8393835
+  - name: Dermot P. O'Grady
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2010-05-07
+    end: 2010-11-22
+    basis: official
+    notes: A Deputy Attorney General; appointed acting prosecutor by Attorney General Paula T. Dow and sworn in May 7, 2010. End inferred from his successor's confirmation.
+    sources:
+    - http://www.nj.gov/oag/newsreleases10/pr20100430a.html
+    - https://whyy.org/articles/did-christie-administration-quash-investigation-into-nj-sheriff-for-political-reasons/
+  - name: Anthony P. Kearns III
+    start: 2010-11-22
+    end: 2016-12-19
+    nominated: 2010-08-23
+    confirmed: 2010-11-22
+    basis: official
+    notes: Of Clinton. First sworn in in 2010 (date not found); start taken from the Senate's confirmation.
+    sources:
+    - https://pub.njleg.gov/leg-databases/2010data/dbase.zip
+    - https://dspace.njstatelib.org/items/d8936096-be70-4f3c-8e82-52017d31d21f
+    - https://www.rlsmedia.com/node/28730
+  - name: Anthony P. Kearns III
+    start: 2016-12-19
+    end: 2019-04-12
+    nominated: 2016-09-08
+    confirmed: 2016-12-19
+    basis: official
+    notes: Reappointed; start taken from the Senate's confirmation. His last day in office was April 12, 2019; he left to become Chancellor of the Diocese of Metuchen.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/d14807c8-b628-4771-84f6-2ced4fc883c6
+    - https://files.constantcontact.com/237c13ca601/0a8f5294-dc6c-4951-9b98-7fbeef9d5ac5.pdf
+  - name: Michael J. Williams
+    acting: true
+    start: 2019-04-12
+    end: 2021-07-01
+    basis: official
+    notes: First Assistant Prosecutor, named acting prosecutor on Kearns's departure (county newsletter); who designated him was not stated. Served until his successor's swearing-in.
+    sources:
+    - https://files.constantcontact.com/237c13ca601/0a8f5294-dc6c-4951-9b98-7fbeef9d5ac5.pdf
+    - https://files.constantcontact.com/237c13ca601/4386347a-a853-47cc-b8e0-6225510a1c9e.pdf
+    - https://newjerseyglobe.com/governor/murphy-picks-renee-robeson-as-new-hunterdon-prosecutor/
   - name: Renée M. Robeson
     start: 2021-07-01
     nominated: 2021-04-26
@@ -92,3 +360,4 @@ offices:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://www.nj.gov/governor/news/2026/20261015c.shtml
     - https://pub.njleg.gov/publications/legislative-digest/121026.htm
+    - https://files.constantcontact.com/237c13ca601/c8dbf060-4bd1-4931-9b1c-362d42412980.pdf

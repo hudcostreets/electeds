@@ -15,6 +15,8 @@ sources:
 - https://en.wikipedia.org/wiki/Cape_May_County,_New_Jersey
 notes: |-
   2026 (official county summary dated 11/16/2026, inside the state's 11/18 periodic-report PDF): Bashaw 22,683 and Rosenello 22,462 (R) beat Democrats Eric J. Morey 17,746 and David Temple 16,955; board stays 5-0 R. Will Morey did not run. Rosenello won a full term. Sheriff Nolan re-elected unopposed (26,234). Jan 2026: Barr and Bulakowski sworn in to new terms (re-elected Nov 2025); Desiderio kept as Director, Bulakowski as Vice-Director. Wikipedia's 2026 roster matches.
+
+  Past prosecutors (researched 2026-12-30): 1873–1878 from the Senate Journals in the State Library's DSpace; 1878–1922 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1922–24, 1944 on) and the Legislature's nominations data (1996 on); acting prosecutors from Attorney General and Governor releases and news reports. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1873 (the journals of 1853–72 online name no Cape May prosecutor); 1888–89; 1922–24, while the Senate rejected three nominees; 1929–1944 (the Senate Journals of 1927–43 aren't online; French B. Loveland resigned before February 1944, his start not found); and the exact end of Stephen W. Moore's tenure (1999–2003).
 offices:
 - id: 34009-commissioner
   type: county_commissioner
@@ -90,12 +92,267 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: James R. Hoagland
+    start: 1873-02-27
+    end: 1878-02-06
+    nominated: 1873-02-27
+    confirmed: 1873-02-27
+    basis: official
+    notes: Confirmed 15–0. Also Cumberland County's prosecutor of the pleas (reappointed there 1870 and 1875).
+    sources:
+    - https://dspace.njstatelib.org/items/36e57a17-f7e6-4789-93e3-df7bbea040ef
+    - https://dspace.njstatelib.org/items/4c6123da-afa1-43eb-81d2-c9f348471a7b
+  - name: James R. Hoagland
+    start: 1878-02-06
+    end: 1883
+    nominated: 1878-01-22
+    confirmed: 1878-02-06
+    basis: official
+    notes: 'Reappointed: nominated in the Governor''s message of January 22, 1878, and confirmed on a page dated February 6, 1878; the start is the confirmation. Listed in the Legislative Manuals of 1882–1883, the term running out in 1883; the start is five years before that, the term the 1844 Constitution set. Prosecutor of Cumberland County at the same time. Also Cumberland County''s prosecutor in these years.'
+    sources:
+    - https://dspace.njstatelib.org/items/b99774da-bd42-496c-ae4b-4f4b3f6eb240
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1883mull
+  - name: Jonas S. Miller
+    start: 1883
+    end: 1888
+    basis: official
+    notes: Listed in the Legislative Manuals of 1884–1888, the term running out in 1888; the start is five years before that, the term the 1844 Constitution set. The 1889 Manual lists the office as vacant.
+    sources:
+    - https://archive.org/details/manualoflegislat1884mull
+    - https://archive.org/details/manualoflegislat1888mull
+  - name: Richard T. Miller
+    start: 1889
+    end: 1892
+    basis: official
+    notes: Listed in the Legislative Manuals of 1890–1892, the term running out in 1894; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1890mull
+    - https://archive.org/details/manualoflegislat1892mull
+  - name: Jonas S. Miller
+    start: 1892
+    end: 1898
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1893 Manual lists the appointment so, and the 1892 Manual still lists the predecessor, so the start is 1892. Confirmed for a term running out in 1898; the Legislative Manuals of 1894–1898 list it.
+    sources:
+    - https://archive.org/details/manualoflegislat1893mull
+    - https://archive.org/details/manualoflegislat1894mull
+    - https://archive.org/details/manualoflegislat1898mull
+  - name: Eugene C. Cole
+    start: 1898
+    end: 1903
+    basis: official
+    notes: Listed in the Legislative Manuals of 1899–1903, the term running out in 1903; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1899mull
+    - https://archive.org/details/manualoflegislat1903mull
+  - name: Harry S. Douglas
+    start: 1903
+    end: 1908
+    basis: official
+    notes: Listed in the Legislative Manuals of 1904–1908, the term running out in 1908; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1904mull
+    - https://archive.org/details/manualoflegislat1908mull
+  - name: Ernest W. Lloyd
+    start: 1908
+    end: 1913
+    basis: official
+    notes: Listed in the Legislative Manuals of 1909–1913, the term running out in 1913; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1909mull
+    - https://archive.org/details/manualoflegislat1913mull
+  - name: Matthew Jefferson
+    start: 1913
+    end: 1915
+    basis: official
+    notes: Listed in the Legislative Manuals of 1914–1915, the term running out in 1918; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1914mull
+    - https://archive.org/details/manualoflegislat1915mull
+  - name: James R. Carrow
+    start: 1915
+    end: 1917
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1916 Manual lists the appointment so, and the 1915 Manual still lists the predecessor, so the start is 1915. The 1917 Manual still lists the appointment as ad interim.
+    sources:
+    - https://archive.org/details/manualoflegislat1916mull
+    - https://archive.org/details/manualoflegislat1917mull
+  - name: Eugene C. Cole
+    start: 1917
+    end: 1922
+    basis: official
+    notes: Listed in the Legislative Manuals of 1919–1922, the term running out in 1922; the start is five years before that, the term the 1844 Constitution set. The 1918 Manual's county directory isn't legible in the scan. The Senate rejected the nomination of Llewellyn Hildreth on March 17, 1922 and George R. Greis's on March 23, 1923 and February 19, 1924, and confirmed William H. Campbell Jr. on March 7, 1924; whether Cole held over until then isn't stated.
+    sources:
+    - https://archive.org/details/manualoflegislat1919mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/ef4007c2-9b42-4ed4-86dd-8b081c0b8531
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+    - https://dspace.njstatelib.org/items/1f1b6b33-8b69-4ab8-8522-dc2d26d6108b
+  - name: William H. Campbell Jr.
+    start: 1924-03-07
+    end: 1929
+    nominated: 1924-03-06
+    confirmed: 1924-03-07
+    basis: official
+    notes: Of Ocean City. Confirmed after the Senate rejected George R. Greis twice (March 23, 1923 and February 19, 1924) and left James N. Butler's nomination (March 23, 1923) unacted on. The 1929 Manual lists "William H Campbell, Dem," his term running out in 1929; end is that year.
+    sources:
+    - https://dspace.njstatelib.org/items/1f1b6b33-8b69-4ab8-8522-dc2d26d6108b
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Anthony J. Cafiero
+    start: 1944-02-28
+    end: 1948
+    nominated: 1944-02-28
+    confirmed: 1944-02-28
+    basis: official
+    notes: 'Of North Wildwood; nominated to succeed French B. Loveland, resigned, and confirmed the same day. End inferred: he was a State Senator from 1948 (NJ Globe) and Albert M. Ash''s first term began about 1948.'
+    sources:
+    - https://dspace.njstatelib.org/items/e649bd80-c7bf-4556-9d62-59f3a2f8bc3b
+    - https://newjerseyglobe.com/in-memoriam/james-cafiero-former-senate-minority-leader-dies-at-94/
+  - name: Albert M. Ash
+    start: 1948
+    end: 1953-02-16
+    basis: official
+    notes: Start inferred from his reappointment "to succeed himself" in February 1953 (five-year terms); the 1948 journal is not online.
+    sources:
+    - https://dspace.njstatelib.org/items/aec13828-bb12-4f56-8437-f641eee52ca9
+  - name: Albert M. Ash
+    start: 1953-02-16
+    end: 1960
+    confirmed: 1953-02-16
+    basis: official
+    notes: Of Ocean City; reappointed to succeed himself. Held over after 1958; end inferred from his successor's confirmation, which falls in 1960.
+    sources:
+    - https://dspace.njstatelib.org/items/aec13828-bb12-4f56-8437-f641eee52ca9
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+    - https://dspace.njstatelib.org/items/eb9b6198-0331-4783-b417-f966b6ca4392
+  - name: James A. O'Neill
+    start: 1960
+    end: 1966-06-15
+    nominated: 1959-01-13
+    basis: official
+    notes: Of Wildwood; nominated to succeed Albert M. Ash on July 31, 1958 and again January 13, 1959. Not confirmed in the 1959 journal (which runs to January 12, 1960) or the 1961 journal; the 1960 journal is not online, so the start is inferred as 1960. He later said he served ten years as prosecutor.
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+    - https://dspace.njstatelib.org/items/eb9b6198-0331-4783-b417-f966b6ca4392
+    - https://dspace.njstatelib.org/items/ac15cef3-6bad-494a-87a2-f04119b34a48
+    - https://marineraiderassociation.org/?p=6336
+  - name: James A. O'Neill
+    start: 1966-06-15
+    end: 1971-06-14
+    nominated: 1966-06-08
+    confirmed: 1966-06-15
+    basis: official
+    notes: Of Wildwood Crest; reappointed. Later Cape May County judge. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/135dff05-0e0d-4545-a53e-763f0e0fdf85
+    - https://dspace.njstatelib.org/items/fe3409ac-d442-4d4f-b1bb-f3756e0b4af5
+    - https://marineraiderassociation.org/?p=6336
+  - name: John Corino
+    start: 1971-06-14
+    end: 1976-09-30
+    confirmed: 1971-06-14
+    basis: official
+    notes: Of Wildwood; nominated to succeed James A. O'Neill. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/fe3409ac-d442-4d4f-b1bb-f3756e0b4af5
+    - https://dspace.njstatelib.org/items/715f7376-1f1c-4a49-82c6-abe14c06ce63
+  - name: Donald R. Charles Jr.
+    start: 1976-09-30
+    end: 1982-06-24
+    confirmed: 1976-09-30
+    basis: official
+    notes: Of Ocean City. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/715f7376-1f1c-4a49-82c6-abe14c06ce63
+    - https://dspace.njstatelib.org/items/1419f92b-0898-448d-9555-3a606ee23219
+  - name: John Corino
+    start: 1982-06-24
+    end: 1987-11-12
+    confirmed: 1982-06-24
+    basis: official
+    notes: Of Wildwood Crest; nominated to succeed Donald R. Charles Jr.
+    sources:
+    - https://dspace.njstatelib.org/items/1419f92b-0898-448d-9555-3a606ee23219
+  - name: John Corino
+    start: 1987-11-12
+    end: 1992
+    nominated: 1987-08-06
+    confirmed: 1987-11-12
+    basis: official
+    notes: Reappointed. End inferred from his successor's term (the 1996 directory has it running out December 30, 1997).
+    sources:
+    - https://dspace.njstatelib.org/items/19b1dea7-6f38-462d-b5ad-3c6dd36b1677
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+  - name: Stephen W. Moore
+    start: 1992
+    end: 2003
+    basis: official
+    notes: The 1996 State directory lists him with a term running out December 30, 1997; start inferred as five years earlier. A 1999 Appellate Division opinion names "Stephen D. Moore, Cape May County Prosecutor". David E. Blaker was nominated May 14, 2001 and never confirmed. When Moore left was not found; end is the year J. David Meyer is first found acting.
+    sources:
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+    - https://www.leagle.com/decision/19991652730a2d92211607
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: J. David Meyer
+    acting: true
+    start: 2003
+    end: 2004-10-01
+    basis: official
+    notes: Acting prosecutor by July 22, 2003 (Attorney General Harvey's release); start and designation not found. End is his successor's first day.
+    sources:
+    - https://www.nj.gov/oag/hts/press_releases/2003/072203_01.html
+  - name: Robert L. Taylor
+    start: 2004-10-01
+    end: 2010-12-13
+    nominated: 2004-05-13
+    confirmed: 2004-06-24
+    basis: official
+    notes: Of Stone Harbor. "Served as Cape May County Prosecutor since Oct. 1, 2004" (Governor's 2017 release).
+    sources:
+    - https://pub.njleg.gov/leg-databases/2004data/dbase.zip
+    - https://dspace.njstatelib.org/items/9cf5d2e7-e9d8-4fca-bd02-e446eaf597ff
+  - name: Robert L. Taylor
+    start: 2010-12-13
+    end: 2017-09-29
+    nominated: 2010-11-22
+    confirmed: 2010-12-13
+    basis: official
+    notes: Reappointed by Governor Christie; Governor Corzine's December 3, 2009 renomination was withdrawn January 11, 2010. Retired September 29, 2017.
+    sources:
+    - https://pub.njleg.gov/leg-databases/2010data/dbase.zip
+    - https://pub.njleg.gov/leg-databases/2008data/dbase.zip
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/9cf5d2e7-e9d8-4fca-bd02-e446eaf597ff
+  - name: Robert W. Johnson
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2017-09-29
+    end: 2017-12-21
+    basis: official
+    notes: First assistant prosecutor since 2012; sworn in the morning Taylor retired. Governor Christie and Attorney General Christopher S. Porrino announced the appointment together.
+    sources:
+    - https://dspace.njstatelib.org/items/9cf5d2e7-e9d8-4fca-bd02-e446eaf597ff
+    - https://patch.com/new-jersey/oceancity/rob-johnson-appointed-acting-cape-may-county-prosecutor
   - name: Jeffrey H. Sutherland
     start: 2017-12-21
+    end: 2023-12-21
+    nominated: 2017-11-30
+    confirmed: 2017-12-07
+    basis: official
+    notes: Of Ocean City; sworn in December 21, 2017. Held over about a year past this term before his renomination was confirmed.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2016data/DB2016_TEXT.zip
+    - https://nj.gov/oag/newsreleases17/pr20171221a.html
+    - https://njoag.gov/?p=48918
+    - https://patch.com/new-jersey/oceancity/ocean-city-man-sworn-cape-may-county-prosecutor
+  - name: Jeffrey H. Sutherland
+    start: 2023-12-21
     nominated: 2022-11-21
     confirmed: 2023-12-21
     basis: official
-    notes: First nominated by Governor Christie and confirmed December 7, 2017. He served about a year past that term before the Senate confirmed his renomination; the second term ends about December 2028.
+    notes: Renominated by Governor Murphy and confirmed December 21, 2023, after holding over about a year past the first term; the start is the confirmation (a swearing-in date wasn’t found). The second term ends about December 2028.
     sources:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://njoag.gov/?p=48918

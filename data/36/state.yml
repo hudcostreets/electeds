@@ -3,17 +3,456 @@ area:
   kind: state
   name: New York
   notes: Listed only for the officials who appoint or confirm members of bodies New York shares with New Jersey
-as_of: 2026-12-29
+as_of: 2026-12-30
 basis: official
 sources:
 - https://www.governor.ny.gov/
 notes: |-
-  New York appoints half the Port Authority's board: its governor nominates six commissioners and the State Senate confirms them. Its Commissioner of Transportation appoints three of the Gateway Development Commission's seven, also with the Senate's consent (L.2019, ch.108, § 5). This file has only those three offices, with the governors back to 2011 and the Transportation Commissioners back to 2019, so that commissioners can be credited to whoever chose them.
+  New York appoints half the Port Authority's board: its governor nominates six commissioners and the State Senate confirms them. Its Commissioner of Transportation appoints three of the Gateway Development Commission's seven, also with the Senate's consent (L.2019, ch.108, § 5). This file has only those three offices. Past governors go back to 1823, when the 1821 Constitution's two-year terms beginning January 1 took effect (earlier start dates differ between sources), and Transportation Commissioners to the department's start on September 1, 1967, when it absorbed the Department of Public Works, so that commissioners can be credited to whoever chose them. Where the day a holder took office isn't published, the term has an `observed` date instead of a start.
 offices:
 - id: 36-governor
   type: governor
   name: Governor of New York
   terms:
+  - name: Joseph C. Yates
+    party: Democratic-Republican
+    start: 1823-01-01
+    end: 1825-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/joseph-christopher-yates/
+  - name: DeWitt Clinton
+    party: Democratic-Republican
+    start: 1825-01-01
+    end: 1828-02-11
+    basis: official
+    notes: Also governor 1817–1822. Died in office.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/dewitt-clinton/
+  - name: Nathaniel Pitcher
+    party: Democratic-Republican
+    start: 1828-02-11
+    end: 1829-01-01
+    basis: official
+    notes: Lieutenant governor; became governor on Clinton's death and served the rest of the term.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/nathaniel-pitcher/
+  - name: Martin Van Buren
+    party: Democratic-Republican
+    start: 1829-01-01
+    end: 1829-03-12
+    basis: official
+    notes: Resigned to become U.S. Secretary of State. The National Governors Association gives March 5; the State Library gives March 12.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/martin-van-buren/
+  - name: Enos T. Throop
+    start: 1829-03-12
+    end: 1833-01-01
+    basis: official
+    notes: Lieutenant governor; became governor on Van Buren's resignation and was elected to a full term. The National Governors Association calls his party Jeffersonian Republican, Kallenbach's reference (cited by Wikipedia) Democratic.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/enos-thompson-throop/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_York
+  - name: William L. Marcy
+    start: 1833-01-01
+    end: 1839-01-01
+    basis: official
+    notes: The National Governors Association calls his party Jeffersonian Republican, Kallenbach's reference (cited by Wikipedia) Democratic.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/william-learned-marcy/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_York
+  - name: William H. Seward
+    party: Whig
+    start: 1839-01-01
+    end: 1843-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/william-henry-seward/
+  - name: William C. Bouck
+    party: D
+    start: 1843-01-01
+    end: 1845-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/william-c-bouck/
+  - name: Silas Wright
+    party: D
+    start: 1845-01-01
+    end: 1847-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/silas-wright/
+  - name: John Young
+    party: Whig
+    start: 1847-01-01
+    end: 1849-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/john-young/
+  - name: Hamilton Fish
+    party: Whig
+    start: 1849-01-01
+    end: 1851-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/hamilton-fish/
+  - name: Washington Hunt
+    start: 1851-01-01
+    end: 1853-01-01
+    basis: official
+    notes: The National Governors Association calls his party Democratic, Kallenbach's reference (cited by Wikipedia) Whig.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/washington-hunt/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_York
+  - name: Horatio Seymour
+    party: D
+    start: 1853-01-01
+    end: 1855-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/horatio-seymour/
+  - name: Myron H. Clark
+    start: 1855-01-01
+    end: 1857-01-01
+    basis: official
+    notes: The National Governors Association calls his party Republican; Wikipedia, citing several references, calls him a Whig or Whig–Free Soil candidate.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/myron-holley-clark/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_York
+  - name: John A. King
+    party: R
+    start: 1857-01-01
+    end: 1859-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/john-alsop-king/
+  - name: Edwin D. Morgan
+    party: R
+    start: 1859-01-01
+    end: 1863-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/edwin-denison-morgan/
+  - name: Horatio Seymour
+    party: D
+    start: 1863-01-01
+    end: 1865-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/horatio-seymour/
+  - name: Reuben E. Fenton
+    party: Union
+    start: 1865-01-01
+    end: 1869-01-01
+    basis: official
+    notes: Wikipedia cites contemporary newspapers saying he was inaugurated on Monday, January 2, 1865; his term began January 1.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/7698-2/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_York
+  - name: John T. Hoffman
+    party: D
+    start: 1869-01-01
+    end: 1873-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/john-thompson-hoffman/
+  - name: John Adams Dix
+    party: R
+    start: 1873-01-01
+    end: 1875-01-01
+    basis: official
+    notes: Not John Alden Dix, governor 1911–1912. The National Governors Association dates his term December 31, 1872 to December 31, 1874.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/john-adams-dix/
+  - name: Samuel J. Tilden
+    party: D
+    start: 1875-01-01
+    end: 1877-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/samuel-jones-tilden/
+  - name: Lucius Robinson
+    party: D
+    start: 1877-01-01
+    end: 1880-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/lucius-robinson/
+  - name: Alonzo B. Cornell
+    party: R
+    start: 1880-01-01
+    end: 1883-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/alonzo-barton-cornell/
+  - name: Grover Cleveland
+    party: D
+    start: 1883-01-01
+    end: 1885-01-06
+    basis: official
+    notes: Resigned on being elected President of the United States.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/steven-grover-cleveland/
+  - name: David B. Hill
+    party: D
+    start: 1885-01-06
+    end: 1892-01-01
+    basis: official
+    notes: Lieutenant governor; became governor on Cleveland's resignation and was re-elected twice.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/david-bennett-hill/
+  - name: Roswell P. Flower
+    party: D
+    start: 1892-01-01
+    end: 1895-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/roswell-pettibone-flower/
+  - name: Levi P. Morton
+    party: R
+    start: 1895-01-01
+    end: 1897-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/levi-p-morton/
+  - name: Frank S. Black
+    party: R
+    start: 1897-01-01
+    end: 1899-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/frank-swett-black/
+  - name: Theodore Roosevelt
+    party: R
+    start: 1899-01-01
+    end: 1901-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/theodore-roosevelt/
+  - name: Benjamin B. Odell
+    party: R
+    start: 1901-01-01
+    end: 1905-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/benjamin-baker-odell/
+  - name: Frank W. Higgins
+    party: R
+    start: 1905-01-01
+    end: 1907-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/francis-wayland-higgins/
+  - name: Charles E. Hughes
+    party: R
+    start: 1907-01-01
+    end: 1910-10-06
+    basis: official
+    notes: Resigned to become an Associate Justice of the U.S. Supreme Court.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/charles-evans-hughes/
+  - name: Horace White
+    party: R
+    start: 1910-10-06
+    end: 1911-01-01
+    basis: official
+    notes: Lieutenant governor; became governor on Hughes's resignation and served the rest of the term.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/horace-white/
+  - name: John Alden Dix
+    party: D
+    start: 1911-01-01
+    end: 1913-01-01
+    basis: official
+    notes: Not John Adams Dix, governor 1873–1874.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/john-alden-dix/
+  - name: William Sulzer
+    party: D
+    start: 1913-01-01
+    end: 1913-10-17
+    basis: official
+    notes: Impeached by the Assembly, convicted by the Court for the Trial of Impeachments, and removed from office.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/william-sulzer/
+  - name: Martin H. Glynn
+    party: D
+    start: 1913-10-17
+    end: 1915-01-01
+    basis: official
+    notes: Lieutenant governor; became governor when Sulzer was removed.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/martin-henry-glynn/
+  - name: Charles S. Whitman
+    party: R
+    start: 1915-01-01
+    end: 1919-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/charles-seymour-whitman/
+  - name: Alfred E. Smith
+    party: D
+    start: 1919-01-01
+    end: 1921-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/alfred-emanuel-smith/
+  - name: Nathan L. Miller
+    party: R
+    start: 1921-01-01
+    end: 1923-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/nathan-lewis-miller/
+  - name: Alfred E. Smith
+    party: D
+    start: 1923-01-01
+    end: 1929-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/alfred-emanuel-smith/
+  - name: Franklin D. Roosevelt
+    party: D
+    start: 1929-01-01
+    end: 1933-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/franklin-delano-roosevelt/
+  - name: Herbert H. Lehman
+    party: D
+    start: 1933-01-01
+    end: 1942-12-03
+    basis: official
+    notes: Resigned on December 3, 1942, shortly before his term ended, to become Director of Foreign Relief and Rehabilitation Operations.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/herbert-henry-lehman/
+  - name: Charles Poletti
+    party: D
+    start: 1942-12-03
+    end: 1943-01-01
+    basis: official
+    notes: Lieutenant governor; became governor on Lehman's resignation and served the rest of the term.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/charles-poletti/
+  - name: Thomas E. Dewey
+    party: R
+    start: 1943-01-01
+    end: 1955-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/thomas-edmund-dewey/
+  - name: W. Averell Harriman
+    party: D
+    start: 1955-01-01
+    end: 1959-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/william-averell-harriman/
+  - name: Nelson A. Rockefeller
+    party: R
+    start: 1959-01-01
+    end: 1973-12-18
+    basis: official
+    notes: Resigned to chair the National Commission on Critical Choices for America and the National Commission on Water Quality. The day is the National Governors Association's; the State Library gives only the year.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/nelson-aldrich-rockefeller/
+  - name: Malcolm Wilson
+    party: R
+    start: 1973-12-18
+    end: 1975-01-01
+    basis: official
+    notes: Lieutenant governor; became governor on Rockefeller's resignation and served the rest of the term.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/malcolm-wilson/
+  - name: Hugh L. Carey
+    party: D
+    start: 1975-01-01
+    end: 1983-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/hugh-leo-carey/
+  - name: Mario M. Cuomo
+    party: D
+    start: 1983-01-01
+    end: 1995-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/mario-matthew-cuomo/
+  - name: George E. Pataki
+    party: R
+    start: 1995-01-01
+    end: 2007-01-01
+    basis: official
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/george-e-pataki/
+  - name: Eliot Spitzer
+    party: D
+    start: 2007-01-01
+    end: 2008-03-17
+    basis: official
+    notes: Resigned; his resignation took effect March 17, 2008.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/eliot-spitzer/
+  - name: David A. Paterson
+    party: D
+    start: 2008-03-17
+    end: 2011-01-01
+    basis: official
+    notes: Lieutenant governor; became governor on Spitzer's resignation and served the rest of the term.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.nga.org/governor/david-a-paterson/
   - name: Andrew M. Cuomo
     party: D
     start: 2011-01-01
@@ -38,14 +477,181 @@ offices:
   appointed_by: 36-governor
   confirmed_by: 36-state-senate
   terms:
+  - name: J. Burch McMorran
+    start: 1967-09-01
+    end: 1969-07-31
+    basis: official
+    notes: Superintendent of Public Works, who became the first commissioner when the department "was activated September 1" 1967, absorbing the Department of Public Works. Left July 31, 1969, on reaching the mandatory retirement age.
+    sources:
+    - https://nysl.ptfs.com/data/Library1/Library1/pdf/1760149_1967.pdf
+    - https://nysl.ptfs.com/data/Library1/Library1/pdf/1760149_1969.pdf
+  - name: E. Burton Hughes
+    start: 1969-07-31
+    end: 1969-09-02
+    acting: true
+    basis: secondary
+    notes: Executive deputy commissioner; acting commissioner between McMorran and Parker, per Wikipedia, which cites a local newspaper of July 31, 1969 that couldn't be read here. The department's 1969 report doesn't mention it.
+    sources:
+    - https://en.wikipedia.org/wiki/Edward_Burton_Hughes
+  - name: Theodore W. Parker
+    start: 1969-09-02
+    end: 1972
+    basis: official
+    notes: A retired Army general; the department's reports print "T. W. Parker". "Assumed his new duties September 2" 1969. The end is the year his successor took over; the day isn't published.
+    sources:
+    - https://nysl.ptfs.com/data/Library1/Library1/pdf/1760149_1969.pdf
+    - https://nysl.ptfs.com/data/Library1/Library1/pdf/1760149_1972.pdf
+  - name: Raymond T. Schuler
+    start: 1972
+    end: 1977-06
+    basis: official
+    notes: Executive deputy commissioner under Parker, appointed commissioner by Governor Rockefeller in 1972 (the day isn't published); served under Governors Wilson and Carey, who swore him in again on a date not found. The end is the month his successor took over.
+    sources:
+    - https://nysl.ptfs.com/data/Library1/Library1/pdf/1760149_1972.pdf
+    - https://www.deseret.com/2000/11/27/19541220/raymond-schuler-former-n-y-commissioner-dies/
+    - https://digitalcollections.archives.nysed.gov/index.php/Detail/objects/9703
+  - name: William C. Hennessy
+    start: 1977-06
+    end: 1982-12-13
+    basis: official
+    notes: Took over in June 1977; retired December 13, 1982.
+    sources:
+    - https://nysl.ptfs.com/data/Library1/Library1/pdf/1760149_1977.pdf
+    - https://nysl.ptfs.com/data/Library1/Library1/pdf/1760149_1982.pdf
+  - name: John K. Mladinov
+    start: 1982-12-13
+    end: 1983
+    acting: true
+    basis: official
+    notes: Executive deputy commissioner; acting commissioner from Hennessy's retirement until Larocca was appointed (the day isn't published).
+    sources:
+    - https://nysl.ptfs.com/data/Library1/Library1/pdf/1760149_1982.pdf
+    - https://nysl.ptfs.com/data/Library1/Library1/pdf/1760149_1983.pdf
+  - name: James L. Larocca
+    observed: 1983
+    end: 1985
+    basis: official
+    notes: Signed the department's 1983 report as commissioner; appointed by Governor Mario M. Cuomo. The days he took office and left aren't published (the 1984 report isn't online), so the term has no start and isn't credited to a governor.
+    sources:
+    - https://nysl.ptfs.com/data/Library1/Library1/pdf/1760149_1983.pdf
+    - https://ballotpedia.org/James_Larocca
+  - name: Franklin E. White
+    start: 1985-06
+    end: 1993
+    confirmed: 1985-06
+    basis: official
+    notes: Governor Cuomo's choice, approved unanimously by the Senate in June 1985. Left in early 1993 to become the first chief executive of the Los Angeles County Metropolitan Transportation Authority, whose April 1993 newsletter says he left New York just before the end of February.
+    sources:
+    - https://nysl.ptfs.com/data/Library1/Library1/pdf/1760149_1985.pdf
+    - https://libraryarchives.metro.net/DPGTL/employeenews/MTA_News_1993_Apr.pdf
+  - name: John C. Egan
+    start: 1993
+    end: 1995-01
+    basis: secondary
+    notes: Formerly Commissioner of General Services. A Senate transcript of May 11, 1993, seen only in a search excerpt (nysenate.gov refuses automated requests), records his confirmation; the day he took office isn't published. Served until Governor Pataki named Daly.
+    sources:
+    - https://www.timesunion.com/local/article/John-C-Egan-former-OGS-commissioner-dies-9242729.php
+    - https://www.albany.edu/news/31914.php
+  - name: John B. Daly
+    start: 1995-01
+    end: 1997-02
+    nominated: 1995-01-09
+    basis: secondary
+    notes: A state senator, whose appointment Governor Pataki announced on January 9, 1995 (Wikipedia, citing a New York Times report that couldn't be read here); the nomination date is that announcement. Appointed to the Public Service Commission in February 1997.
+    sources:
+    - https://en.wikipedia.org/wiki/John_B._Daly_(New_York_politician)
+    - https://en.wikipedia.org/wiki/191st_New_York_State_Legislature
+  - name: Joseph H. Boardman
+    start: 1997-02
+    end: 2005-05
+    basis: secondary
+    notes: First deputy commissioner; acting commissioner for five months from about February 1997, then commissioner from July 1997 through May 2005. Left to become Federal Railroad Administrator, and later Amtrak's president.
+    sources:
+    - https://georgewbush-whitehouse.archives.gov/results/leadership/bio_744.html
+    - https://en.wikipedia.org/wiki/Joseph_Boardman
+  - name: Thomas J. Madison Jr.
+    observed: 2005-07-22
+    end: 2007-02
+    nominated: 2005-09-12
+    basis: official
+    notes: Acting commissioner by July 22, 2005; Governor Pataki nominated him September 12, and the Senate confirmed him in November (between November 9, when the department still called him acting, and November 30). Served into 2007; the end is the month his successor began (inferred).
+    sources:
+    - https://web.archive.org/web/20190322050239/https://www.dot.ny.gov/news/press-releases/2005/2005117
+    - https://web.archive.org/web/20190322045837/https://www.dot.ny.gov/news/press-releases/2005/2005144
+    - https://web.archive.org/web/20190322044017/https://www.dot.ny.gov/news/press-releases/2005/2005149
+  - name: Astrid C. Glynn
+    start: 2007-02
+    end: 2009-05-08
+    nominated: 2007-02
+    basis: official
+    notes: Governor Spitzer's nominee; acting commissioner from February 2007 until the Senate confirmed her between May 9 and June 15, 2007. Her resignation took effect May 8, 2009.
+    sources:
+    - https://web.archive.org/web/20190322055636/https://www.dot.ny.gov/news/press-releases/2007/2007-03-14
+    - https://web.archive.org/web/20190322051446/https://www.dot.ny.gov/news/press-releases/2007/2007-06-15
+    - https://web.archive.org/web/20190322051530/https://www.dot.ny.gov/news/press-releases/2009/2009-04-13
+    - https://blog.tstc.org/2009/04/15/nysdot-commissioner-to-step-down-leaving-reform-efforts-unfinished/
+  - name: Stanley Gee
+    start: 2009-05-08
+    end: 2011-02-15
+    acting: true
+    appointed_by: 36-governor
+    basis: official
+    notes: Executive deputy commissioner, "appointed by Governor David Paterson as Acting Commissioner" effective May 8, 2009; returned to his deputy post. The end is the first record of McDonald as acting commissioner (inferred).
+    sources:
+    - https://energyplan.ny.gov/Plans/2009-Energy-Plan/BoardMembers/StanleyGee
+    - https://web.archive.org/web/20190322051530/https://www.dot.ny.gov/news/press-releases/2009/2009-04-13
+  - name: Joan McDonald
+    observed: 2011-02-15
+    end: 2015-07-06
+    nominated: 2011-01-14
+    confirmed: 2011-03-08
+    basis: official
+    notes: Named by Governor Andrew M. Cuomo on January 14, 2011; acting commissioner by February 15 and confirmed unanimously March 8. The end is the first record of her successor as commissioner (inferred).
+    sources:
+    - https://web.archive.org/web/20190322052837/https://www.dot.ny.gov/news/press-releases/2011/2011-2-15
+    - https://web.archive.org/web/20190322054408/https://www.dot.ny.gov/news/press-releases/2011/2011-03-08
+    - https://empire.streetsblog.org/cuomo-taps-joan-mcdonald-to-run-state-dot
+  - name: Matthew J. Driscoll
+    observed: 2015-07-06
+    end: 2017-09-15
+    nominated: 2015-04
+    basis: official
+    notes: A former mayor of Syracuse, whom Governor Cuomo said in April 2015 he would nominate; the Senate's confirmation date wasn't found. Left to become acting executive director of the Thruway Authority on September 15, 2017 (Wikipedia, uncited; his last release as commissioner is August 18).
+    sources:
+    - https://www.wrvo.org/transportation/2015-04-09/former-syracuse-mayor-driscoll-named-state-dot-commissioner
+    - https://web.archive.org/web/20190322054013/https://www.dot.ny.gov/news/press-releases/2015/2015-07-06
+    - https://web.archive.org/web/20190322022724/https://www.dot.ny.gov/news/press-releases/2017/2017-08-18
+  - name: Cathy Calhoun
+    observed: 2017-09-18
+    end: 2017-11-20
+    acting: true
+    appointed_by: 36-governor
+    basis: official
+    notes: The department's chief of staff, named acting commissioner by Governor Cuomo when Driscoll moved to the Thruway; later director of state operations. The end is Karas's appointment.
+    sources:
+    - https://web.archive.org/web/20190322020725/https://www.dot.ny.gov/news/press-releases/2017/2017-09-18
+    - https://www.progressiverailroading.com/people/news/Gov-Cuomo-names-Karas-to-head-New-York-State-DOT--53388
+  - name: Paul A. Karas
+    start: 2017-11-20
+    end: 2019-03
+    acting: true
+    appointed_by: 36-governor
+    basis: official
+    notes: Named by Governor Cuomo on November 20, 2017; the department's releases always call him acting commissioner. His resignation in early March 2019 is from a Times Union blog post and an Equipment World article seen only in search results (one timed out, the other refused automated requests). Nobody is recorded as commissioner from then until Dominguez in May.
+    sources:
+    - https://www.progressiverailroading.com/people/news/Gov-Cuomo-names-Karas-to-head-New-York-State-DOT--53388
+    - https://web.archive.org/web/20190322013551/https://www.dot.ny.gov/news/press-releases/2017/2017-12-12
+    - https://blog.timesunion.com/capitol/archives/286024/new-york-dot-commissioner-stepping-down
+    - https://www.equipmentworld.com/better-roads/article/14970764/paul-karas-resigns-as-new-york-state-dot-commissioner
   - name: Marie Therese Dominguez
     start: 2019-06-20
     nominated: 2019-05-06
     confirmed: 2019-06-20
     basis: official
-    notes: Nominated by Governor Cuomo; the start is the Senate's unanimous confirmation. Also one of New York's commissioners on the Port Authority's board and the Gateway Development Commission, three of whose seats she fills.
+    notes: Nominated by Governor Cuomo; the start is the Senate's unanimous confirmation. The department's releases call her acting commissioner from May 17, 2019; nobody is recorded as commissioner between Paul A. Karas's resignation in March and then. Also one of New York's commissioners on the Port Authority's board and the Gateway Development Commission, three of whose seats she fills.
     sources:
     - https://www.dot.ny.gov/commissioner
+    - https://web.archive.org/web/20210814195804/https://www.dot.ny.gov/news/press-releases/2019/2019-05-171
     - https://aashtojournal.transportation.org/dominguez-nominated-to-be-nysdot-commissioner/
 - id: 36-state-senate
   type: state_senate

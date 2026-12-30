@@ -2,14 +2,16 @@ area:
   id: '34'
   kind: state
   name: New Jersey
-as_of: 2026-12-20
+as_of: 2026-12-30
 basis: official
 sources:
 - https://www.nj.gov/governor/
 notes: |-
   The governor and lieutenant governor are elected together for four years, next in November 2029; this term ends in January 2030. A governor who loses a lieutenant governor appoints another for the rest of the term, with no confirmation vote.
 
-  The attorney general is the one statewide officer most states elect that New Jersey appoints: the governor nominates, the Senate confirms, and the term runs with the governor's (N.J. Const. art. V, § IV, ¶ 3). Governors back to 2010 are here so that appointees can be credited to the governor who chose them.
+  The attorney general is the one statewide officer most states elect that New Jersey appoints: the governor nominates, the Senate confirms, and the term runs with the governor's (N.J. Const. art. V, § IV, ¶ 3). The offices' past holders go back as far as sources date them, so that appointees can be credited to the governor who chose them: governors to 1845, the first elected by popular vote under the 1844 Constitution (earlier governors were chosen each year by the Legislature); lieutenant governors to the office's start in 2010; attorneys general to 1877, where the Attorney General's own biographies begin; treasurers to 1949; transportation commissioners to the department's start, December 12, 1966 (it replaced the State Highway Department, whose last commissioner was Dwight R. G. Palmer, 1954–1966). Senate presidents and Assembly speakers who acted as governor during a vacancy are marked acting, except Donald T. DiFrancesco (2001–02) and Richard J. Codey (2004–06), whom a 2006 law (P.L.2005, c.282) titles Governor. Where the day a holder took office isn't published, the term has an `observed` date instead of a start, and isn't credited to a governor unless the Senate's nomination is dated.
+
+  Before 1948 the Legislature elected the treasurer in joint meeting for three-year terms, so those treasurers aren't terms here: William T. Read (1916–1928), Albert C. Middleton (1928–1934), William H. Albright (1934–1942) and Robert C. Hendrickson (1942 until he left for the U.S. Senate in January 1949, staying on under the 1947 Constitution), per the 1929 Legislative Manual, the Assembly's minutes and the Treasurer's annual reports.
 
   Legislators are in `legislature.yml` and members of Congress in `congress.yml`.
 offices:
@@ -17,6 +19,498 @@ offices:
   type: governor
   name: Governor of New Jersey
   terms:
+  - name: Charles C. Stratton
+    party: Whig
+    start: 1845-01-21
+    end: 1848-01-18
+    basis: secondary
+    notes: The first governor elected by popular vote, under the 1844 Constitution; earlier governors were chosen each year by the Legislature in joint meeting. The National Governors Association ends his term on January 17, 1848.
+    sources:
+    - https://www.nga.org/governor/charles-creighton-stratton/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Daniel Haines
+    party: D
+    start: 1848-01-18
+    end: 1851-01-21
+    basis: secondary
+    notes: Also governor in 1843–45, chosen by the Legislature under the 1776 Constitution.
+    sources:
+    - https://www.nga.org/governor/daniel-haines/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: George F. Fort
+    party: D
+    start: 1851-01-21
+    end: 1854-01-17
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/george-franklin-fort/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Rodman M. Price
+    party: D
+    start: 1854-01-17
+    end: 1857-01-20
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/rodman-m-price/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: William A. Newell
+    party: R
+    start: 1857-01-20
+    end: 1860-01-17
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/william-augustus-newell/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Charles S. Olden
+    party: R
+    start: 1860-01-17
+    end: 1863-01-20
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/charles-smith-olden/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Joel Parker
+    party: D
+    start: 1863-01-20
+    end: 1866-01-16
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/joel-parker/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Marcus L. Ward
+    party: R
+    start: 1866-01-16
+    end: 1869-01-19
+    basis: secondary
+    notes: The National Governors Association ends his term on January 18, 1869.
+    sources:
+    - https://www.nga.org/governor/marcus-lawrence-ward/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Theodore F. Randolph
+    party: D
+    start: 1869-01-19
+    end: 1872-01-16
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/theodore-fitz-randolph/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Joel Parker
+    party: D
+    start: 1872-01-16
+    end: 1875-01-19
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/joel-parker/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Joseph D. Bedle
+    party: D
+    start: 1875-01-19
+    end: 1878-01-15
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/joseph-dorsett-bedle/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: George B. McClellan
+    party: D
+    start: 1878-01-15
+    end: 1881-01-18
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/george-brinton-mcclellan/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: George C. Ludlow
+    party: D
+    start: 1881-01-18
+    end: 1884-01-15
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/george-craig-ludlow/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Leon Abbett
+    party: D
+    start: 1884-01-15
+    end: 1887-01-18
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/leon-abbett/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Robert S. Green
+    party: D
+    start: 1887-01-18
+    end: 1890-01-21
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/robert-stockton-green/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Leon Abbett
+    party: D
+    start: 1890-01-21
+    end: 1893-01-17
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/leon-abbett/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: George T. Werts
+    party: D
+    start: 1893-01-17
+    end: 1896-01-21
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/george-theodore-werts/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: John W. Griggs
+    party: R
+    start: 1896-01-21
+    end: 1898-01-31
+    basis: secondary
+    notes: Resigned January 31, 1898, to become U.S. Attorney General.
+    sources:
+    - https://www.nga.org/governor/john-william-griggs/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Foster M. Voorhees
+    party: R
+    start: 1898-02-01
+    end: 1898-10-18
+    acting: true
+    basis: secondary
+    notes: President of the Senate; acting governor from Griggs's resignation until he left the Senate to run for governor.
+    sources:
+    - https://www.nga.org/governor/foster-mcgowan-voorhees/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: David O. Watkins
+    party: R
+    start: 1898-10-18
+    end: 1899-01-17
+    acting: true
+    basis: secondary
+    notes: Speaker of the Assembly; acting governor until Voorhees's inauguration. The National Governors Association ends his term on January 16, 1899.
+    sources:
+    - https://www.nga.org/governor/david-ogden-watkins/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Foster M. Voorhees
+    party: R
+    start: 1899-01-17
+    end: 1902-01-21
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/foster-mcgowan-voorhees/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Franklin Murphy
+    party: R
+    start: 1902-01-21
+    end: 1905-01-17
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/franklin-murphy/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Edward C. Stokes
+    party: R
+    start: 1905-01-17
+    end: 1908-01-21
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/edward-casper-stokes/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: John Franklin Fort
+    party: R
+    start: 1908-01-21
+    end: 1911-01-17
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/john-franklin-fort/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Woodrow Wilson
+    party: D
+    start: 1911-01-17
+    end: 1913-03-01
+    basis: secondary
+    notes: Resigned March 1, 1913, before becoming President of the United States.
+    sources:
+    - https://www.nga.org/governor/thomas-woodrow-wilson/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: James F. Fielder
+    party: D
+    start: 1913-03-01
+    end: 1913-10-28
+    acting: true
+    basis: secondary
+    notes: President of the Senate; acting governor from Wilson's resignation until he left the Senate to run for governor.
+    sources:
+    - https://www.nga.org/governor/james-fairman-fielder/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Leon R. Taylor
+    party: D
+    start: 1913-10-28
+    end: 1914-01-20
+    acting: true
+    basis: secondary
+    notes: Speaker of the Assembly; acting governor until Fielder's inauguration.
+    sources:
+    - https://www.nga.org/governor/leon-r-taylor/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: James F. Fielder
+    party: D
+    start: 1914-01-20
+    end: 1917-01-16
+    basis: secondary
+    notes: The National Governors Association ends his term on January 15, 1917.
+    sources:
+    - https://www.nga.org/governor/james-fairman-fielder/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Walter E. Edge
+    party: R
+    start: 1917-01-16
+    end: 1919-05-16
+    basis: secondary
+    notes: Resigned on being elected to the U.S. Senate. The National Governors Association gives January 15, 1917 for the inauguration; the seeds follow the Senate Journal (cited by Wikipedia), the third Tuesday of January as the 1844 Constitution set it.
+    sources:
+    - https://www.nga.org/governor/walter-evans-edge/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: William N. Runyon
+    party: R
+    start: 1919-05-16
+    end: 1920-01-13
+    acting: true
+    basis: secondary
+    notes: President of the Senate; acting governor from Edge's resignation until the new Senate organized and chose another president.
+    sources:
+    - https://www.nga.org/governor/william-nelson-runyon/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Clarence E. Case
+    party: R
+    start: 1920-01-13
+    end: 1920-01-20
+    acting: true
+    basis: secondary
+    notes: President of the Senate; acting governor until Edwards's inauguration.
+    sources:
+    - https://www.nga.org/governor/clarence-edwards-case/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Edward I. Edwards
+    party: D
+    start: 1920-01-20
+    end: 1923-01-15
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/edward-irving-edwards/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: George S. Silzer
+    party: D
+    start: 1923-01-15
+    end: 1926-01-19
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/george-sebastian-silzer/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: A. Harry Moore
+    party: D
+    start: 1926-01-19
+    end: 1929-01-15
+    basis: secondary
+    notes: The first of three non-consecutive terms; the 1844 Constitution barred a governor from succeeding himself.
+    sources:
+    - https://www.nga.org/governor/arthur-harry-moore/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Morgan F. Larson
+    party: R
+    start: 1929-01-15
+    end: 1932-01-19
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/morgan-foster-larson/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: A. Harry Moore
+    party: D
+    start: 1932-01-19
+    end: 1935-01-03
+    basis: secondary
+    notes: Resigned on being elected to the U.S. Senate.
+    sources:
+    - https://www.nga.org/governor/arthur-harry-moore/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Clifford R. Powell
+    party: R
+    start: 1935-01-03
+    end: 1935-01-08
+    acting: true
+    basis: secondary
+    notes: President of the Senate; acting governor from Moore's resignation until the new Senate organized. The National Governors Association omits him and dates Prall's acting term from January 3; the seeds follow the contemporary newspaper reports Wikipedia cites.
+    sources:
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+    - https://en.wikipedia.org/wiki/Clifford_Ross_Powell
+  - name: Horace G. Prall
+    party: R
+    start: 1935-01-08
+    end: 1935-01-15
+    acting: true
+    basis: secondary
+    notes: President of the Senate; acting governor until Hoffman's inauguration.
+    sources:
+    - https://www.nga.org/governor/horace-griggs-prall/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Harold G. Hoffman
+    party: R
+    start: 1935-01-15
+    end: 1938-01-18
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/harold-giles-hoffman/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: A. Harry Moore
+    party: D
+    start: 1938-01-18
+    end: 1941-01-21
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/arthur-harry-moore/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Charles Edison
+    party: D
+    start: 1941-01-21
+    end: 1944-01-18
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/charles-edison/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Walter E. Edge
+    party: R
+    start: 1944-01-18
+    end: 1947-01-21
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/walter-evans-edge/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Alfred E. Driscoll
+    party: R
+    start: 1947-01-21
+    end: 1954-01-19
+    basis: secondary
+    notes: Elected in 1946 for three years under the 1844 Constitution, and in 1949 for four under the 1947 one.
+    sources:
+    - https://www.nga.org/governor/alfred-eastlack-driscoll/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Robert B. Meyner
+    party: D
+    start: 1954-01-19
+    end: 1962-01-16
+    basis: secondary
+    notes: Two terms.
+    sources:
+    - https://www.nga.org/governor/robert-baumie-meyner/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Richard J. Hughes
+    party: D
+    start: 1962-01-16
+    end: 1970-01-20
+    basis: secondary
+    notes: Two terms.
+    sources:
+    - https://www.nga.org/governor/governor-richard-joseph-hughes/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: William T. Cahill
+    party: R
+    start: 1970-01-20
+    end: 1974-01-15
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/william-t-cahill/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Brendan T. Byrne
+    party: D
+    start: 1974-01-15
+    end: 1982-01-19
+    basis: secondary
+    notes: Two terms. The National Governors Association ends his term on January 16, 1982; Kean was inaugurated, and his Attorney General sworn in, on January 19.
+    sources:
+    - https://www.nga.org/governor/brendan-thomas-byrne/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+    - https://www.nj.gov/lps/oag/ag_1982-1986_kimmelman_bio.htm
+  - name: Thomas H. Kean
+    party: R
+    start: 1982-01-19
+    end: 1990-01-16
+    basis: secondary
+    notes: Two terms.
+    sources:
+    - https://www.nga.org/governor/thomas-h-kean/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: James J. Florio
+    party: D
+    start: 1990-01-16
+    end: 1994-01-18
+    basis: secondary
+    sources:
+    - https://www.nga.org/governor/jim-florio/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Christine Todd Whitman
+    party: R
+    start: 1994-01-18
+    end: 2001-01-31
+    basis: secondary
+    notes: Re-elected in 1997; resigned effective January 31, 2001, to become Administrator of the U.S. Environmental Protection Agency.
+    sources:
+    - https://www.nga.org/governor/christine-todd-whitman/
+    - https://governors.rutgers.edu/new-jersey-governors-1776-present/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Donald T. DiFrancesco
+    party: R
+    start: 2001-01-31
+    end: 2002-01-08
+    basis: secondary
+    notes: President of the Senate, who became acting governor on Whitman's resignation and served until his Senate term ended. Not marked acting, because a 2006 law (P.L.2005, c.282, retroactive to 2001) makes "Governor of the State of New Jersey" the title, "for all historical purposes", of anyone who acted as governor for 180 days in a row; the State counts him its 51st governor. Attorney General John J. Farmer Jr. then acted as governor for about 90 minutes, until the new Senate chose its president.
+    sources:
+    - https://www.nga.org/governor/donald-t-difrancesco/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+    - https://www.njleg.state.nj.us/2004/Bills/PL05/282_.HTM
+  - name: John O. Bennett
+    party: R
+    start: 2002-01-08
+    end: 2002-01-12
+    acting: true
+    basis: secondary
+    notes: The new Senate was split evenly, and its two co-presidents took turns as acting governor until McGreevey's inauguration; Bennett first, from the afternoon of January 8 to 12:01 a.m. on January 12.
+    sources:
+    - https://www.nga.org/governor/john-o-bennett/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Richard J. Codey
+    party: D
+    start: 2002-01-12
+    end: 2002-01-15
+    acting: true
+    basis: secondary
+    notes: Co-president of the Senate; acting governor from 12:01 a.m. on January 12 until McGreevey's inauguration on January 15.
+    sources:
+    - https://www.nga.org/governor/richard-j-codey/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: James E. McGreevey
+    party: D
+    start: 2002-01-15
+    end: 2004-11-16
+    basis: secondary
+    notes: Resigned effective 11:59 p.m. on November 15, 2004.
+    sources:
+    - https://www.nga.org/governor/james-e-mcgreevey/
+    - https://governors.rutgers.edu/new-jersey-governors-1776-present/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Richard J. Codey
+    party: D
+    start: 2004-11-16
+    end: 2006-01-17
+    basis: secondary
+    notes: President of the Senate; sworn in as acting governor at midnight on November 16, 2004, after McGreevey's resignation, and served out the term. Not marked acting, because a 2006 law (P.L.2005, c.282) makes Governor his title for this service "for all historical purposes"; the State counts him its 53rd governor.
+    sources:
+    - https://governors.rutgers.edu/new-jersey-governors-1776-present/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+    - https://www.njleg.state.nj.us/2004/Bills/PL05/282_.HTM
+  - name: Jon S. Corzine
+    party: D
+    start: 2006-01-17
+    end: 2010-01-19
+    basis: secondary
+    notes: The National Governors Association ends his term on January 18, 2010; Christie was inaugurated on January 19.
+    sources:
+    - https://www.nga.org/governor/jon-corzine/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
   - name: Chris Christie
     party: R
     start: 2010-01-19
@@ -43,6 +537,34 @@ offices:
   type: lieutenant_governor
   name: Lieutenant Governor of New Jersey
   terms:
+  - name: Kim Guadagno
+    party: R
+    start: 2010-01-19
+    end: 2018-01-16
+    basis: secondary
+    notes: The first lieutenant governor, the office the 2005 constitutional amendment created. Two terms, with Governor Christie; also secretary of state.
+    sources:
+    - https://en.wikipedia.org/wiki/Lieutenant_Governor_of_New_Jersey
+  - name: Sheila Y. Oliver
+    party: D
+    start: 2018-01-16
+    end: 2023-08-01
+    basis: secondary
+    notes: Two terms, with Governor Murphy; also commissioner of community affairs. Died in office on August 1, 2023; the office was vacant until September 8.
+    sources:
+    - https://en.wikipedia.org/wiki/Lieutenant_Governor_of_New_Jersey
+    - https://www.nbcnews.com/politics/politics-news/new-jersey-lt-gov-sheila-oliver-dies-hospitalization-unspecified-medic-rcna97564
+  - name: Tahesha L. Way
+    party: D
+    start: 2023-09-08
+    end: 2026-01-20
+    appointed_by: 34-governor
+    basis: secondary
+    notes: Secretary of state, appointed by Governor Murphy for the rest of Oliver's term; no confirmation was needed.
+    sources:
+    - https://abc7ny.com/tahesha-way-phil-murphy-new-jersey-lieutenant-governor/13752483/
+    - https://www.politico.com/news/2023/09/07/murphy-chooses-tahesha-way-as-next-lieutenant-governor-00114596
+    - https://en.wikipedia.org/wiki/Lieutenant_Governor_of_New_Jersey
   - name: Dale Caldwell
     party: D
     start: 2026-01-20
@@ -67,6 +589,384 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: John P. Stockton
+    start: 1877-04-08
+    end: 1897
+    basis: official
+    notes: Appointed April 8, 1877, and served four consecutive five-year terms. The Attorney General's biographies don't give the day he left; Wikipedia gives April 5, 1897, without a source.
+    sources:
+    - https://nj.gov/lps/oag/ag_1877-1897_stockton_bio.htm
+  - name: Samuel H. Grey
+    start: 1897
+    end: 1902-03
+    basis: official
+    notes: Appointed in 1897 to succeed Stockton and unanimously confirmed; the day isn't published. Served until his successor was named in March 1902.
+    sources:
+    - https://nj.gov/lps/oag/ag_1897-1902_grey_bio.htm
+  - name: Thomas N. McCarter
+    start: 1902-03
+    end: 1903-05-15
+    nominated: 1902-03-17
+    confirmed: 1902-03-17
+    basis: official
+    notes: Nominated by Governor Franklin Murphy and confirmed the same day, for five years; the day he took office isn't published. Resigned in 1903 to become president of the Public Service Corporation; the end is his brother's first day.
+    sources:
+    - https://nj.gov/lps/oag/ag_1902-1903_mccarter_bio.htm
+  - name: Robert H. McCarter
+    start: 1903-05-15
+    end: 1908-11-17
+    nominated: 1903-04-21
+    basis: official
+    notes: Nominated by Governor Franklin Murphy to fill the vacancy left by his brother Thomas N. McCarter's resignation. The end is Wilson's appointment, after McCarter resigned.
+    sources:
+    - https://nj.gov/lps/oag/ag_1903-1908_mccarter_bio.htm
+    - https://nj.gov/lps/oag/ag_1908-1914_wilson_bio.htm
+  - name: Edmund Wilson
+    start: 1908-11-17
+    end: 1914-01
+    basis: official
+    notes: Appointed by Governor J. Franklin Fort to fill Robert H. McCarter's vacancy, then for a full term in 1909. The end is the month his successor was confirmed.
+    sources:
+    - https://nj.gov/lps/oag/ag_1908-1914_wilson_bio.htm
+  - name: John W. Wescott
+    start: 1914-01
+    end: 1919
+    nominated: 1914-01-20
+    basis: official
+    notes: Nominated by Governor Fielder on his inauguration day and promptly confirmed. The end is the year his successor was nominated.
+    sources:
+    - https://nj.gov/lps/oag/ag_1914-1919_wescott_bio.htm
+  - name: Thomas F. McCran
+    start: 1919
+    end: 1924-02
+    nominated: 1919-01-14
+    basis: official
+    notes: Nominated by Governor Edge and promptly confirmed, for five years (under the 1844 Constitution the governor nominated the attorney general, with the Senate's consent, for a five-year term). The end is the month his successor was appointed.
+    sources:
+    - https://nj.gov/lps/oag/ag_1919-1924_mccran_bio.htm
+  - name: Edward L. Katzenbach
+    start: 1924-02
+    end: 1929
+    expires: 1929-02-04
+    basis: official
+    notes: Appointed by Governor Silzer and confirmed in February 1924. The expiry is from the 1929 Legislative Manual; the day he left isn't published.
+    sources:
+    - https://nj.gov/lps/oag/ag_1924-1929_katzenbach_bio.htm
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: William A. Stevens
+    observed: 1929
+    end: 1934-02-05
+    basis: official
+    notes: Appointed by Governor Larson in 1929 for a full five-year term; the day isn't published, so the term has no start and isn't credited to a governor. Katzenbach's term expired February 4, 1929. The end is Wilentz's appointment.
+    sources:
+    - https://nj.gov/lps/oag/ag_1929-1934_stevens_bio.htm
+  - name: David T. Wilentz
+    start: 1934-02-05
+    end: 1944-02-04
+    basis: official
+    notes: Appointed by Governor Moore; two five-year terms. Wikipedia gives February 4, 1934; the seeds follow the Attorney General's biography. The end is Van Riper's first day.
+    sources:
+    - https://nj.gov/lps/oag/ag_1934-1944_wilentz_bio.htm
+  - name: Walter D. Van Riper
+    start: 1944-02-04
+    end: 1948-02-04
+    confirmed: 1944-01-31
+    basis: official
+    notes: Nominated by Governor Edge. His term ended when the 1947 Constitution's Department of Law and Public Safety began; the end is Parsons's appointment.
+    sources:
+    - https://nj.gov/lps/oag/ag_1944-1948_vanriper_bio.htm
+  - name: Theodore D. Parsons
+    start: 1948-02-04
+    end: 1954
+    basis: official
+    notes: Named by Governor Driscoll; the first attorney general under the 1947 Constitution, which has the attorney general serve during the governor's term.
+    sources:
+    - https://nj.gov/lps/oag/ag_1949-1954_parsons_bio.htm
+    - https://en.wikipedia.org/wiki/Theodore_D._Parsons
+  - name: Grover C. Richman Jr.
+    observed: 1954
+    end: 1958-06
+    basis: official
+    notes: Named by Governor-elect Meyner in December 1953; the day he took office isn't in a source that could be read (the Camden Courier-Post's report on newspapers.com refuses automated requests), so the term has no start and isn't credited to a governor. Meyner renominated him in January 1958; his home county's senator objected and Richman withdrew. The end is the month Furman was confirmed.
+    sources:
+    - https://nj.gov/lps/oag/ag_1954-1958_richman_bio.htm
+    - https://en.wikipedia.org/wiki/Grover_C._Richman_Jr.
+  - name: David D. Furman
+    start: 1958-06
+    end: 1962-01-16
+    nominated: 1958-05-26
+    confirmed: 1958-06-02
+    basis: official
+    notes: Nominated by Governor Meyner; the day he was sworn in isn't published.
+    sources:
+    - https://nj.gov/lps/oag/ag_1958-1962_furman_bio.htm
+  - name: Arthur J. Sills
+    start: 1962-01-16
+    end: 1970
+    nominated: 1962-01-16
+    confirmed: 1962-01-16
+    basis: official
+    notes: Nominated by Governor Hughes on his inauguration day, confirmed and sworn in the same day; served both of Hughes's terms.
+    sources:
+    - https://nj.gov/lps/oag/ag_1962-1970_sills_bio.htm
+  - name: George F. Kugler Jr.
+    observed: 1970
+    end: 1974-01-15
+    basis: official
+    notes: Appointed by Governor Cahill in 1970; the day isn't published, so the term has no start and isn't credited to a governor.
+    sources:
+    - https://nj.gov/lps/oag/ag_1970-1974_kugler_bio.htm
+  - name: William F. Hyland
+    start: 1974-01-15
+    end: 1978-01-17
+    basis: official
+    notes: Governor Byrne's first attorney general.
+    sources:
+    - https://governors.rutgers.edu/governor-brendan-t-byrne-cabinet-and-staff/
+    - https://nj.gov/lps/oag/ag_1974-1978_hyland_bio.htm
+  - name: John J. Degnan
+    start: 1978-01-17
+    end: 1981-03-05
+    basis: official
+    notes: Named by Governor Byrne on December 20, 1977; resigned to run for governor. Later chairman of the Port Authority.
+    sources:
+    - https://governors.rutgers.edu/governor-brendan-t-byrne-cabinet-and-staff/
+    - https://nj.gov/lps/oag/ag_1978-1981_degnan_bio.htm
+  - name: Judith A. Yaskin
+    start: 1981-03-05
+    end: 1981-03-26
+    acting: true
+    basis: secondary
+    notes: Acting attorney general between Degnan and Zazzali. Rutgers' list of Byrne's cabinet writes her name "Judith J. A Yaskin"; its list of Florio's has a Judith A. Yaskin as environmental protection commissioner in 1990–91.
+    sources:
+    - https://governors.rutgers.edu/governor-brendan-t-byrne-cabinet-and-staff/
+  - name: James R. Zazzali
+    start: 1981-03-26
+    end: 1982-01-19
+    basis: official
+    notes: Appointed by Governor Byrne for the rest of his term.
+    sources:
+    - https://governors.rutgers.edu/governor-brendan-t-byrne-cabinet-and-staff/
+    - https://nj.gov/lps/oag/ag_1981-1982_zazzali_bio.htm
+  - name: Irwin I. Kimmelman
+    start: 1982-01-19
+    end: 1986-01-21
+    confirmed: 1982-01-19
+    basis: official
+    notes: Named by Governor-elect Kean on December 14, 1981; confirmed and sworn in on Kean's inauguration day.
+    sources:
+    - https://nj.gov/lps/oag/ag_1982-1986_kimmelman_bio.htm
+    - https://governors.rutgers.edu/governor-thomas-h-kean-cabinet-and-staff/
+  - name: W. Cary Edwards
+    start: 1986-01-21
+    end: 1989-01-19
+    basis: official
+    notes: Sworn in on the day of Kean's second inauguration; resigned in 1989 to run for governor.
+    sources:
+    - https://nj.gov/lps/oag/ag_1986-1989_edwards_bio.htm
+    - https://governors.rutgers.edu/governor-thomas-h-kean-cabinet-and-staff/
+  - name: Donald R. Belsole
+    start: 1989-01-19
+    end: 1989-02-14
+    acting: true
+    basis: secondary
+    notes: Acting attorney general between Edwards and Perretti. Rutgers' list of Kean's cabinet spells the name "Besole"; the Division of Criminal Justice's 1987 annual report names Donald R. Belsole its director and first assistant attorney general.
+    sources:
+    - https://governors.rutgers.edu/governor-thomas-h-kean-cabinet-and-staff/
+    - https://www.ojp.gov/pdffiles1/Digitization/115236NCJRS.pdf
+  - name: Peter N. Perretti Jr.
+    start: 1989-02-14
+    end: 1990-01-16
+    basis: official
+    notes: Appointed by Governor Kean for the rest of his term.
+    sources:
+    - https://nj.gov/lps/oag/ag_1989-1990_perretti_bio.htm
+    - https://governors.rutgers.edu/governor-thomas-h-kean-cabinet-and-staff/
+  - name: Robert J. Del Tufo
+    start: 1990-01-16
+    end: 1993-08-25
+    basis: official
+    notes: Sworn in on Governor Florio's inauguration day; left August 24, 1993.
+    sources:
+    - https://nj.gov/lps/oag/ag_1990-1993_deltufo_bio.htm
+    - https://governors.rutgers.edu/governor-james-j-florio-cabinet-and-staff/
+  - name: Frederick P. DeVesa
+    start: 1993-08-25
+    end: 1994-01-18
+    acting: true
+    basis: secondary
+    notes: Formerly first assistant attorney general; acting attorney general for the rest of Florio's term. Rutgers' list of Florio's cabinet doesn't mark him acting; his Seton Hall biography does.
+    sources:
+    - https://governors.rutgers.edu/governor-james-j-florio-cabinet-and-staff/
+    - https://law.shu.edu/documents/speaker-bio-fred-devesa.pdf
+  - name: Deborah T. Poritz
+    start: 1994-01-18
+    end: 1996-07-10
+    basis: official
+    notes: The first woman to be attorney general; sworn in on Governor Whitman's inauguration day. Left to become Chief Justice.
+    sources:
+    - https://nj.gov/lps/oag/ag_1994-1996_poritz_bio.htm
+    - https://governors.rutgers.edu/governor-christine-todd-whitman-cabinet-and-staff/
+  - name: Peter G. Verniero
+    start: 1996-07-10
+    end: 1999-05-15
+    basis: official
+    notes: Reappointed in January 1998 for Whitman's second term. Left in May 1999 for the Supreme Court.
+    sources:
+    - https://nj.gov/lps/oag/ag_1996-1999_verniero_bio.htm
+    - https://governors.rutgers.edu/governor-christine-todd-whitman-cabinet-and-staff/
+  - name: Paul Zoubek
+    start: 1999-05-15
+    end: 1999-06-03
+    acting: true
+    basis: secondary
+    notes: Acting attorney general between Verniero and Farmer.
+    sources:
+    - https://governors.rutgers.edu/governor-christine-todd-whitman-cabinet-and-staff/
+  - name: John J. Farmer Jr.
+    start: 1999-06-03
+    end: 2002-01-15
+    nominated: 1999-03-15
+    confirmed: 1999-05-24
+    basis: official
+    notes: Nominated by Governor Whitman. Acted as governor for about 90 minutes on January 8, 2002, between DiFrancesco's departure from the Senate and the new Senate's choice of a president.
+    sources:
+    - https://nj.gov/lps/oag/ag_1999-2002_farmer_bio.htm
+    - https://governors.rutgers.edu/governor-christine-todd-whitman-cabinet-and-staff/
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: David Samson
+    start: 2002-01-15
+    end: 2003-02-15
+    nominated: 2002-01-15
+    confirmed: 2002-01-15
+    basis: official
+    notes: Nominated by Governor McGreevey "to replace John J. Farmer, Jr." and confirmed the day McGreevey took office. Later chairman of the Port Authority (2011–2014).
+    sources:
+    - https://nj.gov/lps/oag/ag_2002-2003_samson_bio.htm
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Peter C. Harvey
+    start: 2003-02-15
+    end: 2006-01-30
+    nominated: 2003-01-23
+    confirmed: 2003-06-16
+    basis: official
+    notes: Nominated by Governor McGreevey "to replace David Samson, resigned"; acting attorney general from February 15, 2003 until the Senate confirmed him. The end is Farber's swearing-in.
+    sources:
+    - https://nj.gov/lps/oag/ag_2003-2006_harvey_bio.htm
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://en.wikipedia.org/wiki/Peter_C._Harvey
+  - name: Zulima V. Farber
+    start: 2006-01-30
+    end: 2006-09-01
+    basis: official
+    notes: Nominated by Governor Corzine; resigned August 31, 2006.
+    sources:
+    - https://nj.gov/lps/oag/ag_2006-2006_farber_bio.htm
+    - https://governors.rutgers.edu/governor-jon-s-corzine-cabinet-and-staff/
+  - name: Anne Milgram
+    start: 2006-09-01
+    end: 2006-09-26
+    acting: true
+    basis: secondary
+    notes: First assistant attorney general; acting attorney general until Rabner was sworn in. Wikipedia dates this from August 31; the seeds follow Rutgers' list of Corzine's cabinet.
+    sources:
+    - https://governors.rutgers.edu/governor-jon-s-corzine-cabinet-and-staff/
+    - https://nj.gov/lps/oag/ag_2007-2010_milgram_bio.htm
+  - name: Stuart Rabner
+    start: 2006-09-26
+    end: 2007-06-29
+    basis: official
+    notes: Governor Corzine's chief counsel, nominated by him and confirmed unanimously. Left to become Chief Justice.
+    sources:
+    - https://nj.gov/lps/oag/ag_2006-2007_rabner_bio.htm
+  - name: Anne Milgram
+    start: 2007-06-29
+    end: 2010-01-19
+    nominated: 2007-06-07
+    confirmed: 2007-06-21
+    basis: official
+    notes: Nominated by Governor Corzine.
+    sources:
+    - https://nj.gov/lps/oag/ag_2007-2010_milgram_bio.htm
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Paula T. Dow
+    start: 2010-01-19
+    end: 2012-01-10
+    confirmed: 2010-02-22
+    basis: official
+    notes: Named by Governor Christie; acting attorney general from his inauguration until the Senate confirmed her. Formerly Essex County Prosecutor.
+    sources:
+    - https://nj.gov/lps/oag/ag_2010-2012_dow_bio.htm
+  - name: Jeff Chiesa
+    start: 2012-01-10
+    end: 2013-06-10
+    nominated: 2011-12-12
+    confirmed: 2012-01-09
+    basis: official
+    notes: Jeffrey S. Chiesa; named as in the U.S. Senate records, the seeds' spelling of him elsewhere. Nominated by Governor Christie "to replace the Honorable Paula Tumayshu Dow". Appointed to the U.S. Senate on June 6, 2013 and sworn in there June 10, when Hoffman became acting attorney general.
+    sources:
+    - https://nj.gov/lps/oag/ag_2012-2013_chiesa_bio.htm
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: John J. Hoffman
+    start: 2013-06-10
+    end: 2016-03-15
+    acting: true
+    appointed_by: 34-governor
+    basis: official
+    notes: Executive assistant attorney general, chosen by Governor Christie as acting attorney general; left on being named Rutgers University's general counsel on March 14, 2016. His biography gives his name as John Jay Hoffman.
+    sources:
+    - https://nj.gov/oag/newsreleases13/pr20130610a.html
+    - https://nj.gov/lps/oag/ag_2013-2016_hoffman_bio.htm
+  - name: Robert Lougy
+    start: 2016-03-15
+    end: 2016-06-21
+    acting: true
+    basis: official
+    notes: First assistant attorney general. His biography says he served until confirmed as a Superior Court judge on June 23, 2016; the end here is the day Porrino began serving.
+    sources:
+    - https://nj.gov/lps/oag/ag_2016-2016_lougy_bio.htm
+    - https://nj.gov/lps/oag/ag_2016-2018_porrino_bio.htm
+  - name: Christopher S. Porrino
+    start: 2016-06-21
+    end: 2018-01-16
+    nominated: 2016-06-16
+    confirmed: 2016-08-01
+    basis: official
+    notes: Nominated by Governor Christie "to replace the Honorable Jeffrey S. Chiesa, resigned"; acting from June 21, sworn in August 2, 2016.
+    sources:
+    - https://nj.gov/lps/oag/ag_2016-2018_porrino_bio.htm
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Gurbir S. Grewal
+    start: 2018-01-16
+    end: 2021-07-17
+    nominated: 2018-01-16
+    confirmed: 2018-01-16
+    basis: secondary
+    notes: Nominated by Governor Murphy and confirmed on his inauguration day; formerly Bergen County Prosecutor. Left for the Securities and Exchange Commission; his last day was July 16, 2021.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://whyy.org/articles/murphy-appoints-first-openly-gay-attorney-general-in-new-jersey-history/
+  - name: Andrew J. Bruck
+    start: 2021-07-17
+    end: 2022-02-14
+    acting: true
+    appointed_by: 34-governor
+    basis: secondary
+    notes: First assistant attorney general, named acting attorney general by Governor Murphy on June 30, 2021, to take over when Grewal left.
+    sources:
+    - https://whyy.org/articles/murphy-appoints-first-openly-gay-attorney-general-in-new-jersey-history/
+    - https://bronx.news12.com/gov-murphy-names-1st-assistant-attorney-general-andrew-bruck-as-grewal-replacement
+  - name: Matthew J. Platkin
+    start: 2022-02-14
+    end: 2026-01-20
+    nominated: 2022-02-03
+    confirmed: 2022-09-29
+    basis: secondary
+    notes: Governor Murphy's chief counsel; nominated "to succeed the Honorable Gurbir Grewal", and acting attorney general from February 14, 2022 until the Senate confirmed him.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://whyy.org/articles/murphy-taps-his-chief-counsel-matt-platkin-to-serve-as-n-j-s-next-attorney-general
+    - https://en.wikipedia.org/wiki/Matthew_Platkin
   - name: Jennifer Davenport
     start: 2026-01-20
     nominated: 2026-01-28
@@ -87,13 +987,285 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: David J. Goldberg
+    start: 1966-12-12
+    end: 1970
+    basis: official
+    notes: The first commissioner; the Department of Transportation was established on December 12, 1966, "at which time I became its first Commissioner", in his words. The end is the year his successor took office; the day isn't published.
+    sources:
+    - https://dspace.njstatelib.org/items/414bd6b2-3fd8-429a-81a3-2a23f82480c5
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: John C. Kohl
+    observed: 1970
+    end: 1974-01-21
+    basis: official
+    notes: The department lists him for 1970–1974; the day he took office isn't published, so the term has no start and isn't credited to a governor. The end is Sagner's first day.
+    sources:
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+    - https://dspace.njstatelib.org/bitstreams/9a7f1e58-104a-4985-8658-568b4a23242f/download
+  - name: Alan Sagner
+    start: 1974-01-21
+    end: 1977-08-15
+    basis: secondary
+    sources:
+    - https://governors.rutgers.edu/governor-brendan-t-byrne-cabinet-and-staff/
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Russell H. Mullen
+    start: 1977-08-15
+    end: 1978-05-22
+    acting: true
+    basis: secondary
+    notes: The department lists him as acting commissioner for 1977–78. The start is from Wikipedia, which cites a New York Times report of August 16, 1977 that couldn't be read here; the end is Gambaccini's first day.
+    sources:
+    - https://governors.rutgers.edu/governor-brendan-t-byrne-cabinet-and-staff/
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+    - https://en.wikipedia.org/wiki/Russell_Mullen
+  - name: Louis J. Gambaccini
+    start: 1978-05-22
+    end: 1981-07-07
+    basis: secondary
+    notes: Rutgers' case study of NJ TRANSIT's creation says he left on July 7, 1981, to return to the Port Authority, which is the end here. Rutgers' cabinet list has him until September 25, 1981, overlapping its own date for Canby's acting service.
+    sources:
+    - https://governors.rutgers.edu/governor-brendan-t-byrne-cabinet-and-staff/
+    - https://governors.rutgers.edu/wp-content/uploads/2021/01/The-Wathen-Group-A-Case-Study-in-Reimagining-Transit-for-a-Better-Region-The-Creation-of-NJ-Transit.pdf
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Anne P. Canby
+    start: 1981-08-13
+    end: 1982-04-16
+    nominated: 1981-11-12
+    confirmed: 1981-11-16
+    basis: secondary
+    notes: Assistant commissioner; acting commissioner from August 13, 1981 per Rutgers' cabinet list. Nominated November 12 "to succeed Louis J. Gambaccini, resigned" and confirmed November 16, 1981. Stayed on under Governor Kean until April 16, 1982. Nobody is recorded as commissioner from July 7 to August 13, 1981. Rutgers misprints her middle initial as "B."
+    sources:
+    - https://governors.rutgers.edu/governor-brendan-t-byrne-cabinet-and-staff/
+    - https://dspace.njstatelib.org/items/65850e8a-4de7-428a-aac7-299ce20ebbac
+    - https://governors.rutgers.edu/wp-content/uploads/2021/01/The-Wathen-Group-A-Case-Study-in-Reimagining-Transit-for-a-Better-Region-The-Creation-of-NJ-Transit.pdf
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: John P. Sheridan Jr.
+    start: 1982-05-19
+    end: 1985-05-04
+    basis: secondary
+    notes: No acting commissioner is recorded for April 16 to May 19, 1982, or for May 4 to 10, 1985.
+    sources:
+    - https://governors.rutgers.edu/governor-thomas-h-kean-cabinet-and-staff/
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Roger A. Bodman
+    start: 1985-05-10
+    end: 1986-05-27
+    basis: secondary
+    notes: Previously Commissioner of Labor. Rutgers gives May 26, 1986 as his last day.
+    sources:
+    - https://governors.rutgers.edu/governor-thomas-h-kean-cabinet-and-staff/
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Hazel Frank Gluck
+    start: 1986-05-27
+    end: 1989-07-07
+    basis: secondary
+    sources:
+    - https://governors.rutgers.edu/governor-thomas-h-kean-cabinet-and-staff/
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Robert A. Innocenzi
+    start: 1989-07-07
+    end: 1990-03-26
+    acting: true
+    basis: secondary
+    notes: Acting commissioner through the change of governors.
+    sources:
+    - https://governors.rutgers.edu/governor-thomas-h-kean-cabinet-and-staff/
+    - https://governors.rutgers.edu/governor-james-j-florio-cabinet-and-staff/
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Thomas M. Downs
+    start: 1990-03-26
+    end: 1993-12-07
+    basis: secondary
+    notes: Left to become president of Amtrak. Rutgers gives December 6, 1993 as his last day.
+    sources:
+    - https://governors.rutgers.edu/governor-james-j-florio-cabinet-and-staff/
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+    - https://scholar.lib.vt.edu/VA-news/ROA-Times/issues/1993/rt9312/931201/12010069.htm
+  - name: Kathy A. Stanwick
+    start: 1993-12-07
+    end: 1993-12-31
+    acting: true
+    basis: secondary
+    notes: The end is Rutgers'; the department's list gives "1993–1994".
+    sources:
+    - https://governors.rutgers.edu/governor-james-j-florio-cabinet-and-staff/
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: W. Dennis Keck
+    start: 1994
+    end: 1994-04-06
+    acting: true
+    basis: official
+    notes: The department lists "Dennis Keck" as acting commissioner in 1994; his full name is from its Transportation Fact Books, which list him as an assistant commissioner. The days aren't published; the end is Wilson's first day.
+    sources:
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+    - https://dspace.njstatelib.org/bitstreams/0787da50-837c-477a-8af8-d248e5d8efd6/download
+  - name: Frank J. Wilson
+    start: 1994-04-06
+    end: 1996-12-31
+    basis: secondary
+    notes: Named by Governor-elect Whitman on January 14, 1994. Resigned; the department's releases still call him commissioner on December 19, 1996, though a Rutgers timeline says he resigned in November.
+    sources:
+    - https://governors.rutgers.edu/governor-christine-todd-whitman-cabinet-and-staff/
+    - https://governors.rutgers.edu/?p=6986
+    - https://www.nj.gov/transportation/about/press/1996/121996.shtm
+  - name: John J. Haley Jr.
+    start: 1997-01-06
+    end: 1998-12-07
+    nominated: 1997-01-14
+    confirmed: 1997-03-10
+    basis: official
+    notes: Acting commissioner until the Senate confirmed him "to replace Frank J. Wilson, resigned".
+    sources:
+    - https://governors.rutgers.edu/governor-christine-todd-whitman-cabinet-and-staff/
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+    - https://www.nj.gov/transportation/about/press/1997/020397.shtm
+  - name: James W. Weinstein
+    start: 1998-12-07
+    end: 2002-01-15
+    nominated: 1998-12-10
+    confirmed: 1998-12-17
+    basis: official
+    notes: Confirmed "to replace John J. Haley, Jr., resigned"; sworn in by Governor Whitman on January 6, 1999. Served until Governor McGreevey's inauguration. Later NJ TRANSIT's executive director.
+    sources:
+    - https://governors.rutgers.edu/governor-christine-todd-whitman-cabinet-and-staff/
+    - https://pub.njleg.gov/leg-databases/9899data/DBASE.ZIP
+    - https://www.nj.gov/transportation/about/press/1999/010699.shtm
+  - name: Jamie Fox
+    start: 2002-02-12
+    end: 2003-01-03
+    nominated: 2002-02-25
+    confirmed: 2002-03-21
+    basis: official
+    notes: Nominated as James P. Fox, "to replace James Weinstein". NJ TRANSIT's 2002 annual report says Governor McGreevey appointed him to head the department on February 12, 2002, which is the start; the department first calls him acting commissioner on February 21. No commissioner is recorded between January 15 and February 12. Named Governor McGreevey's chief of staff on November 14, 2002, and still commissioner on December 20; the end is the first day Lettiere is reported acting.
+    sources:
+    - https://pub.njleg.gov/leg-databases/2002data/dbase.zip
+    - https://dspace.njstatelib.org/items/fdbef009-403f-494a-8e6d-0230a29875c1
+    - https://www.nj.gov/transportation/about/press/2002/022102.shtm
+    - https://www.nj.gov/transportation/about/press/2002/111402.shtm
+    - https://www.nj.gov/transportation/about/press/2002/122002a.shtm
+  - name: John F. Lettiere Jr.
+    observed: 2003-01-03
+    end: 2006-01-31
+    nominated: 2003-01-16
+    confirmed: 2003-02-27
+    basis: official
+    notes: Known as Jack Lettiere. Deputy commissioner, named on November 19, 2002 to succeed Fox; acting commissioner by January 3, 2003, then confirmed "to replace James P. Fox, resigned" and sworn in on March 7. Stayed on under Governors Codey and Corzine.
+    sources:
+    - https://www.nj.gov/transportation/about/press/2002/111902a.shtm
+    - https://www.nj.gov/transportation/about/press/2003/010303.shtm
+    - https://www.nj.gov/transportation/about/press/2003/030703.shtm
+    - https://pub.njleg.gov/leg-databases/2002data/dbase.zip
+  - name: Kris Kolluri
+    start: 2006-01-31
+    end: 2008-12-01
+    nominated: 2006-02-06
+    confirmed: 2006-03-13
+    basis: official
+    notes: Sworn in as acting commissioner January 31, 2006; confirmed "to replace John F. Lettiere, Jr., resigned", and sworn in by Governor Corzine on March 28. Left to lead the Schools Development Authority, where he started December 1, 2008.
+    sources:
+    - https://www.nj.gov/transportation/about/press/2006/13106.shtm
+    - https://www.nj.gov/transportation/about/commissioner/commevents2006.shtm
+    - https://pub.njleg.gov/leg-databases/2006data/dbase.zip
+    - https://blog.tstc.org/2008/11/10/kolluri-is-out-as-njs-transportation-czar-dilts-is-in/
+  - name: Stephen Dilts
+    observed: 2008-12-04
+    end: 2010-01-19
+    nominated: 2008-11-13
+    confirmed: 2008-12-15
+    basis: official
+    notes: Confirmed "to replace Kris Kolluri". First recorded as commissioner chairing the Turnpike Authority on December 4, 2008, and as NJ TRANSIT's acting chairman, the commissioner's ex officio post, on December 10; the day he became acting commissioner isn't published. The end is Governor Christie's inauguration (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/5920a533-9d33-44d8-88de-53a84c54856f
+    - https://pub.njleg.gov/leg-databases/2008data/dbase.zip
+    - https://www.nj.gov/transportation/about/press/2008/121608a.shtm
+  - name: James S. Simpson
+    observed: 2010-01-26
+    end: 2014-06-06
+    nominated: 2010-02-01
+    confirmed: 2010-03-11
+    basis: official
+    notes: Named by Governor-elect Christie on January 11, 2010; acting commissioner until confirmed "to replace Stephen Dilts". The day he became acting isn't published; the first record is his chairing the Turnpike Authority as acting chairman on January 26, 2010. Stepped down June 6, 2014.
+    sources:
+    - https://dspace.njstatelib.org/items/0c55d314-8c7f-455f-8433-e4f72c55535c
+    - https://whyy.org/articles/christie-picks-transportation-leaders/
+    - https://www.nj.gov/transportation/about/commissioner/commevents2010.shtm
+    - https://pub.njleg.gov/leg-databases/2010data/dbase.zip
+    - https://www.tsp2.org/2014/06/20/joseph-bertoni-serving-as-new-jersey-dot-acting-commissioner/
+  - name: Joseph D. Bertoni
+    observed: 2014-06-11
+    end: 2014-09-22
+    acting: true
+    basis: official
+    notes: Deputy commissioner; acting commissioner after Simpson left on June 6, 2014, and recorded as NJ TRANSIT's acting chairman on June 11. The department's list also shows him acting in 2015, but no source dates that; Hammer was named acting from November 1, 2015.
+    sources:
+    - https://www.tsp2.org/2014/06/20/joseph-bertoni-serving-as-new-jersey-dot-acting-commissioner/
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Jamie Fox
+    start: 2014-09-22
+    end: 2015-11-01
+    nominated: 2014-09-18
+    confirmed: 2014-09-22
+    basis: official
+    notes: His second time as commissioner; confirmed "to replace the Honorable James S. Simpson, resigned". The Turnpike Authority's minutes of October 17, 2015 say he was leaving the department on October 31; the end is Hammer's first day. The department's list also shows Joseph D. Bertoni acting in 2015, but no source dates that, and Hammer was named acting from November 1.
+    sources:
+    - https://dspace.njstatelib.org/items/1210e19f-dff5-4e4b-b53f-310186f39d41
+    - https://dspace.njstatelib.org/items/e31b18e5-5a9f-4a06-b947-beda55cd99e5
+    - https://pub.njleg.gov/leg-databases/2014data/DB2014_TEXT.zip
+    - https://www.tsp2.org/2015/11/09/christie-names-hammer-to-head-njdot/
+  - name: Richard T. Hammer
+    start: 2015-11-01
+    end: 2018-01-16
+    nominated: 2015-12-14
+    confirmed: 2016-08-01
+    basis: official
+    notes: Named acting commissioner by Governor Christie on October 30, 2015, starting November 1; confirmed "to replace the Honorable Jamie Fox, resigned". The end is his successor's first day.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/ee47ec57-697a-478e-980d-a4f7844b1747/download
+    - https://www.tsp2.org/2015/11/09/christie-names-hammer-to-head-njdot/
+    - https://pub.njleg.gov/leg-databases/2016data/DB2016_TEXT.zip
+  - name: Diane Gutierrez-Scaccetti
+    start: 2018-01-16
+    end: 2024-02-12
+    nominated: 2018-01-22
+    confirmed: 2018-06-07
+    basis: official
+    notes: Named by Governor-elect Murphy on December 19, 2017; acting commissioner from his inauguration until confirmed. Formerly executive director of the Turnpike Authority. Also Murphy's chief of staff from October 2, 2023. The end is O'Connor's first day as acting commissioner.
+    sources:
+    - https://pub.njleg.gov/leg-databases/2018data/DB2018_TEXT.zip
+    - https://www.nj.gov/transportation/about/press/2018/060718a.shtm
+    - https://www.ibtta.org/sites/default/files/documents/2020/BOD/Executive%20Profile_Gutierrez-Scaccetti_2020.pdf
+    - https://dspace.njstatelib.org/bitstreams/a5245ba5-73e8-44a2-9471-47ab62d9b7cf/download
+  - name: Francis K. O'Connor
+    start: 2024-02-12
+    end: 2026-01-20
+    nominated: 2024-03-18
+    confirmed: 2024-06-28
+    basis: official
+    notes: Acting commissioner from February 12, 2024, after Governor Murphy announced on January 26 that he would nominate him; confirmed June 28 and sworn in August 12. Served until Governor Sherrill's inauguration.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/22ece463-fbe0-4b7f-a353-465813923736/download
+    - https://nj.gov/transportation/uploads/comm/news/details/comm_np_20240702_112915_NJDOTCommissionerFrancisOConnorConfirmedbyNJSenate.pdf
+    - https://nj.gov/transportation/uploads/comm/news/details/comm_np_20240813_155724_FrancisOConnorsworninasNJDOTCommissioner.pdf
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Joseph D. Bertoni
+    start: 2026-01-20
+    end: 2026-02-11
+    acting: true
+    basis: official
+    notes: Deputy commissioner; interim commissioner after Governor Sherrill's inauguration (the start is the inauguration, inferred), and chaired the Turnpike Authority's January 27, 2026 meeting. The end is the first date Priya Jain is recorded as acting commissioner (NJ TRANSIT's February 11 minutes); when his interim service ended isn't published.
+    sources:
+    - https://dspace.njstatelib.org/items/558b9fce-557f-40a0-aab9-451cfcbbdb13
+    - https://www.njta.gov/document/minutes-bm-1-27-2026/
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf
   - name: Priya Jain
     observed: 2026-02-11
     nominated: 2026-02-02
     confirmed: 2026-03-23
     expires: 2030-01-15
     basis: official
-    notes: Named by Governor-elect Sherrill on January 19, 2026. Joseph Bertoni, deputy commissioner, was interim commissioner from the inauguration through at least January 27; NJ TRANSIT's February 11 minutes call her acting commissioner, and the date she was named acting isn't published. Confirmed by the Senate "to replace Francis K. O'Connor", sworn in March 30. Chairs NJ TRANSIT's board ex officio, and the Turnpike Authority's by the Governor's designation.
+    notes: Named by Governor-elect Sherrill on January 19, 2026. Joseph D. Bertoni, deputy commissioner, was interim commissioner from the inauguration through at least January 27; NJ TRANSIT's February 11 minutes call her acting commissioner, and the date she was named acting isn't published. Confirmed by the Senate "to replace Francis K. O'Connor", sworn in March 30. Chairs NJ TRANSIT's board ex officio, and the Turnpike Authority's by the Governor's designation.
     sources:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf
@@ -106,6 +1278,270 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: John J. Dickerson
+    start: 1949
+    end: 1949-04
+    basis: secondary
+    notes: Banking commissioner under Governor Driscoll; "served briefly as state treasurer in 1949" after Robert C. Hendrickson left for the U.S. Senate, and resigned when Driscoll chose him to chair the Republican State Committee. From Wikipedia, citing New York Times reports (April 26, 1949; obituary August 22, 1966) that couldn't be read here; the days aren't known.
+    sources:
+    - https://en.wikipedia.org/wiki/John_J._Dickerson
+  - name: Walter T. Margetts Jr.
+    start: 1949-04
+    end: 1954-01-19
+    basis: secondary
+    notes: April 1949 to January 1954 per Wikipedia, citing his New York Times obituary (March 27, 1983), which couldn't be read here; the Senate Journal for 1948–1952 isn't online. Governor Meyner's 1954 nomination of his successor names him.
+    sources:
+    - https://en.wikipedia.org/wiki/Walter_T._Margetts
+    - https://dspace.njstatelib.org/items/c86b3560-1255-4e81-b2e7-82dfa2f2f9e9
+  - name: Archibald S. Alexander
+    start: 1954-01-19
+    end: 1957-05
+    nominated: 1954-01-19
+    confirmed: 1954-01-19
+    basis: official
+    notes: Nominated by Governor Meyner "to succeed Walter T. Margetts, Jr." and confirmed on his inauguration day. Resigned; the end is the month his successor was confirmed.
+    sources:
+    - https://dspace.njstatelib.org/items/c86b3560-1255-4e81-b2e7-82dfa2f2f9e9
+  - name: Aaron K. Neeld
+    start: 1957-05
+    end: 1958-07-31
+    nominated: 1957-03-18
+    confirmed: 1957-05-06
+    basis: official
+    notes: Nominated "to succeed Archibald S. Alexander, resigned"; the day he took office isn't published. Resigned; the end is his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/ebf52242-65c8-4b84-a87f-8947c7d14dfd
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+  - name: John A. Kervick
+    start: 1958-07-31
+    end: 1962-01-16
+    nominated: 1958-07-31
+    confirmed: 1958-07-31
+    basis: official
+    notes: Nominated by Governor Meyner "to succeed Aaron K. Neeld, resigned", and confirmed the same day.
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+  - name: John A. Kervick
+    start: 1962-01-16
+    end: 1970-01-20
+    nominated: 1962-02-13
+    confirmed: 1962-03-19
+    basis: official
+    notes: Renominated by Governor Hughes "to succeed himself"; served through Hughes's second term (no 1966 renomination was found).
+    sources:
+    - https://dspace.njstatelib.org/items/ed788fd9-2f4b-4887-ab4a-afe8fa779b00
+  - name: Joseph M. McCrane Jr.
+    start: 1970-01-20
+    end: 1972-12-14
+    nominated: 1970-01-20
+    confirmed: 1970-01-20
+    basis: official
+    notes: Nominated by Governor Cahill and confirmed on his inauguration day. Resigned; the day isn't published, so the end is his successor's confirmation (inferred).
+    sources:
+    - https://dspace.njstatelib.org/items/1a5b6dac-8c7e-431e-a4a2-e83f01b1edbb
+    - https://dspace.njstatelib.org/items/e13c734e-f3fe-408f-8d03-9d60f310f4a2
+  - name: William E. Marfuggi
+    start: 1972-12-14
+    end: 1974-01-15
+    nominated: 1972-12-14
+    confirmed: 1972-12-14
+    basis: official
+    notes: Nominated "to succeed Joseph M. McCrane, Jr., resigned" and confirmed the same day; the start is the confirmation, as the day he was sworn in isn't published.
+    sources:
+    - https://dspace.njstatelib.org/items/e13c734e-f3fe-408f-8d03-9d60f310f4a2
+  - name: Richard C. Leone
+    start: 1974-01-15
+    end: 1976-12-10
+    nominated: 1974-01-15
+    confirmed: 1974-01-15
+    basis: official
+    notes: Nominated by Governor Byrne and confirmed on his inauguration day.
+    sources:
+    - https://dspace.njstatelib.org/items/ce27bb60-02c6-427b-94c5-e956468040e8
+    - https://governors.rutgers.edu/governor-brendan-t-byrne-cabinet-and-staff/
+  - name: Clifford A. Goldman
+    start: 1977-02-18
+    end: 1982-01-19
+    nominated: 1977-02-01
+    confirmed: 1977-02-07
+    basis: official
+    notes: Acting treasurer after Leone left on December 10, 1976 (Rutgers gives only "1976–77" for that); nominated "to succeed Richard C. Leone, resigned", confirmed February 7, 1977, and treasurer from February 18 per Rutgers, which is the start here.
+    sources:
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+    - https://governors.rutgers.edu/governor-brendan-t-byrne-cabinet-and-staff/
+  - name: Kenneth R. Biederman
+    start: 1982-01-19
+    end: 1984-03-16
+    nominated: 1982-01-19
+    confirmed: 1982-02-01
+    basis: official
+    notes: Nominated by Governor Kean "to succeed Clifford Goldman"; acting treasurer until February 25, 1982 per Rutgers. Resigned.
+    sources:
+    - https://dspace.njstatelib.org/items/1419f92b-0898-448d-9555-3a606ee23219
+    - https://governors.rutgers.edu/governor-thomas-h-kean-cabinet-and-staff/
+  - name: Michael M. Horn
+    start: 1984-03-20
+    end: 1986-01-21
+    nominated: 1984-02-23
+    confirmed: 1984-03-01
+    basis: official
+    notes: Nominated "to succeed Kenneth Biederman, resigned". Nobody is recorded as treasurer between his departure and O'Connor's start.
+    sources:
+    - https://dspace.njstatelib.org/items/880281b2-4be2-4303-b3c0-275dbbac16bf
+    - https://governors.rutgers.edu/governor-thomas-h-kean-cabinet-and-staff/
+  - name: Feather O'Connor
+    start: 1986-03-07
+    end: 1990-01-08
+    nominated: 1986-01-27
+    confirmed: 1986-02-27
+    basis: official
+    notes: Nominated "to succeed Michael Horn". The start and end are Rutgers'.
+    sources:
+    - https://dspace.njstatelib.org/items/dd50ffa1-fa24-4d4a-aa23-29a536ccb37a
+    - https://governors.rutgers.edu/governor-thomas-h-kean-cabinet-and-staff/
+  - name: Douglas C. Berman
+    start: 1990-01-18
+    end: 1992-01-10
+    nominated: 1990-01-16
+    confirmed: 1990-01-18
+    basis: official
+    sources:
+    - https://dspace.njstatelib.org/items/e6038837-3af8-48cb-a313-f6d10c3734f1
+    - https://governors.rutgers.edu/governor-james-j-florio-cabinet-and-staff/
+  - name: Samuel F. Crane
+    start: 1992-01-10
+    end: 1994-01-18
+    basis: secondary
+    notes: The dates are Rutgers'; his nomination isn't in the online Senate Journals.
+    sources:
+    - https://governors.rutgers.edu/governor-james-j-florio-cabinet-and-staff/
+  - name: Brian W. Clymer
+    start: 1994-01-24
+    end: 1997-07-01
+    nominated: 1994-01-18
+    confirmed: 1994-01-24
+    basis: official
+    notes: Nominated by Governor Whitman on her inauguration day and confirmed January 24, 1994. Rutgers gives June 30, 1997 as his last day.
+    sources:
+    - https://dspace.njstatelib.org/items/1212b710-4678-42e3-8684-eba80f88837f
+    - https://governors.rutgers.edu/governor-christine-todd-whitman-cabinet-and-staff/
+  - name: James A. DiEleuterio Jr.
+    start: 1997-07-01
+    end: 1999-08-13
+    basis: official
+    notes: Deputy treasurer, appointed by Governor Whitman on July 1, 1997 "to succeed Brian W. Clymer" and sworn in July 24; his confirmation isn't in the online records. Left for the Sports and Exposition Authority.
+    sources:
+    - https://web.archive.org/web/19981201175928/http://www.state.nj.us:80/treasury/jadbio.htm
+    - https://dspace.njstatelib.org/items/217ae7e5-e96b-4fa1-a151-47185a9bed3d
+    - https://governors.rutgers.edu/governor-christine-todd-whitman-cabinet-and-staff/
+  - name: Roland M. Machold
+    start: 1999-08-30
+    end: 2001-02-01
+    nominated: 1999-09-23
+    confirmed: 1999-11-15
+    basis: official
+    notes: Named by Governor Whitman on August 3, 1999; acting treasurer until confirmed. The end is Rutgers'.
+    sources:
+    - https://dspace.njstatelib.org/items/0d4ced38-31d0-4cf6-aa05-faa1ad41788d
+    - https://www.nj.gov/treasury/news/1999/p90903b.htm
+    - https://www.njleg.state.nj.us/legislativepub/digest/19991115.htm
+    - https://governors.rutgers.edu/governor-christine-todd-whitman-cabinet-and-staff/
+  - name: Peter R. Lawrance
+    observed: 2001-03-09
+    end: 2002-01-15
+    acting: true
+    basis: official
+    notes: Deputy treasurer; acting treasurer after Machold left on February 1, 2001, through Governor DiFrancesco's term. The first record of him acting is a Treasury release of March 9; the day he began isn't published. Acting Governor DiFrancesco nominated Isabel Miranda "to replace Roland M. Machold, resigned" on March 26, 2001, and withdrew the nomination on March 29; the New York Times (cited by Wikipedia) reported she resigned a few days after taking office as acting treasurer. The end is the change of governors (inferred).
+    sources:
+    - https://www.nj.gov/treasury/news/2001/p10309a.html
+    - https://web.archive.org/web/20010413164035/http://www.state.nj.us:80/treasury/
+    - https://www.nj.gov/treasury/omb/publications/01cafr/pdf/frontsection.pdf
+    - https://www.njleg.state.nj.us/legislativepub/digest/20010326.htm
+    - https://www.njleg.state.nj.us/legislativepub/digest/20010329.htm
+  - name: John E. McCormac
+    observed: 2002-01-30
+    end: 2006-01-23
+    nominated: 2002-01-15
+    confirmed: 2002-01-24
+    basis: official
+    notes: Nominated by Governor McGreevey "to replace Peter R. Lawrance"; still called acting treasurer on January 30, 2002, and the day he took office isn't published. Served until Abelow was designated acting treasurer.
+    sources:
+    - https://www.njleg.state.nj.us/legislativepub/digest/20020115.htm
+    - https://www.njleg.state.nj.us/legislativepub/digest/20020124.htm
+    - https://web.archive.org/web/20020208140155/http://www.state.nj.us:80/treasury/
+  - name: Bradley I. Abelow
+    start: 2006-01-23
+    end: 2007-09
+    nominated: 2006-01-17
+    confirmed: 2006-03-13
+    basis: official
+    notes: Nominated by Governor Corzine, who designated him acting treasurer on January 23, 2006 (NJ TRANSIT's 2006 annual report); confirmed and sworn in March 13. Left to become Corzine's chief of staff in September 2007.
+    sources:
+    - https://dspace.njstatelib.org/items/eb31acbd-1b2e-4095-ae9a-8ca909b45e66
+    - https://www.njleg.state.nj.us/legislativepub/digest/20060117.htm
+    - https://www.nj.gov/treasury/news/2006/p60223a.htm
+    - https://www.njleg.state.nj.us/legislativepub/digest/20060313.htm
+    - https://www.inquirer.com/philly/news/local/20070904_Corzine_adviser_ready_for_challenge.html
+  - name: Michellene Davis
+    start: 2007-09
+    end: 2008-01-16
+    acting: true
+    basis: official
+    notes: The Treasury's chief of staff; "acting State Treasurer since September 2007", in the words of her 2008 biography on the Governor's site (read from the End of Term web archive). The day isn't published.
+    sources:
+    - http://www.state.nj.us/governor/staff/michellene_davis.html
+    - https://www.nj.gov/treasury/news/2007/p070927a.pdf
+    - https://www.inquirer.com/philly/news/local/20070904_Corzine_adviser_ready_for_challenge.html
+  - name: R. David Rousseau
+    start: 2008-01-16
+    end: 2010-01-19
+    confirmed: 2008-04-07
+    basis: official
+    notes: Named by Governor Corzine on January 11, 2008; acting treasurer from January 16 until confirmed and sworn in on April 7. The Treasury calls him David Rousseau.
+    sources:
+    - https://web.archive.org/web/20080124043209/http://www.nj.gov:80/treasury/tohome.shtml
+    - https://nj.gov/treasury/news/2008/p080407a.pdf
+  - name: Andrew P. Sidamon-Eristoff
+    start: 2010-01-19
+    end: 2015-07-06
+    confirmed: 2010-02-22
+    basis: official
+    notes: Named by Governor-elect Christie on January 14, 2010; acting treasurer until confirmed, and sworn in March 2, 2010.
+    sources:
+    - https://dspace.njstatelib.org/items/0f8a55ad-2fe4-4c8f-badf-9d47f61c3369
+    - https://web.archive.org/web/20100329061933/http://www.nj.gov:80/treasury/tohome.shtml
+    - https://dspace.njstatelib.org/items/fec37e23-36da-48a3-bee2-e8c9595628ff
+  - name: Robert A. Romano
+    start: 2015-07-06
+    end: 2015-11-09
+    acting: true
+    basis: official
+    notes: Deputy treasurer, sworn in as acting treasurer July 6, 2015.
+    sources:
+    - https://web.archive.org/web/20150802215906/http://www.state.nj.us/treasury/tohome.shtml
+    - https://dspace.njstatelib.org/items/fec37e23-36da-48a3-bee2-e8c9595628ff
+  - name: Ford M. Scudder
+    start: 2015-11-09
+    end: 2018-01-16
+    nominated: 2016-05-26
+    confirmed: 2016-09-15
+    basis: official
+    notes: Named by Governor Christie on October 27, 2015; acting treasurer from November 9 until confirmed "to replace the Honorable Andrew Sidamon-Eristoff, resigned", and sworn in September 20, 2016.
+    sources:
+    - https://dspace.njstatelib.org/items/3d4b252e-71e4-4330-aeec-7873ff14688b
+    - https://web.archive.org/web/20161003102055/http://www.state.nj.us/treasury/tohome.shtml
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Elizabeth Maher Muoio
+    start: 2018-01-16
+    end: 2026-01-20
+    nominated: 2018-01-22
+    confirmed: 2018-04-12
+    basis: official
+    notes: Sworn in as acting treasurer on January 16, 2018, confirmed April 12 and sworn in April 17; served through both of Governor Murphy's terms.
+    sources:
+    - https://web.archive.org/web/20180505215120/http://www.state.nj.us:80/treasury/tohome.shtml
+    - https://nj.gov/treasury/news/2018/p04122018a.pdf
+    - https://www.njleg.state.nj.us/senate-nominations
   - name: Aaron Binder
     start: 2026-01-20
     nominated: 2026-01-28

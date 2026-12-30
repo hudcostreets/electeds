@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path, PurePosixPath
 
 import yaml
@@ -39,6 +39,16 @@ ROLE_KEYS = {"role", "title", "start", "end", "observed"}
 # A day, or only its month or year where that's all a source gives ("1934", "1934-06"). Compared as strings, a partial
 # date sorts before every day in its month or year, so it counts as the first of them.
 YMD_RE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
+
+
+def _period_end(s: str) -> str:
+    """The day after a date, or after the month or year a partial one names: `'1932'` → `'1933'`, `'1932-12'` → `'1933-01'`."""
+    if len(s) == 4:
+        return str(int(s) + 1)
+    if len(s) == 7:
+        y, m = int(s[:4]), int(s[5:])
+        return f"{y + m // 12}-{m % 12 + 1:02d}"
+    return (date.fromisoformat(s) + timedelta(days=1)).isoformat()
 
 
 def first_day(s: str) -> date:
@@ -161,6 +171,10 @@ class Term:
 
     def active(self, at: str) -> bool:
         return self.from_date is not None and self.from_date <= at and (self.end is None or at < self.end)
+
+    def overlaps(self, lo: str, hi: str) -> bool:
+        """In effect at some point in `[lo, hi)`."""
+        return self.from_date is not None and self.from_date < hi and (self.end is None or lo < self.end)
 
 
 @dataclass
@@ -585,8 +599,9 @@ def _since(seeds: Seeds) -> None:
 
 def _appointers(seeds: Seeds) -> None:
     """Set each appointee's `appointer_id`: who held the appointing office (the term's `appointed_by`, else its seat's)
-    on the day they were nominated, else confirmed, else took office. None for acting holders, unless their term
-    names who put them there."""
+    on the day they were nominated, else confirmed, else took office; for a date known only to its month or year, only
+    if one person held the office all of it ("1932": not Governor Larson, whose term ended on January 19). None for
+    acting holders, unless their term names who put them there."""
     holders: dict[str, list[Term]] = {}
     for t in seeds.terms:
         holders.setdefault(seeds.seats[t.seat_id].office_id, []).append(t)
@@ -594,8 +609,11 @@ def _appointers(seeds: Seeds) -> None:
         office = t.appointed_by or (None if t.acting else seeds.seats[t.seat_id].appointed_by)
         on = t.nominated or t.confirmed or t.start
         if office and on:
-            ids = {h.person_id for h in holders.get(office, []) if h.active(on)}
-            t.appointer_id = ids.pop() if len(ids) == 1 else None
+            last = (first_day(_period_end(on)) - timedelta(days=1)).isoformat()
+            held = holders.get(office, [])
+            ids = {h.person_id for h in held if h.overlaps(on, _period_end(on))}
+            first_and_last = [{h.person_id for h in held if h.active(d)} for d in (on, last)]
+            t.appointer_id = ids.pop() if len(ids) == 1 and first_and_last == [ids, ids] else None
 
 
 def load_texts(texts: dict[str, str], people: str | None = None) -> Seeds:

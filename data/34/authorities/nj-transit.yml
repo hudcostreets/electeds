@@ -5,6 +5,8 @@ sources:
 - https://www.njtransit.com/board
 - https://www.njtransit.com/history-structure
 - https://www.njleg.state.nj.us/senate-nominations
+- https://pub.njleg.gov/Bills/2018/AL18/162_.HTM
+- https://pub.njleg.gov/Bills/2008/AL09/179_.HTM
 notes: |-
   NJ TRANSIT runs the state's buses, commuter rail and light rail, including the Hudson-Bergen Light Rail.
 
@@ -13,6 +15,10 @@ notes: |-
   The Commissioner of Transportation chairs the board; the board designates a vice chair each year. The board appoints the executive director, whom NJ TRANSIT calls its President and CEO (N.J.S.A. 27:25-15). No board action takes effect until the Governor approves it or ten days pass after the minutes reach the Governor, who may veto it.
 
   Which of the six Senate-confirmed seats each member fills isn't published, so they're listed together. Two are vacant: Cedrick Fulton's, since he left in early 2023, and Evan Weiss's, since he became the Economic Development Authority's chief executive in January 2026. Members' start dates are their first board meeting, from the posted minutes.
+
+  Before 2018, N.J.S.A. 27:25-4 (P.L.1979, c.150, approved in July 1979; its text as it stood before 2010 is in https://pub.njleg.gov/Bills/2008/AL09/179_.HTM) set seven voting members: the Commissioner of Transportation and the State Treasurer ex officio, another member of the Executive Branch selected by the Governor, also ex officio, and four public members appointed by the Governor with the Senate's consent, the first for one, two, three and four years and then for staggered four-year terms; by 2009 no more than two of them could be from one party, and one had to be a regular rider. P.L.2009, c.179, approved January 11, 2010, added a non-voting member appointed by the Governor on the recommendation of the union representing the most NJ TRANSIT employees, for four years. The 2018 law kept sitting members to the end of their terms. The four public members of 1979–2018 were appointed and confirmed as the six Senate-confirmed members are now, so they're listed on the same seat; the 2010 law's union member has its own seat (`labor@2010`).
+
+  History, back to the board's first meeting in December 1979. Board: the founding public members and their successors through 1994 are from the Senate Journal's nominations (the volumes for 1979–1987, 1990, 1991, 1993 and 1994 are in the State Library's DSpace; those for 1988, 1989, 1992 and 1995–1999 weren't found); from 1994, the board pages of the annual reports for fiscal 1997 to 2017; from July 2004, the posted minutes too. Where a start or end is a board meeting, the term's notes say so; where no departure is published, a member's end is the first meeting after the last one they attended. Missing: Edward J. Borrone, confirmed on November 19, 1984 "to succeed William Rodgers" and renominated "to succeed himself" on November 9, 1987, whose end isn't in the journals found, and Eva Lerner-Lam, whose dates aren't either (Amy R. Carden was nominated on December 9, 1991 "to replace Eva Lerner-Lam", with no confirmation recorded); the Governor's representatives before Victor Cantillo joined in January 1994; the Treasurer's seat follows the Treasurers' tenures as `34/state.yml` gives them (Douglas C. Berman and Samuel F. Crane, 1990–94, are from there). The chief executives, titled executive director until June 2019 and President and CEO since (the statute's title is unchanged), are from Rutgers' case study of the corporation's creation, NJ TRANSIT's releases and Hall of Fame, Governors' releases, the New Jersey Register, the annual reports and the minutes; interim and acting ones are marked acting.
 offices:
 - id: 34-nj-transit-board
   type: authority_board
@@ -52,18 +58,21 @@ offices:
     label: Bus union (non-voting)
     selection: appointed
     appointed_by: 34-governor
+  - id: labor@2010
+    label: Union (non-voting), 2010–2018, recommended by the union representing the most NJ TRANSIT employees
+    selection: appointed
+    appointed_by: 34-governor
   terms:
   - name: Priya Jain
     seat: transportation-commissioner
     observed: 2026-02-11
-    notes: Chairs the board by statute while she is commissioner; the minutes first record her as acting commissioner and chair on February 11, 2026. Joseph Bertoni, interim commissioner, was listed as chair on January 27; Francis K. O'Connor chaired from February 2024 to January 2026.
+    notes: Chairs the board by statute while she is commissioner; the minutes first record her as acting commissioner and chair on February 11, 2026.
     roles:
     - role: director
       title: Chair
       observed: 2026-02-11
     sources:
     - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf
-    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_01_27_OpenSess.pdf
     - https://www.njtransit.com/priya-jain
   - name: Aaron Binder
     seat: treasurer
@@ -176,12 +185,923 @@ offices:
     - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2022_4_13_OpenSess.pdf
     - https://www.yahoo.com/news/gov-murphy-names-five-nj-180151380.html
     - https://www.njtransit.com/karen-thomas
+  # Past members, seat by seat, oldest first. Ex officio members' dates are their terms in office (as in data/34/state.yml), except where a note says otherwise.
+  - name: Louis J. Gambaccini
+    seat: transportation-commissioner
+    start: 1979-12
+    end: 1981-07-07
+    notes: Commissioner of Transportation from 1978; chaired the board from its first meeting, in December 1979. Rutgers' case study says he left the department on July 7, 1981, to return to the Port Authority, and that Anne P. Canby succeeded him as commissioner and chair.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1979-12
+      end: 1981-07-07
+    sources:
+    - https://governors.rutgers.edu/wp-content/uploads/2021/01/The-Wathen-Group-A-Case-Study-in-Reimagining-Transit-for-a-Better-Region-The-Creation-of-NJ-Transit.pdf
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Anne P. Canby
+    seat: transportation-commissioner
+    start: 1981-08-13
+    end: 1982-04-16
+    notes: Chaired the board as commissioner, acting from August 13, 1981 (Rutgers' cabinet list) until the Senate confirmed her on November 16, 1981 "to succeed Louis J. Gambaccini, resigned"; served under Governor Kean until April 16, 1982. No commissioner is recorded between Gambaccini's departure on July 7 and August 13.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1981-08-13
+      end: 1982-04-16
+    sources:
+    - https://dspace.njstatelib.org/items/65850e8a-4de7-428a-aac7-299ce20ebbac
+    - https://governors.rutgers.edu/wp-content/uploads/2021/01/The-Wathen-Group-A-Case-Study-in-Reimagining-Transit-for-a-Better-Region-The-Creation-of-NJ-Transit.pdf
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: John P. Sheridan Jr.
+    seat: transportation-commissioner
+    start: 1982-05-19
+    end: 1985-05-04
+    notes: Chaired the board as commissioner; nominated on May 10, 1982 "to succeed Anne P. Canby, resigned".
+    roles:
+    - role: director
+      title: Chairman
+      start: 1982-05-19
+      end: 1985-05-04
+    sources:
+    - https://dspace.njstatelib.org/items/1419f92b-0898-448d-9555-3a606ee23219
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Roger A. Bodman
+    seat: transportation-commissioner
+    start: 1985-05-10
+    end: 1986-05-27
+    notes: Chaired the board as commissioner; nominated on March 7, 1985 "to succeed John Sheridan, resigned".
+    roles:
+    - role: director
+      title: Chairman
+      start: 1985-05-10
+      end: 1986-05-27
+    sources:
+    - https://dspace.njstatelib.org/items/0a6629b6-6baf-457e-8f40-c8ad7ceb3835
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Hazel Frank Gluck
+    seat: transportation-commissioner
+    start: 1986-05-27
+    end: 1989-07-07
+    notes: Chaired the board as commissioner; nominated on March 24, 1986 "to succeed Honorable Roger Bodman", and taken up by the Senate on May 12, 1986.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1986-05-27
+      end: 1989-07-07
+    sources:
+    - https://dspace.njstatelib.org/items/dd50ffa1-fa24-4d4a-aa23-29a536ccb37a
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Robert A. Innocenzi
+    seat: transportation-commissioner
+    acting: true
+    start: 1989-07-07
+    end: 1990-03-26
+    notes: Chaired the board as acting commissioner.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1989-07-07
+      end: 1990-03-26
+    sources:
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Thomas M. Downs
+    seat: transportation-commissioner
+    start: 1990-03-26
+    end: 1993-12-07
+    notes: Chaired the board as commissioner; the Senate took up his nomination on March 19, 1990.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1990-03-26
+      end: 1993-12-07
+    sources:
+    - https://dspace.njstatelib.org/items/e6038837-3af8-48cb-a313-f6d10c3734f1
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Kathy A. Stanwick
+    seat: transportation-commissioner
+    acting: true
+    start: 1993-12-07
+    end: 1993-12-31
+    notes: Chaired the board as acting commissioner.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1993-12-07
+      end: 1993-12-31
+    sources:
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: W. Dennis Keck
+    seat: transportation-commissioner
+    acting: true
+    start: 1994
+    end: 1994-04-06
+    notes: Chaired the board as acting commissioner.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1994
+      end: 1994-04-06
+    sources:
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Frank J. Wilson
+    seat: transportation-commissioner
+    start: 1994-04-06
+    end: 1996-12-31
+    notes: Chaired the board as commissioner; nominated by Governor Whitman on January 18, 1994.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1994-04-06
+      end: 1996-12-31
+    sources:
+    - https://dspace.njstatelib.org/items/1212b710-4678-42e3-8684-eba80f88837f
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: John J. Haley Jr.
+    seat: transportation-commissioner
+    start: 1997-01-06
+    end: 1998-12-07
+    notes: Chaired the board as commissioner; the 1997 and 1998 annual reports list him as chairman, appointed commissioner in January 1997.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1997-01-06
+      end: 1998-12-07
+    sources:
+    - https://dspace.njstatelib.org/items/3fc49d86-b9a8-493f-9f85-9932933a1c04
+    - https://dspace.njstatelib.org/items/61e0b08e-4568-4299-96d0-48263bcdef53
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: James W. Weinstein
+    seat: transportation-commissioner
+    start: 1998-12-07
+    end: 2002-01-15
+    notes: Chaired the board as commissioner; the 1999 to 2001 annual reports list him as chairman, appointed commissioner in December 1998. Later NJ TRANSIT's executive director.
+    roles:
+    - role: director
+      title: Chairman
+      start: 1998-12-07
+      end: 2002-01-15
+    sources:
+    - https://dspace.njstatelib.org/items/e1e6b8f3-8a89-4e2b-8b43-dd17c7795eeb
+    - https://dspace.njstatelib.org/items/acd1ced7-83a3-45ac-b820-3a87ee7f8379
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Jamie Fox
+    seat: transportation-commissioner
+    start: 2002-02-12
+    end: 2003-01-03
+    notes: Chaired the board as commissioner; the 2002 annual report, which calls him James P. Fox, says Governor McGreevey appointed him to head the department on February 12, 2002.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2002-02-12
+      end: 2003-01-03
+    sources:
+    - https://dspace.njstatelib.org/items/fdbef009-403f-494a-8e6d-0230a29875c1
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: John F. Lettiere Jr.
+    seat: transportation-commissioner
+    observed: 2003-01-03
+    end: 2006-01-31
+    notes: Chaired the board as commissioner, as Jack Lettiere; the 2003 to 2005 annual reports say he was named commissioner in December 2002. His last meeting in the minutes is December 13, 2005.
+    roles:
+    - role: director
+      title: Chairman
+      observed: 2003-01-03
+      end: 2006-01-31
+    sources:
+    - https://dspace.njstatelib.org/items/ede5a6e3-eb76-448a-9734-f2320d0c36a0
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/July%2015%20-%202004-4-1.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/Dec%2013%202005.pdf
+  - name: Kris Kolluri
+    seat: transportation-commissioner
+    start: 2006-01-31
+    end: 2008-12-01
+    notes: Chaired the board as commissioner; the minutes list him as acting chairman on March 2, 2006 and chairman from April 12, 2006 to November 12, 2008. Sworn in as commissioner on March 13, 2006, per the 2006 annual report.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2006-01-31
+      end: 2008-12-01
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/Mar%202%202006.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/Apr%2012%202006.pdf
+    - https://dspace.njstatelib.org/items/eb31acbd-1b2e-4095-ae9a-8ca909b45e66
+  - name: Stephen Dilts
+    seat: transportation-commissioner
+    observed: 2008-12-10
+    end: 2010-01-19
+    notes: Chaired the board as commissioner; acting chairman at the December 10, 2008 meeting, and sworn in as commissioner on December 16, 2008, per the 2009 annual report.
+    roles:
+    - role: director
+      title: Chairman
+      observed: 2008-12-10
+      end: 2010-01-19
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/Dec%2010%202008.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2010_01_06_OpenSess.pdf
+    - https://dspace.njstatelib.org/items/d54f9c06-8025-4ea4-af6f-989f90f69648
+  - name: James S. Simpson
+    seat: transportation-commissioner
+    observed: 2010-02-06
+    end: 2014-06-06
+    notes: Chaired the board as commissioner, from the February 17, 2010 meeting to May 15, 2014; sworn in on March 11, 2010, per the 2010 annual report.
+    roles:
+    - role: director
+      title: Chairman
+      observed: 2010-02-06
+      end: 2014-06-06
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2010_02_17_OpenSess.pdf
+    - https://dspace.njstatelib.org/items/db20954f-1009-4152-b9f8-1d38ffcd9a3b
+  - name: Joseph D. Bertoni
+    seat: transportation-commissioner
+    acting: true
+    observed: 2014-06-11
+    end: 2014-09-22
+    notes: Chaired the board as acting commissioner; acting chairman in the minutes from June 11 to September 10, 2014.
+    roles:
+    - role: director
+      title: Acting Chairman
+      observed: 2014-06-11
+      end: 2014-09-22
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2014_06_11_OpenSess.pdf
+    - https://www.nj.gov/transportation/about/50thanniversary/njdotcommissioners.shtm
+  - name: Jamie Fox
+    seat: transportation-commissioner
+    start: 2014-09-22
+    end: 2015-10-30
+    notes: Chaired the board as commissioner, from the October 8, 2014 meeting to October 14, 2015; appointed commissioner on September 22, 2014, per the 2015 annual report.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2014-09-22
+      end: 2015-10-30
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2014_10_8_OpenSess.pdf
+    - https://dspace.njstatelib.org/items/251df9e5-b556-4093-b896-95f1cada5b31
+  - name: Richard T. Hammer
+    seat: transportation-commissioner
+    start: 2015-11-01
+    end: 2018-01-16
+    notes: Chaired the board as commissioner, acting chairman from the November 12, 2015 meeting; the 2016 annual report says he was appointed acting commissioner on October 30, 2015.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2015-11-01
+      end: 2018-01-16
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2015_11_12_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2018_01_15_02_OpenSess.pdf
+    - https://dspace.njstatelib.org/items/0edb0a91-3a85-4df5-9302-0b00a6e650b6
+  - name: Diane Gutierrez-Scaccetti
+    seat: transportation-commissioner
+    start: 2018-01-16
+    end: 2024-02-12
+    notes: Chaired the board as commissioner, from the February 14, 2018 meeting to December 12, 2023; NJ TRANSIT's Hall of Fame says she chaired it from January 2018 through January 2024.
+    roles:
+    - role: director
+      title: Chair
+      start: 2018-01-16
+      end: 2024-02-12
+    sources:
+    - https://www.njtransit.com/halloffame
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2018_02_22_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2023_12_12_OpenSess.pdf
+  - name: Francis K. O'Connor
+    seat: transportation-commissioner
+    start: 2024-02-12
+    end: 2026-01-20
+    notes: Chaired the board as commissioner, from the February 13, 2024 meeting to December 10, 2025.
+    roles:
+    - role: director
+      title: Chair
+      start: 2024-02-12
+      end: 2026-01-20
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2024_02_13_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2025_12_10_OpenSess.pdf
+  - name: Joseph D. Bertoni
+    seat: transportation-commissioner
+    acting: true
+    start: 2026-01-20
+    end: 2026-02-11
+    notes: Interim commissioner from Governor Sherrill's inauguration; the January 27, 2026 minutes list him as board chair, absent. The end is the first date Priya Jain is recorded as acting commissioner; when his interim service ended isn't published.
+    roles:
+    - role: director
+      title: Chair
+      start: 2026-01-20
+      end: 2026-02-11
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_01_27_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf
+  - name: Clifford A. Goldman
+    seat: treasurer
+    start: 1979-12
+    end: 1982-01-19
+    notes: State Treasurer when the board was formed; Kenneth Biederman was confirmed on February 1, 1982 "to succeed Clifford Goldman".
+    sources:
+    - https://dspace.njstatelib.org/items/1419f92b-0898-448d-9555-3a606ee23219
+  - name: Kenneth R. Biederman
+    seat: treasurer
+    start: 1982-01-19
+    end: 1984-03-16
+    notes: Confirmed as State Treasurer on February 1, 1982; Michael Horn was nominated on February 23, 1984 "to succeed Kenneth Biederman, resigned".
+    sources:
+    - https://dspace.njstatelib.org/items/1419f92b-0898-448d-9555-3a606ee23219
+    - https://dspace.njstatelib.org/items/880281b2-4be2-4303-b3c0-275dbbac16bf
+  - name: Michael M. Horn
+    seat: treasurer
+    start: 1984-03-20
+    end: 1986-01-21
+    notes: Nominated as State Treasurer on February 23, 1984 and reported favorably by the Judiciary Committee on March 1; Feather O'Connor was confirmed on February 27, 1986 "to succeed Michael Horn".
+    sources:
+    - https://dspace.njstatelib.org/items/880281b2-4be2-4303-b3c0-275dbbac16bf
+    - https://dspace.njstatelib.org/items/dd50ffa1-fa24-4d4a-aa23-29a536ccb37a
+  - name: Feather O'Connor
+    seat: treasurer
+    start: 1986-03-07
+    end: 1990-01-08
+    notes: The Senate took up her nomination as State Treasurer on February 27, 1986; Douglas C. Berman was confirmed on January 16, 1990, the day Governor Florio took office.
+    sources:
+    - https://dspace.njstatelib.org/items/dd50ffa1-fa24-4d4a-aa23-29a536ccb37a
+    - https://dspace.njstatelib.org/items/e6038837-3af8-48cb-a313-f6d10c3734f1
+  - name: Douglas C. Berman
+    seat: treasurer
+    start: 1990-01-18
+    end: 1992-01-10
+    notes: State Treasurer, and so a member ex officio; the dates are his tenure as Treasurer, as `34/state.yml` gives it.
+    sources:
+    - https://dspace.njstatelib.org/items/e6038837-3af8-48cb-a313-f6d10c3734f1
+    - https://governors.rutgers.edu/governor-james-j-florio-cabinet-and-staff/
+  - name: Samuel F. Crane
+    seat: treasurer
+    start: 1992-01-10
+    end: 1994-01-18
+    notes: State Treasurer, and so a member ex officio; the dates are his tenure as Treasurer, as `34/state.yml` gives it.
+    sources:
+    - https://governors.rutgers.edu/governor-james-j-florio-cabinet-and-staff/
+  - name: Brian W. Clymer
+    seat: treasurer
+    start: 1994-01-24
+    end: 1997-07-01
+    notes: Confirmed as State Treasurer on January 24, 1994 (the Budget Committee reported him on January 20); James A. DiEleuterio Jr. succeeded him on July 1, 1997.
+    sources:
+    - https://dspace.njstatelib.org/items/1212b710-4678-42e3-8684-eba80f88837f
+    - https://dspace.njstatelib.org/items/e1e6b8f3-8a89-4e2b-8b43-dd17c7795eeb
+  - name: James A. DiEleuterio Jr.
+    seat: treasurer
+    start: 1997-07-01
+    end: 1999-08-13
+    notes: The 1999 annual report says he joined the board on his appointment as Treasurer by Governor Whitman, on July 1, 1997; designees John Ekarius and David Mortimer. Roland M. Machold was acting Treasurer by September 3, 1999.
+    sources:
+    - https://dspace.njstatelib.org/items/3fc49d86-b9a8-493f-9f85-9932933a1c04
+    - https://dspace.njstatelib.org/items/e1e6b8f3-8a89-4e2b-8b43-dd17c7795eeb
+    - https://www.nj.gov/treasury/news/1999/p90903b.htm
+  - name: Roland M. Machold
+    seat: treasurer
+    start: 1999-08-30
+    end: 2001-02-01
+    notes: Acting State Treasurer by September 3, 1999; the 2000 annual report lists him as State Treasurer, with James Poole, director of the Office of Public Finance, as his designee. Isabel Miranda was nominated on March 26, 2001 "to replace Roland M. Machold, resigned"; the nomination was withdrawn on March 29.
+    sources:
+    - https://www.nj.gov/treasury/news/1999/p90903b.htm
+    - https://dspace.njstatelib.org/items/926cbf4f-d556-485d-a50d-fea239195706
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Peter R. Lawrance
+    seat: treasurer
+    acting: true
+    observed: 2001-03-09
+    end: 2002-01-15
+    notes: Acting State Treasurer in the state's financial report for fiscal 2001; John E. McCormac was confirmed on January 24, 2002 "to replace Peter R. Lawrance".
+    sources:
+    - https://www.nj.gov/treasury/omb/publications/01cafr/pdf/frontsection.pdf
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: John E. McCormac
+    seat: treasurer
+    observed: 2002-01-30
+    end: 2006-01-23
+    notes: Confirmed as State Treasurer on January 24, 2002; the 2002 annual report says he joined the board in January 2002. Robert L. Smartt attended for him from 2004.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/fdbef009-403f-494a-8e6d-0230a29875c1
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/July%2015%20-%202004-4-1.pdf
+  - name: Bradley I. Abelow
+    seat: treasurer
+    start: 2006-01-23
+    end: 2007-09
+    notes: Designated acting Treasurer by Governor Corzine on January 23, 2006 and sworn in on March 13, 2006, per the 2006 annual report. Michellene Davis followed him as acting Treasurer in September 2007, per her interview with Rutgers' Institute for Women's Leadership.
+    sources:
+    - https://dspace.njstatelib.org/items/eb31acbd-1b2e-4095-ae9a-8ca909b45e66
+    - https://iwl.rutgers.edu/wp-content/uploads/2021/05/Michellene-Davis-Edited-Interview.pdf
+  - name: Michellene Davis
+    seat: treasurer
+    acting: true
+    start: 2007-09
+    end: 2008-01-16
+    notes: Acting State Treasurer from September 2007 to January 2008, per her interview with Rutgers' Institute for Women's Leadership, as Wikipedia cites it.
+    sources:
+    - https://iwl.rutgers.edu/wp-content/uploads/2021/05/Michellene-Davis-Edited-Interview.pdf
+    - https://en.wikipedia.org/wiki/Michellene_Davis
+  - name: R. David Rousseau
+    seat: treasurer
+    start: 2008-01-16
+    end: 2010-01-19
+    notes: Sworn in as State Treasurer on April 7, 2008, per the 2008 annual report; Michellene Davis was acting Treasurer until January 2008. Served through Governor Corzine's term, which ended January 19, 2010. Patrick O'Connor attended for him.
+    sources:
+    - https://dspace.njstatelib.org/items/45f3d938-3f59-45f6-8083-2eb074d60657
+    - https://iwl.rutgers.edu/wp-content/uploads/2021/05/Michellene-Davis-Edited-Interview.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2010_01_06_OpenSess.pdf
+  - name: Andrew P. Sidamon-Eristoff
+    seat: treasurer
+    start: 2010-01-19
+    end: 2015-07-06
+    notes: Sworn in as State Treasurer on March 2, 2010, per the 2010 annual report. Steven Petrecca attended for him.
+    sources:
+    - https://dspace.njstatelib.org/items/db20954f-1009-4152-b9f8-1d38ffcd9a3b
+    - https://dspace.njstatelib.org/items/848d8d85-2ea5-445f-8bf6-a4bad8dbda5f
+  - name: Robert A. Romano
+    seat: treasurer
+    acting: true
+    start: 2015-07-06
+    end: 2015-11-09
+    notes: Sworn in as acting State Treasurer on July 6, 2015, per the 2015 annual report.
+    sources:
+    - https://dspace.njstatelib.org/items/251df9e5-b556-4093-b896-95f1cada5b31
+  - name: Ford M. Scudder
+    seat: treasurer
+    start: 2015-11-09
+    end: 2018-01-16
+    notes: Acting State Treasurer from November 9, 2015; confirmed on September 15, 2016 "to replace the Honorable Andrew Sidamon-Eristoff, resigned" and sworn in on September 20, 2016, per the 2016 annual report. Served through Governor Christie's term.
+    sources:
+    - https://dspace.njstatelib.org/items/0edb0a91-3a85-4df5-9302-0b00a6e650b6
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Elizabeth Maher Muoio
+    seat: treasurer
+    start: 2018-01-16
+    end: 2026-01-20
+    notes: Acting State Treasurer from Governor Murphy's inauguration; confirmed on April 12, 2018 and sworn in on April 17. Designees included Dini Ajmani, Sirfaraz Piracha, Andrea Spalla and Michael Kanef.
+    sources:
+    - https://nj.gov/governor/news/news/562018/approved/20180412b_treasurer.shtml
+    - https://www.njtransit.com/elizabeth-maher-muoio
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Victor Cantillo
+    seat: governors-representative
+    start: 1994-01
+    end: 2002
+    notes: The 1997 to 2001 annual reports list him as the Governor's representative, joined January 1994, a financial advisor in the Governor's Authorities Unit and later executive director of the Educational Facilities Authority. The 2002 report lists Paul P. Josephson.
+    sources:
+    - https://dspace.njstatelib.org/items/3fc49d86-b9a8-493f-9f85-9932933a1c04
+    - https://dspace.njstatelib.org/items/acd1ced7-83a3-45ac-b820-3a87ee7f8379
+    - https://dspace.njstatelib.org/items/fdbef009-403f-494a-8e6d-0230a29875c1
+  - name: Paul P. Josephson
+    seat: governors-representative
+    start: 2002
+    end: 2003-04
+    notes: Chief of the Governor's Authorities Unit under Governor McGreevey, per the 2002 annual report.
+    sources:
+    - https://dspace.njstatelib.org/items/fdbef009-403f-494a-8e6d-0230a29875c1
+  - name: Paul T. Fader
+    seat: governors-representative
+    start: 2003-04
+    end: 2004-12-15
+    notes: Chief of the Governor's Authorities Unit, appointed to the board in April 2003, per the 2003 and 2004 annual reports. Keith D. Barrack and Victoria Pratt attended as the Governor's representative in 2004 and 2005; the end is Verice M. Mason's first meeting.
+    sources:
+    - https://dspace.njstatelib.org/items/ede5a6e3-eb76-448a-9734-f2320d0c36a0
+    - https://dspace.njstatelib.org/items/fe5adfaa-7792-425b-a7b3-c7562b0dfd0d
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/July%2015%20-%202004-4-1.pdf
+  - name: Verice M. Mason
+    seat: governors-representative
+    start: 2004-12-15
+    end: 2006-01
+    notes: Chief of the Authorities Unit under Acting Governor Codey, per the 2005 annual report; the start is her first meeting, and her last was December 13, 2005. A. Matthew Boxer was named director of the unit in January 2006.
+    sources:
+    - https://dspace.njstatelib.org/items/88104cda-f926-4805-a999-4c4d9ebbcf99
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/Dec%2015%202004-2.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/Dec%2013%202005.pdf
+  - name: A. Matthew Boxer
+    seat: governors-representative
+    start: 2006-01
+    end: 2008-02-13
+    notes: Named director of the Governor's Authorities Unit in January 2006, per the 2006 annual report; at meetings from March 2, 2006 to September 10, 2007, with Melissa Liebermann and Robert Shane attending at others. The end is James A. Carey Jr.'s first meeting.
+    sources:
+    - https://dspace.njstatelib.org/items/eb31acbd-1b2e-4095-ae9a-8ca909b45e66
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/Mar%202%202006.pdf
+  - name: James A. Carey Jr.
+    seat: governors-representative
+    start: 2008-02-13
+    end: 2010-01-19
+    notes: Named director of the Authorities Unit in Governor Corzine's office in April 2008, per the 2008 annual report; the start is his first meeting, and his last was January 6, 2010. The end is the end of Governor Corzine's term. Robert Shane was the alternate.
+    sources:
+    - https://dspace.njstatelib.org/items/45f3d938-3f59-45f6-8083-2eb074d60657
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2008_02_13_OpenSess-1.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2010_01_06_OpenSess.pdf
+  - name: Deborah L. Gramiccioni
+    seat: governors-representative
+    observed: 2010-04-14
+    end: 2012-04-11
+    notes: Director of the Governor's Authorities Unit under Governor Christie, per the 2010 and 2011 annual reports; at meetings from April to June 2010, with Johanna Barba Jones as the alternate. The end is Regina M. Egea's first meeting.
+    sources:
+    - https://dspace.njstatelib.org/items/db20954f-1009-4152-b9f8-1d38ffcd9a3b
+    - https://dspace.njstatelib.org/items/cb9bfebc-bc51-44c0-92ef-f0d9045a63bb
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2010_04_14_OpenSess.pdf
+  - name: Regina M. Egea
+    seat: governors-representative
+    start: 2012-04-11
+    end: 2014-12-10
+    notes: Director of the Authorities Unit under Governor Christie, per the 2012 to 2014 annual reports; the start is her first meeting, and her last was October 8, 2014. Nicole Crifo was the alternate; Peter Simon and Amy Herbold attended in 2014. The end is John Spinello's first meeting.
+    sources:
+    - https://dspace.njstatelib.org/items/848d8d85-2ea5-445f-8bf6-a4bad8dbda5f
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2012_04_11_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2014_10_8_OpenSess.pdf
+  - name: John Spinello
+    seat: governors-representative
+    start: 2014-12-10
+    end: 2018-01-16
+    notes: Director of the Governor's Authorities Unit from 2014, per the 2015 to 2017 annual reports; the start is his first meeting, and his last was January 15, 2018. The end is the end of Governor Christie's term. Amy Herbold, Christopher Howard, Lisa R. LeBoeuf and Mary K.E. Maples attended at other meetings.
+    sources:
+    - https://dspace.njstatelib.org/items/251df9e5-b556-4093-b896-95f1cada5b31
+    - https://dspace.njstatelib.org/items/8512f895-0bfa-4e22-8bdb-8bac740b31d1
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2014_12_10_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2018_01_15_02_OpenSess.pdf
+  - name: Brian T. Wilton
+    seat: governors-representative
+    start: 2018-10-10
+    end: 2021-09-13
+    notes: The start is his first meeting; Edmund Caulfield attended at other meetings from May 2018 to May 2021, and Mary K.E. Maples and Caulfield before October 2018, so who held the seat from January to October 2018 isn't clear. The Governor's release naming Noreen M. Giblin director of the Governor's Authorities Unit from September 13, 2021 thanked him on his move to NJ TRANSIT; the end is that date.
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2018_10_10_OpenSess.pdf
+    - https://insidernj.com/press-release/governor-murphy-announces-appointment-noreen-giblin-deputy-chief-counsel-director-governors-authorities-unit
+  - name: Noreen M. Giblin
+    seat: governors-representative
+    start: 2021-09-13
+    end: 2023-07-19
+    notes: Deputy chief counsel and director of the Governor's Authorities Unit from September 13, 2021; at meetings from October 20, 2021 to June 14, 2023, with Lauren Nathan-LaRusso and Joy-Michele Johnson attending at others. The end is Aaron J. Creuz's first meeting.
+    sources:
+    - https://insidernj.com/press-release/governor-murphy-announces-appointment-noreen-giblin-deputy-chief-counsel-director-governors-authorities-unit
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2021_10_20_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2023_07_19_OpenSess.pdf
+  - name: Martin Brody
+    seat: public
+    start: 1979-12
+    end: 1994-09
+    nominated: 1979-11-13
+    confirmed: 1979-12-06
+    notes: One of the four founding public members, nominated for a one-year term; Rutgers' case study calls him the first vice chair. Renominated "to succeed himself, resigned" in May 1981 and "to succeed himself" in 1985–86. Patrick W. Parkinson was nominated on September 12, 1994 "to replace Martin Brody".
+    sources:
+    - https://dspace.njstatelib.org/items/ab207025-e221-4c27-b8f4-54dfa7727a6a
+    - https://dspace.njstatelib.org/items/65850e8a-4de7-428a-aac7-299ce20ebbac
+    - https://dspace.njstatelib.org/items/0a6629b6-6baf-457e-8f40-c8ad7ceb3835
+    - https://dspace.njstatelib.org/items/1212b710-4678-42e3-8684-eba80f88837f
+    - https://governors.rutgers.edu/wp-content/uploads/2021/01/The-Wathen-Group-A-Case-Study-in-Reimagining-Transit-for-a-Better-Region-The-Creation-of-NJ-Transit.pdf
+  - name: Verdell L. Roundtree
+    seat: public
+    start: 1979-12
+    end: 1983-02-09
+    nominated: 1979-11-13
+    confirmed: 1979-12-06
+    notes: A founding public member, nominated for a two-year term; renominated "to succeed herself" in November 1981, then confirmed on January 7, 1982 "to succeed John McGoldrick" for one year, as he was "to succeed Verdell Roundtree" for four. The end is the confirmation of Prentis C. Nolan III "to succeed Verdell Roundtree".
+    sources:
+    - https://dspace.njstatelib.org/items/ab207025-e221-4c27-b8f4-54dfa7727a6a
+    - https://dspace.njstatelib.org/items/65850e8a-4de7-428a-aac7-299ce20ebbac
+    - https://dspace.njstatelib.org/items/204307da-9ae3-4cc2-9d7c-9635bd10edb9
+  - name: John L. McGoldrick
+    seat: public
+    start: 1979-12
+    end: 2005-04-21
+    nominated: 1979-11-13
+    confirmed: 1979-12-06
+    notes: A founding public member, nominated for a three-year term; renominated "to succeed himself, resigned" in May 1981, confirmed on January 7, 1982 "to succeed Verdell Roundtree" for four years, and renominated "to succeed himself" in 1986 and 1990 (taken up by the Senate on March 19, 1990). His last term ran to December 6, 1993, and he served until Kenneth E. Pringle, confirmed on March 21, 2005 "to replace John L. McGoldrick"; his last meeting was March 9, 2005, and the end is Pringle's first.
+    sources:
+    - https://dspace.njstatelib.org/items/ab207025-e221-4c27-b8f4-54dfa7727a6a
+    - https://dspace.njstatelib.org/items/e6038837-3af8-48cb-a313-f6d10c3734f1
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/March%209%202005.pdf
+  - name: William M. Rodgers
+    seat: public
+    start: 1979-12
+    end: 1984-11-19
+    nominated: 1979-11-13
+    confirmed: 1979-12-06
+    notes: A founding public member, nominated for a four-year term; renominated "to succeed William M. Rodgers, resigned" and confirmed on February 26, 1981. The end is the confirmation of Edward J. Borrone "to succeed William Rodgers".
+    sources:
+    - https://dspace.njstatelib.org/items/ab207025-e221-4c27-b8f4-54dfa7727a6a
+    - https://dspace.njstatelib.org/items/65850e8a-4de7-428a-aac7-299ce20ebbac
+    - https://dspace.njstatelib.org/items/880281b2-4be2-4303-b3c0-275dbbac16bf
+  - name: Prentis C. Nolan III
+    seat: public
+    start: 1983-02-09
+    end: 1991
+    nominated: 1983-01-20
+    confirmed: 1983-02-09
+    notes: Confirmed "to succeed Verdell Roundtree"; the start is his confirmation. Renominated "to succeed himself", taken up by the Senate on March 9, 1987. James C. Kellogg was nominated on February 14, 1991 "to replace Prentis Nolan".
+    sources:
+    - https://dspace.njstatelib.org/items/204307da-9ae3-4cc2-9d7c-9635bd10edb9
+    - https://dspace.njstatelib.org/items/19b1dea7-6f38-462d-b5ad-3c6dd36b1677
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+  - name: James C. Kellogg
+    seat: public
+    start: 1991
+    end: 1995-05
+    nominated: 1991-02-14
+    notes: Nominated "to replace Prentis Nolan"; Myron P. Shevell was nominated on December 15, 1994 "to replace James C. Kellogg" and joined the board in May 1995.
+    sources:
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+    - https://dspace.njstatelib.org/items/1212b710-4678-42e3-8684-eba80f88837f
+    - https://dspace.njstatelib.org/items/3fc49d86-b9a8-493f-9f85-9932933a1c04
+  - name: Amy Rosen
+    seat: public
+    start: 1992-05
+    end: 1999
+    notes: Amy M. Rosen of Montclair, appointed by Governor Florio in May 1992, per the 1997 and 1998 annual reports, which list her as vice chairman; a former assistant commissioner of transportation. The 1999 report lists Flora M. Castillo, appointed in 1999, and not her.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      observed: 1997
+      end: 1999
+    sources:
+    - https://dspace.njstatelib.org/items/3fc49d86-b9a8-493f-9f85-9932933a1c04
+    - https://dspace.njstatelib.org/items/61e0b08e-4568-4299-96d0-48263bcdef53
+    - https://dspace.njstatelib.org/items/e1e6b8f3-8a89-4e2b-8b43-dd17c7795eeb
+  - name: Patrick W. Parkinson
+    seat: public
+    start: 1994-09
+    end: 2007-04-18
+    nominated: 1994-09-12
+    notes: Appointed by Governor Whitman in September 1994 "to replace Martin Brody"; reconfirmed on March 29, 2001. Bernadette P. McPherson was nominated to replace him in 2005 but not confirmed; Susan L. Hayes was confirmed on March 15, 2007. His last meeting was March 15, 2007; the end is the next.
+    sources:
+    - https://dspace.njstatelib.org/items/1212b710-4678-42e3-8684-eba80f88837f
+    - https://dspace.njstatelib.org/items/61e0b08e-4568-4299-96d0-48263bcdef53
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/March%2015%202007.pdf
+  - name: Myron P. Shevell
+    seat: public
+    start: 1995-05
+    end: 2016-02-10
+    nominated: 1994-12-15
+    notes: Appointed in May 1995 "to replace James C. Kellogg"; reconfirmed on June 16, 2003 and January 9, 2012. Vice chairman in the annual reports from 1999 and in the minutes until Bruce M. Meisel was designated on July 13, 2011. The December 9, 2015 minutes call him outgoing; his last meeting was December 23, 2015, and the end is the next.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      observed: 1999
+      end: 2011-07-13
+    sources:
+    - https://dspace.njstatelib.org/items/1212b710-4678-42e3-8684-eba80f88837f
+    - https://dspace.njstatelib.org/items/e1e6b8f3-8a89-4e2b-8b43-dd17c7795eeb
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2015_12_14_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2015_12_23_OpenSess.pdf
+  - name: Flora M. Castillo
+    seat: public
+    start: 1999
+    end: 2019-07-17
+    notes: Appointed in 1999 (March, says the 1999 annual report; April, say later ones); reconfirmed on March 29, 2001 and December 15, 2005, and renominated in 2013 and 2016 without a vote. Janet Gasbarro was nominated to replace her in 2019 (withdrawn), and Robert M. Gordon was confirmed "to succeed Flora Castillo" on January 13, 2020. Her last meeting was June 12, 2019; the end is the next.
+    sources:
+    - https://dspace.njstatelib.org/items/e1e6b8f3-8a89-4e2b-8b43-dd17c7795eeb
+    - https://dspace.njstatelib.org/items/acd1ced7-83a3-45ac-b820-3a87ee7f8379
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2019_06_17_OpenSess.pdf
+  - name: Kenneth E. Pringle
+    seat: public
+    start: 2005-04-21
+    end: 2010-07-14
+    nominated: 2005-01-31
+    confirmed: 2005-03-21
+    notes: Confirmed "to replace John L. McGoldrick, Esq."; reconfirmed on January 9, 2006. Bruce M. Meisel was confirmed "to replace Kenneth Pringle" in 2011. His last meeting was June 16, 2010; the end is the next.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/Apr%2021%202005.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2010_06_16_OpenSess.pdf
+  - name: Susan L. Hayes
+    seat: public
+    start: 2007-05-17
+    end: 2009-09-16
+    nominated: 2007-01-25
+    confirmed: 2007-03-15
+    notes: Confirmed "to replace Patrick Parkinson"; renominated in 2009 without a vote, and resigned (James C. Finkle Jr. was confirmed "to replace Susan L. Hayes, resigned"). Her last meeting was August 12, 2009; the end is the next.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/May%2017%202007.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/Aug%2012%202009.pdf
+  - name: James C. Finkle Jr.
+    seat: public
+    start: 2011-06-08
+    end: 2019-01-04
+    nominated: 2011-01-25
+    confirmed: 2011-05-23
+    notes: Confirmed "to replace Susan L. Hayes, resigned"; renominated in 2016 without a vote. His last meeting was December 12, 2018, and he isn't listed at any 2019 meeting; the end is the next meeting. James D. Adams was confirmed "to replace James Finkle" on January 13, 2020.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2011_06_08_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2018_12_12_OpenSess.pdf
+  - name: Bruce M. Meisel
+    seat: public
+    observed: 2011-07-13
+    end: 2017-01-11
+    nominated: 2011-01-25
+    confirmed: 2011-06-09
+    notes: Confirmed "to replace Kenneth Pringle"; designated vice chairman on July 13, 2011 (item 1107-40) and each year after; his first meeting was September 14, 2011. He said the December 14, 2016 meeting was his last; the end is the next. His 2016 renomination was withdrawn in 2017.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 2011-07-13
+      end: 2017-01-11
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2011_07_13_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2016_12_14_OpenSess.pdf
+  - name: James D. Adams
+    seat: public
+    start: 2020-02-12
+    end: 2023-02-08
+    nominated: 2019-03-18
+    confirmed: 2020-01-13
+    notes: Confirmed "to replace James Finkle"; Carlos Medina was confirmed "to replace James Adams" on December 19, 2022. His last meeting was December 14, 2022; the end is the next, Medina's first.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/2020-04/2020_02_12_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2022_12_14_OpenSess.pdf
+  - name: Cedrick T. Fulton
+    seat: public
+    start: 2020-02-12
+    end: 2023-02-08
+    nominated: 2019-03-25
+    confirmed: 2020-01-13
+    notes: Nominated "for the term prescribed by law", with no predecessor named; designated vice chair on November 12, 2020 (item 2011-74). His last meeting was December 14, 2022; the end is the next.
+    roles:
+    - role: deputy_director
+      title: Vice Chair
+      start: 2020-11-12
+      end: 2023-02-08
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2020_11_12_OpenSess_V2.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2022_12_14_OpenSess.pdf
+  - name: Robert M. Gordon
+    seat: public
+    start: 2020-02-12
+    end: 2024-02-13
+    nominated: 2020-01-09
+    confirmed: 2020-01-13
+    notes: Confirmed "to succeed Flora Castillo"; Bob Gordon in the minutes. His last meeting was December 12, 2023; the end is the next. Munr Kazmir was confirmed "to replace the Honorable Bob Gordon" in 2025.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/2020-04/2020_02_12_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2023_12_12_OpenSess.pdf
+  - name: Carlos A. Medina
+    seat: public
+    start: 2023-02-08
+    end: 2025-02-12
+    nominated: 2022-03-24
+    confirmed: 2022-12-19
+    expires: 2024-12-06
+    notes: Confirmed "to replace James Adams" for the term ending December 6, 2024; Michael Beson was confirmed "to replace Carlos Medina" in 2025. His last meeting was December 11, 2024; the end is the next.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2023_02_08_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2024_12_11_OpenSess.pdf
+  - name: Sangeeta P. Doshi
+    seat: senate-president
+    start: 2020-02-12
+    end: 2024-01-14
+    notes: Named on the Senate President's recommendation; her term ended January 14, 2024, and her last meeting was December 12, 2023.
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/2020-04/2020_02_12_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2023_12_12_OpenSess.pdf
+    - https://www.yahoo.com/news/more-turnover-nj-transit-board-204807498.html
+  - name: David A. Rasmussen
+    seat: rail-labor
+    start: 2020-02-12
+    end: 2021-08-25
+    nominated: 2019-03-21
+    notes: A train conductor and SMART Transportation Division Local 60's legislative representative, per the minutes of his first meeting. His last meeting was July 21, 2021; the end is the next. Rashonda A. McCray (then Brown) took the seat in April 2022.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://content.njtransit.com/sites/default/files/board/2020-04/2020_02_12_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2021_7_21_OpenSess.pdf
+  - name: Raymond W. Greaves
+    seat: labor@2010
+    start: 2013-03-13
+    end: 2020-09-09
+    notes: Appointed in March 2013, per the 2013 annual report, State Business Agent and Chairman of the Amalgamated Transit Union's New Jersey State Council; the start is his first meeting. The 2010 to 2012 annual reports list no union member. He stayed on after the 2018 law, renominated in 2019 "to succeed himself" without a vote; his last meeting was July 27, 2020, and the end is the next.
+    sources:
+    - https://dspace.njstatelib.org/items/2f91dbc7-eefe-417d-93b0-d2500bc630fb
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2013_3_13_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2020_07_27_OpenSess_Special_Board_Meeting_Minutes.pdf
+    - https://www.njleg.state.nj.us/senate-nominations
 - id: 34-nj-transit-ceo
   type: authority_executive
   name: NJ TRANSIT President and CEO
   selection: hired
   appointed_by: 34-nj-transit-board
   terms:
+  - name: Martin E. Robins
+    start: 1979-12
+    end: 1980-06
+    acting: true
+    notes: Named interim executive director at the board's first meeting, in December 1979, while a national search was held; NJ TRANSIT calls him its first acting executive director.
+    sources:
+    - https://governors.rutgers.edu/wp-content/uploads/2021/01/The-Wathen-Group-A-Case-Study-in-Reimagining-Transit-for-a-Better-Region-The-Creation-of-NJ-Transit.pdf
+    - https://www.njtransit.com/press-releases/nj-transit-honors-byrne-gambaccini-amid-25-year-celebration
+  - name: Jerome C. Premo
+    start: 1980-06
+    end: 1989
+    notes: The first permanent executive director, recruited in June 1980; Rutgers' case study says he served nine years. The New Jersey Globe reports that S. Thomas Gagliano sought the post in March 1989, after Premo announced he was leaving.
+    sources:
+    - https://governors.rutgers.edu/wp-content/uploads/2021/01/The-Wathen-Group-A-Case-Study-in-Reimagining-Transit-for-a-Better-Region-The-Creation-of-NJ-Transit.pdf
+    - https://www.njtransit.com/halloffame
+    - https://newjerseyglobe.com/in-memoriam/thomas-gagliano-former-senate-minority-leader-dies-at-87/
+  - name: S. Thomas Gagliano
+    start: 1989
+    end: 1990
+    notes: A state senator until May 1989; signed NJ TRANSIT rules as executive director on July 27, 1989 and January 31, 1990 (New Jersey Register). Executive Order 66 (2019) says he served from 1989 until 1991, and the New Jersey Globe that he retired from state government in fall 1991; NJ TRANSIT dates Shirley A. DeLibero's tenure from 1990, which the end follows.
+    sources:
+    - https://dspace.njstatelib.org/items/b5d6aaba-4462-4389-b853-27345dcd079d
+    - https://dspace.njstatelib.org/items/ec2bb8b9-e9b8-42d0-96d7-716dc4faf261
+    - https://www.nj.gov/infobank/eo/056murphy/pdf/EO-66.pdf
+    - https://newjerseyglobe.com/in-memoriam/thomas-gagliano-former-senate-minority-leader-dies-at-87/
+  - name: Shirley A. DeLibero
+    start: 1990
+    end: 1998
+    notes: NJ TRANSIT says she was executive director "from 1990 through 1998"; Governor Whitman's statement of October 29, 1998 on her departure for Houston.
+    sources:
+    - https://www.njtransit.com/press-releases/nj-transit-honors-byrne-gambaccini-amid-25-year-celebration
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+    - https://dspace.njstatelib.org/bitstreams/47ca71c8-7536-4c5b-a205-d74ead311f12/download
+  - name: Stanley J. Rosenblum
+    observed: 1999-07-02
+    end: 1999-07-14
+    acting: true
+    notes: Named deputy executive director when Shirley A. DeLibero left, in October 1998; Governor Whitman's release of July 2, 1999 calls him acting executive director and says he had run NJ TRANSIT's day-to-day operations for the past six months. The end is the date set for the board's vote on Jeffrey A. Warsh.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/47ca71c8-7536-4c5b-a205-d74ead311f12/download
+    - https://dspace.njstatelib.org/bitstreams/c1f4b826-0b2b-4a87-a0cd-7fd85f26b883/download
+  - name: Jeffrey A. Warsh
+    start: 1999-07-14
+    end: 2002
+    notes: Recommended by Governor Whitman on July 2, 1999, for a board vote at its July 14 meeting, which the start follows; the 1999 annual report lists him as executive director. He resigned in early 2002; Progressive Railroading's report of March 7, 2002 says George D. Warrington "succeeds Jeffrey Warsh, who resigned". Who ran the agency until Warrington began in May isn't in these sources.
+    sources:
+    - https://dspace.njstatelib.org/bitstreams/c1f4b826-0b2b-4a87-a0cd-7fd85f26b883/download
+    - https://dspace.njstatelib.org/items/e1e6b8f3-8a89-4e2b-8b43-dd17c7795eeb
+    - https://www.progressiverailroading.com/passenger_rail/news/Amtraks-Warrington-resigns-resurfaces--10720
+  - name: George D. Warrington
+    start: 2002-05
+    end: 2007-04
+    notes: Named by Governor McGreevey on March 7, 2002, while president of Amtrak; the 2002 annual report has him beginning in May. Earlier NJ TRANSIT's deputy executive director (1980–1988) and the Delaware River Port Authority's executive director (1992–1994). He stepped down at the end of March 2007.
+    sources:
+    - https://www.nj.gov/transportation/about/press/2002/030702.shtm
+    - https://dspace.njstatelib.org/items/fdbef009-403f-494a-8e6d-0230a29875c1
+    - https://www.progressiverailroading.com/passenger_rail/article/George-Warrington-to-End-NJ-Transit-Ride--13302
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/March%2015%202007.pdf
+  - name: Richard R. Sarles
+    start: 2007-04
+    end: 2010-01
+    notes: Named by the board in early April 2007; the April 18, 2007 meeting was his first as executive director. James W. Weinstein was chosen in January 2010 to succeed him on his retirement.
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/April%2018%202007.pdf
+    - https://www.progressiverailroading.com/passenger_rail/news/Leadership-changes-on-tap-at-NJ-Transit-Hampton-Roads-Transit--22347
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2010_02_17_OpenSess.pdf
+  - name: James W. Weinstein
+    start: 2010-01
+    end: 2014-03-01
+    notes: Chosen by Governor-elect Christie in January 2010 and approved by the board at its January 28, 2010 special meeting, whose minutes aren't posted. Commissioner of Transportation from 1998 to 2002. Resigned in February 2014; Veronique Hakim succeeded him on March 1.
+    sources:
+    - https://www.progressiverailroading.com/passenger_rail/news/Leadership-changes-on-tap-at-NJ-Transit-Hampton-Roads-Transit--22347
+    - https://www.metro-magazine.com/news/board-approves-n-j-transit-chief-261k-salary
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2010_02_17_OpenSess.pdf
+    - https://www.metro-magazine.com/news/nj-transit-head-resigns-replacement-named
+  - name: Veronique Hakim
+    start: 2014-03-01
+    end: 2015-12-28
+    notes: Appointed by the board on February 24, 2014 (item 1402-09), effective March 1, 2014. Resigned effective December 27, 2015, for the MTA.
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2014_02_24_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2015_12_23_OpenSess.pdf
+  - name: Dennis J. Martin
+    start: 2015-12-28
+    end: 2016-10-14
+    acting: true
+    notes: Interim executive director, appointed on December 23, 2015 (item 1512-52), effective December 28.
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2015_12_23_OpenSess.pdf
+    - https://www.njtransit.com/halloffame
+  - name: Steven H. Santoro
+    start: 2016-10-14
+    end: 2018-02-19
+    notes: Appointed by the board on October 13, 2016 (item 1606-49), effective October 14; assistant executive director for capital planning and programs before. Kevin S. Corbett succeeded him on February 19, 2018.
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2016_10_13_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2018_02_22_OpenSess.pdf
+  - name: Kevin S. Corbett
+    start: 2018-02-19
+    end: 2025-01-16
+    notes: Appointed by the board on February 14, 2018 (item 1802-20), on Governor Murphy's nomination, effective February 19. His title became President and Chief Executive Officer in June 2019, as he reported to the board on June 12, 2019. Resigned effective January 15, 2025.
+    sources:
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2018_02_22_OpenSess.pdf
+    - https://www.nj.gov/governor/news/news/562018/approved/20180130a_appointment.shtml
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2019_06_17_OpenSess.pdf
+    - https://content.njtransit.com/sites/default/files/board/meeting_minutes/2024_12_11_OpenSess.pdf
+    - https://www.njtransit.com/halloffame
   - name: Kris Kolluri
     start: 2025-01-16
     notes: Appointed by the board on December 11, 2024 (item 2412-74), on Governor Murphy's nomination, effective January 16, 2025, succeeding Kevin Corbett; reappointed on January 27, 2026 (item 2601-01), after Governor Sherrill took office. The statute's title is executive director (N.J.S.A. 27:25-15). Also the Turnpike Authority's executive director since February 9, 2026.

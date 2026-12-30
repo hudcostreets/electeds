@@ -20,6 +20,8 @@ notes: |-
   Board uses Chairman/Vice Chairman. Risley is 2026 Chairman (NJ Globe, 2026-02-23); the 2026 Vice Chair was not found (Bertino held it in earlier years). Nov 2025 (Clarity 125304, final 2026-02-05): Schenker (R) won the at-large seat 47,556 to 47,285 over Victoria Dolceamore, replacing Amy Gatto; Collins A. Days Sr. (D) won the open District 1 seat (Ernest Coursey's) 8,515 to 6,098; Dase (R) re-elected in District 4 10,532 to 9,802 over Jonathan Marcellus. A later county resolution memorializes Coursey. Nov 2026 (Clarity 127487, updated 2026-11-19): Democrats Marcellus 51,209 and Gornick 50,997 beat at-large incumbents Risley 41,474 and Byrnes 40,807; Healey (D) beat Parker 10,891 to 8,736 in District 3; Riggin (D) beat Sheriff O'Donoghue 50,409 to 42,977; Lisa Bender (D) beat County Clerk Joseph Giralo (out of scope). Board goes 8R-1D to 5R-4D in Jan 2027. Executive Levinson (R) was re-elected in 2023; term ends 2027-12-31. Wikipedia's roster ('as of 2025') is stale. atlanticcountynj.gov blocks automated fetches, so the roster was not checked against the county's own commissioners page.
 
   Commissioner-district boundaries: No county-published commissioner-district layer found (Atlantic's ArcGIS Online org z18KTAVDZDXq9ZmQ has none; atlanticcountynj.gov returns 403 to automated fetches, and its district map is a PDF 'graphical approximation'). The State's voting-district layer (NJOGIS; filter where=COUNTY='Atlantic'; 151 districts; data last edited 2021-11-24) has the voting districts still in use, but its COCOM_DIST field has the lines the 2022 redistricting commission replaced on 2022-03-07. So `electeds boundaries` assembles the current districts from its polygons by which race each voting district voted in: Districts 2 and 5 in 2024 (County Clerk's 2024 general results PDF), 1 and 4 in 2025 (Clarity 125304), 3 in 2026 (Clarity 127487). Every voting district voted in exactly one of the five. Only two towns are split: Egg Harbor Township (voting district 1 in District 2; 10, 14, 15 and 16 in District 4; 13 in District 1; the rest in District 3) and Hamilton Township (1, 2, 3, 5, 6 and 12 in District 5; the rest in District 3). Assumes neither town has redrawn its voting districts since 2021 (their counts haven't changed; Northfield's 8 are now 2, but the whole city is in District 2). 2024 results by voting district: https://www.atlanticcountyclerk.org/wp-content/uploads/2024/12/2024-General-Election-Results-Full.pdf.
+
+  Past prosecutors (researched 2026-12-30): 1855–1878 from the Senate Journals in the State Library's DSpace; 1878–1923 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1923, 1958 on) and the Legislature's nominations data (1996 on); Lewis P. Scott Jr.'s years from a 1969 Senate resolution; acting prosecutors from Attorney General releases and news reports. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1855; 1933–1945 (the Senate Journals of 1927–43 aren't online; Joseph Altman, called a former prosecutor in a 1969 Senate resolution, may belong there); and June 1–5, 2022, between Cary Shill's retirement and William E. Reynolds's swearing-in.
 areas:
 - id: 34001-commissioner-district-1
   kind: commissioner_district
@@ -179,6 +181,299 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: George S. Woodhull
+    start: 1855-03-23
+    end: 1860-04-05
+    nominated: 1855-03-21
+    confirmed: 1855-03-23
+    basis: official
+    notes: Start is the confirmation; the county's five-year terms ran from April 5 (1865 journal), so the term likely began April 5, 1855.
+    sources:
+    - https://dspace.njstatelib.org/items/9484ab67-bfa3-42c3-8c4d-41d6192d0409
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+  - name: George S. Woodhull
+    start: 1860-04-05
+    end: 1865-04-05
+    nominated: 1860-03-07
+    confirmed: 1860-03-14
+    basis: official
+    notes: 'Reappointed. Start inferred from the term''s end: the 1865 journal says his term would expire April 5, 1865.'
+    sources:
+    - https://dspace.njstatelib.org/items/d85772df-3821-49f3-a37d-26c0b0d2165f
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+  - name: Alfred Hugg
+    start: 1865-04-05
+    end: 1873-02-27
+    nominated: 1865-03-08
+    confirmed: 1865-03-08
+    basis: official
+    notes: Appointed in place of George S. Woodhull, whose term expired April 5, 1865. Renominated March 8, 1871 ("whose present term of office will expire at the end of the present session"); the Senate rejected it 0–20 on April 5, 1871. No Atlantic nomination appears in the 1872 journal; end inferred from his successor's confirmation, so whether he held over until then is not stated.
+    sources:
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+    - https://dspace.njstatelib.org/items/fdd7ba4a-13a5-41f4-adec-24ed25671c6a
+  - name: Albert H. Slape
+    start: 1873-02-27
+    end: 1878-02-27
+    nominated: 1873-02-27
+    confirmed: 1873-02-27
+    basis: official
+    notes: Of Salem County, and Salem County's prosecutor of the pleas at the same time (confirmed for Salem 1865 and 1875). Confirmed 14–0. End inferred from the next confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/36e57a17-f7e6-4789-93e3-df7bbea040ef
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+    - https://dspace.njstatelib.org/items/4c6123da-afa1-43eb-81d2-c9f348471a7b
+  - name: Alexander H. Sharp
+    start: 1878-02-27
+    end: 1883
+    nominated: 1878-02-26
+    confirmed: 1878-02-27
+    basis: official
+    notes: Nominated February 26 and confirmed February 27, 1878 (19–0); the start is the confirmation. Listed in the Legislative Manuals of 1882–1883, the term running out in 1883; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://dspace.njstatelib.org/items/b99774da-bd42-496c-ae4b-4f4b3f6eb240
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1883mull
+  - name: Joseph Thompson
+    start: 1883
+    end: 1888
+    basis: official
+    notes: Listed in the Legislative Manuals of 1884–1888, the term running out in 1888; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1884mull
+    - https://archive.org/details/manualoflegislat1888mull
+  - name: Joseph Thompson
+    start: 1888
+    end: 1893
+    basis: official
+    notes: Listed in the Legislative Manuals of 1889–1893, the term running out in 1893; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1889mull
+    - https://archive.org/details/manualoflegislat1893mull
+  - name: Samuel E. Perry
+    start: 1893
+    end: 1898
+    basis: official
+    notes: Listed in the Legislative Manuals of 1894–1898, the term running out in 1898; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1894mull
+    - https://archive.org/details/manualoflegislat1898mull
+  - name: Joseph E. P. Abbott
+    start: 1898
+    end: 1903
+    basis: official
+    notes: Listed in the Legislative Manuals of 1899–1903, the term running out in 1903; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1899mull
+    - https://archive.org/details/manualoflegislat1903mull
+  - name: Joseph E. P. Abbott
+    start: 1903
+    end: 1908
+    basis: official
+    notes: Listed in the Legislative Manuals of 1904–1908, the term running out in 1908; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1904mull
+    - https://archive.org/details/manualoflegislat1908mull
+  - name: Clarence L. Goldenberg
+    start: 1908
+    end: 1913
+    basis: official
+    notes: Listed in the Legislative Manuals of 1909–1913, the term running out in 1913; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1909mull
+    - https://archive.org/details/manualoflegislat1913mull
+  - name: Charles S. Moore
+    start: 1913
+    end: 1918
+    basis: official
+    notes: Listed in the Legislative Manuals of 1914–1918, the term running out in 1918; the start is five years before that, the term the 1844 Constitution set. The 1914 and 1915 Manuals print "Charles H. Moore".
+    sources:
+    - https://archive.org/details/manualoflegislat1914mull
+    - https://archive.org/details/manualoflegislat1918mull
+  - name: Edmund C. Gaskill Jr.
+    start: 1918
+    end: 1923-03-15
+    basis: official
+    notes: Listed in the Legislative Manuals of 1919–1922, the term running out in 1923; the start is five years before that, the term the 1844 Constitution set. The end is the confirmation of Louis A. Repetto, after the Senate rejected S. Cameron Hinkle on March 13, 1923.
+    sources:
+    - https://archive.org/details/manualoflegislat1919mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+  - name: Louis A. Repetto
+    start: 1923-03-15
+    end: 1928
+    nominated: 1923-03-13
+    confirmed: 1923-03-15
+    basis: official
+    notes: 'Of Atlantic City. Nominated after the Senate rejected S. Cameron Hinkle (nominated February 26, rejected March 13, 1923). End inferred: the 1929 Manual gives a term running out in 1933, which implies a reappointment in 1928 (the 1928 journal is not online).'
+    sources:
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Louis A. Repetto
+    start: 1928
+    end: 1933
+    basis: official
+    notes: 'Inferred reappointment: the 1929 Manual lists "Louis A Repetto, Dem," with a term running out in 1933 (S. Cameron Hinkle as assistant prosecutor). End is that year; who held the office from 1933 to 1945 was not found (the Senate Journals of 1927–1943 are not online). Joseph Altman, a "former Prosecutor" per a 1969 Senate resolution, may belong in that gap; his years were not found.'
+    sources:
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+    - https://dspace.njstatelib.org/items/7415fb93-c717-4a91-8ef8-4ed00099b7e1
+  - name: Lewis P. Scott Jr.
+    start: 1945
+    end: 1959-01-13
+    basis: official
+    notes: A 1969 Senate resolution says he was "Atlantic County Prosecutor from 1945 to 1959"; his reappointments were not found. Governor Meyner's 1958 nominations of Perskie (March 10) and McGee (July 31) were returned on January 13, 1959 because no vacancy existed. End is his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/7415fb93-c717-4a91-8ef8-4ed00099b7e1
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+  - name: Augustine A. Repetto
+    start: 1959-01-13
+    end: 1964-11-16
+    nominated: 1958-12-08
+    confirmed: 1959-01-13
+    basis: official
+    notes: Of Margate City; nominated to succeed Lewis P. Scott Jr.
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+  - name: Augustine A. Repetto
+    start: 1964-11-16
+    end: 1967-05-01
+    nominated: 1964-02-10
+    confirmed: 1964-11-16
+    basis: official
+    notes: Reappointed. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/985fd514-74fe-489c-a466-fb1486a8f802
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+  - name: Robert N. McAllister Jr.
+    start: 1967-05-01
+    end: 1972-06-15
+    nominated: 1967-04-17
+    confirmed: 1967-05-01
+    basis: official
+    notes: Of Northfield. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/abf23817-f56f-413e-9a7f-90cf91790fd6
+    - https://dspace.njstatelib.org/items/e13c734e-f3fe-408f-8d03-9d60f310f4a2
+  - name: Richard J. Williams
+    start: 1972-06-15
+    end: 1977-03-21
+    confirmed: 1972-06-15
+    basis: official
+    notes: Of Northfield.
+    sources:
+    - https://dspace.njstatelib.org/items/e13c734e-f3fe-408f-8d03-9d60f310f4a2
+  - name: Richard J. Williams
+    start: 1977-03-21
+    end: 1981-03-23
+    confirmed: 1977-03-21
+    basis: official
+    notes: Of Linwood; reappointed. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+    - https://dspace.njstatelib.org/items/65850e8a-4de7-428a-aac7-299ce20ebbac
+  - name: Joseph A. Fusco
+    start: 1981-03-23
+    end: 1985-11-18
+    confirmed: 1981-03-23
+    basis: official
+    notes: Of Brigantine. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/65850e8a-4de7-428a-aac7-299ce20ebbac
+    - https://dspace.njstatelib.org/items/0a6629b6-6baf-457e-8f40-c8ad7ceb3835
+  - name: Jeffrey S. Blitz
+    start: 1985-11-18
+    end: 1990-10-15
+    confirmed: 1985-11-18
+    basis: official
+    notes: Of Atlantic City.
+    sources:
+    - https://dspace.njstatelib.org/items/0a6629b6-6baf-457e-8f40-c8ad7ceb3835
+    - https://dspace.njstatelib.org/items/a70cfd5a-f0f6-42b3-83c5-8093119445f8
+  - name: Jeffrey S. Blitz
+    start: 1990-10-15
+    end: 1996-02-05
+    nominated: 1990-09-24
+    confirmed: 1990-10-15
+    basis: official
+    notes: Reappointed (to succeed himself). The 1996 State directory gives this term's end as December 11, 1995.
+    sources:
+    - https://dspace.njstatelib.org/items/e6038837-3af8-48cb-a313-f6d10c3734f1
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+  - name: Jeffrey S. Blitz
+    start: 1996-02-05
+    end: 2001-06-28
+    nominated: 1996-01-18
+    confirmed: 1996-02-05
+    basis: official
+    notes: Of Brigantine; reappointed.
+    sources:
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+  - name: Jeffrey S. Blitz
+    start: 2001-06-28
+    end: 2007-06-27
+    nominated: 2001-06-14
+    confirmed: 2001-06-28
+    basis: official
+    notes: Of Linwood; reappointed to succeed himself. Held over past 2006; end is his successor's appointment.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Theodore F. L. Housel
+    start: 2007-06-27
+    end: 2012-07
+    nominated: 2007-05-10
+    confirmed: 2007-06-18
+    basis: official
+    notes: Called Ted Housel; the Senate list spells "Theodore F.L. Housel". Appointed by Governor Corzine June 27, 2007 (Patch). Resigned at the end of his term, effective "midnight Sunday" (AP, June 30, 2012), i.e. about July 1–2, 2012.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2006data/dbase.zip
+    - https://patch.com/new-jersey/galloway/governor-nominates-james-p-mcclain-for-county-prosecutor
+    - https://nj1015.com/atlantic-county-prosecutor-submits-resignation/
+    - https://wobm.com/new-order-takes-shape-in-shore-law-enforcement/
+  - name: James P. McClain
+    start: 2012-07
+    end: 2016-08
+    nominated: 2014-06-02
+    confirmed: 2014-06-23
+    basis: official
+    notes: First assistant prosecutor from October 1, 2010; acting (interim) prosecutor from Housel's resignation in July 2012. Nominated June 7, 2012; that nomination lapsed, and he was renominated June 2, 2014 and confirmed June 23, 2014 (swearing-in not found). Left to become a Superior Court judge; his assignment order, effective on his oath, is dated August 1, 2016.
+    sources:
+    - https://pub.njleg.gov/leg-databases/2012data/dbase.zip
+    - https://pub.njleg.gov/leg-databases/2014data/DB2014_TEXT.zip
+    - https://patch.com/new-jersey/galloway/governor-nominates-james-p-mcclain-for-county-prosecutor
+    - https://nj1015.com/atlantic-county-prosecutor-submits-resignation/
+    - https://wobm.com/new-order-takes-shape-in-shore-law-enforcement/
+    - https://dspace.njstatelib.org/items/561002e7-7b1a-49df-bf6d-d60ef45dd68f
+  - name: Diane Ruberton
+    acting: true
+    start: 2016-08
+    end: 2017-03-15
+    basis: secondary
+    notes: Acting prosecutor "since Jim McClain left to become a judge" (Breaking AC, March 2017); who designated her was not stated. Start inferred from McClain's departure.
+    sources:
+    - https://breakingac.com/news/2017/mar/15/atlantic-countys-new-prosecutor-ready-to-tackle-pr
+    - https://breakingac.com/news/2017/feb/09/former-atlantic-county-prosecutor-housel-has-died
+  - name: Damon G. Tyner
+    start: 2017-03-15
+    end: 2021-07-20
+    nominated: 2017-02-28
+    confirmed: 2017-03-13
+    basis: secondary
+    notes: Sworn in Wednesday, March 15, 2017 by Judge Bernard DeLury. Resigned Tuesday morning, July 20, 2021.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2016data/DB2016_TEXT.zip
+    - https://breakingac.com/news/2017/mar/15/atlantic-countys-new-prosecutor-ready-to-tackle-pr
+    - https://downbeach.com/news/2021/jul/20/atlantic-county-prosecutor-resigns-cary-shill-swor
+  - name: Cary Shill
+    acting: true
+    start: 2021-07-20
+    end: 2022-05-31
+    basis: secondary
+    notes: First assistant prosecutor; sworn in as acting prosecutor by Judge Bernard DeLury Jr. the afternoon Tyner resigned; designation not stated. Retired Tuesday, May 31, 2022, the week before Reynolds was sworn in.
+    sources:
+    - https://downbeach.com/news/2021/jul/20/atlantic-county-prosecutor-resigns-cary-shill-swor
+    - https://breakingac.com/news/atlantic-county-swears-in-new-prosecutor-first-ass/
   - name: William E. Reynolds
     start: 2022-06-06
     nominated: 2022-05-16
@@ -189,3 +484,5 @@ offices:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://breakingac.com/news/atlantic-county-swears-in-new-prosecutor-first-ass/
     - https://downbeach.com/news/2022/aug/10/will-reynolds-sworn-in-as-atlantic-county-prosecut
+    - https://dspace.njstatelib.org/items/1265c29a-8ded-4b65-b128-3dbdc7b2b8d0
+    - https://www.downbeach.com/?p=9450

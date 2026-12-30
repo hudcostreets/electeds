@@ -16,6 +16,8 @@ sources:
 - https://www.nj.gov/state/elections/assets/pdf/election-results/2026/audits/2026-post-election-audit-report-cumberland.pdf
 notes: |-
   2026 (county clerk's official results, PDF hosted by NJ Globe, 11/17/2026): Democrats swept the three seats (a control election): Pepitone 21,761, Franceschini 21,543, Smith 21,337 beat incumbents Taylor 16,727, Marchand 16,509, Sauro 16,298. Sheriff: Austino (D, sheriff 2009-2023) beat incumbent Donato 21,218 to 17,493 (2023 rematch). From Jan 2027 the board is 6D-1R (Romero the lone Republican). Nov 2025: Democrats Capizola and Garcia-Balicki unseated Republicans Douglas Albrecht and Victoria Lods, making the 2026 board 4R-3D. The 2026 county directory gives Taylor as Director and Marchand as Deputy Director; it shows Capizola's and Garcia-Balicki's terms 'through December 2029', probably an error for 2028. Wikipedia ('as of 2025') is stale.
+
+  Past prosecutors (researched 2026-12-30): 1860–1880 from the Senate Journals in the State Library's DSpace; 1880–1924 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1924, 1953 on) and the Legislature's nominations data (1996 on). Starts are Senate confirmations where no swearing-in date was found. Missing: before 1860; 1929–1947 (the Senate Journals of 1927–43 aren't online; George H. Stanger's 1947 start is from a 1958 Senate resolution); March 1–24, 1958, after Stanger's death; and late 1995 to 2003, when only Neil S. Cooper, acting prosecutor in the 1996 State Official Directory, was found.
 offices:
 - id: 34011-commissioner
   type: county_commissioner
@@ -116,13 +118,249 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Charles P. Stratton
+    end: 1860-03-14
+    basis: official
+    notes: Resigned; Charles E. Elmer was confirmed "vice Charles P. Stratton (resigned)" on March 14, 1860, the end here. When Stratton took office and left weren't found.
+    sources:
+    - https://dspace.njstatelib.org/items/d85772df-3821-49f3-a37d-26c0b0d2165f
+  - name: Charles E. Elmer
+    start: 1860-03-14
+    end: 1865-03
+    confirmed: 1860-03-14
+    basis: official
+    notes: Confirmed March 14, 1860; the start is the confirmation. The 1865 Senate Journal gives the term's end as March 1865 (the 14th in the Governor's letter, the 11th in the vote).
+    sources:
+    - https://dspace.njstatelib.org/items/d85772df-3821-49f3-a37d-26c0b0d2165f
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+  - name: James R. Hoagland
+    start: 1865-03
+    end: 1870-03
+    confirmed: 1865-03-08
+    basis: official
+    notes: Confirmed March 8, 1865, in place of Charles E. Elmer, whose term ran out that month.
+    sources:
+    - https://dspace.njstatelib.org/items/dcf2d148-b729-430c-9d27-c6d6229e2e0b
+  - name: James R. Hoagland
+    start: 1870-03
+    end: 1875-03-23
+    confirmed: 1870-03-16
+    basis: official
+    notes: Reappointed; confirmed March 16, 1870. The end is the 1875 reappointment's start.
+    sources:
+    - https://dspace.njstatelib.org/items/5433d8f3-7156-4604-bf9c-d978ca932b15
+    - https://dspace.njstatelib.org/items/4c6123da-afa1-43eb-81d2-c9f348471a7b
+  - name: James R. Hoagland
+    start: 1875-03-23
+    end: 1880
+    nominated: 1875-02-16
+    confirmed: 1875-02-23
+    basis: official
+    notes: Reappointed, "term to commence March 23, 1875"; confirmed February 23, 1875. The end is five years on. Prosecutor of Cape May County too from 1878.
+    sources:
+    - https://dspace.njstatelib.org/items/4c6123da-afa1-43eb-81d2-c9f348471a7b
+  - name: James R. Hoagland
+    start: 1880
+    end: 1885
+    basis: official
+    notes: Listed in the Legislative Manuals of 1882–1885, the term running out in 1885; the start is five years before that, the term the 1844 Constitution set. Prosecutor of Cape May County at the same time, until 1883.
+    sources:
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1885mull
+  - name: James R. Hoagland
+    start: 1885
+    end: 1889
+    basis: official
+    notes: Listed in the Legislative Manuals of 1886–1889, the term running out in 1890; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1886mull
+    - https://archive.org/details/manualoflegislat1889mull
+  - name: William A. Logue
+    start: 1889
+    end: 1894
+    basis: official
+    notes: Listed in the Legislative Manuals of 1890–1894, the term running out in 1894; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1890mull
+    - https://archive.org/details/manualoflegislat1894mull
+  - name: William A. Logue
+    start: 1894
+    end: 1899
+    basis: official
+    notes: Listed in the Legislative Manuals of 1895–1898, the term running out in 1899; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1895mull
+    - https://archive.org/details/manualoflegislat1898mull
+  - name: J. Hampton Fithian
+    start: 1899
+    end: 1904
+    basis: official
+    notes: Listed in the Legislative Manuals of 1900–1904, the term running out in 1904; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1900mull
+    - https://archive.org/details/manualoflegislat1904mull
+  - name: J. Hampton Fithian
+    start: 1904
+    end: 1909
+    basis: official
+    notes: Listed in the Legislative Manuals of 1905–1909, the term running out in 1909; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1905mull
+    - https://archive.org/details/manualoflegislat1909mull
+  - name: J. Hampton Fithian
+    start: 1909
+    end: 1914
+    basis: official
+    notes: Listed in the Legislative Manuals of 1910–1914, the term running out in 1914; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1910mull
+    - https://archive.org/details/manualoflegislat1914mull
+  - name: Edwin F. Miller
+    start: 1914
+    end: 1919
+    basis: official
+    notes: Listed in the Legislative Manuals of 1915–1919, the term running out in 1919; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1915mull
+    - https://archive.org/details/manualoflegislat1919mull
+  - name: Roscoe C. Ward
+    start: 1919
+    end: 1924-03-07
+    basis: official
+    notes: Listed in the Legislative Manuals of 1920–1922, the term running out in 1924; the start is five years before that, the term the 1844 Constitution set. The end is the successor's confirmation.
+    sources:
+    - https://archive.org/details/manualoflegislat1920mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/1f1b6b33-8b69-4ab8-8522-dc2d26d6108b
+  - name: Thomas G. Tuso
+    start: 1924-03-07
+    end: 1929-04-01
+    nominated: 1924-03-05
+    confirmed: 1924-03-07
+    basis: official
+    notes: Of Vineland; the start is the Senate's confirmation. The 1929 Legislative Manual lists the term running out April 1, 1929, the end here; whether Tuso was reappointed, and who held the office until George H. Stanger (from 1947), weren't found (the Senate Journals of 1927–43 aren't online).
+    sources:
+    - https://dspace.njstatelib.org/items/1f1b6b33-8b69-4ab8-8522-dc2d26d6108b
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: George H. Stanger
+    start: 1947
+    end: 1954-01-08
+    basis: official
+    notes: A 1958 Senate resolution says he had served as County Prosecutor since 1947; his 1947 nomination was not found (the 1947 journal has no executive-session nominations).
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+  - name: George H. Stanger
+    start: 1954-01-08
+    end: 1958-03-01
+    nominated: 1954-01-08
+    confirmed: 1954-01-08
+    basis: official
+    notes: Renominated to succeed himself by Governor Driscoll and confirmed without reference to committee. Died March 1, 1958 (Senate resolution).
+    sources:
+    - https://dspace.njstatelib.org/items/aec13828-bb12-4f56-8437-f641eee52ca9
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+  - name: Joseph Tuso
+    start: 1958-03-24
+    end: 1963-02-04
+    nominated: 1958-03-03
+    confirmed: 1958-03-24
+    basis: official
+    notes: Nominated to succeed George H. Stanger, deceased.
+    sources:
+    - https://dspace.njstatelib.org/items/71323b77-7377-41f0-919a-52e550c7f4a6
+  - name: Joseph Tuso
+    start: 1963-02-04
+    end: 1968-03-25
+    nominated: 1963-02-04
+    confirmed: 1963-02-04
+    basis: official
+    notes: Renominated to succeed himself; confirmed the same day.
+    sources:
+    - https://dspace.njstatelib.org/items/86d36e3d-0062-4838-91ed-c89c93716ecd
+  - name: Joseph Tuso
+    start: 1968-03-25
+    end: 1973-11
+    nominated: 1968-03-11
+    confirmed: 1968-03-25
+    basis: official
+    notes: Renominated to succeed himself; confirmed as an emergency matter. End inferred from his successor's nomination in November 1973.
+    sources:
+    - https://dspace.njstatelib.org/items/8feeb1b4-c7ae-4409-8ffb-fedf8b7b571c
+  - name: William P. Doherty Jr.
+    start: 1973-11
+    end: 1980-06-12
+    nominated: 1973-11-12
+    confirmed: 1973-11
+    basis: official
+    notes: Reported favorably November 19, 1973; the confirmation vote's day is not clear in the OCR. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/32743fd1-db4d-4cca-9f87-dc0e22f5a183
+  - name: Kenneth A. Pagliughi
+    start: 1980-06-12
+    end: 1985-11-18
+    nominated: 1980-05-15
+    confirmed: 1980-06-12
+    basis: official
+    notes: End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/23cc996f-8abe-40b7-923f-5916fcb7a873
+  - name: Steven S. Neder
+    start: 1985-11-18
+    end: 1991-07-29
+    nominated: 1985-11-18
+    confirmed: 1985-11-18
+    basis: official
+    notes: Nominated and confirmed the same day as an emergency matter. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/0a6629b6-6baf-457e-8f40-c8ad7ceb3835
+  - name: Michael Brooke Fischer
+    start: 1991-07-29
+    end: 1995
+    nominated: 1991-07-25
+    confirmed: 1991-07-29
+    basis: official
+    notes: End not found. The 1996 State Official Directory, compiled while Lee A. Solomon was still listed as an Assemblyman (before January 9, 1996), names Neil S. Cooper as Acting Prosecutor, with the office's term expiring 09/16/1996; 1995 is the latest year he can have left.
+    sources:
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+  - name: Ronald J. Casella
+    start: 2003-02-27
+    end: 2010-01-15
+    nominated: 2003-01-16
+    confirmed: 2003-02-27
+    basis: official
+    notes: Swearing-in not found; search summaries of refused sources (law.com, nj.com) say his term began in April 2003 and expired in April 2008, and that he served until his successor was sworn in. End is his successor's swearing-in.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2003data/dbase.zip
   - name: Jennifer Webb-McRae
-    start: 2010-01-11
+    start: 2010-01-15
+    end: 2016-12-19
+    nominated: 2010-01-04
+    confirmed: 2010-01-11
+    basis: official
+    notes: Sworn in January 15, 2010 (office's 2024 annual report).
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://assets.opspolice.network/resources/agency/147/community/document/agency-147-document-Q6ywDILWFXpa3bsz.pdf
+  - name: Jennifer Webb-McRae
+    start: 2016-12-19
+    end: 2024-01-24
+    nominated: 2016-11-21
+    confirmed: 2016-12-19
+    basis: official
+    notes: Renominated by Governor Christie; swearing-in not found, so the term starts at confirmation (Frontrunner says she was reappointed in 2017).
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://frontrunnernewjersey.com/2024/01/25/cumberland-county-prosecutor-jennifer-webb-mcrae-named-to-historic-3rd-term/
+  - name: Jennifer Webb-McRae
+    start: 2024-01-24
     nominated: 2022-05-16
     confirmed: 2023-12-21
     basis: official
-    notes: Nominated by Governor Corzine and confirmed January 11, 2010 (the start here; her swearing-in date wasn’t found), the county’s first woman and first African American prosecutor. Reappointed by Governor Christie (confirmed December 19, 2016) and Governor Murphy; sworn in for her third term in January 2024. President of the National District Attorneys Association from July 2026.
+    notes: Renominated by Governor Murphy and confirmed December 21, 2023; sworn in for a third term January 24, 2024 (Frontrunner). The county’s first woman and first African American prosecutor. President of the National District Attorneys Association from July 2026.
     sources:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://www.ndaa.org/news/ndaa-elects-jennifer-webb-mcrae-as-next-president
     - https://frontrunnernewjersey.com/2024/01/25/cumberland-county-prosecutor-jennifer-webb-mcrae-named-to-historic-3rd-term/
+    - https://assets.opspolice.network/resources/agency/147/community/document/agency-147-document-Q6ywDILWFXpa3bsz.pdf

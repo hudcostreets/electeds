@@ -15,6 +15,8 @@ sources:
 - https://en.wikipedia.org/wiki/Monmouth_County,_New_Jersey
 notes: |-
   The county release of Jan 7, 2026 names Arnone Director and DiRocco Deputy Director; both were re-elected in Nov 2025, so the roster did not change. Sheriff Golden was sworn in for a 6th term in Jan 2026 (term to 2028) and was not up in 2026. Nov 2026, two seats (Clarity, 485/488 precincts, last updated 11/17/2026): Tanner (D) 121,427, Ugarte (D) 119,716, Anderson (R, incumbent) 114,385, Tony Perry (R, Middletown mayor, running for retiring Licitra's open seat) 114,039. NJ Globe on Nov 16 called the results unofficial and uncertified; I found no recount news. These are Democrats' first countywide wins since 2008, and the board becomes 3-2 R in 2027. Both seats were at-large, so pairing Tanner with Licitra and Ugarte with Anderson is nominal: Licitra retired and Anderson was defeated. An earlier NJ Globe article has lower totals (Tanner 115,713), from an earlier count. One NJ Globe photo caption spells her 'Chelsea'; the ballot says 'Chelsey'. Also out of scope: Surrogate Maureen Raisch (R) lost to Anthony Cherry (D). No county executive; Monmouth has an appointed County Administrator.
+
+  Past prosecutors (researched 2026-12-30): 1867–1877 from the 1872 Senate Journal in the State Library's DSpace; 1877–1925 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1925, 1955 on) and the Legislature's nominations data (1996 on); acting prosecutors from news reports. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1867 (the office says Corlies Lloyd was the first prosecutor, in 1823); 1930–1955 (J. Victor Carton held the office before March 1955, but no dates were found; the Senate Journals of 1927–43 and 1945–52 aren't online); 1977–78, between James M. Coleman Jr. and Alexander D. Lehrer (G. Michael Brown was nominated in 1977 but not confirmed); and John A. Kaye's reappointments between 1983 and 2000.
 offices:
 - id: 34025-commissioner
   type: county_commissioner
@@ -102,6 +104,245 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Robert Allen Jr.
+    start: 1867
+    end: 1872-10-28
+    basis: official
+    notes: Known only from the 1872 nominations of his successor, which say his term would expire October 28, 1872; start year inferred from the five-year term.
+    sources:
+    - https://dspace.njstatelib.org/items/7f00f3b1-7784-4478-9c7e-bc8ed3c9663f
+  - name: William H. Conover Jr.
+    start: 1872-10-28
+    end: 1877
+    nominated: 1872-04-04
+    confirmed: 1872-04-04
+    basis: official
+    notes: Nominated (letter of April 3, 1872) to succeed Robert Allen, Jr., whose term expired October 28, 1872, and confirmed the same day under suspension of the rules; start is that expiry. Charles Haight had been nominated for the same vacancy and withdrew February 7, 1872. End inferred from the five-year term; the 1882 Legislative Manual lists John E. Lanning with a term expiring 1882 (that run is left to the manuals).
+    sources:
+    - https://dspace.njstatelib.org/items/7f00f3b1-7784-4478-9c7e-bc8ed3c9663f
+  - name: John E. Lanning
+    start: 1877
+    end: 1882
+    basis: official
+    notes: Listed in the 1882 Legislative Manual, the term running out in 1882; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1882mull
+  - name: Charles Haight
+    start: 1882
+    end: 1887
+    basis: official
+    notes: Listed in the Legislative Manuals of 1883–1887, the term running out in 1887; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1883mull
+    - https://archive.org/details/manualoflegislat1887mull
+  - name: Charles Haight
+    start: 1887
+    end: 1891
+    basis: official
+    notes: Reappointed ad interim (while the Senate was in recess) when the previous term ran out in 1887, as the 1888 Manual lists. Confirmed for a term running out in 1893; the Legislative Manuals of 1889–1891 list it. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1888mull
+    - https://archive.org/details/manualoflegislat1889mull
+    - https://archive.org/details/manualoflegislat1891mull
+  - name: Charles H. Ivins
+    start: 1891
+    end: 1897
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1892 Manual lists the appointment so, and the 1891 Manual still lists the predecessor, so the start is 1891. Confirmed for a term running out in 1897; the Legislative Manuals of 1893–1897 list it.
+    sources:
+    - https://archive.org/details/manualoflegislat1892mull
+    - https://archive.org/details/manualoflegislat1893mull
+    - https://archive.org/details/manualoflegislat1897mull
+  - name: Wilbur A. Heisley
+    start: 1897
+    end: 1900
+    basis: official
+    notes: Listed in the Legislative Manuals of 1898–1900, the term running out in 1902; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1898mull
+    - https://archive.org/details/manualoflegislat1900mull
+  - name: John E. Foster
+    start: 1900
+    end: 1904
+    basis: official
+    notes: Listed in the Legislative Manuals of 1901–1904, the term running out in 1905; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1901mull
+    - https://archive.org/details/manualoflegislat1904mull
+  - name: Henry M. Nevius
+    start: 1904
+    end: 1908
+    basis: official
+    notes: Listed in the Legislative Manuals of 1905–1908, the term running out in 1909; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1905mull
+    - https://archive.org/details/manualoflegislat1908mull
+  - name: John S. Applegate Jr.
+    start: 1908
+    end: 1914
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1909 Manual lists the appointment so, and the 1908 Manual still lists the predecessor, so the start is 1908. Confirmed for a term running out in 1914; the Legislative Manuals of 1910–1914 list it.
+    sources:
+    - https://archive.org/details/manualoflegislat1909mull
+    - https://archive.org/details/manualoflegislat1910mull
+    - https://archive.org/details/manualoflegislat1914mull
+  - name: Ruliff V. Lawrence
+    start: 1914
+    end: 1915
+    basis: official
+    notes: Listed in the 1915 Legislative Manual, without a term; the start is the year the previous holder left.
+    sources:
+    - https://archive.org/details/manualoflegislat1915mull
+  - name: Charles F. Sexton
+    start: 1915
+    end: 1920
+    basis: official
+    notes: Listed in the Legislative Manuals of 1916–1920, the term running out in 1920; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1916mull
+    - https://archive.org/details/manualoflegislat1920mull
+  - name: John J. Quinn
+    person: john-j-quinn-monmouth
+    start: 1920
+    end: 1921
+    basis: official
+    notes: 'Listed in the 1921 Legislative Manual, the term running out in 1925; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor''s start. The 1921 Manual lists Charles F. Sexton as assistant prosecutor; the 1922 Manual lists Sexton as prosecutor and Quinn as assistant. Kept apart from the Port Authority commissioner John J. Quinn (1932–36): no source found says they are the same man.'
+    sources:
+    - https://archive.org/details/manualoflegislat1921mull
+  - name: Charles F. Sexton
+    start: 1921
+    end: 1925-03-21
+    basis: official
+    notes: Listed in the 1922 Legislative Manual, without a term; the start is the year the previous holder left. The end is the confirmation of John J. Quinn, nominated by Governor Silzer on February 16, 1925.
+    sources:
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/a850b453-fadd-4b6e-92d6-1dea52854449
+  - name: John J. Quinn
+    person: john-j-quinn-monmouth
+    start: 1925-03-21
+    end: 1930
+    nominated: 1925-02-16
+    confirmed: 1925-03-21
+    basis: official
+    notes: 'Of Red Bank; nominated by Governor George S. Silzer. The 1929 Legislative Manual lists him with a term expiring in 1930; end inferred from that (successor not found). Quinn was also listed as prosecutor, with a term running out in 1925, in the 1921 Legislative Manual. Kept apart from the Port Authority commissioner John J. Quinn (1932–36): no source found says they are the same man.'
+    sources:
+    - https://dspace.njstatelib.org/items/a850b453-fadd-4b6e-92d6-1dea52854449
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Vincent P. Keuper
+    start: 1955-03-28
+    end: 1966-09-21
+    nominated: 1955-03-07
+    confirmed: 1955-03-28
+    basis: official
+    notes: Of Asbury Park; nominated by Governor Robert B. Meyner to succeed J. Victor Carton. Governor Richard J. Hughes renominated him on March 15, 1965; that nomination was among those withdrawn on November 29, 1965. He held over until his reappointment was confirmed.
+    sources:
+    - https://dspace.njstatelib.org/items/fe2a2366-3718-4c69-8906-f4d43f93ffe5
+    - https://dspace.njstatelib.org/items/655d9fb7-d595-468e-8fc7-a654df44e815
+  - name: Vincent P. Keuper
+    start: 1966-09-21
+    end: 1972-02-10
+    nominated: 1966-05-23
+    confirmed: 1966-09-21
+    basis: official
+    notes: Renominated by Governor Hughes to succeed himself. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/135dff05-0e0d-4545-a53e-763f0e0fdf85
+  - name: James M. Coleman Jr.
+    start: 1972-02-10
+    end: 1977
+    nominated: 1972-02-10
+    confirmed: 1972-02-10
+    basis: official
+    notes: Of Asbury Park; nominated by Governor William T. Cahill to succeed Vincent P. Keuper, and confirmed the same day under suspension of the rules. End year from his obituary (prosecutor 1972–1977). Governor Brendan T. Byrne nominated G. Michael Brown of Sea Girt on June 20, 1977; no confirmation appears in the 1977 Senate Journal.
+    sources:
+    - https://dspace.njstatelib.org/items/e13c734e-f3fe-408f-8d03-9d60f310f4a2
+    - https://new.patch.com/new-jersey/rumson/james-melville-coleman-jr-dies-former-nj-assemblyman-county-prosecutor-nj-superior-court-judge
+    - https://dspace.njstatelib.org/items/34c10e1b-6acb-4e00-8ded-9158182dd045
+  - name: Alexander D. Lehrer
+    start: 1978-07-27
+    end: 1983-12-15
+    nominated: 1978-07-19
+    confirmed: 1978-07-27
+    basis: official
+    notes: Of Elberon; nominated by Governor Byrne. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/6c4b6911-31c5-4a39-9abe-f08475df953a
+  - name: John A. Kaye
+    start: 1983-12-15
+    end: 2000-06-26
+    nominated: 1983-12-12
+    confirmed: 1983-12-15
+    basis: official
+    notes: Of Freehold Township; nominated by Governor Thomas H. Kean; sworn in December 1983 as the county's 26th prosecutor (obituary). No reappointment found in the 1990, 1991, 1993 or 1994 Senate Journals; those for 1988–89, 1992 and 1995 are not in the State Library's text collection.
+    sources:
+    - https://dspace.njstatelib.org/items/204307da-9ae3-4cc2-9d7c-9635bd10edb9
+    - https://rumsonfairhavenretrospect.com/in-memoriam-former-longtime-monmouth-county-prosecutor-john-kaye-82/
+  - name: John A. Kaye
+    start: 2000-06-26
+    end: 2005
+    nominated: 2000-05-11
+    confirmed: 2000-06-26
+    basis: official
+    notes: Reappointed by Governor Christine Todd Whitman. Left office in early 2005 (exact date not found).
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://rumsonfairhavenretrospect.com/in-memoriam-former-longtime-monmouth-county-prosecutor-john-kaye-82/
+    - https://moremonmouthmusings.net/?p=13712
+  - name: Robert A. Honecker Jr.
+    acting: true
+    start: 2005
+    end: 2005-07
+    basis: secondary
+    notes: First assistant prosecutor; led the office after John A. Kaye left in early 2005 until Luis A. Valentin took office (central jersey newspaper, August 4, 2005, seen only as a search excerpt; the site refused). Patch (2012) says he "served as Acting Monmouth County Prosecutor". Whether the Attorney General designated him was not found.
+    sources:
+    - https://patch.com/new-jersey/pointpleasant/point-boro-man-hires-former-prosecutor
+    - https://archive.centraljersey.com/2005/08/04/luis-a-valentin-gets-official-monmouth-county-welcome-2/
+  - name: Luis A. Valentin
+    start: 2005-07
+    end: 2011-01
+    nominated: 2005-06-20
+    confirmed: 2005-06-30
+    basis: official
+    notes: Nominated by Acting Governor Richard J. Codey (the Senate's list writes "Luis Angel Valentin"); appointed in July 2005. His term expired in July 2010 and he held over until January 2011. The county's first Hispanic prosecutor.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://moremonmouthmusings.net/?p=189
+    - https://patch.com/new-jersey/longbranch/former-monmouth-county-prosecutor-ordered-use-breathalyzer-device-each-time-he
+    - https://www.yahoo.com/news/raymond-santiago-takes-helm-monmouth-141915768.html
+  - name: Peter E. Warshaw Jr.
+    start: 2011-01
+    end: 2012-07-01
+    nominated: 2011-01-11
+    confirmed: 2011-01-25
+    basis: official
+    notes: First assistant prosecutor; took the lead in place of Luis A. Valentin in January 2011. Nominated by Governor Chris Christie on November 22, 2010 (NAGENDA) and January 11, 2011; confirmed January 25, 2011 (the Senate's list writes "Peter Warshaw, Jr."). Left after the Senate approved his nomination as a Superior Court judge in June 2012; end is his successor's start.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2010data/dbase.zip
+    - https://wobm.com/new-order-takes-shape-in-shore-law-enforcement/
+    - https://patch.com/new-jersey/longbranch/monmouth-county-prosecutors-office-employees-mourn-lo685ae23e3c
+  - name: Christopher J. Gramiccioni
+    start: 2012-07-01
+    end: 2021-06-02
+    nominated: 2016-05-05
+    confirmed: 2016-08-01
+    basis: secondary
+    notes: Acting prosecutor from July 1, 2012; nominated by Governor Christie and confirmed August 1, 2016. While he served with the U.S. Navy overseas in 2014, First Assistant Prosecutor Mark Lemieux ran the office day to day. Resigned effective June 1, 2021; end is his successor's swearing-in.
+    sources:
+    - https://moremonmouthmusings.net/?p=33356
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://patch.com/new-jersey/manasquan/gramicionni-finally-confirmed-monmouth-county-prosecutor
+    - https://nj1015.com/monmouth-county-prosecutor-to-serve-overseas-audio/
+    - https://patch.com/new-jersey/freehold/monmouth-county-prosecutor-resigns-calls-position-honor
+  - name: Lori Linskey
+    acting: true
+    start: 2021-06-02
+    end: 2022-10-07
+    basis: secondary
+    notes: First assistant prosecutor since 2017; sworn in as acting prosecutor June 2, 2021 before Assignment Judge Lisa P. Thornton, after Governor Phil Murphy selected her (Patch). The sources found do not say the Attorney General designated her. Served until Raymond S. Santiago was sworn in.
+    sources:
+    - https://patch.com/new-jersey/freehold/monmouth-co-swears-first-ever-female-acting-prosecutor
+    - https://www.yahoo.com/news/raymond-santiago-takes-helm-monmouth-141915768.html
   - name: Raymond S. Santiago
     start: 2022-10-07
     nominated: 2022-09-22
@@ -112,3 +353,4 @@ offices:
     - https://www.njleg.state.nj.us/senate-nominations
     - https://www.visitmonmouth.com/PressDetail.aspx?ID=3596
     - https://mcponj.org/government/about_the_office/meet_the_prosecutor.php
+    - https://dspace.njstatelib.org/handle/10929/110495

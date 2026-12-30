@@ -89,7 +89,7 @@ Two more kinds of seat, for authorities' boards (`data/34/authorities/<slug>.yml
 - `selection: ex_officio`, `ex_officio: 34-transportation-commissioner`: held by whoever holds that office. Its terms are listed like any other (so they can carry roles, like a board's chair), and the check requires that the holder hold that office for the whole term.
 - `selection: hired`, `appointed_by: 34-nj-transit-board`: a chief executive the board chooses.
 
-Bodies New Jersey shares with New York are in `data/nynj/<slug>.yml`. One with no district, the Gateway Development Commission, is listed for both states together: area `nynj` (`kind: states`, path `ny-nj`), which `covers` both. The Port Authority's area is the Port District (`kind: port_district`, no parent), whose outline `electeds boundaries` computes from the compact's points; and its seats are `new-jersey` and `new-york`, six each, appointed by each state's governor with its senate's consent. New York (`36/state.yml`) has only the offices that appoint or confirm members of the shared bodies: its governor, with the governors back to 2011; its Commissioner of Transportation, who appoints the Gateway Development Commission's New York members; and the State Senate, which has no terms here.
+Bodies New Jersey shares with New York are in `data/nynj/<slug>.yml`. One with no district, the Gateway Development Commission, is listed for both states together: area `nynj` (`kind: states`, path `ny-nj`), which `covers` both. The Port Authority's area is the Port District (`kind: port_district`, no parent), whose outline `electeds boundaries` computes from the compact's points; and its seats are `new-jersey` and `new-york`, six each, appointed by each state's governor with its senate's consent. New York (`36/state.yml`) has only the offices that appoint or confirm members of the shared bodies: its governor, with the governors back to 1823; its Commissioner of Transportation, who appoints the Gateway Development Commission's New York members, back to the department's start in 1967; and the State Senate, which has no terms here.
 
 A role belongs to a person and an office, not to one of their terms: one held across a reappointment (a chairman renominated "to succeed himself") is written once, on either term, and the check rejects the same role twice at once.
 
@@ -99,7 +99,7 @@ Term keys for appointees:
 - `acting: true`: holds the seat without the regular appointment: an acting county prosecutor, designated by the attorney general.
 - `appointed_by`: who put this holder there, if not the seat's `appointed_by`: `34-attorney-general` for an acting prosecutor, or `34-governor` for a vacancy in an elected seat filled by appointment (a lieutenant governor).
 
-The DB derives each appointee's appointer: whoever held the appointing office on the day they were nominated, else confirmed, else took office (for an acting holder, only if their term names `appointed_by`). That's why past governors are in `34/state.yml`. Which appointed offices are in the database, and why, is in [the spec][appointed spec].
+The DB derives each appointee's appointer: whoever held the appointing office on the day they were nominated, else confirmed, else took office (for an acting holder, only if their term names `appointed_by`). For a date known only to its month or year, the appointer is credited only if one person held the office for all of it. That's why past governors are in `34/state.yml`. Which appointed offices are in the database, and why, is in [the spec][appointed spec].
 
 ### Office types
 

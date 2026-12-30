@@ -17,6 +17,8 @@ notes: |-
   2026 (Clarity, updated 11/16/2026): Gattinelli 69,380, Jefferson 69,205 and Weng 67,800 (D) re-elected over Republicans McCormick 46,541, Falcone 45,507 and Cartier 44,526; board stays 5D-2R. No sheriff race in 2026: Morina (D) beat incumbent Republican Jonathan Sammons in Nov 2024, 79,465 to 78,896; term ends 2027. Jan 2, 2026 reorganization minutes: DiMarco Director, Jefferson Deputy Director; DiMarco (re-elected) and Bianco sworn in. Nov 2025: DiMarco and Bianco beat Byron Driscoll and Sammons; Bianco took the seat of Denice DiCarlo, who resigned 2025-07-03. Wikipedia still lists DiCarlo (stale).
 
   Pending (at-large, Frank J. DiMarco): On 2026-11-30 Gov. Sherrill nominated DiMarco to replace retiring County Clerk Jim Hogan; Senate confirmation not done as of 2026-12-04 (Inquirer). If confirmed he vacates his commissioner seat; per County Administrator Steve Sweeney, Jefferson would become Director and Weng Deputy Director, the board has 30 days to appoint a replacement, and the seat is up in Nov 2027.
+
+  Past prosecutors (researched 2026-12-30): 1864–1879 from the Senate Journals in the State Library's DSpace (none of 1869 is online, so that reappointment's dates are inferred from the 1874 one's); 1879–1923 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1923, 1944 on) and the Legislature's nominations data (1996 on); acting prosecutors from Attorney General releases. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1864 (Prowell's History of Camden County says Thomas P. Carpenter was appointed prosecutor of the pleas on October 26, 1838); 1929–1944 (the Senate Journals of 1927–43 aren't online; Lynwood Lord held the office until 1944); 1959–1965 (Guy Lee Jr.'s leaving and Alvin E. Granite's first appointment; no Senate Journal of 1960 is online); and February–May 2002, when the Attorney General superseded the office after Andrew N. Yurick's term ran out.
 offices:
 - id: 34015-commissioner
   type: county_commissioner
@@ -93,6 +95,294 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Joshua S. Thompson
+    start: 1864-03-01
+    end: 1869-03-01
+    nominated: 1864-03-01
+    confirmed: 1864-03-01
+    basis: official
+    notes: 'Nominated by Governor Parker and confirmed March 1, 1864; the start is the confirmation. The end is inferred: the 1874 reappointment''s term began March 1, 1874, at the end of the previous five-year term. Who held the office before 1864 wasn''t found.'
+    sources:
+    - https://dspace.njstatelib.org/items/6b0d9d43-809d-4f99-b54e-c52d9bfa3648
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+  - name: Joshua S. Thompson
+    start: 1869-03-01
+    end: 1874-03-01
+    basis: official
+    notes: 'Reappointed; no Senate Journal of 1869 is online. The dates are inferred: the 1874 reappointment''s term began March 1, 1874, "at the expiration of his present term".'
+    sources:
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+  - name: Joshua S. Thompson
+    start: 1874-03-01
+    end: 1879-03-01
+    nominated: 1874-01-29
+    confirmed: 1874-02-02
+    basis: official
+    notes: Reappointed, "to take effect March first, eighteen hundred and seventy-four, at the expiration of his present term"; confirmed February 2, 1874. The end is five years on.
+    sources:
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+  - name: Belmont Perry
+    start: 1879-03-01
+    end: 1884
+    nominated: 1879-01-20
+    confirmed: 1879-01-22
+    basis: official
+    notes: Nominated January 20 and confirmed January 22, 1879; the start is the end of the predecessor's five-year term, inferred. The Legislative Manuals of 1882–1884 list the term running out in 1884.
+    sources:
+    - https://dspace.njstatelib.org/items/4274c7fc-4f63-40f4-a5b2-f4fd41d0aae0
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1884mull
+  - name: Belmont Perry
+    start: 1884
+    end: 1889
+    basis: official
+    notes: Listed in the Legislative Manuals of 1885–1889, the term running out in 1889; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1885mull
+    - https://archive.org/details/manualoflegislat1889mull
+  - name: Belmont Perry
+    start: 1889
+    end: 1894
+    basis: official
+    notes: Listed in the Legislative Manuals of 1891–1894, the term running out in 1894; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1891mull
+    - https://archive.org/details/manualoflegislat1894mull
+  - name: Belmont Perry
+    start: 1894
+    end: 1895
+    basis: official
+    notes: Reappointed ad interim (while the Senate was in recess) when the previous term ran out in 1894, as the 1895 Manual lists.
+    sources:
+    - https://archive.org/details/manualoflegislat1895mull
+  - name: Austin H. Swackhamer
+    start: 1895
+    end: 1896
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1896 Manual lists the appointment so, and the 1895 Manual still lists the predecessor, so the start is 1895.
+    sources:
+    - https://archive.org/details/manualoflegislat1896mull
+  - name: Lewis Starr
+    start: 1896
+    end: 1901
+    basis: official
+    notes: Listed in the Legislative Manuals of 1897–1901, the term running out in 1901; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1897mull
+    - https://archive.org/details/manualoflegislat1901mull
+  - name: Lewis Starr
+    start: 1901
+    end: 1906
+    basis: official
+    notes: Listed in the Legislative Manuals of 1902–1906, the term running out in 1906; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1902mull
+    - https://archive.org/details/manualoflegislat1906mull
+  - name: Lewis Starr
+    start: 1906
+    end: 1907
+    basis: official
+    notes: Listed in the 1907 Legislative Manual, the term running out in 1911; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1907mull
+  - name: Alexander L. Rogers
+    start: 1907
+    end: 1912
+    basis: official
+    notes: Listed in the Legislative Manuals of 1908–1912, the term running out in 1912; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1908mull
+    - https://archive.org/details/manualoflegislat1912mull
+  - name: Joseph J. Summerhill
+    start: 1912
+    end: 1915
+    basis: official
+    notes: Listed in the Legislative Manuals of 1913–1915, the term running out in 1917; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1913mull
+    - https://archive.org/details/manualoflegislat1915mull
+  - name: Grover C. Richman
+    start: 1915
+    end: 1916
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1916 Manual lists the appointment so, and the 1915 Manual still lists the predecessor, so the start is 1915.
+    sources:
+    - https://archive.org/details/manualoflegislat1916mull
+  - name: Daniel W. Beckley
+    start: 1916
+    end: 1917
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1917 Manual lists the appointment so, and the 1916 Manual still lists the predecessor, so the start is 1916. Salem County's prosecutor from 1920.
+    sources:
+    - https://archive.org/details/manualoflegislat1917mull
+  - name: Oscar B. Redrow
+    start: 1917
+    end: 1923-02-27
+    basis: official
+    notes: Listed in the Legislative Manuals of 1918–1922, the term running out in 1922; the start is five years before that, the term the 1844 Constitution set. The end is the successor's confirmation.
+    sources:
+    - https://archive.org/details/manualoflegislat1918mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+  - name: Joseph J. Summerill Jr.
+    start: 1923-02-27
+    end: 1929
+    nominated: 1923-02-27
+    confirmed: 1923-02-27
+    basis: official
+    notes: Of Woodbury; nominated by Governor Silzer and confirmed February 27, 1923; the start is the confirmation. The 1929 Legislative Manual still lists Summerill, the term having run out in 1928; when Summerill left wasn't found, so the end is that year, inferred.
+    sources:
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Lynwood Lord
+    end: 1944-02-28
+    basis: official
+    notes: E. Milton Hannold was nominated and confirmed to succeed Lord on February 28, 1944; the end is that day. When Lord took office wasn't found (the Senate Journals of 1927–43 aren't online).
+    sources:
+    - https://dspace.njstatelib.org/items/e649bd80-c7bf-4556-9d62-59f3a2f8bc3b
+  - name: E. Milton Hannold
+    start: 1944-02-28
+    end: 1954-06-10
+    nominated: 1944-02-28
+    confirmed: 1944-02-28
+    basis: official
+    notes: Nominated by Governor Edge to succeed Lynwood Lord; confirmed the same day. End inferred from his successor's confirmation (1947–53 renominations not checked; journals for 1948–52 not available).
+    sources:
+    - https://dspace.njstatelib.org/items/e649bd80-c7bf-4556-9d62-59f3a2f8bc3b
+    - https://dspace.njstatelib.org/items/c86b3560-1255-4e81-b2e7-82dfa2f2f9e9
+  - name: Guy Lee Jr.
+    start: 1954-06-10
+    end: 1959
+    nominated: 1954-05-10
+    confirmed: 1954-06-10
+    basis: official
+    notes: Of Woodbury; nominated to succeed E. Milton Hannold; the start is the Senate's confirmation. When Lee left wasn't found (no Senate Journal of 1960 is online); the end is the year the five-year term ran out, inferred.
+    sources:
+    - https://dspace.njstatelib.org/items/c86b3560-1255-4e81-b2e7-82dfa2f2f9e9
+  - name: Alvin E. Granite
+    end: 1965-03-15
+    basis: official
+    notes: Granite's first appointment, which the 1965 renomination "to succeed himself" implies; when it began wasn't found (no Senate Journal of 1960 is online). The end is the reappointment's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/655d9fb7-d595-468e-8fc7-a654df44e815
+  - name: Alvin E. Granite
+    start: 1965-03-15
+    end: 1970-03-23
+    nominated: 1965-02-01
+    confirmed: 1965-03-15
+    basis: official
+    notes: Renominated to succeed himself; his first appointment (after Guy Lee, Jr.'s 1954 term) was not found (no 1960 journal). End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/655d9fb7-d595-468e-8fc7-a654df44e815
+  - name: Martin F. Caulfield
+    start: 1970-03-23
+    end: 1975-06-30
+    nominated: 1970-03-23
+    confirmed: 1970-03-23
+    basis: official
+    notes: Nominated to succeed Alvin E. Granite; confirmed the same day. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/1a5b6dac-8c7e-431e-a4a2-e83f01b1edbb
+  - name: Harris Y. Cotton
+    start: 1975-06-30
+    end: 1980-09-29
+    nominated: 1975-06-23
+    confirmed: 1975-06-30
+    basis: official
+    notes: End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/6ba9b03d-53ca-408b-ade6-8ab876de64b0
+  - name: Alvin G. Shpeen
+    start: 1980-09-29
+    end: 1986-04-07
+    nominated: 1980-09-22
+    confirmed: 1980-09-29
+    basis: official
+    notes: End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/23cc996f-8abe-40b7-923f-5916fcb7a873
+  - name: Richard E. Hickey
+    start: 1986-04-07
+    end: 1991-07-29
+    nominated: 1986-03-10
+    confirmed: 1986-04-07
+    basis: official
+    notes: End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/dd50ffa1-fa24-4d4a-aa23-29a536ccb37a
+  - name: Harris Y. Cotton
+    start: 1991-07-29
+    end: 1997-01-27
+    nominated: 1991-07-15
+    confirmed: 1991-07-29
+    basis: official
+    notes: The 1996 State Official Directory gives his term expiry as 09/27/1996. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+    - https://dspace.njstatelib.org/items/45bf0c59-4706-4fdc-a3be-34e4066f4c8b
+  - name: Andrew N. Yurick
+    start: 1997-01-27
+    end: 2002
+    nominated: 1997-01-14
+    confirmed: 1997-01-27
+    basis: official
+    notes: The Governor and Attorney General superseded him as prosecutor after his five-year term expired (Yurick v. State, 184 N.J. 70 (2005), Leagle excerpt). Search summaries give the date as February 1, 2002; the full opinion was not readable.
+    sources:
+    - https://pub.njleg.gov/leg-databases/9697data/DBASE.ZIP
+    - https://leagle.com/decision/20051773875a2d89811760
+  - name: Sean F. Dalton
+    start: 2002-05-31
+    end: 2007-11-29
+    nominated: 2002-05-09
+    confirmed: 2002-05-16
+    basis: official
+    notes: Served as prosecutor since May 31, 2002 (Attorney General, 2017).
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2002data/dbase.zip
+    - https://nj.gov/oag/newsreleases17/pr20171122a.html
+  - name: Sean F. Dalton
+    start: 2007-11-29
+    end: 2017-11-22
+    nominated: 2007-06-07
+    confirmed: 2007-11-29
+    basis: official
+    notes: Renominated to succeed himself; swearing-in not found, so the term starts at confirmation. Resigned November 22, 2017 to become an Assistant Attorney General.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pub.njleg.gov/leg-databases/2007data/dbase.zip
+    - https://nj.gov/oag/newsreleases17/pr20171122a.html
+  - name: Charles A. Fiore
+    start: 2017-11-22
+    end: 2020-03-05
+    nominated: 2017-11-09
+    confirmed: 2017-12-07
+    basis: official
+    notes: Acting prosecutor from 2017-11-22, appointed by Attorney General Christopher S. Porrino and sworn in that morning; confirmed 2017-12-07. Resigned effective noon March 5, 2020.
+    sources:
+    - https://nj.gov/oag/newsreleases17/pr20171122a.html
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.nj.gov/oag/newsreleases20/pr20200305a.html
+  - name: Christine A. Hoffman
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2020-03-05
+    end: 2024-07-01
+    basis: official
+    notes: Appointed acting prosecutor by Attorney General Gurbir S. Grewal on March 5, 2020. Retired effective July 1, 2024.
+    sources:
+    - https://www.nj.gov/oag/newsreleases20/pr20200305a.html
+    - https://www.njoag.gov/?p=133586
+  - name: Elizabeth Vogelsong-Parvin
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2024-07-01
+    end: 2025-06-05
+    basis: official
+    notes: Appointed acting prosecutor by Attorney General Matthew J. Platkin, announced May 30, 2024, to replace Hoffman on her retirement effective July 1, 2024; start inferred from that date. End is her successor's swearing-in.
+    sources:
+    - https://www.njoag.gov/?p=133586
+    - https://thenjsentinel.com/andrew-b-johns-sworn-in-as-gloucester-county-prosecutor/
   - name: Andrew B. Johns
     start: 2025-06-05
     nominated: 2025-05-12

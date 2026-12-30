@@ -17,6 +17,8 @@ sources:
 - https://en.wikipedia.org/wiki/Mercer_County,_New_Jersey
 notes: |-
   Mercer's titles are Chair and Vice Chair, mapped here to Director and Deputy Director. Stokes and Lewis are confirmed in those roles by Patch (June 15, 2026); I found no coverage of the Jan 2026 reorganization itself. mercercounty.org returns 403, so the roster is assembled from sources. Wikipedia's stale table gives names and term-end years: Walter and Cimino 2026; Frisby, McLaughlin and Stokes 2027, re-elected Nov 2024 per NJ Globe; Lewis and Melker 2025, re-elected Nov 2025. No 2026 source lists Frisby and McLaughlin by name, but I found nothing saying they left. Nov 2026, two seats (NJ Globe results PDF): White Barr (D) 85,857 and Walter (D, incumbent) 84,603 beat Kevin Monte De Ramos (R) 28,013 and Donald Ober (R) 27,711. White Barr had beaten incumbent Cimino in the June 2 primary; Cimino serves through 12/31/2026. Sheriff Kemler was re-elected to a 6th term, 89,127 to 25,728 over David Meiswinkle (R). The board stays 7-0 D. The executive was not up. Watch: Melker is entering the 2027 Hamilton mayoral race, which could create a vacancy in 2028.
+
+  Past prosecutors (researched 2026-12-30): 1871–1879 from the Senate Journals in the State Library's DSpace; 1879–1923 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1923, 1957 on) and the Legislature's nominations data (1996 on); the 1929 Legislative Manual; acting prosecutors from Attorney General releases. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1871; 1933–1957 (Mario H. Volpe held the office before moving to the County Court in 1955, but no dates were found; the Senate Journals of 1927–43 and 1945–52 aren't online); and 1979–1981, between Anne E. Thompson's appointment to the federal bench and Philip S. Carchman's confirmation. The office's site serves no readable text to automated requests.
 offices:
 - id: 34021-commissioner
   type: county_commissioner
@@ -103,6 +105,244 @@ offices:
   appointed_by: 34-governor
   confirmed_by: 34-state-senate
   terms:
+  - name: Garret D. W. Vroom
+    start: 1871-04-05
+    end: 1874-02-04
+    nominated: 1871-01-18
+    confirmed: 1871-04-05
+    basis: official
+    notes: Nominated January 18, 1871; confirmed April 5, 1871. Resigned; end is his successor's appointment (the 1874 nomination says "in place of Garret D. W. Vroom, resigned"). The 1929 Legislative Manual's biography of Chief Justice William S. Gummere mentions "G. D. W. Vroom" as Mercer's prosecutor of the pleas.
+    sources:
+    - https://dspace.njstatelib.org/items/fdd7ba4a-13a5-41f4-adec-24ed25671c6a
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+  - name: Mercer Beasley Jr.
+    start: 1874-02-04
+    end: 1879-01-22
+    nominated: 1874-02-04
+    confirmed: 1874-02-04
+    basis: official
+    notes: Nominated to succeed Garret D. W. Vroom, resigned, and confirmed the same day.
+    sources:
+    - https://dspace.njstatelib.org/items/fe98310f-876f-4ce3-8714-a14e7637b61d
+  - name: Mercer Beasley Jr.
+    start: 1879-01-22
+    end: 1884
+    nominated: 1879-01-20
+    confirmed: 1879-01-22
+    basis: official
+    notes: Reappointed ("re-appointed", the nomination says); nominated January 20 and confirmed January 22, 1879; the start is the confirmation. Listed in the Legislative Manuals of 1882–1884, the term running out in 1884; the start is five years before that, the term the 1844 Constitution set. The county directories print "Mercer Beasley"; the 1887 Manual's list of appointments due gives "Mercer Beasley, Jr."
+    sources:
+    - https://dspace.njstatelib.org/items/4274c7fc-4f63-40f4-a5b2-f4fd41d0aae0
+    - https://archive.org/details/manualoflegislat1882mull
+    - https://archive.org/details/manualoflegislat1884mull
+  - name: Mercer Beasley Jr.
+    start: 1884
+    end: 1887
+    basis: official
+    notes: Listed in the Legislative Manuals of 1885–1887, the term running out in 1889; the start is five years before that, the term the 1844 Constitution set. Left before the term ran out; the end is the successor's start.
+    sources:
+    - https://archive.org/details/manualoflegislat1885mull
+    - https://archive.org/details/manualoflegislat1887mull
+  - name: Bayard Stockton
+    start: 1887
+    end: 1893
+    basis: official
+    notes: Appointed ad interim (while the Senate was in recess). The 1888 Manual lists the appointment so, and the 1887 Manual still lists the predecessor, so the start is 1887. Confirmed for a term running out in 1893; the Legislative Manuals of 1889–1893 list it.
+    sources:
+    - https://archive.org/details/manualoflegislat1888mull
+    - https://archive.org/details/manualoflegislat1889mull
+    - https://archive.org/details/manualoflegislat1893mull
+  - name: Bayard Stockton
+    start: 1893
+    end: 1898
+    basis: official
+    notes: Listed in the Legislative Manuals of 1894–1898, the term running out in 1898; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1894mull
+    - https://archive.org/details/manualoflegislat1898mull
+  - name: William J. Crossley
+    start: 1898
+    end: 1903
+    basis: official
+    notes: Listed in the Legislative Manuals of 1899–1903, the term running out in 1903; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1899mull
+    - https://archive.org/details/manualoflegislat1903mull
+  - name: William J. Crossley
+    start: 1903
+    end: 1908
+    basis: official
+    notes: Listed in the Legislative Manuals of 1904–1908, the term running out in 1908; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1904mull
+    - https://archive.org/details/manualoflegislat1908mull
+  - name: William J. Crossley
+    start: 1908
+    end: 1913
+    basis: official
+    notes: Listed in the Legislative Manuals of 1909–1913, the term running out in 1913; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1909mull
+    - https://archive.org/details/manualoflegislat1913mull
+  - name: Martin P. Devlin
+    start: 1913
+    end: 1918
+    basis: official
+    notes: Listed in the Legislative Manuals of 1914–1917, the term running out in 1918; the start is five years before that, the term the 1844 Constitution set.
+    sources:
+    - https://archive.org/details/manualoflegislat1914mull
+    - https://archive.org/details/manualoflegislat1917mull
+  - name: A. Dayton Oliphant
+    start: 1918
+    end: 1923-02-05
+    basis: official
+    notes: Listed in the Legislative Manuals of 1918–1922, the term running out in 1923; the start is five years before that, the term the 1844 Constitution set. The end is the successor's confirmation.
+    sources:
+    - https://archive.org/details/manualoflegislat1918mull
+    - https://archive.org/details/manualoflegislat1922mull
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+  - name: William H. Geraghty
+    start: 1923-02-05
+    end: 1928
+    nominated: 1923-01-29
+    confirmed: 1923-02-05
+    basis: official
+    notes: Of Trenton; nominated by Governor George S. Silzer to succeed A. Dayton Oliphant. End inferred from the 1929 Legislative Manual, which lists Charles H. English with a term expiring in 1933.
+    sources:
+    - https://dspace.njstatelib.org/items/6756da57-c46f-46e4-b7cb-b950c6c81f3e
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Charles H. English
+    start: 1928
+    end: 1933
+    basis: official
+    notes: Listed in the 1929 Legislative Manual ("Charles H. English, Dem., 1933"); start and end inferred from that five-year term's expiry. Successor not found.
+    sources:
+    - https://dspace.njstatelib.org/items/a1ff1e01-c0b9-4e94-b4a6-d6179f61e305
+  - name: Stanley E. Rutkowski
+    start: 1957-03-25
+    end: 1964-06-26
+    nominated: 1957-02-04
+    confirmed: 1957-03-25
+    basis: official
+    notes: Of Trenton; nominated by Governor Robert B. Meyner to succeed Mario H. Volpe (who was nominated to the Mercer County Court on August 8, 1955). Confirmed 16 to 1 in the executive session that began March 25, 1957 (the journal page is headed April 1, 1957). Governor Richard J. Hughes renominated him on June 4, 1962; no confirmation appears in the 1962 journal, so he held over. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/ebf52242-65c8-4b84-a87f-8947c7d14dfd
+    - https://dspace.njstatelib.org/items/fe2a2366-3718-4c69-8906-f4d43f93ffe5
+    - https://dspace.njstatelib.org/items/ed788fd9-2f4b-4887-ab4a-afe8fa779b00
+  - name: Vincent R. Panaro
+    start: 1964-06-26
+    end: 1970-04-30
+    nominated: 1964-05-18
+    confirmed: 1964-06-26
+    basis: official
+    notes: Of Trenton; nominated by Governor Hughes to succeed Stanley E. Rutkowski. Renominated April 2, 1969; no confirmation appears in the 1969 journal, so he held over. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/985fd514-74fe-489c-a466-fb1486a8f802
+    - https://dspace.njstatelib.org/items/7415fb93-c717-4a91-8ef8-4ed00099b7e1
+  - name: Bruce M. Schragger
+    start: 1970-04-30
+    end: 1975-09-04
+    nominated: 1970-03-23
+    confirmed: 1970-04-30
+    basis: official
+    notes: Of Trenton; nominated by Governor William T. Cahill to succeed Vincent R. Panaro. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/1a5b6dac-8c7e-431e-a4a2-e83f01b1edbb
+  - name: Anne E. Thompson
+    start: 1975-09-04
+    end: 1979
+    nominated: 1975-08-26
+    confirmed: 1975-09-04
+    basis: official
+    notes: Of Trenton; nominated by Governor Brendan T. Byrne. Left to become a U.S. District Judge, sworn in in 1979 (uscourts.gov). Wikipedia, citing the Federal Judicial Center (fjc.gov did not answer), gives her prosecutor years as 1975–1979 and her commission as November 2, 1979. Who led the office until Philip S. Carchman's confirmation was not found.
+    sources:
+    - https://dspace.njstatelib.org/items/6ba9b03d-53ca-408b-ade6-8ab876de64b0
+    - https://www.uscourts.gov/news/2019/09/04/anne-thompson-inspired-parents-i-loved-every-job-i-had
+    - https://en.wikipedia.org/wiki/Anne_Elise_Thompson
+  - name: Philip S. Carchman
+    start: 1981-01-29
+    end: 1986-06-23
+    nominated: 1981-01-13
+    confirmed: 1981-01-29
+    basis: official
+    notes: Of Princeton; nominated by Governor Byrne. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/65850e8a-4de7-428a-aac7-299ce20ebbac
+    - https://dspace.njstatelib.org/bitstreams/026da99f-ae30-4583-8517-c073c92a5989/download
+  - name: Paul T. Koenig
+    start: 1986-06-23
+    end: 1992-01-09
+    nominated: 1986-06-02
+    confirmed: 1986-06-23
+    basis: official
+    notes: Of Pennington; nominated by Governor Thomas H. Kean. End inferred from his successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/dd50ffa1-fa24-4d4a-aa23-29a536ccb37a
+  - name: Maryann Bielamowicz
+    start: 1992-01-09
+    end: 1998-01-12
+    nominated: 1991-12-05
+    confirmed: 1992-01-09
+    basis: official
+    notes: Of Pennington; first assistant prosecutor from 1988; prosecutor "from 1992 until last month" (Governor's release, February 9, 1998), then a Superior Court judge. The 1991 Senate Journal's text reads both "Maryann K." and "Maryann E."; the releases give no middle initial. End inferred from her successor's confirmation.
+    sources:
+    - https://dspace.njstatelib.org/items/6325c0a2-10be-4554-be0e-f0b1d73345c9
+    - https://dspace.njstatelib.org/bitstreams/0d21a8a2-0cff-4cc0-bb52-05135d15f5c8/download
+    - https://dspace.njstatelib.org/bitstreams/725af9ee-6244-4305-8312-4eeb38bb7d9e/download
+  - name: Daniel G. Giaquinto
+    start: 1998-01-12
+    end: 2003-06-30
+    nominated: 1998-01-08
+    confirmed: 1998-01-12
+    basis: official
+    notes: Of Trenton, a Trenton municipal judge when Governor Christine Todd Whitman announced her intent to name him (December 24, 1997). Start is the Senate's confirmation (swearing-in not found); end inferred from his successor's confirmation.
+    sources:
+    - https://pub.njleg.gov/leg-databases/9899data/DBASE.ZIP
+    - https://dspace.njstatelib.org/bitstreams/661ecdcc-e9ee-445f-a6be-6b63018fbedf/download
+  - name: Joseph L. Bocchini Jr.
+    start: 2003-06-30
+    end: 2009-05-21
+    nominated: 2003-06-30
+    confirmed: 2003-06-30
+    basis: official
+    notes: Of Hamilton Township; nominated by Governor James E. McGreevey and confirmed the same day. The Senate's list writes "Joseph Bocchini, Jr."; Wikipedia's "appointed in 2004" conflicts with the Senate's date.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://en.wikipedia.org/wiki/Joseph_L._Bocchini_Jr.
+  - name: Joseph L. Bocchini Jr.
+    start: 2009-05-21
+    end: 2015-03-01
+    nominated: 2009-05-07
+    confirmed: 2009-05-21
+    basis: official
+    notes: Renominated by Governor Jon S. Corzine to succeed himself. Formally left office Saturday, February 28, 2015; end is his successor's start.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://nj1015.com/longtime-mercer-county-prosecutor-officially-leaves-office/
+  - name: Angelo J. Onofri
+    start: 2015-03-01
+    end: 2024-08-01
+    nominated: 2016-10-13
+    confirmed: 2016-12-19
+    basis: official
+    notes: First assistant prosecutor since August 2012; acting prosecutor from March 1, 2015, appointed by Acting Attorney General John J. Hoffman (he took the oath on February 27). Nominated by Governor Chris Christie and confirmed December 19, 2016; the office's site says he was sworn in December 28, 2016 (seen only in a search excerpt; the site serves no readable text). Retired August 1, 2024.
+    sources:
+    - https://patch.com/new-jersey/lawrenceville/angelo-onofrio-named-acting-mercer-county-prosecutor-0
+    - https://nj1015.com/longtime-mercer-county-prosecutor-officially-leaves-office/
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://dspace.njstatelib.org/items/cace62e8-4877-41bf-a3ec-d1cfb8b76957
+    - https://patch.com/new-jersey/lawrenceville/acting-mercer-county-prosecutor-nominated-appointment-full-term
+    - https://njoag.gov/?p=136539
+  - name: Theresa L. Hilton
+    acting: true
+    appointed_by: 34-attorney-general
+    start: 2024-08-01
+    end: 2024-12-20
+    basis: official
+    notes: Deputy Director of the Division of Criminal Justice; Attorney General Matthew J. Platkin appointed her acting prosecutor on Angelo J. Onofri's retirement, until a permanent prosecutor was nominated (release of July 26, 2024). The office's site says she was sworn in July 31, 2024 (search excerpt only). Served until Janetta D. Marbrey took office.
+    sources:
+    - https://njoag.gov/?p=136539
+    - https://patch.com/new-jersey/eastwindsor/onofri-retire-nj-ag-appoints-acting-mercer-county-prosecutor
   - name: Janetta D. Marbrey
     start: 2024-12-20
     nominated: 2024-12-12
