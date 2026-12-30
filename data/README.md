@@ -25,6 +25,8 @@ areas:                    # non-Census areas that seats are elected from; `paren
   geoid: '…'              # Census GEOID, for a district that has one (a state, county or town's is its id)
   boundary_url: https://…/FeatureServer/4
   boundary_current: true  # true: the source has the lines in effect; false: stale; omit if unknown
+  covers: ['34017']       # for an area with no boundary (the Port District): the places wholly inside it, so an
+                          # address there finds the area's officials
   start: 2023-01-03       # for districts that get redrawn: the day officials elected on this map took office; an
                           # earlier map's districts also have `end`, the day the next map's took office
 offices:
@@ -85,6 +87,10 @@ Seats are elected unless their office (or the seat itself) says otherwise:
 Two more kinds of seat, for authorities' boards (`data/34/authorities/<slug>.yml`):
 - `selection: ex_officio`, `ex_officio: 34-transportation-commissioner`: held by whoever holds that office. Its terms are listed like any other (so they can carry roles, like a board's chair), and the check requires that the holder hold that office for the whole term.
 - `selection: hired`, `appointed_by: 34-nj-transit-board`: a chief executive the board chooses.
+
+Bodies New Jersey shares with New York are in `data/nynj/<slug>.yml`. The Port Authority's area is the Port District (`kind: port_district`, no parent), and its seats are `new-jersey` and `new-york`, six each, appointed by each state's governor with its senate's consent. New York (`36/state.yml`) has only the offices that appoint or confirm them: its governor, with the governors back to 2011, and the State Senate, which has no terms here.
+
+A role belongs to a person and an office, not to one of their terms: one held across a reappointment (a chairman renominated "to succeed himself") is written once, on either term, and the check rejects the same role twice at once.
 
 Term keys for appointees:
 - `nominated`, `confirmed`: dates, where known.
@@ -208,6 +214,8 @@ contacts:
 - `people.yml`: Wikidata ids for all of those but one and for 13 of Hudson's county and town officials, Bioguide ids for Congress, and photos of 96 people (everyone in Congress, the governor and lieutenant governor, 69 of the 120 legislators, and eight other county and town officials). [`specs/done/headshots.md`] lists who's missing, and why.
 - `34/munis/*.yml`: the mayors and councils (or commissions) of Hudson County's 12 towns, with ward districts where they have them, as of 2026-12-19 (Weehawken 2026-12-29), including people taking office 2027-01-01. The four people newly elected in Kearny and Harrison are `basis: secondary`: the county's certified results refuse automated access.
 - `34/contacts/`: contact details for the Legislature and Congress (generated, 2026-12-29), the Governor and Lieutenant Governor (`state.yml`), and Hudson County's officials and its towns' (2026-12-29): 95 of the 102 county and town officials in office or about to be, and each town's council or commission (its clerk). Missing: the seven taking office 2027-01-01. Weehawken's site and the Governor's pages refuse some automated requests, so they were read in a browser.
+- `34/authorities/*.yml`: NJ TRANSIT's and the Turnpike Authority's boards and chief executives, as of 2026-12-29.
+- `36/state.yml`, `nynj/port-authority.yml`: the Port Authority's twelve commissioners, its chairman and vice chairman, and its executive directors since 2017, with New York's governors and Senate, as of 2026-12-29. Members and dates come from the Authority's board pages and minutes, the New Jersey Senate's nominations list, and the New York Governor's releases; New York's Senate site refuses automated requests, so New York's confirmation dates are bounded by its committee agendas and the Governor's releases, and only the terms' starts are given. The Port District has no published map; by the compact's coordinates (N.J.S.A. 32:1-3) Hudson is the one New Jersey county wholly inside it, so it `covers` Hudson only.
 - `34/counties/*.yml`: all 21 NJ counties' commissioners, county executives (5 counties) and sheriffs, as of 2026-12-16, including people taking office 2027-01-01. Bootstrapped from household-vehicles@`f75b2fd` (`data/officials/nj_county_officials.json` and its README, which lists the research gaps), then hand-edited. Counties whose rosters couldn't be checked against the county's own site are `basis: secondary`: Atlantic, Mercer, Middlesex, Passaic, Somerset, Warren. Each county's clerk and surrogate, and the registers of deeds in Essex and Hudson (every other county has merged that office into the clerk's, N.J.S.A. 40A:9-80), were added 2026-12-29, with each term's own sources and `basis`. A `start` with no reported oath is the statutory one, January 1 after the election (N.J.S.A. 40A:9-63.1, 2B:14-1, 40A:9-83; for a clerk, January 2 when January 1 is a Sunday).
 
 [every week]: ../README.md#weekly-updates

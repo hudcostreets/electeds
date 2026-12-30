@@ -255,6 +255,67 @@ def test_ex_officio_holder(tmp_path):
     ]
 
 
+def test_role_once(tmp_path):
+    """A role belongs to a person and an office, so one held across a reappointment is written once, not on each term."""
+    carson = """\
+      - name: Kiabi D. Carson
+        seat: public
+        start: 2023-01-01
+        confirmed: 2022-12-19
+        expires: 2026-12-06
+"""
+    twice = """\
+      - name: Kiabi D. Carson
+        seat: public
+        start: 2023-01-01
+        end: 2026-12-06
+        roles:
+        - role: deputy_director
+          title: Vice Chair
+          start: 2023-06-14
+      - name: Kiabi D. Carson
+        seat: public
+        start: 2026-12-06
+        expires: 2032-12-06
+        roles:
+        - role: deputy_director
+          title: Vice Chair
+"""
+    with pytest.raises(SeedError) as e:
+        load(write(tmp_path, {"34/state.yml": APPOINTED, "34/authorities/transit.yml": BOARD.replace(carson, twice)}))
+    assert e.value.errors == ["role 'Vice Chair' of kiabi-d-carson on 34-transit-board: recorded twice for the same dates"]
+    once = twice.replace("        roles:\n        - role: deputy_director\n          title: Vice Chair\n          start: 2023-06-14\n", "")
+    once = once.replace("          title: Vice Chair\n", "          title: Vice Chair\n          start: 2023-06-14\n")
+    seeds = load(write(tmp_path, {"34/state.yml": APPOINTED, "34/authorities/transit.yml": BOARD.replace(carson, once)}))
+    assert [(r.person_id, r.title, r.start, r.end) for r in seeds.roles] == [("kiabi-d-carson", "Vice Chair", "2023-06-14", None)]
+
+PORT = """\
+    area:
+      id: nynj-port-district
+      kind: port_district
+      name: Port District
+      covers: ['34017']
+    sources:
+    - https://example.gov/port
+    offices: []
+"""
+
+
+def test_covers(tmp_path):
+    """An area with no boundary names the places wholly inside it; they're written as overlaps of the whole place."""
+    seeds = load(write(tmp_path, {"34/state.yml": STATE, "34/counties/017-hudson.yml": COUNTY, "nynj/port.yml": PORT}))
+    assert seeds.areas["nynj-port-district"] == Area(
+        id="nynj-port-district", kind="port_district", name="Port District", covers=("34017",),
+    )
+    assert area_path(seeds.areas, "nynj-port-district") == "port-district"
+    sql = render(seeds, "", boundaries=None).split("\n")
+    i = sql.index("INSERT INTO overlaps (area_id, district_id, share) VALUES")
+    assert sql[i + 1] == "('34017', 'nynj-port-district', 1.0);"
+    with pytest.raises(SeedError) as e:
+        load(write(tmp_path, {"nynj/port.yml": PORT.replace("['34017']", "['34099']")}))
+    assert e.value.errors == ["area 'nynj-port-district': covers '34099', which isn't defined"]
+
+
 CONTACTS = """\
     checked: 2026-12-29
     sources:

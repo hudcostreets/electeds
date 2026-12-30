@@ -126,10 +126,10 @@ def agent_cmd(allow: tuple[str, ...], budget: float, effort: str, model: str, sc
 
 
 def _boundaries(areas: dict[str, Area]) -> dict:
-    """The committed boundary index, which must cover exactly the seeds' areas: every one but the state, and those of
-    earlier maps with no public boundary."""
+    """The committed boundary index, which must cover exactly the seeds' areas: every one but the states, those of
+    earlier maps with no public boundary, and those defined by the places they cover (the Port District)."""
     index = json.loads((GEO / "boundaries.json").read_text())
-    needed = {a.id for a in areas.values() if a.kind != "state" and (a.end is None or a.boundary_url)}
+    needed = {a.id for a in areas.values() if a.kind != "state" and not a.covers and (a.end is None or a.boundary_url)}
     stale, missing = set(index["areas"]) - set(areas), needed - set(index["areas"])
     if stale or missing:
         sys.exit(f"boundaries are out of date (re-run `electeds boundaries`): gone {sorted(stale)}, missing {sorted(missing)}")

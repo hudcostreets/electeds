@@ -89,6 +89,8 @@ def render(
             [(id, *b["bbox"], b["source"], b["edited"]) for id, b in boundaries["areas"].items()],
         )
         stmts += inserts("overlaps", ("area_id", "district_id", "share"), [tuple(o) for o in boundaries["overlaps"]])
+    # An area with no boundary names the places wholly inside it (the Port District: Hudson County, …).
+    stmts += inserts("overlaps", ("area_id", "district_id", "share"), [(c, a.id, 1.0) for a in areas for c in a.covers])
     stmts += inserts(
         "people",
         (

@@ -202,13 +202,16 @@ function AreaView({ data }: { data: AreaResponse }) {
     () => [...new Map([...terms, ...overlapping?.terms ?? []].map(t => [t.id, t])).values()],
     [terms, overlapping],
   )
+  // Not "Port District · …" under "Port District".
+  const kind = KIND[area.kind] ?? area.kind
+  const kindLabel = kind === area.name ? null : kind
   return (
     <>
       <section className={table ? 'split tabled' : 'split'}>
         <div>
           <Crumbs items={ancestors} />
           <h1>{area.name}</h1>
-          <p className="muted">{KIND[area.kind] ?? area.kind}<MapDates area={area} />{area.notes && ` · ${area.notes}`}</p>
+          <p className="muted">{kindLabel}<MapDates area={area} />{area.notes && `${kindLabel ? ' · ' : ''}${area.notes}`}</p>
           <DatePicker
             at={at}
             setAt={setAt}
@@ -259,7 +262,7 @@ function AreaView({ data }: { data: AreaResponse }) {
               </ul>
             </Section>
           )}
-          {area.kind === 'state' && STATE_DISTRICTS.map(kind => (
+          {area.kind === 'state' && STATE_DISTRICTS.filter(kind => children.some(c => c.kind === kind)).map(kind => (
             <Districts key={kind} kind={kind} areas={children.filter(c => c.kind === kind)} terms={terms} at={at} />
           ))}
           <Section title="Recent changes here" aside={<Link to={`/changes?area=${area.id}`}>All changes</Link>}>

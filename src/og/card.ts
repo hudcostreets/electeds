@@ -3,7 +3,7 @@
  * represent it; or an official, a map of where they're elected, and a timeline of their seats.
  */
 import { shownAt } from '../areas'
-import { KIND, STATE_DISTRICTS } from '../kinds'
+import { interstate, KIND, STATE_DISTRICTS } from '../kinds'
 import { elected, fmtDate, listed, officeTitle, personParty, personTitles, roleTitles, sortTerms, status, tenure, today } from '../terms'
 import type { Area, AreaResponse, Contact, PersonResponse, Term } from '../types'
 import { around, bounds, pathD, projector, rings, type Bounds, type Box, type Project, type Shape, type Shapes } from './shapes'
@@ -408,17 +408,23 @@ export function shortTitle(t: Term, here: string): string {
   return roles.length && t.seat.area_id === t.office.jurisdiction_id ? roles.join(', ') : [own, ...roles].join(', ')
 }
 
-/** "Ward · Jersey City, Hudson County"; "Congressional district · New Jersey · 1993–2003" */
+/** "Ward · Jersey City, Hudson County"; "Congressional district · New Jersey · 1993–2003"; "Port District · New York and New Jersey" */
 export function areaSubtitle(r: AreaResponse): string {
   const up = r.ancestors.filter(a => a.kind !== 'state').reverse().map(a => a.name)
   const years = r.area.end_date && `${r.area.start_date?.slice(0, 4) ?? ''}–${r.area.end_date.slice(0, 4)}`
-  return [KIND[r.area.kind] ?? r.area.kind.replace(/_/g, ' '), up.join(', ') || (r.area.kind !== 'state' && 'New Jersey'), years]
-    .filter(Boolean).join(' · ')
+  const where = r.area.kind === 'state' ? null : interstate(r.area.id) ? 'New York and New Jersey' : 'New Jersey'
+  const kind = KIND[r.area.kind] ?? r.area.kind.replace(/_/g, ' ')
+  return [kind === r.area.name ? null : kind, up.join(', ') || where, years].filter(Boolean).join(' · ')
 }
 
-/** The area's own officials (its jurisdiction's, or a ward's or district's), current then upcoming, as of `at`. */
-const own = (r: AreaResponse, at: string) => sortTerms(r.terms.filter(t =>
-  elected(t) && (t.office.jurisdiction_id === r.area.id || t.seat.area_id === r.area.id) && status(t, at) !== 'past'), at)
+/**
+ * The area's own elected officials (its jurisdiction's, or a ward's or district's), current then upcoming, as of `at`;
+ * or, where it has none (the Port District), its appointed ones.
+ */
+const own = (r: AreaResponse, at: string) => {
+  const here = r.terms.filter(t => (t.office.jurisdiction_id === r.area.id || t.seat.area_id === r.area.id) && status(t, at) !== 'past')
+  return sortTerms(here.some(elected) ? here.filter(elected) : here, at)
+}
 
 /**
  * The area's own officials: the first `room` (or one fewer, to leave room for saying there are more), and how many more

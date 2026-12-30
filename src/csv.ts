@@ -1,14 +1,17 @@
 /** Everyone an area's page lists, one row per official, by office and seat: the site's table, and its CSV. */
 import { listed, officeRank, officeTitle, roleTitles, status, STATUS_ORDER, today } from './terms'
+import { interstate } from './kinds'
 import type { Term } from './types'
 
 export const SITE = 'https://electeds.hccs.dev'
 
-export const LEVELS = ['federal', 'state', 'county', 'municipal'] as const
+export const LEVELS = ['federal', 'interstate', 'state', 'county', 'municipal'] as const
 export type Level = typeof LEVELS[number]
 
-export function level(type: string): Level {
+/** An office's level, by its type, or `interstate` for a body New Jersey shares with New York (the Port Authority's). */
+export function level(type: string, jurisdiction: string): Level {
   if (type.startsWith('us_')) return 'federal'
+  if (interstate(jurisdiction)) return 'interstate'
   if (type.startsWith('state_') || type.startsWith('authority_') || ['governor', 'lieutenant_governor', 'attorney_general'].includes(type)) return 'state'
   if (type.startsWith('county_') || type === 'sheriff') return 'county'
   return 'municipal'
@@ -57,7 +60,7 @@ export function officialRows(terms: Term[], at = today(), now = today()): Offici
       const upcoming = status(t, at) === 'upcoming'
       const c = t.contact
       return {
-        level: level(t.office.type),
+        level: level(t.office.type, t.office.jurisdiction_id),
         office: officeTitle(t.office.type, t.office.name, t.office.jurisdiction.name),
         seat: t.seat.id === t.office.id ? '' : t.seat.label,
         name: t.person.name,

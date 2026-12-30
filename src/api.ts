@@ -108,6 +108,12 @@ const activeAt = (t: string) => `
   (${t}.start_date <= ?1 OR (${t}.start_date IS NULL AND ${t}.observed_on <= ?1))
   AND (${t}.end_date IS NULL OR ?1 < ${t}.end_date)`
 
+// A district with no boundary (the Port District) lists the places wholly inside it (`covers` in the seeds), and so
+// covers everything in them too.
+const COVERED_BY = (places: string) => `
+  SELECT district_id FROM overlaps
+  WHERE share = 1 AND area_id IN (${places}) AND district_id NOT IN (SELECT area_id FROM boundaries)`
+
 // `within`: the area and everything under it (a county's district seats too).
 // `covering`: the area and everything above it (who represents a district).
 // `overlapping`: those, and the districts it's at least partly in.
@@ -123,7 +129,9 @@ const SCOPE_CTE: Record<Scope, string> = {
       UNION SELECT a.id FROM areas a JOIN scope s ON a.parent_id = s.id
     )`,
   covering: `${COVERING}, scope(id) AS (SELECT id FROM up)`,
-  overlapping: `${COVERING}, scope(id) AS (SELECT id FROM up UNION SELECT district_id FROM overlaps WHERE area_id = ?2)`,
+  overlapping: `${COVERING}, scope(id) AS (
+    SELECT id FROM up UNION SELECT district_id FROM overlaps WHERE area_id = ?2 UNION ${COVERED_BY('SELECT id FROM up')}
+  )`,
 }
 
 const CONTACT_COLS = ['web', 'email', 'form', 'locations', 'sources', 'checked', 'notes'] as const
@@ -404,7 +412,7 @@ api.get('/point', async (c) => {
     WITH RECURSIVE up(id, parent_id) AS (
       SELECT id, parent_id FROM areas WHERE id IN (SELECT value FROM json_each(?2))
       UNION SELECT a.id, a.parent_id FROM areas a JOIN up ON a.id = up.parent_id
-    ), scope(id) AS (SELECT id FROM up)`
+    ), scope(id) AS (SELECT id FROM up UNION ${COVERED_BY('SELECT id FROM up')})`
   const [areas, terms, roles] = await c.env.DB.batch([
     // Adds the state, which has no boundary of its own.
     c.env.DB.prepare(`${scope.replace('?2', '?1')} SELECT * FROM areas WHERE id IN (SELECT id FROM scope) ORDER BY path`).bind(ids),

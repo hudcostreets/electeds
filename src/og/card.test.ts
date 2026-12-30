@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { Area, AreaResponse, Role, Term } from '../types'
-import { cardGroups, colorParts, fitGroups, lanes, ownTerms, PALETTE, parts, shortTitle, SIZES, type Group } from './card'
+import { areaSubtitle, cardGroups, colorParts, fitGroups, lanes, ownTerms, PALETTE, parts, shortTitle, SIZES, type Group } from './card'
 
 const area = (id: string, name: string, kind: string): Area => ({
   id, kind, name, path: id, parent_id: null, geoid: null, boundary_url: null, boundary_current: null, start_date: null, end_date: null, notes: null,
@@ -107,4 +107,15 @@ test('cardGroups: cards list elected officials, not appointees', () => {
   const ag: Term = { ...term('Attorney General', 'attorney_general', nj), seat: { ...term('x', 'attorney_general', nj).seat, selection: 'appointed' } }
   const r: AreaResponse = { ...response(nj), terms: [...terms, ag] }
   expect(cardGroups(r).groups.map(g => g.terms.map(t => t.person.name))).toEqual([['Governor', 'Senator']])
+})
+
+test('areaSubtitle: the kind and where, without repeating a name that is the kind', () => {
+  const hudson = area('34017', 'Hudson County', 'county')
+  const port = area('nynj-port-district', 'Port District', 'port_district')
+  expect([nj, hudson, ld(33), port].map(a => areaSubtitle(response(a)))).toEqual([
+    'State',
+    'County · New Jersey',
+    'Legislative district · New Jersey',
+    'New York and New Jersey',
+  ])
 })

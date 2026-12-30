@@ -1,0 +1,232 @@
+area:
+  id: nynj-port-district
+  kind: port_district
+  name: Port District
+  notes: About 1,500 square miles around New York Harbor, in both states, where the Port Authority works
+  covers: ['34017']
+as_of: 2026-12-29
+basis: official
+sources:
+- https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners.html
+- https://www.panynj.gov/corporate/en/government-ethics.html
+- https://www.panynj.gov/content/dam/corporate/annual-reports/annual-report-2025.pdf
+- https://www.panynj.gov/content/dam/corporate/governance-%26-ethics/by-laws-pdfs/by-laws-pa.pdf
+- https://pacorpredevblobstorage.blob.core.windows.net/board-documents/Website%20PA%20Minutes%2012-17-26.pdf
+notes: |-
+  The Port Authority of New York and New Jersey runs the PATH trains, the Holland and Lincoln Tunnels, the George Washington Bridge, the Bayonne, Goethals and Outerbridge Crossing bridges, the bus terminal, the region's main airports and seaports, and the World Trade Center site.
+
+  The 1921 compact (art. IV, N.J.S.A. 32:1-5) gives it twelve commissioners: six resident voters of New York, at least four of them of New York City, chosen by New York; and six of New Jersey, at least four of them living in the New Jersey part of the Port District, chosen by New Jersey. New Jersey's governor appoints with the Senate's consent, for six-year terms ending July 1, and commissioners serve on "until their respective successors are appointed and qualified" (N.J.S.A. 32:2-3, 32:2-4). New York's governor appoints with the State Senate's consent, for six-year overlapping terms the Authority counts to June 30; here both states' are written as ending July 1. An action needs a majority of each state's commissioners present, and at least three from each (art. XVI). Each governor may veto any action of their own state's commissioners within ten days of receiving the minutes (N.J.S.A. 32:2-6 to 32:2-9; New York's law of 1927).
+
+  The board elects its chairman, vice chairman and executive director at its annual meeting. No law assigns them to a state; by custom New Jersey's governor picks the chairman and New York's the executive director.
+
+  The Port District (art. II, N.J.S.A. 32:1-3) is drawn through points of latitude and longitude, roughly 25 miles around the Statue of Liberty; no official map of it is published. By those points Hudson is the one New Jersey county wholly inside it, and so far only Hudson is linked to it here. Parts of Bergen, Essex, Union, Middlesex, Passaic, Monmouth, Somerset and Morris are inside too, as are New York City and parts of Westchester, Rockland and Nassau.
+offices:
+- id: nynj-port-authority-board
+  type: authority_board
+  name: Port Authority of New York and New Jersey Board of Commissioners
+  seats:
+  - id: new-jersey
+    label: New Jersey
+    members: 6
+    selection: appointed
+    appointed_by: 34-governor
+    confirmed_by: 34-state-senate
+  - id: new-york
+    label: New York
+    members: 6
+    selection: appointed
+    appointed_by: 36-governor
+    confirmed_by: 36-state-senate
+  terms:
+  - name: Kevin J. O'Toole
+    seat: new-jersey
+    start: 2017-07-02
+    end: 2025-12-18
+    nominated: 2017-02-27
+    confirmed: 2017-03-13
+    expires: 2023-07-01
+    notes: Nominated by Governor Christie "to replace the Honorable William P. Schuber"; joined the board July 2, 2017. Served on after the term ended in 2023.
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/kevin-otoole.html
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_8-3-17.pdf
+  - name: Kevin J. O'Toole
+    seat: new-jersey
+    start: 2025-12-18
+    nominated: 2025-11-20
+    confirmed: 2025-12-18
+    expires: 2029-07-01
+    notes: Renominated by Governor Murphy "to succeed himself"; the start is the Senate's confirmation. Chairman since August 3, 2017, re-elected each year, most recently on December 17, 2026.
+    roles:
+    - role: director
+      title: Chairman
+      start: 2017-08-03
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/kevin-otoole.html
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_8-3-17.pdf
+    - https://newjerseyglobe.com/state-government/otoole-re-elected-port-authority-chairman-will-remain-through-sherrills-first-year/
+  - name: J. Christian Bollwage
+    seat: new-jersey
+    start: 2023-03-02
+    end: 2025-07-01
+    nominated: 2023-01-30
+    confirmed: 2023-02-27
+    expires: 2025-07-01
+    notes: Mayor of Elizabeth. Nominated "to replace Robert Menendez" for the rest of the term ending July 1, 2025.
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/christian-bollwage.html
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA%20Minutes%203-16-2023.pdf
+  - name: J. Christian Bollwage
+    seat: new-jersey
+    start: 2025-07-01
+    nominated: 2025-06-12
+    confirmed: 2025-06-30
+    expires: 2031-07-01
+    notes: Renominated "to succeed himself".
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/christian-bollwage.html
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/PA%20Minutes%207-24-25.pdf
+  - name: Fanny Cedeño
+    seat: new-jersey
+    start: 2025-12-22
+    nominated: 2025-12-08
+    confirmed: 2025-12-18
+    expires: 2027-07-01
+    notes: Confirmed "to replace Joseph Kelley" for the rest of the term ending July 1, 2027. First board meeting February 5, 2026.
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/fanny-cedeno.html
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA%20Minutes%202-5-26%20(Updated%202-26-26)%20(1).pdf
+  - name: George S. Helmy
+    seat: new-jersey
+    start: 2023-03-02
+    nominated: 2023-01-30
+    confirmed: 2023-02-27
+    expires: 2028-07-01
+    notes: Confirmed "to replace Dana Martinotti" for the term ending July 1, 2028. The minutes show Helmy absent from September to November 2024, while a U.S. Senator, and back from December 12, 2024.
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/george-helmy.html
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA%20Minutes%203-16-2023.pdf
+  - name: Joseph Kelley
+    seat: new-jersey
+    start: 2023-03-02
+    end: 2025-12-18
+    nominated: 2023-01-30
+    confirmed: 2023-02-27
+    expires: 2027-07-01
+    notes: Of Hoboken. Nominated "to replace Raymond Pocino" for the rest of the term ending July 1, 2027; Fanny Cedeño took this seat when Kelley moved to another.
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/joseph-kelley.html
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA%20Minutes%203-16-2023.pdf
+  - name: Joseph Kelley
+    seat: new-jersey
+    start: 2025-12-18
+    nominated: 2025-11-20
+    confirmed: 2025-12-18
+    expires: 2030-07-01
+    notes: Renominated "to replace Michelle Richardson", in the seat whose term ends July 1, 2030; the start is the Senate's confirmation.
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/joseph-kelley.html
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Kevin P. McCabe
+    seat: new-jersey
+    start: 2017-12-19
+    end: 2021-06-08
+    nominated: 2017-11-30
+    confirmed: 2017-12-07
+    notes: Of Metuchen. Nominated by Governor Christie "to replace the Honorable John J. Degnan".
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/kevin-mcCabe.html
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Kevin P. McCabe
+    seat: new-jersey
+    start: 2021-06-08
+    nominated: 2021-04-19
+    confirmed: 2021-06-03
+    expires: 2026-07-01
+    notes: Renominated by Governor Murphy "to replace David Steiner", for the term ending July 1, 2026, and serving on until a successor qualifies; none has been nominated.
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/kevin-mcCabe.html
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Jeffrey H. Lynford
+    seat: new-york
+    start: 2011-06-30
+    expires: 2019-07-01
+    notes: Appointed by Governor Cuomo in June 2011 (the start is the first meeting the minutes show, which welcomed the new commissioners) and reappointed in 2013 for the term ending June 30, 2019; serving until a successor qualifies. Vice Chairman since July 20, 2017, re-elected each year.
+    roles:
+    - role: deputy_director
+      title: Vice Chairman
+      start: 2017-07-20
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/jeffrey-lynford.html
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_MINUTES_6-30-11_GatthaO.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_-_7-20-17_CLGxPnk.pdf
+  - name: Leecia Eve
+    seat: new-york
+    start: 2017-07-12
+    expires: 2020-07-01
+    notes: Nominated by Governor Cuomo; joined the board July 12, 2017, for the term ending June 30, 2020; serving until a successor qualifies.
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/leecia-eve.html
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_-_7-20-17_CLGxPnk.pdf
+  - name: Gary LaBarbera
+    seat: new-york
+    start: 2017-06-30
+    expires: 2022-07-01
+    notes: Nominated by Governor Cuomo; joined the board June 30, 2017, for the term ending June 30, 2022; serving until a successor qualifies.
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/gary-laBarbera.html
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_-_7-20-17_CLGxPnk.pdf
+  - name: Winston C. Fisher
+    seat: new-york
+    start: 2023-06-29
+    expires: 2027-07-01
+    notes: Appointed by Governor Hochul and confirmed by the State Senate in June 2023 (the date isn't published), for the term ending June 30, 2027.
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/winston-fisher.html
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA%20Minutes%207-27-2023.pdf
+  - name: Elizabeth R. Fine
+    seat: new-york
+    start: 2024-06-13
+    expires: 2030-07-01
+    notes: Appointed by Governor Hochul, succeeding Steven M. Cohen, and confirmed by the State Senate by June 8, 2024 (the Governor's release that day), for the term ending June 30, 2030.
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/elizabeth-fine.html
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-1
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/PA%20Minutes%20%206-27-24.pdf
+  - name: Marie Therese Dominguez
+    seat: new-york
+    start: 2025-06-16
+    expires: 2029-07-01
+    notes: New York's Commissioner of Transportation. Appointed by Governor Hochul and confirmed by the State Senate by June 13, 2025 (the Governor's release that day), for the term ending June 30, 2029.
+    sources:
+    - https://www.panynj.gov/corporate/en/government-ethics/board-of-commissioners/marie-therese.html
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-2
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/PA%20Minutes%206-26-25.pdf
+- id: nynj-port-authority-executive-director
+  type: authority_executive
+  name: Port Authority Executive Director
+  selection: hired
+  appointed_by: nynj-port-authority-board
+  terms:
+  - name: Rick Cotton
+    start: 2017-08-14
+    end: 2026-02-09
+    notes: Elected by the board on August 3, 2017, to start August 14.
+    sources:
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA_Minutes_8-3-17.pdf
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA%20Minutes%202-5-26%20(Updated%202-26-26)%20(1).pdf
+  - name: Kathryn Garcia
+    start: 2026-02-09
+    basis: secondary
+    notes: Named by Governor Hochul on December 9, 2025, and elected by the board, all twelve commissioners in favor, on February 5, 2026, along with Jean Roehrenbeck, Governor Sherrill's choice, as deputy executive director. The start is from news reports.
+    sources:
+    - https://www.governor.ny.gov/news/governor-hochul-announces-senior-administration-appointments-0
+    - https://pacorpredevblobstorage.blob.core.windows.net/board-documents/uploads/documents/board-meeting-information/board-minutes-contract-authorizations/PA%20Minutes%202-5-26%20(Updated%202-26-26)%20(1).pdf
+    - https://www.panynj.gov/corporate/en/government-ethics/leadership/kathryn-garcia.html
+    - https://bloustein.rutgers.edu/why-this-political-deal-between-2-governors-matters-for-millions-of-new-jersey-and-new-york-commuters/

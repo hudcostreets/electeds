@@ -1,0 +1,37 @@
+area:
+  id: '36'
+  kind: state
+  name: New York
+  notes: Listed only for the officials who appoint or confirm members of bodies New York shares with New Jersey
+as_of: 2026-12-29
+basis: official
+sources:
+- https://www.governor.ny.gov/
+notes: |-
+  New York appoints half the Port Authority's board: its governor nominates six commissioners and the State Senate confirms them. This file has only those two offices, and the governors back to 2011 so that commissioners can be credited to the governor who chose them.
+offices:
+- id: 36-governor
+  type: governor
+  name: Governor of New York
+  terms:
+  - name: Andrew M. Cuomo
+    party: D
+    start: 2011-01-01
+    end: 2021-08-24
+    basis: official
+    notes: Three terms; resigned effective 11:59 p.m. on August 23, 2021.
+    sources:
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+  - name: Kathy Hochul
+    party: D
+    start: 2021-08-24
+    basis: official
+    notes: Lieutenant governor until Cuomo's resignation; elected in 2022, and re-elected on November 3, 2026 for the term beginning January 1, 2027.
+    sources:
+    - https://www.governor.ny.gov/news/photos-kathy-hochul-sworn-57th-governor-new-york-state
+    - https://nysl.nysed.gov/scandocs/nysgovernors.htm
+    - https://www.cityandstateny.com/politics/2026/11/hochul-cruises-reelection/417017/
+- id: 36-state-senate
+  type: state_senate
+  name: New York State Senate
+  members: 63

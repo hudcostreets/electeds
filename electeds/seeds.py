@@ -27,7 +27,7 @@ PERSON_ATTRS = (
 )
 
 FILE_KEYS = {"area", "as_of", "basis", "sources", "notes", "areas", "offices"}
-AREA_KEYS = {"id", "kind", "name", "parent", "geoid", "boundary_url", "boundary_current", "start", "end", "notes"}
+AREA_KEYS = {"id", "kind", "name", "parent", "geoid", "boundary_url", "boundary_current", "start", "end", "notes", "covers"}
 APPOINTMENT_KEYS = {"selection", "appointed_by", "confirmed_by", "ex_officio"}  # on an office, for each of its seats; or on a seat
 OFFICE_KEYS = {"id", "type", "name", "members", "seats", "terms"} | APPOINTMENT_KEYS
 SEAT_KEYS = {"id", "label", "area", "members"} | APPOINTMENT_KEYS
@@ -67,6 +67,8 @@ class Area:
     start: str | None = None  # an old map's districts: the day officials elected on it took office
     end: str | None = None  # the day the next map's did
     notes: str | None = None
+    covers: tuple[str, ...] = ()  # areas wholly inside it, for one with no boundary to compute that from
+
 
     def active(self, at: str) -> bool:
         return (self.start is None or self.start <= at) and (self.end is None or at < self.end)
@@ -221,6 +223,10 @@ def _area(d: dict, default_parent: str | None, where: str, errors: list[str]) ->
     end = _ymd(d.get("end"), f"{where}: end", errors)
     if start and end and not start < end:
         errors.append(f"{where}: start {start} is not before end {end}")
+    covers = d.get("covers") or []
+    if not isinstance(covers, list):
+        errors.append(f"{where}: covers is not a list")
+        covers = []
     return Area(
         id=str(d["id"]),
         kind=d["kind"],
@@ -232,6 +238,7 @@ def _area(d: dict, default_parent: str | None, where: str, errors: list[str]) ->
         start=start,
         end=end,
         notes=d.get("notes"),
+        covers=tuple(str(c) for c in covers),
     )
 
 
@@ -482,10 +489,28 @@ def _check_ex_officio(seeds: Seeds, errors: list[str]) -> None:
             errors.append(f"term {t.person_id} @ {t.seat_id}: an ex officio seat's holder must hold {office!r} for the whole term")
 
 
+def _check_roles(seeds: Seeds, errors: list[str]) -> None:
+    """A role belongs to a person and an office, not to one of their terms: one held across a reappointment is written
+    once, so two of the same role at once is a mistake."""
+    seen: dict[tuple, list[Role]] = {}
+    for r in seeds.roles:
+        k = (r.person_id, r.office_id, r.role, r.title)
+        lo = r.start or r.observed
+        for o in seen.get(k, []):
+            o_lo = o.start or o.observed
+            if (lo is None or o.end is None or lo < o.end) and (o_lo is None or r.end is None or o_lo < r.end):
+                errors.append(f"role {r.title or r.role!r} of {r.person_id} on {r.office_id}: recorded twice for the same dates")
+        seen.setdefault(k, []).append(r)
+
+
 def check(seeds: Seeds, errors: list[str]) -> None:
     for a in seeds.areas.values():
         if a.parent_id is not None and a.parent_id not in seeds.areas:
             errors.append(f"area {a.id!r}: parent {a.parent_id!r} not defined")
+    for a in seeds.areas.values():
+        for c in a.covers:
+            if c not in seeds.areas:
+                errors.append(f"area {a.id!r}: covers {c!r}, which isn't defined")
     if not errors:  # a path needs every ancestor
         by_path: dict[str, str] = {}
         for a in seeds.areas.values():
@@ -508,6 +533,7 @@ def check(seeds: Seeds, errors: list[str]) -> None:
         if t.appointed_by is not None and t.appointed_by not in seeds.offices:
             errors.append(f"term {t.person_id} @ {t.seat_id}: appointed_by {t.appointed_by!r} is not an office")
     _check_ex_officio(seeds, errors)
+    _check_roles(seeds, errors)
     for t in seeds.terms:  # a seat on an old map's district can only be held while that map was in use
         seat = seeds.seats.get(t.seat_id)
         a = seat and seeds.areas.get(seat.area_id)

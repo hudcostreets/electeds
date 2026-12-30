@@ -88,3 +88,13 @@ test('officialsCsv: appointees, after the elected offices of their level; an act
     'state,Attorney General of New Jersey,,Jennifer Davenport,D,,2026-01-20,,,,,,,,https://electeds.hccs.dev/people/jennifer-davenport,appointed',
   ])
 })
+
+test('officialsCsv: a body New Jersey shares with New York is interstate', () => {
+  const port: AreaRef = { id: 'nynj-port-district', name: 'Port District', path: 'port-district' }
+  const board = term('Kevin J. O\'Toole', { type: 'authority_board', jurisdiction: port }, 'New Jersey', { start: '2025-12-18', since: '2017-07-02' })
+  const transit = term('Kiabi D. Carson', { type: 'authority_board', jurisdiction: nj }, 'Public member', { start: '2023-02-08' })
+  expect(rows(officialsCsv([board, transit], '2026-12-28', '2026-12-28')).slice(1, -1).map(r => r.split(',').slice(0, 4).join(','))).toEqual([
+    'state,authority_board,Public member,Kiabi D. Carson',
+    'interstate,authority_board,New Jersey,Kevin J. O\'Toole',
+  ])
+})
