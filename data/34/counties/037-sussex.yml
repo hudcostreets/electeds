@@ -92,3 +92,20 @@ offices:
     - https://www.sussex.nj.us/DocumentCenter/View/3067/Nov-7-2023-GE-OFFICIAL-summary-rpt-with-write-ins-suppressed-PDF
     - https://en.wikipedia.org/wiki/Gary_R._Chiusano
     notes: Assembly member 2008–2013. Appointed in Feb 2013 (the date is Wikipedia’s); elected Nov 2013; re-elected 2018 and 2023 (unopposed).
+- id: 34037-prosecutor
+  type: county_prosecutor
+  name: Sussex County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Daniel M. Perez
+    start: 2026-02-02
+    nominated: 2025-12-22
+    confirmed: 2026-01-12
+    basis: secondary
+    notes: Sworn in February 2, 2026 (possibly a ceremony after an earlier oath), succeeding Acting Prosecutor Sahil K. Kabse; the office had acting leadership from 2022. His five-year term ends about early 2031.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://wrnjradio.com/daniel-m-perez-sworn-in-as-sussex-county-prosecutor/
+    - https://njoag.gov/?p=149164

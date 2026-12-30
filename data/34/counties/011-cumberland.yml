@@ -109,3 +109,20 @@ offices:
     sources:
     - https://cumberlandcountynj.gov/surrogate-history
     notes: '"Skip" Luisi. Elected Nov 2023, succeeding Douglas M. Rainear. Start is the statutory date (N.J.S.A. 2B:14-1).'
+- id: 34011-prosecutor
+  type: county_prosecutor
+  name: Cumberland County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Jennifer Webb-McRae
+    start: 2010-01-11
+    nominated: 2022-05-16
+    confirmed: 2023-12-21
+    basis: official
+    notes: Nominated by Governor Corzine and confirmed January 11, 2010 (the start here; her swearing-in date wasn’t found), the county’s first woman and first African American prosecutor. Reappointed by Governor Christie (confirmed December 19, 2016) and Governor Murphy; sworn in for her third term in January 2024. President of the National District Attorneys Association from July 2026.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.ndaa.org/news/ndaa-elects-jennifer-webb-mcrae-as-next-president
+    - https://frontrunnernewjersey.com/2024/01/25/cumberland-county-prosecutor-jennifer-webb-mcrae-named-to-historic-3rd-term/

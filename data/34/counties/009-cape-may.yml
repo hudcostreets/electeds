@@ -83,3 +83,19 @@ offices:
     - https://capemaycountynj.gov/545/Surrogate
     - https://seaislenews.com/news/2023/jul/06/e-marie-hayes-is-new-cape-may-county-surrogate
     notes: 'Former county commissioner. Appointed by the Governor with the Senate’s consent after Dean Marcolongo became a judge; elected Nov 2023. Her term ends at the end of 2027 or 2028: sources differ.'
+- id: 34009-prosecutor
+  type: county_prosecutor
+  name: Cape May County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Jeffrey H. Sutherland
+    start: 2017-12-21
+    nominated: 2022-11-21
+    confirmed: 2023-12-21
+    basis: official
+    notes: First nominated by Governor Christie and confirmed December 7, 2017. He served about a year past that term before the Senate confirmed his renomination; the second term ends about December 2028.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://njoag.gov/?p=48918

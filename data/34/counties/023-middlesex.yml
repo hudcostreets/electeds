@@ -83,3 +83,19 @@ offices:
     - https://newjerseyglobe.com/local/cortes-sworn-in-as-new-middlesex-surrogate/
     - https://newjerseyglobe.com/local/middlesex-democrats-sweep-county-elections-extending-35-year-winning-streak/
     notes: Appointed by the Governor after Kevin Hoagland retired; confirmed 2021-03-25, sworn in the next day. Elected Nov 2021; re-elected Nov 2026.
+- id: 34023-prosecutor
+  type: county_prosecutor
+  name: Middlesex County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Linda Estremera
+    start: 2025-12-31
+    nominated: 2025-12-08
+    confirmed: 2025-12-22
+    basis: secondary
+    notes: Succeeded Yolanda Ciccone, who retired at the end of 2025; the county’s first Latina prosecutor. Ceremonially sworn in February 20, 2026. Her five-year term ends about December 2030.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://patch.com/new-jersey/eastbrunswick/middlesex-county-swears-its-1st-latina-prosecutor

@@ -177,3 +177,20 @@ offices:
     - https://essexregisternj.gov/about-the-register/
     - https://newjerseyglobe.com/local/essex/democrats-win-in-essex-sheriff-and-register-of-deeds-races/
     notes: Elected Nov 2019, succeeding Dana Rone; re-elected Nov 2024.
+- id: 34013-prosecutor
+  type: county_prosecutor
+  name: Essex County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Theodore N. Stephens II
+    start: 2018-09-04
+    nominated: 2024-01-25
+    confirmed: 2024-02-12
+    basis: official
+    notes: Acting prosecutor from September 4, 2018. Governor Murphy sent his nomination to the Senate in 2018, 2020 and 2022 without a vote; it was confirmed in 2024, and he was sworn in for a five-year term on February 16, 2024.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://njecpo.org/the-prosecutor/
+    - https://njecpo.org/2024/02/20/

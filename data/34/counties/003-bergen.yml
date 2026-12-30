@@ -101,3 +101,19 @@ offices:
     - https://media.newjerseyglobe.com/wp-content/uploads/2026/11/17151831/Bergen-2026-Results-All-Contests-17Nov26.pdf
     - https://newjerseyglobe.com/local/ex-oakland-mayor-seeking-support-for-bergen-surrogate/
     notes: Former mayor of Oakland. Won the open seat in Nov 2026, 192,538 to 115,139 (unofficial). Start is the statutory date (N.J.S.A. 2B:14-1). She may have been sworn in once the result was certified, for the rest of 2026; not confirmed.
+- id: 34003-prosecutor
+  type: county_prosecutor
+  name: Bergen County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Mark Musella
+    start: 2019-05-20
+    nominated: 2024-01-25
+    confirmed: 2024-03-18
+    basis: official
+    notes: First nominated by Governor Murphy and confirmed May 13, 2019; renominated, and confirmed for a second five-year term in March 2024.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.bcpo.net/meet-the-prosecutor/

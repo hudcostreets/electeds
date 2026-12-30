@@ -201,3 +201,20 @@ offices:
     - https://hudsoncountyregister.org/jeffrey-dublin/
     - https://newjerseyglobe.com/local/hudson-democrats-extend-states-longest-countywide-winning-strea/
     notes: Freeholder 2004–2014. Elected Nov 2021; re-elected Nov 2026 over Qamar Raza (R). Start is the statutory date (N.J.S.A. 40A:9-83).
+- id: 34017-prosecutor
+  type: county_prosecutor
+  name: Hudson County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Wayne L. Mello
+    start: 2025-07-31
+    nominated: 2025-12-22
+    confirmed: 2026-01-12
+    basis: official
+    notes: Named acting prosecutor by Attorney General Platkin when Esther Suarez retired; sworn in on January 14, 2026, after the Senate confirmed him. His five-year term ends about January 2031.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.njoag.gov/attorney-general-platkin-announces-new-acting-prosecutor-to-lead-hudson-county-prosecutors-office/
+    - https://pub.njleg.gov/publications/legislative-digest/011226.htm

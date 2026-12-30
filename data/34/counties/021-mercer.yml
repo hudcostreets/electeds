@@ -96,3 +96,19 @@ offices:
     - https://www.njcourts.gov/ht/node/976826
     - https://newjerseyglobe.com/local/democrats-sweep-mercer-county/
     notes: First elected 1996; re-elected to a seventh term in Nov 2026. Start is the statutory date (N.J.S.A. 2B:14-1).
+- id: 34021-prosecutor
+  type: county_prosecutor
+  name: Mercer County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Janetta D. Marbrey
+    start: 2024-12-20
+    nominated: 2024-12-12
+    confirmed: 2024-12-19
+    basis: secondary
+    notes: Succeeded Acting Prosecutor Theresa Hilton. Ceremonially sworn in January 23, 2025. Her five-year term ends about December 2029.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://princetoninfo.com/?p=317683

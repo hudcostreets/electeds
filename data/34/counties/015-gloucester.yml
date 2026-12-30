@@ -86,3 +86,20 @@ offices:
     - https://gloucestercountynj.gov/directory.aspx?EID=65
     - https://www.njcourts.gov/ht/node/976826
     notes: Joe Chila. Elected 2018; re-elected 2023. Start is the statutory date (N.J.S.A. 2B:14-1).
+- id: 34015-prosecutor
+  type: county_prosecutor
+  name: Gloucester County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Andrew B. Johns
+    start: 2025-06-05
+    nominated: 2025-05-12
+    confirmed: 2025-06-02
+    basis: secondary
+    notes: Succeeded Acting Prosecutor Elizabeth Vogelsong-Parvin. His five-year term ends about June 2030.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://thenjsentinel.com/andrew-b-johns-sworn-in-as-gloucester-county-prosecutor/
+    - https://www.njoag.gov/ag-platkin-appoints-leader-of-dcjs-human-trafficking-unit-as-acting-gloucester-county-prosecutor/

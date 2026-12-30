@@ -86,3 +86,22 @@ offices:
     - https://www.morrissurrogate.com/Surrogate-News/Morris-County-Surrogate-Heather-Darling-Sworn-In-for-Second-Term
     - https://newjerseyglobe.com/local/morris-gop-holds-onto-four-countywide-offices/
     notes: Former freeholder. Elected 2019; re-elected 2024. Start is the statutory date (N.J.S.A. 2B:14-1).
+- id: 34027-prosecutor
+  type: county_prosecutor
+  name: Morris County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Robert J. Carroll
+    start: 2020-10-14
+    nominated: 2021-04-26
+    confirmed: 2021-06-30
+    expires: 2026-07-09
+    basis: official
+    notes: Acting prosecutor from October 14, 2020; formally sworn in July 9, 2021. His five-year term ran out in mid-2026 (the date here counts from his swearing-in). Governor Sherrill renominated him on October 15, 2026; the Senate hasn’t acted yet.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.morriscountynj.gov/Morris-County-News/Robert-J.-Carroll-of-Roseland-Appointed-Acting-Morris-County-Prosecutor
+    - https://www.morriscountynj.gov/Morris-County-News/Robert-J.-Carroll-Formally-Sworn-In-As-Morris-County-Prosecutor
+    - https://www.nj.gov/governor/news/2026/20261015c.shtml

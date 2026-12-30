@@ -69,3 +69,20 @@ offices:
     - https://newjerseyglobe.com/campaigns/warren-republicans-including-mike-doherty-win-four-countywide-offices/
     - https://en.wikipedia.org/wiki/Michael_J._Doherty
     notes: State Senator until 2022-11-30. Elected Nov 2022 to the seat Kevin O’Neill held until he died. The county gives 2022-12-01 as his first day; Wikipedia, 2022-11-30.
+- id: 34041-prosecutor
+  type: county_prosecutor
+  name: Warren County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Jessica L. Cardone
+    start: 2024-09-30
+    nominated: 2024-09-19
+    confirmed: 2025-12-22
+    basis: secondary
+    notes: Acting prosecutor from September 30, 2024; the county’s first woman prosecutor. Took office as prosecutor January 5, 2026, after the Senate confirmed her. Her five-year term ends about January 2031.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://wrnjradio.com/?p=152433
+    - https://newjerseyglobe.com/local/cardone-sworn-in-as-warren-county-prosecutor/

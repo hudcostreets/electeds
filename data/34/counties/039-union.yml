@@ -98,3 +98,19 @@ offices:
     - https://ucnj.org/press-releases/public-info/2022/12/01/christopher-hudak-sworn-in-as-new-union-county-surrogate/
     - https://newjerseyglobe.com/local/union-democrats-hold-four-countywide-offices/
     notes: Former county commissioner. Appointed by the Governor to finish James S. LaCorte’s term (LaCorte died in 2021); elected Nov 2022. Sworn in by 2022-12-01, the county’s release.
+- id: 34039-prosecutor
+  type: county_prosecutor
+  name: Union County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: William A. Daniel
+    start: 2021-07-14
+    nominated: 2025-11-24
+    confirmed: 2025-12-18
+    basis: secondary
+    notes: First nominated by Governor Murphy and confirmed June 21, 2021; sworn in July 14 or 15, 2021 (sources differ). Renominated and confirmed for a second five-year term in December 2025.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://newjerseyglobe.com/fr/murphy-launches-final-nominations-push-as-time-dwindles/

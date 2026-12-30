@@ -10,7 +10,7 @@ import { HoverCard } from 'tk-tooltip'
 import { inUse, sameMap } from '../../../src/areas'
 import { DISTRICTS, KIND } from '../../../src/kinds'
 import { around, bounds, pathD, projector } from '../../../src/og/shapes'
-import { elected, fmtDate, listed, personTitle, sortTerms, status, tenure, termDates } from '../../../src/terms'
+import { elected, fmtDate, listed, personTitle, roleTitle, sortTerms, status, tenure, termDates } from '../../../src/terms'
 import type { AreaRef, AreaResponse, Overlap, PersonRef, Term } from '../../../src/types'
 import { areaQuery, personQuery, useArea, useAreas, usePerson, useShapes } from '../lib/api'
 import { groupBy } from '../lib/group'
@@ -60,14 +60,14 @@ function when(t: Term): string {
 function TermLine({ term }: { term: Term }) {
   // A board's mayor is titled so (`personTitle`), and dated so (`when`).
   const mayor = mayorRole(term)
-  const roles = term.roles.filter(r => r !== mayor && status(r) === 'current' && (r.title ?? r.role))
+  const roles = term.roles.filter(r => r !== mayor && status(r) === 'current' && roleTitle(r))
   return (
     <div className="term">
       <div>{personTitle(term)}</div>
       <div className="muted">{when(term)}</div>
       {roles.map(r => (
-        <div key={r.title ?? r.role} className="muted">
-          <span className="role">{r.title ?? r.role}</span>{r.start_date && ` since ${fmtDate(r.start_date)}`}
+        <div key={roleTitle(r)} className="muted">
+          <span className="role">{roleTitle(r)}</span>{r.start_date && ` since ${fmtDate(r.start_date)}`}
         </div>
       ))}
     </div>

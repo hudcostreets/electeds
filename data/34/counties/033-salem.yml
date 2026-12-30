@@ -92,3 +92,21 @@ offices:
     - https://salemcountyclerk.org/wp-content/uploads/2025/11/Official-Election-Summary-Report-min.pdf
     - https://www.salemcountynj.gov/wp-content/uploads/2026/01/Minutes-1-7-26-Reorg-mtg-Approved_Optimized.pdf
     notes: '"Mickey" Ostrum, a county commissioner until he took this office. Elected Nov 2025, 12,500 to 9,558, succeeding Nicki Burke. Start is the statutory date (N.J.S.A. 2B:14-1). He took the oath 2026-01-07.'
+- id: 34033-prosecutor
+  type: county_prosecutor
+  name: Salem County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Kristin J. Telsey
+    start: 2021-09-01
+    nominated: 2021-12-09
+    confirmed: 2021-12-20
+    basis: official
+    notes: Acting prosecutor from September 1, 2021, then confirmed. Her five-year term ends about the turn of 2027. Governor Sherrill renominated her on November 30, 2026; the Senate hasn’t acted yet.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.salemcountyprosecutor.org/wp-content/uploads/2025/12/2021-Annual-Report-min.pdf
+    - https://www.salemcountyprosecutor.org/about-the-scpo/
+    - https://www.nj.gov/governor/news/2026/20261130a.shtml

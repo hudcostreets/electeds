@@ -118,11 +118,18 @@ export function personTitles(terms: Term[], at = today()): string {
 export const personParty = (terms: Term[], at = today()): string | null =>
   sortTerms(terms, at).find(t => t.party)?.party ?? null
 
+const ROLE_TITLES: Record<string, string> = {
+  director: 'Director', deputy_director: 'Deputy Director', mayor: 'Mayor', deputy_mayor: 'Deputy Mayor',
+}
+
+/** What to call an officer role: its own title ("Chair"), else its normalized role's ("Deputy Director"). */
+export const roleTitle = (r: Role): string => r.title ?? (r.role ? ROLE_TITLES[r.role] ?? r.role : '')
+
 /** Titles of the officer roles in effect while `at`: "Chair", "Mayor". */
 export function roleTitles(roles: Role[], at = today()): string[] {
   return roles
     .filter(r => status(r, at) === 'current')
-    .map(r => r.title ?? r.role ?? '')
+    .map(roleTitle)
     .filter(Boolean)
 }
 

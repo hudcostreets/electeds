@@ -82,3 +82,19 @@ offices:
     - https://www.burlingtoncountynj.gov/DocumentCenter/View/26254/2026-General-Election-Election-Summary-Report-PDF
     - https://newjerseyglobe.com/campaigns/democrats-complete-another-burlington-county-sweep-extending-control-of-county-government/
     notes: Former mayor of Burlington Township. Elected Nov 2021; re-elected Nov 2026, 111,752 to 54,843 (county summary report, 2026-11-18). Start is the statutory date (N.J.S.A. 2B:14-1).
+- id: 34005-prosecutor
+  type: county_prosecutor
+  name: Burlington County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: LaChia L. Bradshaw
+    start: 2022-06-01
+    nominated: 2022-05-16
+    confirmed: 2022-06-29
+    basis: secondary
+    notes: Acting prosecutor from June 1, 2022; sworn in for a five-year term on July 11, 2022, ending about July 2027.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://patch.com/new-jersey/cinnaminson/woman-makes-history-burlington-county

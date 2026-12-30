@@ -77,3 +77,20 @@ offices:
     - https://newjerseyglobe.com/local/somerset/democrats-projected-to-win-full-control-in-somerset/
     - https://patch.com/new-jersey/bridgewater/2025-election-results-certified-see-how-bridgewater-voted
     notes: '"Tina" Jalloh. Unseated Frank Bruno (R) in Nov 2020; re-elected Nov 2025, 78,048 to 55,814 (certified). Start is the statutory date (N.J.S.A. 2B:14-1).'
+- id: 34035-prosecutor
+  type: county_prosecutor
+  name: Somerset County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: John P. McDonald
+    start: 2022-07-01
+    nominated: 2022-06-09
+    confirmed: 2022-06-29
+    basis: official
+    notes: Succeeded Acting Prosecutor Annmarie Taggart. His five-year term ends about July 2027.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://police.bridgewaternj.gov/departments/press/247-may-9-2026-police-standoff-results-in-bridgewater-arrest
+    - https://patch.com/new-jersey/bridgewater/new-prosecutor-takes-helm-somerset-county

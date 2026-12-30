@@ -78,6 +78,12 @@ test('roleTitles: only those in effect', () => {
   expect(roleTitles([role('Chair', null, '2027-01-01'), role('Vice Chair', '2027-01-01', null)], '2026-12-19')).toEqual(['Chair'])
 })
 
+test('roleTitles: a role with no title of its own goes by its normalized role’s', () => {
+  const untitled = (role: string): Role => ({ role, title: null, ...dates('2026-01-01', null) })
+  expect(roleTitles([untitled('deputy_director'), { ...untitled('director'), title: 'Chair' }, untitled('mayor')], '2026-12-19'))
+    .toEqual(['Deputy Director', 'Chair', 'Mayor'])
+})
+
 const area = { id: 'x', name: 'X', path: 'x' }
 const term = (name: string, type: string, label: string, members: number, start: string, roles: Role[] = []): Term => ({
   id: 0, person: { id: name, name, last_name: name, headshot_url: null }, title: `X Commissioner, ${label}`, party: null, basis: 'official', notes: null, roles, ...dates(start, null),

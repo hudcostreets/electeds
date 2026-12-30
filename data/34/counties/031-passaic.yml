@@ -104,3 +104,20 @@ offices:
     - https://newjerseyglobe.com/local/bartlett-wins-in-passaic-gop-picks-up-one-county-commissioner-seat/
     - https://newjerseyglobe.com/local/passaic-democrats-win/
     notes: Elected Nov 2021 (52,345 to 50,689), succeeding Bernice Toledo; re-elected Nov 2026. Start is the statutory date (N.J.S.A. 2B:14-1).
+- id: 34031-prosecutor
+  type: county_prosecutor
+  name: Passaic County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Camelia M. Valdes
+    start: 2009-06-25
+    nominated: 2015-06-15
+    confirmed: 2015-06-25
+    expires: 2020-06-25
+    basis: official
+    notes: Nominated by Governor Corzine and confirmed June 25, 2009 (the start here; her swearing-in date wasn’t found), and reappointed by Governor Christie in 2015. That term ran out in mid-2020 (the date here counts from her confirmation). Governor Murphy renominated her in 2021 and 2022, but the Senate never took the nominations up.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.rlsmedia.com/article/orange-nj-man-charged-deadly-route-21-crash-near-passaic-school

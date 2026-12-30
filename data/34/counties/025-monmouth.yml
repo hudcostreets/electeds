@@ -95,3 +95,20 @@ offices:
     sources:
     - https://newjerseyglobe.com/local/how-democrats-turned-monmouth-county-blue-for-the-first-time-in-18-years/
     notes: Won Nov 2026, 121,239 to 113,638 (unofficial). Start is the statutory date (N.J.S.A. 2B:14-1).
+- id: 34025-prosecutor
+  type: county_prosecutor
+  name: Monmouth County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Raymond S. Santiago
+    start: 2022-10-07
+    nominated: 2022-09-22
+    confirmed: 2022-11-21
+    basis: official
+    notes: Sworn in as acting prosecutor October 7, 2022, then confirmed. His five-year term ends about November 2027.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.visitmonmouth.com/PressDetail.aspx?ID=3596
+    - https://mcponj.org/government/about_the_office/meet_the_prosecutor.php

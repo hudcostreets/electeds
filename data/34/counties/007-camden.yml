@@ -83,3 +83,21 @@ offices:
     - https://camdencounty.com/contact/surrogate-michelle-gentek-mayer
     - https://newjerseyglobe.com/local/democrats-retain-camden-county-offices/
     notes: Elected Nov 2015; re-elected 2020 and 2025. Sworn in January 2016 (the county); start is the statutory date (N.J.S.A. 2B:14-1).
+- id: 34007-prosecutor
+  type: county_prosecutor
+  name: Camden County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Grace C. MacAulay
+    start: 2022-01-06
+    nominated: 2021-12-09
+    confirmed: 2021-12-20
+    basis: official
+    notes: Acting prosecutor from December 2021; sworn in January 6, 2022. Her five-year term ends about the turn of 2027. Governor Sherrill renominated her on November 30, 2026; the Senate hasn’t acted yet.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://camdencounty.com/contact/prosecutor-jill-s-mayer
+    - https://www.nj.gov/governor/news/2026/20261130a.shtml
+    - https://patch.com/new-jersey/gloucestertownship/grace-macaulay-named-permanent-camden-county-prosecutor

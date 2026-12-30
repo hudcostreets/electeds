@@ -1,5 +1,5 @@
 /** An area's officials, by office and seat, on a given date. */
-import { appointment, elected, fmtDate, listed, sortTerms, status, tenure } from '../../../src/terms'
+import { appointment, elected, fmtDate, listed, roleTitle, sortTerms, status, tenure } from '../../../src/terms'
 import type { Role } from '../../../src/types'
 import type { Term } from '../../../src/types'
 import { groupBy } from '../lib/group'
@@ -17,7 +17,7 @@ export function Tenure({ term, at }: { term: Term, at: string }) {
       content={(
         <>
           <div>{term.title} since {fmtDate(since)}</div>
-          {roles.map(r => <div key={r.title ?? r.role}>{r.title ?? r.role} since {fmtDate(r.start_date!)}</div>)}
+          {roles.map(r => <div key={roleTitle(r)}>{roleTitle(r)} since {fmtDate(r.start_date!)}</div>)}
         </>
       )}
     >
@@ -28,7 +28,7 @@ export function Tenure({ term, at }: { term: Term, at: string }) {
 
 /** An officer role ("Chair"), with when it began in its tip, if known. */
 export function RoleBadge({ role }: { role: Role }) {
-  const title = role.title ?? role.role
+  const title = roleTitle(role)
   const badge = <span className="role">{title}</span>
   return role.start_date ? <Tooltip content={`${title} since ${fmtDate(role.start_date)}`}>{badge}</Tooltip> : badge
 }
@@ -72,7 +72,7 @@ function Row({ term, at, seat }: { term: Term, at: string, seat: boolean }) {
       )}
       <span className="who">
         <PersonLink person={person} /> <Party party={party} />
-        {roles.filter(r => status(r, at) === 'current' && (r.title ?? r.role)).map(r => <RoleBadge key={r.title ?? r.role} role={r} />)}
+        {roles.filter(r => status(r, at) === 'current' && roleTitle(r)).map(r => <RoleBadge key={roleTitle(r)} role={r} />)}
         <Appointed term={term} at={at} />
       </span>
       <Dates term={term} at={at} />

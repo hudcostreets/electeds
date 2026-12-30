@@ -74,3 +74,21 @@ offices:
     - https://www.njcourts.gov/ht/node/976826
     - https://newjerseyglobe.com/local/gop-wins-county-offices-in-cape-may-hunterdon-monmouth-ocean-salem-sussex-warren-counties/
     notes: Elected Nov 2023, succeeding Susan J. Hoffman. Start is the statutory date (N.J.S.A. 2B:14-1).
+- id: 34019-prosecutor
+  type: county_prosecutor
+  name: Hunterdon County Prosecutor
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Renée M. Robeson
+    start: 2021-07-01
+    nominated: 2021-04-26
+    confirmed: 2021-06-24
+    expires: 2026-07-01
+    basis: official
+    notes: Her five-year term ran out in mid-2026 (the date here counts from her swearing-in). Governor Sherrill renominated her on October 15, 2026, and the Judiciary Committee approved her on December 10; the full Senate hasn’t voted yet.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.nj.gov/governor/news/2026/20261015c.shtml
+    - https://pub.njleg.gov/publications/legislative-digest/121026.htm
