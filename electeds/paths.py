@@ -1,6 +1,7 @@
 """Area page paths: `nj`, `nj/hudson`, `nj/hudson/jersey-city/ward-e`.
 
-Derived from names (a state's is its postal abbreviation), so they're stored in D1 but not in the seeds.
+Derived from names (a state's is its postal abbreviation, and two states' together are theirs: `ny-nj`), so they're
+stored in D1 but not in the seeds.
 """
 
 from __future__ import annotations
@@ -44,6 +45,8 @@ def area_path(areas: dict[str, Area], area_id: str) -> str:
     area = areas[area_id]
     if area.kind == "state":
         return STATES[area.id]
+    if area.kind == "states":  # New York and New Jersey: `ny-nj`, its states' in the order it lists them
+        return "-".join(STATES[c] for c in area.covers)
     name = area.name
     if area.kind == "county":
         name = name.removesuffix(" County")

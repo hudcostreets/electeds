@@ -9,6 +9,7 @@ export const KIND: Record<string, string> = {
   legislative_district: 'Legislative district',
   congressional_district: 'Congressional district',
   port_district: 'Port District',
+  states: 'Two states',
 }
 
 export const KIND_PLURAL: Record<string, string> = {
@@ -31,5 +32,5 @@ export const STATE_DISTRICTS = ['congressional_district', 'legislative_district'
 /** Districts that cross the lines of the places in them; a ward is part of one town. The Port District crosses states. */
 export const DISTRICTS = ['commissioner_district', ...STATE_DISTRICTS, 'port_district']
 
-/** An area New Jersey shares with New York (the Port District), whose seeds are in `data/nynj/`. */
-export const interstate = (id: string) => id.startsWith('nynj-')
+/** An area New Jersey shares with New York (the two states together, the Port District), whose seeds are in `data/nynj/`. */
+export const interstate = (id: string) => id === 'nynj' || id.startsWith('nynj-')

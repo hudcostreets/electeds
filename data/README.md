@@ -75,7 +75,8 @@ Seats are elected unless their office (or the seat itself) says otherwise:
   type: attorney_general
   name: Attorney General of New Jersey
   selection: appointed          # elected (default) | appointed | ex_officio | hired
-  appointed_by: 34-governor     # the office whose holder fills the seat (for `hired`, the board that hires)
+  appointed_by: 34-governor     # the office whose holder fills the seat (for `hired`, the board that hires); on a
+                                # seat, `null`: someone outside the database, whom the seat's label names (Amtrak)
   confirmed_by: 34-state-senate # the body that must consent; omit if none
   terms:
   - name: Jennifer Davenport
@@ -88,7 +89,7 @@ Two more kinds of seat, for authorities' boards (`data/34/authorities/<slug>.yml
 - `selection: ex_officio`, `ex_officio: 34-transportation-commissioner`: held by whoever holds that office. Its terms are listed like any other (so they can carry roles, like a board's chair), and the check requires that the holder hold that office for the whole term.
 - `selection: hired`, `appointed_by: 34-nj-transit-board`: a chief executive the board chooses.
 
-Bodies New Jersey shares with New York are in `data/nynj/<slug>.yml`. The Port Authority's area is the Port District (`kind: port_district`, no parent), whose outline `electeds boundaries` computes from the compact's points; and its seats are `new-jersey` and `new-york`, six each, appointed by each state's governor with its senate's consent. New York (`36/state.yml`) has only the offices that appoint or confirm them: its governor, with the governors back to 2011, and the State Senate, which has no terms here.
+Bodies New Jersey shares with New York are in `data/nynj/<slug>.yml`. One with no district, the Gateway Development Commission, is listed for both states together: area `nynj` (`kind: states`, path `ny-nj`), which `covers` both. The Port Authority's area is the Port District (`kind: port_district`, no parent), whose outline `electeds boundaries` computes from the compact's points; and its seats are `new-jersey` and `new-york`, six each, appointed by each state's governor with its senate's consent. New York (`36/state.yml`) has only the offices that appoint or confirm members of the shared bodies: its governor, with the governors back to 2011; its Commissioner of Transportation, who appoints the Gateway Development Commission's New York members; and the State Senate, which has no terms here.
 
 A role belongs to a person and an office, not to one of their terms: one held across a reappointment (a chairman renominated "to succeed himself") is written once, on either term, and the check rejects the same role twice at once.
 

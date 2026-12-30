@@ -240,6 +240,25 @@ def test_board(tmp_path):
     ]
 
 
+def test_appointed_outside(tmp_path):
+    """`appointed_by: null` on a seat: appointed by someone outside the database (Amtrak); only an appointed seat says so."""
+    outside = "      - id: amtrak\n        label: Amtrak\n        selection: appointed\n        appointed_by: null\n"
+    board = BOARD.replace("      terms:\n      - name: Priya Jain\n        seat:", f"{outside}      terms:\n      - name: Pat Coscia\n        seat: amtrak\n        start: 2021-03-05\n      - name: Priya Jain\n        seat:")
+    seeds = load(write(tmp_path, {"34/state.yml": APPOINTED, "34/authorities/transit.yml": board}))
+    assert seeds.seats["34-transit-board-amtrak"] == Seat(
+        "34-transit-board-amtrak", "34-transit-board", "34", "Amtrak", 1, "appointed", None, None, None,
+    )
+    assert [(t.person_id, t.appointer_id) for t in seeds.terms if t.seat_id == "34-transit-board-amtrak"] == [("pat-coscia", None)]
+
+    elected = board.replace("        selection: appointed\n        appointed_by: null\n", "        appointed_by: null\n")
+    with pytest.raises(SeedError) as e:
+        load(write(tmp_path, {"34/state.yml": APPOINTED, "34/authorities/transit.yml": elected}))
+    assert e.value.errors == [
+        f"{tmp_path}/34/authorities/transit.yml: office '34-transit-board' seat 'amtrak': "
+        "an appointed or hired seat names who fills it (`appointed_by`), and only such a seat does",
+    ]
+
+
 def test_ex_officio_holder(tmp_path):
     """An ex officio seat's holder must hold its office for the whole term, and a seat names that office only if ex officio."""
     board = BOARD.replace("      - name: Priya Jain\n        seat: commissioner\n        start: 2026-01-20",
@@ -289,31 +308,39 @@ def test_role_once(tmp_path):
     seeds = load(write(tmp_path, {"34/state.yml": APPOINTED, "34/authorities/transit.yml": BOARD.replace(carson, once)}))
     assert [(r.person_id, r.title, r.start, r.end) for r in seeds.roles] == [("kiabi-d-carson", "Vice Chair", "2023-06-14", None)]
 
-PORT = """\
+NEW_YORK = """\
     area:
-      id: nynj-port-district
-      kind: port_district
-      name: Port District
-      covers: ['34017']
+      id: '36'
+      kind: state
+      name: New York
     sources:
-    - https://example.gov/port
+    - https://example.gov/ny
+    offices: []
+"""
+
+BOTH = """\
+    area:
+      id: nynj
+      kind: states
+      name: New York and New Jersey
+      covers: ['36', '34']
+    sources:
+    - https://example.gov/gateway
     offices: []
 """
 
 
 def test_covers(tmp_path):
     """An area with no boundary names the places wholly inside it; they're written as overlaps of the whole place."""
-    seeds = load(write(tmp_path, {"34/state.yml": STATE, "34/counties/017-hudson.yml": COUNTY, "nynj/port.yml": PORT}))
-    assert seeds.areas["nynj-port-district"] == Area(
-        id="nynj-port-district", kind="port_district", name="Port District", covers=("34017",),
-    )
-    assert area_path(seeds.areas, "nynj-port-district") == "port-district"
+    seeds = load(write(tmp_path, {"34/state.yml": STATE, "36/state.yml": NEW_YORK, "nynj/gateway.yml": BOTH}))
+    assert seeds.areas["nynj"] == Area(id="nynj", kind="states", name="New York and New Jersey", covers=("36", "34"))
+    assert area_path(seeds.areas, "nynj") == "ny-nj"
     sql = render(seeds, "", boundaries=None).split("\n")
     i = sql.index("INSERT INTO overlaps (area_id, district_id, share) VALUES")
-    assert sql[i + 1] == "('34017', 'nynj-port-district', 1.0);"
+    assert sql[i + 1:i + 3] == ["('36', 'nynj', 1.0),", "('34', 'nynj', 1.0);"]
     with pytest.raises(SeedError) as e:
-        load(write(tmp_path, {"nynj/port.yml": PORT.replace("['34017']", "['34099']")}))
-    assert e.value.errors == ["area 'nynj-port-district': covers '34099', which isn't defined"]
+        load(write(tmp_path / "no-ny", {"34/state.yml": STATE, "nynj/gateway.yml": BOTH}))
+    assert e.value.errors == ["area 'nynj': covers '36', which isn't defined"]
 
 
 CONTACTS = """\

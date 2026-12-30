@@ -265,7 +265,10 @@ def _appointment(seat: dict, office: dict, where: str, errors: list[str]) -> dic
     r["selection"] = r["selection"] or "elected"
     if r["selection"] not in SELECTIONS:
         errors.append(f"{where}: selection {r['selection']!r} not in {SELECTIONS}")
-    if (r["selection"] in ("appointed", "hired")) != (r["appointed_by"] is not None):
+    # `appointed_by: null`, on the seat: by someone outside this database, whom its label names (Amtrak's seat on the
+    # Gateway Development Commission).
+    outside = "appointed_by" in seat and seat["appointed_by"] is None
+    if (r["selection"] in ("appointed", "hired")) != (r["appointed_by"] is not None or outside):
         errors.append(f"{where}: an appointed or hired seat names who fills it (`appointed_by`), and only such a seat does")
     if r["confirmed_by"] is not None and r["appointed_by"] is None:
         errors.append(f"{where}: `confirmed_by` without `appointed_by`")

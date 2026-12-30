@@ -1,0 +1,216 @@
+area:
+  id: nynj
+  kind: states
+  name: New York and New Jersey
+  notes: The two states together, for the bodies they share that have no district of their own
+  covers: ['36', '34']
+as_of: 2026-12-30
+basis: official
+sources:
+- https://www.gatewayprogram.org/aboutthecommission-2.html
+- https://www.gatewayprogram.org/board-meetings-3.html
+- https://pub.njleg.gov/bills/2018/PL19/195_.HTM
+- https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A08126&term=2019&Summary=Y&Actions=Y&Text=Y
+- https://www.gatewayprogram.org/wp-content/uploads/2025/10/Amended-Bylaws-12-12-24-1.pdf
+- https://www.gatewayprogram.org/wp-content/uploads/2026/04/GDC-FY2025-Annual-Report-with-Appendices.pdf
+- https://www.gatewayprogram.org/wp-content/uploads/2026/12/public-session-board-minutes-12-15-26-post-gub-review.pdf
+notes: |-
+  The Gateway Development Commission builds the Hudson Tunnel Project, the new rail tunnel under the Hudson between New Jersey and Penn Station, New York, and the rest of the Gateway Program between Newark and New York Penn Stations. The two states created it by parallel acts signed July 22, 2019: New Jersey's P.L.2019, c.195 (N.J.S.A. 32:36-1 to -26, 32:37-1, -2) and New York's L.2019, ch.108. It has no district: it's listed for both states.
+
+  It has seven commissioners (N.J.S.A. 32:36-5): three from New Jersey, appointed by the Governor with the Senate's consent (32:37-1; the Governor could seat the Gateway Program Development Corporation's trustee without it); three from New York, appointed by the State Commissioner of Transportation with the State Senate's consent (ch.108, § 5; the first three served their first year without it); and one appointed by Amtrak. Terms are three years, and commissioners serve on until a successor is appointed. Each state's commissioners elect one of themselves co-chair; the bylaws make the Amtrak commissioner vice chair. The board appoints the chief executive officer. Each governor may veto, within ten days of receiving the minutes, any action taken by that state's commissioners (32:36-15).
+
+  Start dates are New Jersey Senate confirmations, which the Commission's annual reports count terms from, else the first meeting, March 5, 2021. New York's nomination and confirmation dates aren't published outside nysenate.gov, which refuses automated requests, so they're left out.
+offices:
+- id: nynj-gateway-board
+  type: authority_board
+  name: Gateway Development Commission Board of Commissioners
+  seats:
+  - id: new-jersey
+    label: New Jersey
+    members: 3
+    selection: appointed
+    appointed_by: 34-governor
+    confirmed_by: 34-state-senate
+  - id: new-york
+    label: New York
+    members: 3
+    selection: appointed
+    appointed_by: 36-transportation-commissioner
+    confirmed_by: 36-state-senate
+  - id: amtrak
+    label: Amtrak
+    selection: appointed
+    appointed_by: null
+  terms:
+  - name: Balpreet Grewal-Virk
+    seat: new-jersey
+    start: 2020-12-17
+    end: 2025-12-22
+    nominated: 2020-01-30
+    confirmed: 2020-12-17
+    notes: Named by Governor Murphy on October 7, 2019; the nomination went to the Senate on October 24, 2019 and again, in the new session, on January 30, 2020. Elected New Jersey Co-Chair at the first meeting, March 5, 2021.
+    sources:
+    - https://web.archive.org/web/20220102051656/https://nj.gov/governor/news/news/562019/approved/20191007a.shtml
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/21-03-05-Commission-Board-Minutes.pdf
+  - name: Balpreet Grewal-Virk
+    seat: new-jersey
+    start: 2025-12-22
+    nominated: 2025-11-20
+    confirmed: 2025-12-22
+    notes: Renominated by Governor Murphy "to succeed herself"; the start is the Senate's confirmation. New Jersey Co-Chair since March 5, 2021.
+    roles:
+    - role: director
+      title: Co-Chair
+      start: 2021-03-05
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/21-03-05-Commission-Board-Minutes.pdf
+    - https://www.gatewayprogram.org/wp-content/uploads/2026/12/public-session-board-minutes-12-15-26-post-gub-review.pdf
+  - name: Janine G. Bauer
+    seat: new-jersey
+    start: 2020-12-17
+    end: 2025-06-30
+    nominated: 2020-01-30
+    confirmed: 2020-12-17
+    expires: 2023-12-17
+    notes: Named by Governor Murphy on October 7, 2019, and nominated with Balpreet Grewal-Virk. The Commission's 2025 annual report says her appointment ended June 29, 2025, the day before her successor's began; her last meeting was May 20, 2025. Her term's end is three years before her successor's, which the Senate's list gives as December 17, 2026.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.gatewayprogram.org/wp-content/uploads/2026/04/GDC-FY2025-Annual-Report-with-Appendices.pdf
+  - name: Jerry Zaro
+    seat: new-jersey
+    start: 2021-03-05
+    end: 2022-12-19
+    expires: 2022-10-10
+    notes: Chairman of the Gateway Program Development Corporation, named by Governor Murphy on October 7, 2019. The act let the Governor seat the Corporation's trustee without the Senate's consent (N.J.S.A. 32:37-1(i)), and the Senate's list has no nomination of him. The start is the first meeting. His term's end is three years before his successor's, which the Senate's list gives as October 10, 2025; he served until Amy Rosen was confirmed, and his last meeting was December 12, 2022. The Senate's list calls him Jerold Zaro.
+    sources:
+    - https://web.archive.org/web/20220102051656/https://nj.gov/governor/news/news/562019/approved/20191007a.shtml
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/21-03-05-Commission-Board-Minutes.pdf
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/12-12-22-Board-Meeting-Minutes-Packet-FINAL-1.pdf
+    - https://www.njleg.state.nj.us/senate-nominations
+  - name: Amy Rosen
+    seat: new-jersey
+    start: 2022-12-19
+    end: 2026-01-12
+    nominated: 2022-10-27
+    confirmed: 2022-12-19
+    expires: 2025-10-10
+    notes: Nominated by Governor Murphy "to replace Jerold Zaro" for the term ending October 10, 2025, and confirmed the day she was interviewed; her first meeting was May 2, 2023. She served until Justin Braz was confirmed in her place; her last meeting was December 15, 2025.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/5-2-23-GDC-Board-Minutes-and-Adopted-Resolutions-FINAL.pdf
+    - https://www.gatewayprogram.org/wp-content/uploads/2026/01/Public-Mins-and-Res-for-Website-Post-Gubernatorial-Review-Dec-2025.pdf
+  - name: Victor J. Herlinsky, Jr.
+    seat: new-jersey
+    start: 2025-06-30
+    nominated: 2025-06-12
+    confirmed: 2025-06-30
+    expires: 2026-12-17
+    notes: Nominated by Governor Murphy "to replace Janine Bauer" for the term ending December 17, 2026; the Commission's 2025 annual report dates his appointment from his confirmation. First meeting July 28, 2025. He serves on until a successor is appointed.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.gatewayprogram.org/wp-content/uploads/2026/04/GDC-FY2025-Annual-Report-with-Appendices.pdf
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/GDC-HTP-BOC-MINS-RES-2025.07.28.pdf
+  - name: Justin Braz
+    seat: new-jersey
+    start: 2026-01-12
+    nominated: 2025-12-22
+    confirmed: 2026-01-12
+    notes: Nominated by Governor Murphy "to replace Amy Rosen" (a first nomination, sent December 4, 2025, was withdrawn and resent December 22); the start is the Senate's confirmation. First meeting January 27, 2026.
+    sources:
+    - https://www.njleg.state.nj.us/senate-nominations
+    - https://www.gatewayprogram.org/wp-content/uploads/2026/04/GDC-FY2025-Annual-Report-with-Appendices.pdf
+    - https://www.gatewayprogram.org/wp-content/uploads/2026/02/Public-Session-Board-Minutes-1-27-26-Post-Gubernatorial-Review.pdf
+  - name: Steven M. Cohen
+    seat: new-york
+    start: 2021-03-05
+    end: 2022-06-03
+    notes: Named by Governor Cuomo on October 7, 2019; the start is the first meeting, at which he was elected New York Co-Chair. He resigned on a date the Commission doesn't give; his last meeting was May 16, 2022, and his successor's confirmation was announced June 3.
+    roles:
+    - role: director
+      title: Co-Chair
+      start: 2021-03-05
+    sources:
+    - https://web.archive.org/web/20220102051656/https://nj.gov/governor/news/news/562019/approved/20191007a.shtml
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/21-03-05-Commission-Board-Minutes.pdf
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/7-19-22-Final-GDC-Board-Minutes-Packet.pdf
+  - name: Jamey Barbas
+    seat: new-york
+    start: 2021-03-05
+    notes: Named by Governor Cuomo on October 7, 2019, when she was the Thruway Authority's project director; the start is the first meeting.
+    sources:
+    - https://web.archive.org/web/20220102051656/https://nj.gov/governor/news/news/562019/approved/20191007a.shtml
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/21-03-05-Commission-Board-Minutes.pdf
+    - https://www.gatewayprogram.org/wp-content/uploads/2026/12/public-session-board-minutes-12-15-26-post-gub-review.pdf
+  - name: Marie Therese Dominguez
+    seat: new-york
+    start: 2021-03-05
+    notes: New York's Commissioner of Transportation, who by law appoints the state's three commissioners. Named by Governor Cuomo on October 7, 2019; the start is the first meeting.
+    sources:
+    - https://web.archive.org/web/20220102051656/https://nj.gov/governor/news/news/562019/approved/20191007a.shtml
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/21-03-05-Commission-Board-Minutes.pdf
+    - https://www.gatewayprogram.org/wp-content/uploads/2026/12/public-session-board-minutes-12-15-26-post-gub-review.pdf
+  - name: Alicia Glen
+    seat: new-york
+    start: 2022-06-03
+    notes: Founder of MSquared, and formerly New York City's Deputy Mayor for Economic Development. Appointed to replace Steven M. Cohen and confirmed by the State Senate by June 3, 2022 (the Governor's release that day); elected New York Co-Chair on July 19, 2022, her first meeting.
+    roles:
+    - role: director
+      title: Co-Chair
+      start: 2022-07-19
+    sources:
+    - https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-transportation-and-economic-development-related
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/7-19-22-Final-GDC-Board-Minutes-Packet.pdf
+    - https://www.gatewayprogram.org/wp-content/uploads/2026/12/public-session-board-minutes-12-15-26-post-gub-review.pdf
+  - name: Anthony R. Coscia
+    seat: amtrak
+    start: 2021-03-05
+    notes: Amtrak's commissioner, and so the vice chair (bylaws § 2.05). The start is the first meeting; his 2022 questionnaire for the U.S. Senate dates his service from July 2019. Amtrak may also name alternates to sit in his place.
+    roles:
+    - role: deputy_director
+      title: Vice Chair
+      start: 2021-03-05
+    sources:
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/21-03-05-Commission-Board-Minutes.pdf
+    - https://www.govinfo.gov/content/pkg/CHRG-117shrg55821/html/CHRG-117shrg55821.htm
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/Amended-Bylaws-12-12-24-1.pdf
+- id: nynj-gateway-ceo
+  type: authority_executive
+  name: Gateway Development Commission Chief Executive Officer
+  selection: hired
+  appointed_by: nynj-gateway-board
+  terms:
+  - name: Kris Kolluri
+    start: 2022-07-19
+    end: 2024-11-08
+    notes: The Commission's first chief executive. Nominated by Governors Hochul and Murphy on May 6, 2022; the board authorized negotiations with him on May 16 and announced final terms on July 19, which its annual report gives as his appointment. He resigned on July 18, 2024, then agreed to stay into the fall; the Commission's 2024 annual report says he served "through October", and ROI-NJ gave his last day as November 8.
+    sources:
+    - https://www.governor.ny.gov/news/governor-hochul-and-governor-murphy-nominate-kris-kolluri-ceo-gateway-development-commission
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/7-19-22-Final-GDC-Board-Minutes-Packet.pdf
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/GDC-Annual-Report-with-Attachments-4-30-24-v3-signed-2.pdf
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/GDC-FY2024-Annual-Report-for-website-2.pdf
+    - https://enr.com/articles/59000-kris-kolluri-to-resign-as-ceo-overseeing-16b-hudson-tunnel
+    - https://www.roi-nj.com/2024/11/04/politics/mccoy-named-acting-ceo-of-gateway-development-commission/
+  - name: Patrick J. McCoy
+    start: 2024-11-08
+    end: 2025-01-16
+    acting: true
+    notes: The Commission's chief financial officer, named acting CEO on November 4, 2024, for Kris Kolluri's departure. The end is the board's appointment of Thomas F. Prendergast.
+    sources:
+    - https://www.roi-nj.com/2024/11/04/politics/mccoy-named-acting-ceo-of-gateway-development-commission/
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/GDC-HTP-BOC-MINS-RES-2024.12.12-1.pdf
+  - name: Thomas F. Prendergast
+    start: 2025-01-16
+    end: 2026-12-29
+    notes: Appointed by the board on January 16, 2025 (resolution 0125-02), after a search that consulted both governors' offices and Amtrak; his first day isn't published, and he first reported to the board as CEO on April 14, 2025. His retirement was announced December 29, 2026; he stays on as an adviser.
+    sources:
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/GDC-HTP-BOC-MINS-RES-2025.01.16.pdf
+    - https://www.gatewayprogram.org/wp-content/uploads/2025/10/GDC-HTP-BOC-MINS-RES-2025.04.14.pdf
+    - https://www.gatewayprogram.org/wp-content/uploads/2026/12/CEO%20Press%20Release%20December%202026.pdf
+  - name: Catherine Rinaldi
+    start: 2026-12-29
+    acting: true
+    notes: The Commission's executive vice president since April 2025, before that president of the MTA's Metro-North Railroad. Acting CEO "effective immediately" from December 29, 2026, while the board searches nationally for Thomas F. Prendergast's successor.
+    sources:
+    - https://www.gatewayprogram.org/wp-content/uploads/2026/12/CEO%20Press%20Release%20December%202026.pdf

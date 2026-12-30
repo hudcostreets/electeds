@@ -14,6 +14,7 @@
 CREATE TABLE areas (
   id TEXT PRIMARY KEY,           -- Census GEOID ('34', '34017') or '<parent>-<slug>' ('34017-commissioner-district-5', '34-ld-33')
   kind TEXT NOT NULL,            -- state | county | muni | ward | commissioner_district | legislative_district | congressional_district
+                                 -- | port_district | states (New York and New Jersey together)
   name TEXT NOT NULL,
   parent_id TEXT REFERENCES areas(id),
   path TEXT NOT NULL UNIQUE,     -- page path on electeds.hccs.dev: 'nj/hudson/jersey-city/ward-e'

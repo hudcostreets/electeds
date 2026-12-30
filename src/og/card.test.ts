@@ -119,11 +119,13 @@ test('cardGroups: cards list elected officials, not appointees', () => {
 test('areaSubtitle: the kind and where, without repeating a name that is the kind', () => {
   const hudson = area('34017', 'Hudson County', 'county')
   const port = area('nynj-port-district', 'Port District', 'port_district')
-  expect([nj, hudson, ld(33), port].map(a => areaSubtitle(response(a)))).toEqual([
+  const both = area('nynj', 'New York and New Jersey', 'states')
+  expect([nj, hudson, ld(33), port, both].map(a => areaSubtitle(response(a)))).toEqual([
     'State',
     'County · New Jersey',
     'Legislative district · New Jersey',
     'New York and New Jersey',
+    'Two states',
   ])
 })
 

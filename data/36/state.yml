@@ -8,7 +8,7 @@ basis: official
 sources:
 - https://www.governor.ny.gov/
 notes: |-
-  New York appoints half the Port Authority's board: its governor nominates six commissioners and the State Senate confirms them. This file has only those two offices, and the governors back to 2011 so that commissioners can be credited to the governor who chose them.
+  New York appoints half the Port Authority's board: its governor nominates six commissioners and the State Senate confirms them. Its Commissioner of Transportation appoints three of the Gateway Development Commission's seven, also with the Senate's consent (L.2019, ch.108, § 5). This file has only those three offices, with the governors back to 2011 and the Transportation Commissioners back to 2019, so that commissioners can be credited to whoever chose them.
 offices:
 - id: 36-governor
   type: governor
@@ -31,6 +31,22 @@ offices:
     - https://www.governor.ny.gov/news/photos-kathy-hochul-sworn-57th-governor-new-york-state
     - https://nysl.nysed.gov/scandocs/nysgovernors.htm
     - https://www.cityandstateny.com/politics/2026/11/hochul-cruises-reelection/417017/
+- id: 36-transportation-commissioner
+  type: state_cabinet
+  name: New York State Commissioner of Transportation
+  selection: appointed
+  appointed_by: 36-governor
+  confirmed_by: 36-state-senate
+  terms:
+  - name: Marie Therese Dominguez
+    start: 2019-06-20
+    nominated: 2019-05-06
+    confirmed: 2019-06-20
+    basis: official
+    notes: Nominated by Governor Cuomo; the start is the Senate's unanimous confirmation. Also one of New York's commissioners on the Port Authority's board and the Gateway Development Commission, three of whose seats she fills.
+    sources:
+    - https://www.dot.ny.gov/commissioner
+    - https://aashtojournal.transportation.org/dominguez-nominated-to-be-nysdot-commissioner/
 - id: 36-state-senate
   type: state_senate
   name: New York State Senate

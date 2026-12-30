@@ -395,7 +395,7 @@ def build(areas: dict[str, Area], cache: Path, out: Path, force: bool = False) -
     for stale in {p.stem for p in dir.glob("*.json")} - set(shapes):
         (dir / f"{stale}.json").unlink()
     (out / "boundaries.json").write_text(_index_json(index))
-    return index, [a.id for a in areas.values() if a.id not in shapes and a.kind != "state"]
+    return index, [a.id for a in areas.values() if a.id not in shapes and a.kind != "state" and not a.covers]
 
 
 def _index_json(index: dict) -> str:
