@@ -1,5 +1,5 @@
 /** An area's officials, by office and seat, on a given date. */
-import { fmtDate, listed, sortTerms, status, tenure } from '../../../src/terms'
+import { appointment, elected, fmtDate, listed, sortTerms, status, tenure } from '../../../src/terms'
 import type { Role } from '../../../src/types'
 import type { Term } from '../../../src/types'
 import { groupBy } from '../lib/group'
@@ -49,6 +49,18 @@ export function Dates({ term, at }: { term: Term, at: string }) {
   )
 }
 
+/** An appointee's "Acting" or "Holdover" badge, and how they got the seat, in its tip. */
+function Appointed({ term, at }: { term: Term, at: string }) {
+  const expires = term.appointment?.expires
+  const badge = term.acting ? 'Acting' : expires && expires <= at && status(term, at) === 'current' ? 'Holdover' : null
+  if (!badge) return null
+  return (
+    <Tooltip content={<>{appointment(term, at).map(l => <div key={l}>{l}</div>)}</>}>
+      <span className="role appointed" tabIndex={0}>{badge}</span>
+    </Tooltip>
+  )
+}
+
 function Row({ term, at, seat }: { term: Term, at: string, seat: boolean }) {
   const { person, party, roles, office } = term
   return (
@@ -61,17 +73,15 @@ function Row({ term, at, seat }: { term: Term, at: string, seat: boolean }) {
       <span className="who">
         <PersonLink person={person} /> <Party party={party} />
         {roles.filter(r => status(r, at) === 'current' && (r.title ?? r.role)).map(r => <RoleBadge key={r.title ?? r.role} role={r} />)}
+        <Appointed term={term} at={at} />
       </span>
       <Dates term={term} at={at} />
     </Points>
   )
 }
 
-/** Each office's current holders at `at`, each seat's incoming ones right after it. */
-export function Officials({ terms, at }: { terms: Term[], at: string }) {
-  const shown = sortTerms(terms, at).filter(t => listed(t, at))
-  const unconfirmed = terms.filter(t => status(t, at) === 'unconfirmed').length
-  const offices = groupBy(shown, t => t.office.id).map(([id, ts]) => {
+function Offices({ terms, at }: { terms: Term[], at: string }) {
+  return groupBy(terms, t => t.office.id).map(([id, ts]) => {
     const multi = ts.some(t => t.seat.id !== id)
     return (
       <div key={id} className="office">
@@ -83,9 +93,27 @@ export function Officials({ terms, at }: { terms: Term[], at: string }) {
       </div>
     )
   })
+}
+
+/**
+ * Each office's current holders at `at`, each seat's incoming ones right after it; appointed offices after elected ones,
+ * under their own heading (unless `together`).
+ */
+export function Officials({ terms, at, together = false }: { terms: Term[], at: string, together?: boolean }) {
+  const shown = sortTerms(terms, at).filter(t => listed(t, at))
+  const unconfirmed = terms.filter(t => status(t, at) === 'unconfirmed').length
+  const appointed = together ? [] : shown.filter(t => !elected(t))
   return (
     <>
-      {offices.length > 0 ? offices : <p className="muted">No officials on record for {fmtDate(at)}.</p>}
+      {shown.length > 0
+        ? <Offices terms={together ? shown : shown.filter(elected)} at={at} />
+        : <p className="muted">No officials on record for {fmtDate(at)}.</p>}
+      {appointed.length > 0 && (
+        <div className="appointees">
+          <h3 className="group">Appointed</h3>
+          <Offices terms={appointed} at={at} />
+        </div>
+      )}
       {unconfirmed > 0 && (
         <p className="muted">
           Not shown: {unconfirmed} {unconfirmed === 1 ? 'official' : 'officials'} who may have been in office on {fmtDate(at)}, but whose start date we don’t have.

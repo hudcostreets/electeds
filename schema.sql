@@ -67,8 +67,8 @@ CREATE TABLE people (
 -- County Commissioners.
 CREATE TABLE offices (
   id TEXT PRIMARY KEY,           -- e.g. '34017-commissioner'
-  type TEXT NOT NULL,            -- governor | lieutenant_governor | state_senate | state_assembly | us_senate | us_house
-                                 -- | county_executive | county_commissioner | sheriff | county_clerk | county_surrogate | county_register | mayor | municipal_council | municipal_commission
+  type TEXT NOT NULL,            -- governor | lieutenant_governor | attorney_general | state_senate | state_assembly | us_senate | us_house
+                                 -- | county_executive | county_commissioner | sheriff | county_clerk | county_surrogate | county_register | county_prosecutor | mayor | municipal_council | municipal_commission
   name TEXT NOT NULL,
   jurisdiction_id TEXT NOT NULL REFERENCES areas(id)  -- for seats in Congress, the state they represent
 );
@@ -80,7 +80,10 @@ CREATE TABLE seats (
   office_id TEXT NOT NULL REFERENCES offices(id),
   area_id TEXT NOT NULL REFERENCES areas(id),  -- the area the seat represents
   label TEXT NOT NULL,           -- 'District 5' | 'At-large' | 'Hudson County'
-  members INTEGER NOT NULL DEFAULT 1
+  members INTEGER NOT NULL DEFAULT 1,
+  selection TEXT NOT NULL DEFAULT 'elected',  -- elected | appointed
+  appointed_by TEXT REFERENCES offices(id),   -- an appointed seat: the office whose holder fills it ('34-governor')
+  confirmed_by TEXT REFERENCES offices(id)    -- and the body that must consent ('34-state-senate'); NULL: none
 );
 CREATE INDEX idx_seats_office ON seats(office_id);
 CREATE INDEX idx_seats_area ON seats(area_id);
@@ -95,7 +98,13 @@ CREATE TABLE terms (
   observed_on TEXT,              -- a date a source confirmed the term was in effect
   since TEXT,                    -- derived: the start of the holder's unbroken service in the office, across its seats (old maps' districts, say); NULL: unknown
   basis TEXT NOT NULL,           -- official: checked against the government's own roster / results; secondary: news, Wikipedia, …
-  notes TEXT
+  notes TEXT,
+  acting INTEGER NOT NULL DEFAULT 0,          -- 1: holds the seat without its regular appointment or election (designated, or by succession)
+  appointed_by TEXT REFERENCES offices(id),   -- who put them there, if not the seat's `appointed_by` (a vacancy in an elected seat)
+  nominated_on TEXT,
+  confirmed_on TEXT,
+  expires TEXT,                  -- the scheduled end of a fixed term; appointees often serve past it, until a successor is confirmed
+  appointer_id TEXT REFERENCES people(id)     -- derived: who held the appointing office when they were nominated (else confirmed, else took office)
 );
 CREATE INDEX idx_terms_person ON terms(person_id);
 CREATE INDEX idx_terms_seat ON terms(seat_id);

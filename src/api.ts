@@ -7,8 +7,8 @@ import { officialsCsv } from './csv'
 import { boundaryLoader, boxed, locate } from './locate'
 import { personParty, personTitles, seatTitle, sortTerms, status, today } from './terms'
 import type {
-  Area, AreaRef, AreaResponse, AreaSummary, ChangesResponse, CommitsResponse, Contact, Entity, Op, Overlap, Person, PersonResponse, PersonSummary,
-  PointResponse, Role, Scope, Term, TurnoverResponse,
+  Appointment, Area, AreaRef, AreaResponse, AreaSummary, ChangesResponse, CommitsResponse, Contact, Entity, Op, Overlap, Person, PersonResponse, PersonSummary,
+  PointResponse, Role, Scope, Selection, Term, TurnoverResponse,
 } from './types'
 
 interface TermRow {
@@ -29,6 +29,17 @@ interface TermRow {
   seat_id: string
   seat_label: string
   seat_members: number
+  seat_selection: Selection
+  acting: number
+  appointed_by: string | null
+  appointed_by_name: string | null
+  confirmed_by: string | null
+  confirmed_by_name: string | null
+  appointer_id: string | null
+  appointer_name: string | null
+  nominated_on: string | null
+  confirmed_on: string | null
+  expires: string | null
   seat_area_id: string
   seat_area_name: string
   seat_area_path: string
@@ -120,7 +131,9 @@ const TERM_COLS = `
   p.last_name AS person_last_name, p.photo_url IS NOT NULL AS has_photo,
   p.wikipedia AS person_wikipedia, p.ballotpedia AS person_ballotpedia, t.party,
   t.start_date, t.end_date, t.observed_on, t.since, t.basis, t.notes,
-  s.id AS seat_id, s.label AS seat_label, s.members AS seat_members,
+  s.id AS seat_id, s.label AS seat_label, s.members AS seat_members, s.selection AS seat_selection,
+  t.acting, ao.id AS appointed_by, ao.name AS appointed_by_name, co.id AS confirmed_by, co.name AS confirmed_by_name,
+  t.appointer_id, ap.name AS appointer_name, t.nominated_on, t.confirmed_on, t.expires,
   sa.id AS seat_area_id, sa.name AS seat_area_name, sa.path AS seat_area_path,
   o.id AS office_id, o.type AS office_type, o.name AS office_name,
   j.id AS jurisdiction_id, j.name AS jurisdiction_name, j.path AS jurisdiction_path,
@@ -134,7 +147,10 @@ const TERM_JOINS = `
   JOIN areas j ON j.id = o.jurisdiction_id
   JOIN people p ON p.id = t.person_id
   LEFT JOIN contacts c ON c.office_id = o.id AND c.person_id = p.id
-  LEFT JOIN contacts oc ON oc.office_id = o.id AND oc.person_id IS NULL`
+  LEFT JOIN contacts oc ON oc.office_id = o.id AND oc.person_id IS NULL
+  LEFT JOIN offices ao ON ao.id = CASE WHEN t.acting THEN t.appointed_by ELSE COALESCE(t.appointed_by, s.appointed_by) END
+  LEFT JOIN offices co ON co.id = s.confirmed_by AND NOT t.acting
+  LEFT JOIN people ap ON ap.id = t.appointer_id`
 
 /** Served by the site's host, whichever host the API is called on. */
 const headshot = (id: string, hasPhoto: boolean) => hasPhoto ? `https://electeds.hccs.dev/photos/${id}.jpg` : null
@@ -163,6 +179,21 @@ function contactOf(t: TermRow, c: 'c' | 'oc'): Contact | null {
   }
 }
 
+const named = (id: string | null, name: string | null) => id && name ? { id, name } : null
+
+/** How an appointee got their seat; null for an elected term. */
+function appointmentOf(t: TermRow): Appointment | null {
+  if (t.seat_selection === 'elected' && !t.appointed_by && !t.acting) return null
+  return {
+    by: named(t.appointed_by, t.appointed_by_name),
+    appointer: named(t.appointer_id, t.appointer_name),
+    confirmed_by: named(t.confirmed_by, t.confirmed_by_name),
+    nominated_on: t.nominated_on,
+    confirmed_on: t.confirmed_on,
+    expires: t.expires,
+  }
+}
+
 function shapeTerm(t: TermRow, roles: RoleRow[]): Term {
   const office = { id: t.office_id, type: t.office_type, name: t.office_name }
   const seat = { id: t.seat_id, label: t.seat_label }
@@ -184,6 +215,8 @@ function shapeTerm(t: TermRow, roles: RoleRow[]): Term {
     since: t.since,
     basis: t.basis,
     notes: t.notes,
+    acting: !!t.acting,
+    appointment: appointmentOf(t),
     office: {
       ...office,
       jurisdiction_id: t.jurisdiction_id,
@@ -193,6 +226,7 @@ function shapeTerm(t: TermRow, roles: RoleRow[]): Term {
     seat: {
       ...seat,
       members: t.seat_members,
+      selection: t.seat_selection,
       area_id: t.seat_area_id,
       area: { id: t.seat_area_id, name: t.seat_area_name, path: t.seat_area_path },
     },
@@ -262,7 +296,7 @@ export async function getArea(
 }
 
 export async function getPerson(db: D1Database, id: string): Promise<PersonResponse | null> {
-  const [people, terms, roles, sources] = await db.batch([
+  const [people, terms, roles, sources, appointees] = await db.batch([
     db.prepare(`SELECT * FROM people WHERE id = ?`).bind(id),
     db.prepare(`
       SELECT ${TERM_COLS} ${TERM_JOINS}
@@ -277,7 +311,11 @@ export async function getPerson(db: D1Database, id: string): Promise<PersonRespo
       WHERE t.person_id = ?
       ORDER BY ts.term_id, src.id`,
     ).bind(id),
-  ]) as [D1Result<Omit<Person, 'headshot_url' | 'wikipedia_url' | 'ballotpedia_url'>>, D1Result<TermRow>, D1Result<RoleRow>, D1Result<{ term_id: number, url: string }>]
+    db.prepare(`SELECT ${TERM_COLS} ${TERM_JOINS} WHERE t.appointer_id = ? ORDER BY COALESCE(t.start_date, t.observed_on)`).bind(id),
+  ]) as [
+    D1Result<Omit<Person, 'headshot_url' | 'wikipedia_url' | 'ballotpedia_url'>>, D1Result<TermRow>, D1Result<RoleRow>,
+    D1Result<{ term_id: number, url: string }>, D1Result<TermRow>,
+  ]
   const person = people.results[0]
   if (!person) return null
   return {
@@ -291,6 +329,7 @@ export async function getPerson(db: D1Database, id: string): Promise<PersonRespo
       ...shapeTerm(t, roles.results),
       sources: sources.results.filter(s => s.term_id === t.term_id).map(s => s.url),
     })),
+    appointees: appointees.results.map(t => shapeTerm(t, [])),
   }
 }
 

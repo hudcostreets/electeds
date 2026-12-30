@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { listed, personParty, personTitle, personTitles, roleTitles, seatTitle, sortTerms, status, tenure, termDates, today } from './terms'
+import { appointment, listed, personParty, personTitle, personTitles, roleTitles, seatTitle, sortTerms, status, tenure, termDates, today } from './terms'
 import type { Role, Term } from './types'
 
 const dates = (start_date: string | null, end_date: string | null, observed_on: string | null = null) => ({ start_date, end_date, observed_on })
@@ -81,8 +81,9 @@ test('roleTitles: only those in effect', () => {
 const area = { id: 'x', name: 'X', path: 'x' }
 const term = (name: string, type: string, label: string, members: number, start: string, roles: Role[] = []): Term => ({
   id: 0, person: { id: name, name, last_name: name, headshot_url: null }, title: `X Commissioner, ${label}`, party: null, basis: 'official', notes: null, roles, ...dates(start, null),
+  acting: false, appointment: null,
   office: { id: type, type, name: type, jurisdiction_id: 'x', jurisdiction: area },
-  seat: { id: `${type}-${label}`, label, members, area_id: 'x', area },
+  seat: { id: `${type}-${label}`, label, members, area_id: 'x', area, selection: 'elected' },
 })
 const mayor: Role = { role: 'mayor', title: 'Mayor', ...dates('2026-01-01', null) }
 
@@ -155,4 +156,33 @@ test('tenure: whole years, then months, weeks, days', () => {
     tenure('2026-12-27', '2026-12-28'),
     tenure('2026-12-28', '2026-12-28'),
   ]).toEqual(['18 yrs', '11 mos', '1 yr', '11 mos', '1 mo', '3 wks', '1 day', '0 days'])
+})
+
+test('appointment: who put an appointee there, and when; an acting one; a holdover; nothing for the elected', () => {
+  const governor = { id: '34-governor', name: 'Governor of New Jersey' }
+  const ag = { id: '34-attorney-general', name: 'Attorney General of New Jersey' }
+  const senate = { id: '34-state-senate', name: 'New Jersey Senate' }
+  const appointee = (acting: boolean, a: Partial<NonNullable<Term['appointment']>>): Term => ({
+    ...term('Pat', 'county_prosecutor', 'X', 1, '2022-03-01'),
+    acting,
+    appointment: { by: governor, appointer: null, confirmed_by: senate, nominated_on: null, confirmed_on: null, expires: null, ...a },
+  })
+  const murphy = { id: 'phil-murphy', name: 'Phil Murphy' }
+  expect(appointment(appointee(false, { appointer: murphy, nominated_on: '2021-12-09', confirmed_on: '2022-02-24', expires: '2027-02-24' }), '2026-12-29')).toEqual([
+    'Nominated by Phil Murphy (Governor of New Jersey), Dec 9, 2021',
+    'Confirmed by the New Jersey Senate, Feb 24, 2022',
+    'Term ends Feb 24, 2027',
+  ])
+  expect(appointment(appointee(false, { appointer: murphy, expires: '2026-02-24' }), '2026-12-29')).toEqual([
+    'Appointed by Phil Murphy (Governor of New Jersey)',
+    'Confirmed by the New Jersey Senate',
+    'Term expired Feb 24, 2026; serving until a successor takes office',
+  ])
+  const davenport = { id: 'jennifer-davenport', name: 'Jennifer Davenport' }
+  expect(appointment(appointee(true, { by: ag, appointer: davenport, confirmed_by: null }))).toEqual([
+    'Acting, designated by Jennifer Davenport (Attorney General of New Jersey), Mar 1, 2022',
+  ])
+  expect(appointment(appointee(true, { by: null, confirmed_by: null }))).toEqual(['Acting'])
+  expect(appointment(term('Zoe', 'mayor', 'X', 1, '2022-01-01'))).toEqual([])
+  expect(personTitle({ ...appointee(true, {}), title: 'Hudson County Prosecutor' })).toBe('Acting Hudson County Prosecutor')
 })

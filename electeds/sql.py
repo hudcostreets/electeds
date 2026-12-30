@@ -110,8 +110,8 @@ def render(
     )
     stmts += inserts(
         "seats",
-        ("id", "office_id", "area_id", "label", "members"),
-        [(s.id, s.office_id, s.area_id, s.label, s.members) for s in seeds.seats.values()],
+        ("id", "office_id", "area_id", "label", "members", "selection", "appointed_by", "confirmed_by"),
+        [(s.id, s.office_id, s.area_id, s.label, s.members, s.selection, s.appointed_by, s.confirmed_by) for s in seeds.seats.values()],
     )
     source_ids: dict[str, int] = {}
     term_sources: list[tuple[int, int]] = []
@@ -121,9 +121,15 @@ def render(
             term_sources.append((term_id, source_id))
     stmts += inserts(
         "terms",
-        ("id", "person_id", "seat_id", "party", "start_date", "end_date", "observed_on", "since", "basis", "notes"),
+        (
+            "id", "person_id", "seat_id", "party", "start_date", "end_date", "observed_on", "since", "basis", "notes",
+            "acting", "appointed_by", "nominated_on", "confirmed_on", "expires", "appointer_id",
+        ),
         [
-            (i, t.person_id, t.seat_id, t.party, t.start, t.end, t.observed, t.since, t.basis, t.notes)
+            (
+                i, t.person_id, t.seat_id, t.party, t.start, t.end, t.observed, t.since, t.basis, t.notes,
+                int(t.acting), t.appointed_by, t.nominated, t.confirmed, t.expires, t.appointer_id,
+            )
             for i, t in enumerate(seeds.terms, 1)
         ],
     )

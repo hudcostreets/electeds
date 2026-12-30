@@ -18,6 +18,7 @@ from electeds import photos
 from electeds.paths import area_path, slug
 
 BASES = ("official", "secondary")
+SELECTIONS = ("elected", "appointed")  # how a seat is filled
 ROLES = ("director", "deputy_director", "mayor", "deputy_mayor")
 PEOPLE_FILE = "people.yml"
 PERSON_ATTRS = (
@@ -27,9 +28,13 @@ PERSON_ATTRS = (
 
 FILE_KEYS = {"area", "as_of", "basis", "sources", "notes", "areas", "offices"}
 AREA_KEYS = {"id", "kind", "name", "parent", "geoid", "boundary_url", "boundary_current", "start", "end", "notes"}
-OFFICE_KEYS = {"id", "type", "name", "members", "seats", "terms"}
-SEAT_KEYS = {"id", "label", "area", "members"}
-TERM_KEYS = {"name", "person", "seat", "party", "start", "end", "observed", "basis", "roles", "sources", "notes"}
+APPOINTMENT_KEYS = {"selection", "appointed_by", "confirmed_by"}  # on an office, for each of its seats; or on a seat
+OFFICE_KEYS = {"id", "type", "name", "members", "seats", "terms"} | APPOINTMENT_KEYS
+SEAT_KEYS = {"id", "label", "area", "members"} | APPOINTMENT_KEYS
+TERM_KEYS = {
+    "name", "person", "seat", "party", "start", "end", "observed", "basis", "roles", "sources", "notes",
+    "acting", "appointed_by", "nominated", "confirmed", "expires",
+}
 ROLE_KEYS = {"role", "title", "start", "end", "observed"}
 YMD_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 CONTACTS_DIR = "contacts"  # files in a directory of this name hold contact details (`load_contacts`)
@@ -104,6 +109,9 @@ class Seat:
     area_id: str
     label: str
     members: int = 1
+    selection: str = "elected"
+    appointed_by: str | None = None  # an office: whose holder fills the seat
+    confirmed_by: str | None = None  # an office (a body): which must consent
 
 
 @dataclass
@@ -128,7 +136,13 @@ class Term:
     basis: str
     notes: str | None = None
     sources: list[str] = field(default_factory=list)
+    acting: bool = False  # holds the seat without its regular appointment or election (designated, or by succession)
+    appointed_by: str | None = None  # an office: who put them there, if not the seat's `appointed_by` (a vacancy in an elected seat)
+    nominated: str | None = None
+    confirmed: str | None = None
+    expires: str | None = None  # the scheduled end of a fixed term, which appointees often serve past
     since: str | None = None  # derived on load: see `_since`
+    appointer_id: str | None = None  # derived on load: see `_appointers`
 
     @property
     def from_date(self) -> str | None:
@@ -230,6 +244,26 @@ def _extends(doc: dict) -> bool:
     return any("type" not in o for o in doc.get("offices") or [])
 
 
+def _flag(v, where: str, errors: list[str]) -> bool:
+    if not isinstance(v, bool):
+        errors.append(f"{where}: {v!r} is not true or false")
+        return False
+    return v
+
+
+def _appointment(seat: dict, office: dict, where: str, errors: list[str]) -> dict:
+    """How a seat is filled: its own `selection`, `appointed_by` and `confirmed_by`, else its office's."""
+    r = {k: seat.get(k, office.get(k)) for k in APPOINTMENT_KEYS}
+    r["selection"] = r["selection"] or "elected"
+    if r["selection"] not in SELECTIONS:
+        errors.append(f"{where}: selection {r['selection']!r} not in {SELECTIONS}")
+    if (r["selection"] == "appointed") != (r["appointed_by"] is not None):
+        errors.append(f"{where}: an appointed seat names who appoints it (`appointed_by`), and only an appointed seat does")
+    if r["confirmed_by"] is not None and r["appointed_by"] is None:
+        errors.append(f"{where}: `confirmed_by` without `appointed_by`")
+    return r
+
+
 def load_file(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
     """Add a parsed file to `seeds`; one that refers to another's area must come after it."""
     where = path
@@ -274,6 +308,7 @@ def load_file(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
                 area_id=str(s.get("area") or area.id),
                 label=s["label"],
                 members=s.get("members", 1),
+                **_appointment(s, o, f"{ow} seat {s.get('id')!r}", errors),
             )
             local_seats[s["id"]] = seat
             _add(seeds.seats, seat.id, seat, ow, errors)
@@ -281,10 +316,15 @@ def load_file(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
             existing = {s.id.removeprefix(f"{office.id}-"): s for s in seeds.seats.values() if s.office_id == office.id}
             local_seats = {} if list(existing) == [office.id] else existing
         elif not local_seats:
-            seat = Seat(id=office.id, office_id=office.id, area_id=area.id, label=area.name, members=o.get("members", 1))
+            seat = Seat(
+                id=office.id, office_id=office.id, area_id=area.id, label=area.name, members=o.get("members", 1),
+                **_appointment({}, o, ow, errors),
+            )
             _add(seeds.seats, seat.id, seat, ow, errors)
         elif "members" in o:
             errors.append(f"{ow}: set `members` on its seats")
+        if "type" not in o and APPOINTMENT_KEYS & set(o):
+            errors.append(f"{ow}: set {sorted(APPOINTMENT_KEYS & set(o))} where the office is defined")
 
         for j, t in enumerate(o.get("terms") or []):
             tw = f"{ow} terms[{j}] ({t.get('name')})"
@@ -329,6 +369,11 @@ def load_file(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
                 basis=term_basis,
                 notes=t.get("notes"),
                 sources=list(t.get("sources") or file_sources),
+                acting=_flag(t.get("acting", False), f"{tw}: acting", errors),
+                appointed_by=t.get("appointed_by"),
+                nominated=_ymd(t.get("nominated"), f"{tw}: nominated", errors),
+                confirmed=_ymd(t.get("confirmed"), f"{tw}: confirmed", errors),
+                expires=_ymd(t.get("expires"), f"{tw}: expires", errors),
             ))
             for k, r in enumerate(t.get("roles") or []):
                 rw = f"{tw} roles[{k}]"
@@ -435,6 +480,12 @@ def check(seeds: Seeds, errors: list[str]) -> None:
     for s in seeds.seats.values():
         if s.area_id not in seeds.areas:
             errors.append(f"seat {s.id!r}: area {s.area_id!r} not defined")
+        for k in ("appointed_by", "confirmed_by"):
+            if getattr(s, k) is not None and getattr(s, k) not in seeds.offices:
+                errors.append(f"seat {s.id!r}: {k} {getattr(s, k)!r} is not an office")
+    for t in seeds.terms:
+        if t.appointed_by is not None and t.appointed_by not in seeds.offices:
+            errors.append(f"term {t.person_id} @ {t.seat_id}: appointed_by {t.appointed_by!r} is not an office")
     for t in seeds.terms:  # a seat on an old map's district can only be held while that map was in use
         seat = seeds.seats.get(t.seat_id)
         a = seat and seeds.areas.get(seat.area_id)
@@ -470,6 +521,21 @@ def _since(seeds: Seeds) -> None:
             t.since, end = since, t.end
 
 
+def _appointers(seeds: Seeds) -> None:
+    """Set each appointee's `appointer_id`: who held the appointing office (the term's `appointed_by`, else its seat's)
+    on the day they were nominated, else confirmed, else took office. None for acting holders, unless their term
+    names who put them there."""
+    holders: dict[str, list[Term]] = {}
+    for t in seeds.terms:
+        holders.setdefault(seeds.seats[t.seat_id].office_id, []).append(t)
+    for t in seeds.terms:
+        office = t.appointed_by or (None if t.acting else seeds.seats[t.seat_id].appointed_by)
+        on = t.nominated or t.confirmed or t.start
+        if office and on:
+            ids = {h.person_id for h in holders.get(office, []) if h.active(on)}
+            t.appointer_id = ids.pop() if len(ids) == 1 else None
+
+
 def load_texts(texts: dict[str, str], people: str | None = None) -> Seeds:
     """Load seed files given as {path: YAML text}, in order, then `people` (one of those paths), and check them."""
     seeds = Seeds()
@@ -488,6 +554,7 @@ def load_texts(texts: dict[str, str], people: str | None = None) -> Seeds:
     if errors:
         raise SeedError(errors)
     _since(seeds)
+    _appointers(seeds)
     return seeds
 
 

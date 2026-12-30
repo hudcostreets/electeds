@@ -25,9 +25,9 @@ export function listed(w: Window, at = today(), now = today()): boolean {
 
 /** Display order of offices within a jurisdiction; unlisted types go last. */
 const OFFICE_ORDER = [
-  'county_executive', 'county_commissioner', 'sheriff', 'county_clerk', 'county_surrogate', 'county_register',
+  'county_executive', 'county_commissioner', 'sheriff', 'county_clerk', 'county_surrogate', 'county_register', 'county_prosecutor',
   'mayor', 'municipal_council', 'municipal_commission',
-  'governor', 'lieutenant_governor', 'state_senate', 'state_assembly',
+  'governor', 'lieutenant_governor', 'attorney_general', 'state_senate', 'state_assembly',
   'us_senate', 'us_house',
 ]
 
@@ -46,10 +46,12 @@ export function officeTitle(type: string, officeName: string, jurisdiction: stri
     case 'municipal_commission': return `${jurisdiction} Commissioner`
     case 'county_executive': return `${jurisdiction} Executive`
     case 'sheriff': return `${jurisdiction} Sheriff`
+    case 'county_prosecutor': return `${jurisdiction} Prosecutor`
     case 'mayor': return `Mayor of ${jurisdiction}`
     case 'municipal_council': return `${jurisdiction} Council Member`
     case 'governor': return `Governor of ${jurisdiction}`
     case 'lieutenant_governor': return `Lieutenant Governor of ${jurisdiction}`
+    case 'attorney_general': return `Attorney General of ${jurisdiction}`
     case 'state_senate': return `${jurisdiction} State Senator`
     case 'state_assembly': return `${jurisdiction} Assembly Member`
     case 'us_senate': return `U.S. Senator from ${jurisdiction}`
@@ -68,11 +70,34 @@ export function seatTitle(
   return seat.id === office.id ? title : `${title}, ${seat.label}`
 }
 
-/** What to call a term's holder: mayors chosen by their own board go by that, not by their seat. */
+/** What to call a term's holder: mayors chosen by their own board go by that, not by their seat; acting holders as such. */
 export function personTitle(t: Term, at = today()): string {
-  return t.roles.some(r => r.role === 'mayor' && status(r, at) === 'current')
-    ? officeTitle('mayor', t.office.name, t.office.jurisdiction.name)
-    : t.title
+  if (t.roles.some(r => r.role === 'mayor' && status(r, at) === 'current')) return officeTitle('mayor', t.office.name, t.office.jurisdiction.name)
+  return t.acting ? `Acting ${t.title}` : t.title
+}
+
+/** Whether voters chose the seat's holders (a vacancy filled by appointment still counts), not an appointing office. */
+export const elected = (t: Term): boolean => t.seat.selection === 'elected'
+
+/**
+ * How an appointee got their seat, as phrases: "Acting", "Nominated by Phil Murphy (Governor of New Jersey), Dec 9,
+ * 2025", "Confirmed by the New Jersey Senate, Feb 24, 2026", "Term expired Mar 1, 2024; serving until a successor takes
+ * office". None for an elected term.
+ */
+export function appointment(t: Term, at = today()): string[] {
+  const a = t.appointment
+  if (!a) return []
+  const who = a.appointer ? `${a.appointer.name}${a.by ? ` (${a.by.name})` : ''}` : a.by?.name
+  const on = (d: string | null) => d ? `, ${fmtDate(d)}` : ''
+  const lines = [
+    t.acting && `Acting${who ? `, designated by ${who}${on(t.start_date)}` : ''}`,
+    !t.acting && who && `${a.nominated_on ? 'Nominated' : 'Appointed'} by ${who}${on(a.nominated_on)}`,
+    !t.acting && a.confirmed_by && (a.confirmed_on ? `Confirmed by the ${a.confirmed_by.name}${on(a.confirmed_on)}` : `Confirmed by the ${a.confirmed_by.name}`),
+  ]
+  if (a.expires && status(t, at) === 'current') {
+    lines.push(a.expires <= at ? `Term expired ${fmtDate(a.expires)}; serving until a successor takes office` : `Term ends ${fmtDate(a.expires)}`)
+  }
+  return lines.filter((l): l is string => !!l)
 }
 
 /**

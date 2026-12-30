@@ -47,7 +47,7 @@ export async function pageMeta(path: string, env: Env): Promise<Meta | null> {
     return {
       title: `${p.person.name}: ${personTitles(p.terms)} · ${site}`,
       description: (now.length ? now : terms.slice(0, 1))
-        .map(t => [t.title, ...roleTitles(t.roles), termDates(t)].filter(Boolean).join(' · ')).join('; '),
+        .map(t => [t.acting ? `Acting ${t.title}` : t.title, ...roleTitles(t.roles), termDates(t)].filter(Boolean).join(' · ')).join('; '),
       card: path,
     }
   }

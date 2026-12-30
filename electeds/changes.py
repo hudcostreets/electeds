@@ -56,7 +56,8 @@ def office_fields(o: Office) -> dict:
 
 
 def seat_fields(s: Seat) -> dict:
-    return {"office_id": s.office_id, "area_id": s.area_id, "label": s.label, "members": s.members}
+    appointed = {"selection": s.selection, "appointed_by": s.appointed_by, "confirmed_by": s.confirmed_by} if s.selection != "elected" else {}
+    return {"office_id": s.office_id, "area_id": s.area_id, "label": s.label, "members": s.members, **appointed}
 
 
 def person_fields(p: Person) -> dict:
@@ -73,6 +74,10 @@ def term_fields(t: Term) -> dict:
         "person_id": t.person_id, "seat_id": t.seat_id, "party": t.party,
         "start_date": t.start, "end_date": t.end, "observed_on": t.observed,
         "basis": t.basis, "notes": t.notes, "sources": t.sources,
+        # only if set, so earlier commits' terms read the same as before these fields existed
+        **{k: v for k, v in {
+            "acting": t.acting, "appointed_by": t.appointed_by, "nominated_on": t.nominated, "confirmed_on": t.confirmed, "expires": t.expires,
+        }.items() if v},
     }
 
 

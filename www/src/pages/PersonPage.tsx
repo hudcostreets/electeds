@@ -1,12 +1,13 @@
 import { useParams } from 'react-router-dom'
 import { sameMap } from '../../../src/areas'
 import { STATE_DISTRICTS } from '../../../src/kinds'
-import { fmtDate, listed, officeTitle, personParty, roleTitles, sortTerms, status, termDates } from '../../../src/terms'
+import { appointment, fmtDate, listed, officeTitle, personParty, roleTitles, sortTerms, status, termDates, today } from '../../../src/terms'
 import type { Person, Term } from '../../../src/types'
 import { AreaMap } from '../components/AreaMap'
 import { AreaLink } from '../components/Cards'
 import { ChangeLog } from '../components/ChangeLog'
 import { ContactDetails } from '../components/Contact'
+import { Officials } from '../components/Officials'
 import { Crumbs, Failed, Loading, Party, Section, useTitle } from '../components/bits'
 import { useArea, useAreas, usePerson } from '../lib/api'
 import { Points } from '../lib/hover'
@@ -16,13 +17,15 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 function TermCard({ term }: { term: Term }) {
   const s = status(term)
   const roles = roleTitles(term.roles)
+  const appointed = appointment(term)
   return (
     <Points area={term.seat.area_id} className={`term ${s}`}>
-      <h3><AreaLink area={term.seat.area}>{term.title}</AreaLink></h3>
+      <h3><AreaLink area={term.seat.area}>{term.acting ? `Acting ${term.title}` : term.title}</AreaLink></h3>
       <p>
         {roles.map(r => <span key={r} className="role">{r}</span>)}
         {termDates(term) || `In office; start date not confirmed yet (last checked ${fmtDate(term.observed_on!)})`}
       </p>
+      {appointed.length > 0 && <p className="appointment">{appointed.join('. ')}.</p>}
       {term.notes && <p className="muted">{term.notes}</p>}
       <details>
         <summary>
@@ -126,6 +129,11 @@ export default function PersonPage() {
           {person.photo_url && <Headshot person={person} />}
           {person.notes && <p>{person.notes}</p>}
           <ul className="terms">{terms.map(t => <TermCard key={t.id} term={t} />)}</ul>
+          {data.appointees.some(t => listed(t)) && (
+            <Section title="Their appointees in office">
+              <Officials terms={data.appointees} at={today()} together />
+            </Section>
+          )}
           <Contacts terms={terms} />
           <Elsewhere person={person} />
         </div>

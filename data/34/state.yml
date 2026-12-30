@@ -9,12 +9,30 @@ sources:
 notes: |-
   The governor and lieutenant governor are elected together for four years, next in November 2029; this term ends in January 2030. A governor who loses a lieutenant governor appoints another for the rest of the term, with no confirmation vote.
 
+  The attorney general is the one statewide officer most states elect that New Jersey appoints: the governor nominates, the Senate confirms, and the term runs with the governor's (N.J. Const. art. V, § IV, ¶ 3). Governors back to 2010 are here so that appointees can be credited to the governor who chose them.
+
   Legislators are in `legislature.yml` and members of Congress in `congress.yml`.
 offices:
 - id: 34-governor
   type: governor
   name: Governor of New Jersey
   terms:
+  - name: Chris Christie
+    party: R
+    start: 2010-01-19
+    end: 2018-01-16
+    basis: secondary
+    notes: Two terms.
+    sources:
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
+  - name: Phil Murphy
+    party: D
+    start: 2018-01-16
+    end: 2026-01-20
+    basis: secondary
+    notes: Two terms.
+    sources:
+    - https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey
   - name: Mikie Sherrill
     party: D
     start: 2026-01-20
@@ -37,7 +55,26 @@ offices:
   - name: Shirley U. Emehelu
     party: D
     start: 2026-11-09
+    appointed_by: 34-governor
     notes: Appointed by the governor for the rest of the term, which ends in January 2030. Also secretary of state.
     sources:
     - https://www.nj.gov/governor/news/2026/20261109a.shtml
     - https://www.nj.gov/governor/admin/ltgovernor
+- id: 34-attorney-general
+  type: attorney_general
+  name: Attorney General of New Jersey
+  selection: appointed
+  appointed_by: 34-governor
+  confirmed_by: 34-state-senate
+  terms:
+  - name: Jennifer Davenport
+    start: 2026-01-20
+    confirmed: 2026-02-24
+    expires: 2030-01-15
+    basis: secondary
+    notes: Named by Governor-elect Sherrill on December 16, 2025; acting attorney general from the inauguration until the Senate confirmed her, 38–0. The state's 57th attorney general.
+    sources:
+    - https://www.nj.gov/govelect/news/20251216a.shtml
+    - https://newjerseyglobe.com/governor/state-senate-confirms-five-key-sherrill-nominees-in-virtual-session/
+    - https://newjerseymonitor.com/2026/02/02/gov-sherrill-attorney-general-pick/
+    - https://en.wikipedia.org/wiki/Jennifer_Davenport

@@ -93,6 +93,87 @@ def test_bad_refs(tmp_path):
     ]
 
 
+APPOINTED = """\
+    area:
+      id: '34'
+      kind: state
+      name: New Jersey
+    sources:
+    - https://example.gov/governor
+    offices:
+    - id: 34-governor
+      type: governor
+      name: Governor of New Jersey
+      terms:
+      - name: Phil Murphy
+        start: 2018-01-16
+        end: 2026-01-20
+      - name: Mikie Sherrill
+        start: 2026-01-20
+    - id: 34-state-senate
+      type: state_senate
+      name: New Jersey Senate
+    - id: 34-attorney-general
+      type: attorney_general
+      name: Attorney General of New Jersey
+      selection: appointed
+      appointed_by: 34-governor
+      confirmed_by: 34-state-senate
+      terms:
+      - name: Jennifer Davenport
+        start: 2026-01-20
+        nominated: 2025-12-09
+        confirmed: 2026-02-24
+      - name: Pat Acting
+        start: 2025-12-01
+        end: 2026-01-20
+        acting: true
+    - id: 34-lieutenant-governor
+      type: lieutenant_governor
+      name: Lieutenant Governor of New Jersey
+      terms:
+      - name: Lee Elected
+        start: 2026-01-20
+        end: 2026-11-01
+      - name: Sam Appointed
+        start: 2026-11-15
+        appointed_by: 34-governor
+"""
+
+
+def test_appointed(tmp_path):
+    """An appointed seat names who appoints it; who did is whoever held that office when they were nominated."""
+    seeds = load(write(tmp_path, {"34/state.yml": APPOINTED}))
+    assert seeds.seats["34-attorney-general"] == Seat(
+        "34-attorney-general", "34-attorney-general", "34", "New Jersey", 1, "appointed", "34-governor", "34-state-senate",
+    )
+    assert seeds.seats["34-governor"].selection == "elected"
+    assert [
+        (t.person_id, t.acting, t.appointed_by, t.nominated, t.confirmed, t.appointer_id)
+        for t in seeds.terms if t.seat_id in ("34-attorney-general", "34-lieutenant-governor")
+    ] == [
+        ("jennifer-davenport", False, None, "2025-12-09", "2026-02-24", "phil-murphy"),
+        ("pat-acting", True, None, None, None, None),
+        ("lee-elected", False, None, None, None, None),
+        ("sam-appointed", False, "34-governor", None, None, "mikie-sherrill"),
+    ]
+
+
+def test_appointed_errors(tmp_path):
+    state = APPOINTED.replace("      appointed_by: 34-governor\n      confirmed_by", "      confirmed_by")
+    state = state.replace("        acting: true", "        acting: yes please")
+    state = state.replace("        appointed_by: 34-governor\n", "        appointed_by: 34-mayor\n")
+    with pytest.raises(SeedError) as e:
+        load(write(tmp_path, {"34/state.yml": state}))
+    where = f"{tmp_path}/34/state.yml: office"
+    assert e.value.errors == [
+        f"{where} '34-attorney-general': an appointed seat names who appoints it (`appointed_by`), and only an appointed seat does",
+        f"{where} '34-attorney-general': `confirmed_by` without `appointed_by`",
+        f"{where} '34-attorney-general' terms[1] (Pat Acting): acting: 'yes please' is not true or false",
+        "term sam-appointed @ 34-lieutenant-governor: appointed_by '34-mayor' is not an office",
+    ]
+
+
 CONTACTS = """\
     checked: 2026-12-29
     sources:
@@ -267,15 +348,16 @@ def test_render(tmp_path):
         "INSERT INTO offices (id, type, name, jurisdiction_id) VALUES",
         "('34017-commissioner', 'county_commissioner', 'Hudson County Board of County Commissioners', '34017'),",
         "('34017-sheriff', 'sheriff', 'Hudson County Sheriff', '34017');",
-        "INSERT INTO seats (id, office_id, area_id, label, members) VALUES",
-        "('34017-commissioner-district-5', '34017-commissioner', '34017-commissioner-district-5', 'District 5', 1),",
-        "('34017-commissioner-at-large', '34017-commissioner', '34017', 'At-large', 2),",
-        "('34017-sheriff', '34017-sheriff', '34017', 'Hudson County', 1);",
-        "INSERT INTO terms (id, person_id, seat_id, party, start_date, end_date, observed_on, since, basis, notes) VALUES",
-        "(1, 'anthony-l-romano', '34017-commissioner-district-5', 'D', NULL, '2027-01-01', '2026-12-16', NULL, 'official', NULL),",
-        "(2, 'ron-bautista', '34017-commissioner-district-5', 'D', '2027-01-01', NULL, NULL, '2027-01-01', 'official', NULL),",
-        "(3, 'fanny-cedeno', '34017-commissioner-at-large', 'D', NULL, NULL, '2026-12-16', NULL, 'secondary', NULL),",
-        "(4, 'james-m-davis', '34017-sheriff', 'D', '2026-01-01', NULL, NULL, '2026-01-01', 'official', NULL);",
+        "INSERT INTO seats (id, office_id, area_id, label, members, selection, appointed_by, confirmed_by) VALUES",
+        "('34017-commissioner-district-5', '34017-commissioner', '34017-commissioner-district-5', 'District 5', 1, 'elected', NULL, NULL),",
+        "('34017-commissioner-at-large', '34017-commissioner', '34017', 'At-large', 2, 'elected', NULL, NULL),",
+        "('34017-sheriff', '34017-sheriff', '34017', 'Hudson County', 1, 'elected', NULL, NULL);",
+        "INSERT INTO terms (id, person_id, seat_id, party, start_date, end_date, observed_on, since, basis, notes, "
+        "acting, appointed_by, nominated_on, confirmed_on, expires, appointer_id) VALUES",
+        "(1, 'anthony-l-romano', '34017-commissioner-district-5', 'D', NULL, '2027-01-01', '2026-12-16', NULL, 'official', NULL, 0, NULL, NULL, NULL, NULL, NULL),",
+        "(2, 'ron-bautista', '34017-commissioner-district-5', 'D', '2027-01-01', NULL, NULL, '2027-01-01', 'official', NULL, 0, NULL, NULL, NULL, NULL, NULL),",
+        "(3, 'fanny-cedeno', '34017-commissioner-at-large', 'D', NULL, NULL, '2026-12-16', NULL, 'secondary', NULL, 0, NULL, NULL, NULL, NULL, NULL),",
+        "(4, 'james-m-davis', '34017-sheriff', 'D', '2026-01-01', NULL, NULL, '2026-01-01', 'official', NULL, 0, NULL, NULL, NULL, NULL, NULL);",
         "INSERT INTO roles (person_id, office_id, role, title, start_date, end_date, observed_on) VALUES",
         "('anthony-l-romano', '34017-commissioner', 'director', 'Chair', NULL, '2027-01-01', '2026-12-16');",
         "INSERT INTO contacts (office_id, person_id, web, email, form, locations, sources, checked, notes) VALUES",

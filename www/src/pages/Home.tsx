@@ -65,7 +65,7 @@ export default function Home() {
         <div>
           <h1>Who represents New Jersey</h1>
           <p className="lede">
-            Who holds each elected office, the places they represent, and when that changes. Look up your address, or pick a county.
+            New Jersey’s elected officials, and the people they appoint: who holds each office, the places they represent, and when that changes. Look up your address, or pick a county.
           </p>
           <AddressForm />
           <ul className="places">

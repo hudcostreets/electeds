@@ -11,11 +11,11 @@ const ld = (n: number) => area(`34-ld-${n}`, `New Jersey Legislative District ${
 let ids = 0
 const term = (name: string, type: string, where: Area, roles: Role[] = []): Term => ({
   id: ids++, person: { id: name, name, last_name: name, headshot_url: null }, title: '', party: null, basis: 'official', notes: null, roles,
-  start_date: '2024-01-09', end_date: null, observed_on: null, since: '2024-01-09',
+  start_date: '2024-01-09', end_date: null, observed_on: null, since: '2024-01-09', acting: false, appointment: null,
   office: { id: type, type, name: type, jurisdiction_id: '34', jurisdiction: nj },
   seat: {
     id: where === nj ? type : `${type}-${where.id}`, label: where === nj ? 'New Jersey' : where.name.replace(/.* (?=District)/, ''),
-    members: 1, area_id: where.id, area: where,
+    members: 1, area_id: where.id, area: where, selection: 'elected',
   },
 })
 
@@ -101,4 +101,10 @@ test('lanes: a person’s terms by office, current first; titles without "New Je
     ['U.S. Representative, District 6', ['34-cd-6@1992', '34-cd-3@1984'], true],
     ['Assembly Member, District 11', ['34-ld-11'], false],
   ])
+})
+
+test('cardGroups: cards list elected officials, not appointees', () => {
+  const ag: Term = { ...term('Attorney General', 'attorney_general', nj), seat: { ...term('x', 'attorney_general', nj).seat, selection: 'appointed' } }
+  const r: AreaResponse = { ...response(nj), terms: [...terms, ag] }
+  expect(cardGroups(r).groups.map(g => g.terms.map(t => t.person.name))).toEqual([['Governor', 'Senator']])
 })

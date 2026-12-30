@@ -4,7 +4,7 @@
  */
 import { shownAt } from '../areas'
 import { KIND, STATE_DISTRICTS } from '../kinds'
-import { fmtDate, listed, officeTitle, personParty, personTitles, roleTitles, sortTerms, status, tenure, today } from '../terms'
+import { elected, fmtDate, listed, officeTitle, personParty, personTitles, roleTitles, sortTerms, status, tenure, today } from '../terms'
 import type { Area, AreaResponse, Contact, PersonResponse, Term } from '../types'
 import { around, bounds, pathD, projector, rings, type Bounds, type Box, type Project, type Shape, type Shapes } from './shapes'
 import { ACCENT, BG, EDGE, H, INK, MUTED, PANEL, W, clip, r1, rect, text, textWidth, wrap } from './svg'
@@ -418,7 +418,7 @@ export function areaSubtitle(r: AreaResponse): string {
 
 /** The area's own officials (its jurisdiction's, or a ward's or district's), current then upcoming, as of `at`. */
 const own = (r: AreaResponse, at: string) => sortTerms(r.terms.filter(t =>
-  (t.office.jurisdiction_id === r.area.id || t.seat.area_id === r.area.id) && status(t, at) !== 'past'), at)
+  elected(t) && (t.office.jurisdiction_id === r.area.id || t.seat.area_id === r.area.id) && status(t, at) !== 'past'), at)
 
 /**
  * The area's own officials: the first `room` (or one fewer, to leave room for saying there are more), and how many more
@@ -460,7 +460,7 @@ export function cardGroups(r: AreaResponse, above: Term[] = []): { groups: Group
   }
   const ids = new Set(mine.map(t => t.id))
   const people = new Set(mine.map(t => t.person.id))
-  const others = sortTerms(above.filter(t => !ids.has(t.id) && !people.has(t.person.id) && listed(t, at, today())), at)
+  const others = sortTerms(above.filter(t => elected(t) && !ids.has(t.id) && !people.has(t.person.id) && listed(t, at, today())), at)
     .sort((a, b) => alsoRank(a) - alsoRank(b))
   return {
     groups: [{ terms: mine }, ...others.length ? [{ label: `Also representing ${r.area.name}`, terms: others }] : []],

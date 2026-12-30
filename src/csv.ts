@@ -9,7 +9,7 @@ export type Level = typeof LEVELS[number]
 
 export function level(type: string): Level {
   if (type.startsWith('us_')) return 'federal'
-  if (type.startsWith('state_') || type === 'governor' || type === 'lieutenant_governor') return 'state'
+  if (type.startsWith('state_') || ['governor', 'lieutenant_governor', 'attorney_general'].includes(type)) return 'state'
   if (type.startsWith('county_') || type === 'sheriff') return 'county'
   return 'municipal'
 }
@@ -37,6 +37,8 @@ export interface OfficialRow {
   website: string
   contact_form: string
   page: string
+  /** elected | appointed | acting (holding an appointed seat without the appointment). */
+  selection: string
   term: Term
 }
 
@@ -70,6 +72,7 @@ export function officialRows(terms: Term[], at = today(), now = today()): Offici
         website: c?.web ?? '',
         contact_form: c?.form ?? '',
         page: `${SITE}/people/${t.person.id}`,
+        selection: t.acting ? 'acting' : t.seat.selection,
         term: t,
       }
     })
@@ -77,7 +80,7 @@ export function officialRows(terms: Term[], at = today(), now = today()): Offici
 
 /** The CSV's columns, in order. */
 export const COLUMNS = [
-  'level', 'office', 'seat', 'name', 'party', 'role', 'since', 'takes_office', 'leaves', 'email', 'phone', 'address', 'website', 'contact_form', 'page',
+  'level', 'office', 'seat', 'name', 'party', 'role', 'since', 'takes_office', 'leaves', 'email', 'phone', 'address', 'website', 'contact_form', 'page', 'selection',
 ] as const
 
 const cell = (v: string) => /[",\r\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v

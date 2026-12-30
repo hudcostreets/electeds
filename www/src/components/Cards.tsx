@@ -10,7 +10,7 @@ import { HoverCard } from 'tk-tooltip'
 import { inUse, sameMap } from '../../../src/areas'
 import { DISTRICTS, KIND } from '../../../src/kinds'
 import { around, bounds, pathD, projector } from '../../../src/og/shapes'
-import { fmtDate, listed, personTitle, sortTerms, status, tenure, termDates } from '../../../src/terms'
+import { elected, fmtDate, listed, personTitle, sortTerms, status, tenure, termDates } from '../../../src/terms'
 import type { AreaRef, AreaResponse, Overlap, PersonRef, Term } from '../../../src/types'
 import { areaQuery, personQuery, useArea, useAreas, usePerson, useShapes } from '../lib/api'
 import { groupBy } from '../lib/group'
@@ -133,13 +133,13 @@ const HOLDS: Record<string, string> = {
 }
 
 /**
- * Who holds office there, and who's about to: a town's or county's own government (its wards' seats too), else the
- * seats that represent just this area (a district's members; the state's Governor and senators, not the Legislature).
+ * Who holds elected office there, and who's about to: a town's or county's own government (its wards' seats too), else
+ * the seats that represent just this area (a district's members; the state's Governor and senators, not the Legislature).
  */
 function holders({ area, terms }: AreaResponse): [string, Term[]][] {
   const own = ['muni', 'county'].includes(area.kind)
   const shown = sortTerms(terms).filter(t =>
-    listed(t) && (own ? t.office.jurisdiction_id === area.id : t.seat.area_id === area.id))
+    listed(t) && elected(t) && (own ? t.office.jurisdiction_id === area.id : t.seat.area_id === area.id))
   return groupBy(shown, t => mayorRole(t) ? 'Mayor' : HOLDS[t.office.type] ?? t.office.name)
 }
 

@@ -64,15 +64,42 @@ An office entry with no `type` adds seats and terms to an office another file de
 
 The DB derives each term's `since`, the start of unbroken service in the office: terms in the same office up to 31 days apart join up, across seats and parties.
 
+### Appointed offices
+
+Seats are elected unless their office (or the seat itself) says otherwise:
+
+```yaml
+- id: 34-attorney-general
+  type: attorney_general
+  name: Attorney General of New Jersey
+  selection: appointed          # elected (default) | appointed
+  appointed_by: 34-governor     # the office whose holder fills the seat
+  confirmed_by: 34-state-senate # the body that must consent; omit if none
+  terms:
+  - name: Jennifer Davenport
+    start: 2026-01-20
+    confirmed: 2026-02-24
+    expires: 2030-01-15         # when the fixed term ends; appointees often serve past it, until a successor takes office
+```
+
+Term keys for appointees:
+- `nominated`, `confirmed`: dates, where known.
+- `expires`: the scheduled end of the term. A holder still in office after it is a holdover.
+- `acting: true`: holds the seat without the regular appointment: an acting county prosecutor, designated by the attorney general.
+- `appointed_by`: who put this holder there, if not the seat's `appointed_by`: `34-attorney-general` for an acting prosecutor, or `34-governor` for a vacancy in an elected seat filled by appointment (a lieutenant governor).
+
+The DB derives each appointee's appointer: whoever held the appointing office on the day they were nominated, else confirmed, else took office (for an acting holder, only if their term names `appointed_by`). That's why past governors are in `34/state.yml`. Which appointed offices are in the database, and why, is in [the spec][appointed spec].
+
 ### Office types
 
 | `type` | title |
 |---|---|
-| `governor`, `lieutenant_governor` | Governor of New Jersey, … |
+| `governor`, `lieutenant_governor`, `attorney_general` | Governor of New Jersey, … |
 | `state_senate`, `state_assembly` | New Jersey State Senator, New Jersey Assembly Member |
 | `us_senate`, `us_house` | U.S. Senator from New Jersey, U.S. Representative from New Jersey |
 | `county_executive`, `county_commissioner`, `sheriff` | Hudson County Executive, … |
 | `county_clerk`, `county_surrogate`, `county_register` | the office's `name`: Hudson County Clerk, Essex County Register of Deeds and Mortgages |
+| `county_prosecutor` | Hudson County Prosecutor ("Acting …" while `acting`) |
 | `mayor`, `municipal_council`, `municipal_commission` | Mayor of Hoboken, … |
 
 A new type needs a title and a place in the order, in [`src/terms.ts`].
@@ -184,3 +211,4 @@ contacts:
 [`specs/done/headshots.md`]: ../specs/done/headshots.md
 [Local development]: ../README.md#local-development
 [`src/terms.ts`]: ../src/terms.ts
+[appointed spec]: ../specs/appointed-offices.md

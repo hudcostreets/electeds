@@ -4,7 +4,7 @@
 
 ![Electeds preview card: New Jersey's counties, its statewide officials and its House delegation](https://electeds.hccs.dev/og/home.png)
 
-A shared database of **elected officials**: who held which seat, when, and what area each seat represents, with a site to browse it and [look up who represents an address]. Other projects can join their data against it for "stats during X's time in office" (crashes, vehicle ownership, auto debt) and "who represents this place" (see [Users](#users)).
+A shared database of **elected officials**, and the officials they appoint (the [rule][appointed]): who held which seat, when, and what area each seat represents, with a site to browse it and [look up who represents an address]. Other projects can join their data against it for "stats during X's time in office" (crashes, vehicle ownership, auto debt) and "who represents this place" (see [Users](#users)).
 
 ## Architecture
 
@@ -24,9 +24,9 @@ D1 is a derived artifact, rebuilt from the seeds on every deploy rather than edi
 |---|---|
 | `areas` | state, county or muni (the id is its Census GEOID), or district or ward (`34-ld-33`, `34-cd-8`, `34017-commissioner-district-5`), with `parent_id`, and `geoid` if the Census has it. A GEOID is unique only within a `kind`: Salem County and Legislative District 33 are both `34033`. Districts that have been redrawn have `start_date` (the day officials elected on that map took office) and, for earlier maps, `end_date`; an earlier map's district is its own area, its id ending in the year of the map's first election (`34-cd-4@1992`) |
 | `people` | person, with their last name for short labels; external ids (Bioguide, Ballotpedia, Wikidata) and photo (with its source, credit and license) when known |
-| `offices` | elected body or position in a jurisdiction (e.g. Hudson County's Board of County Commissioners); seats in Congress are under their state. `type` is one of the [office types] |
-| `seats` | seat on an office, and the area it represents; interchangeable ones (a board's at-large members, a district's two Assembly members) are one seat with `members` > 1 |
-| `terms` | person × seat × dates, with party, `basis` (`official` \| `secondary`) and notes, and `since`: the start of their unbroken service in the office, across redrawn districts, re-elections and changes of party (terms up to 31 days apart count as unbroken) |
+| `offices` | elected or appointed body or position in a jurisdiction (e.g. Hudson County's Board of County Commissioners); seats in Congress are under their state. `type` is one of the [office types] |
+| `seats` | seat on an office, and the area it represents; interchangeable ones (a board's at-large members, a district's two Assembly members) are one seat with `members` > 1. `selection` is `elected` or `appointed`; an appointed seat has `appointed_by` (the office whose holder fills it) and, if someone must consent, `confirmed_by` |
+| `terms` | person × seat × dates, with party, `basis` (`official` \| `secondary`) and notes, and `since`: the start of their unbroken service in the office, across redrawn districts, re-elections and changes of party (terms up to 31 days apart count as unbroken). An appointee's term may have `acting`, `nominated_on`, `confirmed_on`, `expires` (the end of a fixed term, which they may serve past) and `appointer_id`: who held the appointing office when they were nominated |
 | `roles` | officer role on a body (Director, Chair, Senate President, …) for a period |
 | `sources`, `term_sources` | URLs backing each term |
 | `boundaries` | bounding box of each area's full-resolution boundary (the polygons are static files, below), its source layer, and when that was last edited |
@@ -193,6 +193,7 @@ See [`TODO.md`].
 [mapshaper]: https://github.com/mbloch/mapshaper
 [congress-legislators]: https://github.com/unitedstates/congress-legislators
 [office types]: data/README.md#office-types
+[appointed]: specs/appointed-offices.md
 [photo rules]: data/README.md#photos
 [Wikimedia Commons]: https://commons.wikimedia.org
 [`data/`]: data
