@@ -7,10 +7,10 @@ leg-databases/2024data/DB2024_TEXT.zip:
   modified: '2026-12-22T18:30:43Z'
   fetched: '2026-12-22'
 leg-databases/2026data/DB2026_TEXT.zip:
-  size: 1532137
-  sha256: 4b42824d496ada5f6a4b571cd3dbb21daa7d883b0959ace1dc816323f1fd988f
-  modified: '2026-12-29T21:02:25Z'
-  fetched: '2026-12-29'
+  size: 1532193
+  sha256: 39a7dea8ffb1c4640b94c814729b42f8619977ad6d0577a2a2ae954655e63fff
+  modified: '2026-12-31T16:02:27Z'
+  fetched: '2026-12-31'
 votes/A2024.zip:
   size: 147701
   sha256: fa48870f927856815e349b41a848b335d1a5baccb5593cf1792e8d8cf18cb0ea
