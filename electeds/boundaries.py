@@ -134,6 +134,21 @@ def layers(areas: dict[str, Area]) -> tuple[Layer, ...]:
             "nj-congressional-districts-2012", f"{TIGERWEB}/tigerWMS_ACS2019/MapServer/52", ("BASENAME",),
             lambda p: (f"34-cd-{int(p['BASENAME'])}@2012",), where="STATE='34'", overlap=CENSUS_OVERLAP,
         ),
+        # The Legislature's: the Census's upper-house districts as of 2000, 2010 and 2018 (the 1991, 2001 and 2011 maps).
+        # The 2010 layer has an undefined one, offshore.
+        Layer(
+            "nj-legislative-districts-1991", f"{PREVGENZ}/su/su00shp/su34_d00_shp.zip", ("SLDU",),
+            lambda p: (f"34-ld-{int(p['SLDU'])}@1991",), overlap=CENSUS_OVERLAP,
+        ),
+        Layer(
+            "nj-legislative-districts-2001", f"{TIGERWEB}/tigerWMS_Census2010/MapServer/68", ("BASENAME",),
+            lambda p: (f"34-ld-{int(p['BASENAME'])}@2001",) if p["BASENAME"].isdigit() else (), where="STATE='34'",
+            overlap=CENSUS_OVERLAP,
+        ),
+        Layer(
+            "nj-legislative-districts-2011", f"{TIGERWEB}/tigerWMS_ACS2019/MapServer/54", ("BASENAME",),
+            lambda p: (f"34-ld-{int(p['BASENAME'])}@2011",), where="STATE='34'", overlap=CENSUS_OVERLAP,
+        ),
     )
 
 

@@ -1,0 +1,73 @@
+# Files from the New Jersey Legislature's bulk downloads (https://pub.njleg.gov/), as `electeds history rosters` last
+# mirrored them: size, SHA-256 of the content (of a zip: its files' names and bytes), the server's Last-Modified,
+# and the date downloaded. Generated; do not edit.
+leg-databases/2000data/dbase.zip:
+  size: 1709511
+  sha256: fa094f5afde402a429c910c7977859fad87e236b44c637d56e7cce67669f48eb
+  modified: '2006-01-07T07:17:04Z'
+  fetched: '2026-12-31'
+leg-databases/2002data/dbase.zip:
+  size: 1854435
+  sha256: f2056740bd6cd7d685a8b6fa5251a0f7c8f921a0be12e5d18142faa294aa8aee
+  modified: '2012-01-12T20:04:19Z'
+  fetched: '2026-12-31'
+leg-databases/2004data/dbase.zip:
+  size: 2286189
+  sha256: 722b592bd0035df936e23e3be373d54bd35c58ad65c95c045cca05befa6fcc53
+  modified: '2010-01-09T07:16:20Z'
+  fetched: '2026-12-31'
+leg-databases/2006data/dbase.zip:
+  size: 2201012
+  sha256: 07f884e809fffbd64a4293e6c9d6b713c4f99004db1b7344b18f2ab6684ffd9a
+  modified: '2012-01-12T20:04:41Z'
+  fetched: '2026-12-31'
+leg-databases/2008data/dbase.zip:
+  size: 2186236
+  sha256: 0c8df4e8f1baf3c71e095d7f51feb43dfdea1817c943b808495b187dbd3a9cb7
+  modified: '2013-02-09T07:16:50Z'
+  fetched: '2026-12-31'
+leg-databases/2010data/dbase.zip:
+  size: 2227631
+  sha256: 58fc84202b52b46f70d4cebe9e5342f18540b394ce2f74d9dc665f92e3df4801
+  modified: '2013-02-15T17:00:47Z'
+  fetched: '2026-12-31'
+leg-databases/2012data/dbase.zip:
+  size: 2344545
+  sha256: 98287c77b93c8778757dc58720f39874f36cda547f5b3f50580d862517e722f6
+  modified: '2019-11-06T15:10:06Z'
+  fetched: '2026-12-31'
+leg-databases/2014data/DB2014_TEXT.zip:
+  size: 1432503
+  sha256: 377844f743fab96a2d3c081c9b963e956f83bc52b24e4c2344e6ce9acfde48f9
+  modified: '2022-10-26T18:17:31Z'
+  fetched: '2026-12-31'
+leg-databases/2016data/DB2016_TEXT.zip:
+  size: 1550598
+  sha256: 24bb46a1473eb368fa933176216367c3c6b4494243be3d1659ee14b6180c147b
+  modified: '2022-10-26T18:29:04Z'
+  fetched: '2026-12-31'
+leg-databases/2018data/DB2018_TEXT.zip:
+  size: 1831534
+  sha256: 6bdc520018890359cb73932d5d1f5ee17eef29b4d85a51d4d32605352523d577
+  modified: '2022-10-26T18:24:09Z'
+  fetched: '2026-12-31'
+leg-databases/2020data/DB2020_TEXT.zip:
+  size: 1800589
+  sha256: 0bf24577451ae374a07b3d829566d46ad174333efd48b935692ae3c5701a2b8f
+  modified: '2024-01-26T22:09:38Z'
+  fetched: '2026-12-31'
+leg-databases/2022data/DB2022.zip:
+  size: 11305208
+  sha256: c4fd7d3ab560ba29cbb2bda69ba5295b18ded5014b2274c4e7018e6739651419
+  modified: '2026-01-28T20:30:34Z'
+  fetched: '2026-12-31'
+leg-databases/9697data/DBASE.ZIP:
+  size: 1581689
+  sha256: 866543e83cb7db3324ba4ee21832b59e0182b4ba11b56972480fe8a830bf8016
+  modified: '2001-07-06T14:45:44Z'
+  fetched: '2026-12-31'
+leg-databases/9899data/DBASE.ZIP:
+  size: 1720704
+  sha256: 83bc2cfe711d0763ca36b83fd9b6af9653c27f0dd7efb8b49906ae76587cfe2e
+  modified: '2004-01-11T07:15:24Z'
+  fetched: '2026-12-31'

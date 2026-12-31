@@ -5,6 +5,7 @@ description = "Elected officials, their seats and terms: seed files → D1"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "access-parser>=0.0.6",
     "click",
     "pillow>=13.0.0",
     "pyshp>=3.2.0",

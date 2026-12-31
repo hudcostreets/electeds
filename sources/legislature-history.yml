@@ -1,0 +1,2873 @@
+# Input to `electeds history legislature`, with the Legislature's rosters (`sources/njleg-rosters.yml`, `sources/njleg.yml`).
+#
+# names: a roster's spelling → the name the person is listed under: the seeds' own where they're in the seeds already,
+#   else the latest roster's. Spellings missing here are listed as they are.
+# people: a listed name → its person id, for each legislator who is also in the seeds in another office (confirmed to be
+#   the same person), and for a name whose slug is someone else's.
+# sessions: the rosters the bulk downloads lack (1992-93, 1994-95): each session's sources, those for one district's
+#   members (`district_sources`), and its members on the first day, with their party then.
+# parties: members who changed party mid-session (a roster gives the party at its export): their parties in order, each
+#   after the first with the day it began (`since`).
+# changes: the days members joined or left mid-session (`start`, `end`; half-open), by session, house, district and the
+#   roster's spelling, each with its sources; `added: true` for someone a roster leaves out (with both dates and a party),
+#   `served: false` for someone it lists who left before the session began, `breaks` for time out of the seat mid-session
+#   (`from`, `to`).
+names:
+  Alfred E. Steele Rev.: Alfred E. Steele
+  Aura Dunn: Aura K. Dunn
+  Diane Allen: Diane B. Allen
+  Donald Tucker: Donald Kofi Tucker
+  E. Scott Garrett: Scott Garrett
+  Herb Conaway: Herbert C. Conaway Jr.
+  Herb Conaway Jr.: Herbert C. Conaway Jr.
+  Jack Sinagra: Jack G. Sinagra
+  Jeff Van Drew: Jefferson Van Drew
+  Joel Weingarten: Joel M. Weingarten
+  John A. Lynch: John A. Lynch Jr.
+  Joseph Cryan: Joseph P. Cryan
+  Nancy F. Munoz: Nancy F. Muñoz
+  Nilsa Cruz-Perez: Nilsa I. Cruz-Perez
+  P. Christopher Tully: Chris Tully
+  Robert G. Smith: Bob Smith
+  Robert J. Smith: Robert J. Smith II
+  Ruben J. Ramos Jr.: Ruben Ramos Jr.
+  Timothy J. Eustace: Tim Eustace
+  William J. Pascrell Jr.: Bill Pascrell Jr.
+people:
+  # Members of Congress, governors and lieutenant governors
+  Albio Sires: albio-sires
+  Bill Pascrell Jr.: bill-pascrell-jr
+  Bonnie Watson Coleman: bonnie-watson-coleman
+  Donald Norcross: donald-norcross
+  Donald T. DiFrancesco: donald-t-difrancesco
+  Frank A. LoBiondo: frank-a-lobiondo
+  Herbert C. Conaway Jr.: herbert-c-conaway-jr
+  James E. McGreevey: james-e-mcgreevey
+  Jefferson Van Drew: jefferson-van-drew
+  John H. Adler: john-h-adler
+  John O. Bennett: john-o-bennett
+  Leonard Lance: leonard-lance
+  Nellie Pou: nellie-pou
+  Richard J. Codey: richard-j-codey
+  Rodney P. Frelinghuysen: rodney-p-frelinghuysen
+  Scott Garrett: scott-garrett
+  Sheila Y. Oliver: sheila-y-oliver
+  Thomas H. Kean Jr.: thomas-h-kean-jr
+  # State and authority offices
+  Elizabeth Maher Muoio: elizabeth-maher-muoio  # Treasurer
+  Jack G. Sinagra: jack-g-sinagra  # Port Authority commissioner, 2001
+  John S. Wisniewski: john-s-wisniewski  # Turnpike Authority
+  Kevin J. O'Toole: kevin-j-otoole  # Port Authority
+  Richard H. Bagger: richard-h-bagger  # Port Authority
+  Robert M. Gordon: robert-m-gordon  # NJ TRANSIT ("Bob Gordon" in its minutes)
+  # County and town offices
+  Caridad Rodriguez: caridad-rodriguez  # Hudson County commissioner
+  Celeste M. Riley: celeste-m-riley  # Cumberland County Clerk
+  Daniel R. Benson: daniel-r-benson  # Mercer County Executive
+  Gary R. Chiusano: gary-r-chiusano  # Sussex County Surrogate
+  Jeffrey W. Moran: jeffrey-w-moran  # Ocean County Surrogate
+  Joan M. Voss: joan-m-voss  # Bergen County commissioner
+  Lee A. Solomon: lee-a-solomon  # Camden County Prosecutor, 1996-2002
+  Michael J. Doherty: michael-j-doherty  # Warren County Surrogate
+  Nancy J. Pinkin: nancy-j-pinkin  # Middlesex County Clerk
+  Pamela R. Lampitt: pamela-r-lampitt  # Camden County Clerk
+  Ruben Ramos Jr.: ruben-ramos-jr  # Hoboken council
+  Sean F. Dalton: sean-f-dalton  # Gloucester County Prosecutor
+sessions:
+  1992:
+    sources:
+    - https://dspace.njstatelib.org/handle/10929/115923
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/1991/1991-general-election-results-st-senate-gen-assembly.pdf
+    district_sources:
+      1: ['https://en.wikipedia.org/wiki/New_Jersey%27s_1st_legislative_district']
+      2: ['https://en.wikipedia.org/wiki/New_Jersey%27s_2nd_legislative_district']
+      3: ['https://en.wikipedia.org/wiki/New_Jersey%27s_3rd_legislative_district']
+      4: ['https://en.wikipedia.org/wiki/New_Jersey%27s_4th_legislative_district']
+      5: ['https://en.wikipedia.org/wiki/New_Jersey%27s_5th_legislative_district']
+      6: ['https://en.wikipedia.org/wiki/New_Jersey%27s_6th_legislative_district']
+      7: ['https://en.wikipedia.org/wiki/New_Jersey%27s_7th_legislative_district']
+      8: ['https://en.wikipedia.org/wiki/New_Jersey%27s_8th_legislative_district']
+      9: ['https://en.wikipedia.org/wiki/New_Jersey%27s_9th_legislative_district']
+      10: ['https://en.wikipedia.org/wiki/New_Jersey%27s_10th_legislative_district']
+      11: ['https://en.wikipedia.org/wiki/New_Jersey%27s_11th_legislative_district']
+      12: ['https://en.wikipedia.org/wiki/New_Jersey%27s_12th_legislative_district']
+      13: ['https://en.wikipedia.org/wiki/New_Jersey%27s_13th_legislative_district']
+      14: ['https://en.wikipedia.org/wiki/New_Jersey%27s_14th_legislative_district']
+      15: ['https://en.wikipedia.org/wiki/New_Jersey%27s_15th_legislative_district']
+      16: ['https://en.wikipedia.org/wiki/New_Jersey%27s_16th_legislative_district']
+      17: ['https://en.wikipedia.org/wiki/New_Jersey%27s_17th_legislative_district']
+      18: ['https://en.wikipedia.org/wiki/New_Jersey%27s_18th_legislative_district']
+      19: ['https://en.wikipedia.org/wiki/New_Jersey%27s_19th_legislative_district']
+      20: ['https://en.wikipedia.org/wiki/New_Jersey%27s_20th_legislative_district']
+      21: ['https://en.wikipedia.org/wiki/New_Jersey%27s_21st_legislative_district']
+      22: ['https://en.wikipedia.org/wiki/New_Jersey%27s_22nd_legislative_district']
+      23: ['https://en.wikipedia.org/wiki/New_Jersey%27s_23rd_legislative_district']
+      24: ['https://en.wikipedia.org/wiki/New_Jersey%27s_24th_legislative_district']
+      25: ['https://en.wikipedia.org/wiki/New_Jersey%27s_25th_legislative_district']
+      26: ['https://en.wikipedia.org/wiki/New_Jersey%27s_26th_legislative_district']
+      27: ['https://en.wikipedia.org/wiki/New_Jersey%27s_27th_legislative_district']
+      28: ['https://en.wikipedia.org/wiki/New_Jersey%27s_28th_legislative_district']
+      29: ['https://en.wikipedia.org/wiki/New_Jersey%27s_29th_legislative_district']
+      30: ['https://en.wikipedia.org/wiki/New_Jersey%27s_30th_legislative_district']
+      31: ['https://en.wikipedia.org/wiki/New_Jersey%27s_31st_legislative_district']
+      32: ['https://en.wikipedia.org/wiki/New_Jersey%27s_32nd_legislative_district']
+      33: ['https://en.wikipedia.org/wiki/New_Jersey%27s_33rd_legislative_district']
+      34: ['https://en.wikipedia.org/wiki/New_Jersey%27s_34th_legislative_district']
+      35: ['https://en.wikipedia.org/wiki/New_Jersey%27s_35th_legislative_district']
+      36: ['https://en.wikipedia.org/wiki/New_Jersey%27s_36th_legislative_district']
+      37: ['https://en.wikipedia.org/wiki/New_Jersey%27s_37th_legislative_district']
+      38: ['https://en.wikipedia.org/wiki/New_Jersey%27s_38th_legislative_district']
+      39: ['https://en.wikipedia.org/wiki/New_Jersey%27s_39th_legislative_district']
+      40: ['https://en.wikipedia.org/wiki/New_Jersey%27s_40th_legislative_district']
+    members:
+    - {house: S, district: 1, name: James S. Cafiero, party: R}
+    - {house: A, district: 1, name: Frank A. LoBiondo, party: R}
+    - {house: A, district: 1, name: John C. Gibson, party: R}
+    - {house: S, district: 2, name: William L. Gormley, party: R}
+    - {house: A, district: 2, name: Frederick P. Nickles, party: R}
+    - {house: A, district: 2, name: John F. Gaffney, party: R}
+    - {house: S, district: 3, name: Raymond J. Zane, party: D}
+    - {house: A, district: 3, name: Jack Collins, party: R}
+    - {house: A, district: 3, name: Gary W. Stuhltrager, party: R}
+    - {house: S, district: 4, name: John J. Matheussen, party: R}
+    - {house: A, district: 4, name: Mary Virginia Weber, party: R}
+    - {house: A, district: 4, name: George F. Geist, party: R}
+    - {house: S, district: 5, name: Walter Rand, party: D}
+    - {house: A, district: 5, name: Wayne R. Bryant, party: D}
+    - {house: A, district: 5, name: Joseph J. Roberts Jr., party: D}
+    - {house: S, district: 6, name: John H. Adler, party: D}
+    - {house: A, district: 6, name: John A. Rocco Ed.D, party: R}
+    - {house: A, district: 6, name: Lee A. Solomon, party: R}
+    - {house: S, district: 7, name: Bradford S. Smith, party: R}
+    - {house: A, district: 7, name: Priscilla B. Anderson, party: R}
+    - {house: A, district: 7, name: Jose F. Sosa, party: R}
+    - {house: S, district: 8, name: C. William Haines, party: R}
+    - {house: A, district: 8, name: Harold L. Colburn Jr., party: R}
+    - {house: A, district: 8, name: Robert C. Shinn Jr., party: R}
+    - {house: S, district: 9, name: Leonard T. Connors Jr., party: R}
+    - {house: A, district: 9, name: Christopher J. Connors, party: R}
+    - {house: A, district: 9, name: Jeffrey W. Moran, party: R}
+    - {house: S, district: 10, name: Andrew R. Ciesla, party: R}
+    - {house: A, district: 10, name: Virginia E. Haines, party: R}
+    - {house: A, district: 10, name: David W. Wolfe, party: R}
+    - {house: S, district: 11, name: Joseph A. Palaia, party: R}
+    - {house: A, district: 11, name: Steve Corodemus, party: R}
+    - {house: A, district: 11, name: Tom Smith, party: R}
+    - {house: S, district: 12, name: John O. Bennett, party: R}
+    - {house: A, district: 12, name: Michael J. Arnone, party: R}
+    - {house: A, district: 12, name: Clare M. Farragher, party: R}
+    - {house: S, district: 13, name: Joseph M. Kyrillos Jr., party: R}
+    - {house: A, district: 13, name: Joseph Azzolina, party: R}
+    - {house: A, district: 13, name: Joann H. Smith, party: R}
+    - {house: S, district: 14, name: Peter A. Inverso, party: R}
+    - {house: A, district: 14, name: Paul Kramer, party: R}
+    - {house: A, district: 14, name: Barbara Wright, party: R}
+    - {house: S, district: 15, name: Dick LaRossa, party: R}
+    - {house: A, district: 15, name: John W. Hartmann, party: R}
+    - {house: A, district: 15, name: John S. Watson, party: D}
+    - {house: S, district: 16, name: John H. Ewing, party: R}
+    - {house: A, district: 16, name: Walter J. Kavanaugh, party: R}
+    - {house: A, district: 16, name: John S. Penn, party: R}
+    - {house: S, district: 17, name: John A. Lynch, party: D}
+    - {house: A, district: 17, name: Jerry Green, party: D}
+    - {house: A, district: 17, name: Robert G. Smith, party: D}
+    - {house: S, district: 18, name: Jack Sinagra, party: R}
+    - {house: A, district: 18, name: Harriet E. Derman, party: R}
+    - {house: A, district: 18, name: Jeff Warsh, party: R}
+    - {house: S, district: 19, name: Randy Corman, party: R}
+    - {house: A, district: 19, name: Stephen A. Mikulak, party: R}
+    - {house: A, district: 19, name: Ernest L. Oros, party: R}
+    - {house: S, district: 20, name: Raymond J. Lesniak, party: D}
+    - {house: A, district: 20, name: Thomas G. Dunn, party: D}
+    - {house: A, district: 20, name: George Hudak, party: D}
+    - {house: S, district: 21, name: C. Louis Bassano, party: R}
+    - {house: A, district: 21, name: Monroe Jay Lustbader, party: R}
+    - {house: A, district: 21, name: Maureen Ogden, party: R}
+    - {house: S, district: 22, name: Donald T. DiFrancesco, party: R}
+    - {house: A, district: 22, name: Richard H. Bagger, party: R}
+    - {house: A, district: 22, name: Robert D. Franks, party: R}
+    - {house: S, district: 23, name: William E. Schluter, party: R}
+    - {house: A, district: 23, name: Garabed Haytaian, party: R}
+    - {house: A, district: 23, name: Leonard Lance, party: R}
+    - {house: S, district: 24, name: Robert E. Littell, party: R}
+    - {house: A, district: 24, name: E. Scott Garrett, party: R}
+    - {house: A, district: 24, name: C. Richard Kamin, party: R}
+    - {house: S, district: 25, name: John H. Dorsey, party: R}
+    - {house: A, district: 25, name: Arthur R. Albohn, party: R}
+    - {house: A, district: 25, name: Rodney P. Frelinghuysen, party: R}
+    - {house: S, district: 26, name: Leanna Brown, party: R}
+    - {house: A, district: 26, name: Alex DeCroce, party: R}
+    - {house: A, district: 26, name: Robert J. Martin, party: R}
+    - {house: S, district: 27, name: Richard J. Codey, party: D}
+    - {house: A, district: 27, name: Robert L. Brown, party: D}
+    - {house: A, district: 27, name: Stephanie R. Bush, party: D}
+    - {house: S, district: 28, name: Ronald L. Rice, party: D}
+    - {house: A, district: 28, name: Harry A. McEnroe, party: D}
+    - {house: A, district: 28, name: James Zangari, party: D}
+    - {house: S, district: 29, name: Wynona M. Lipman, party: D}
+    - {house: A, district: 29, name: Willie B. Brown, party: D}
+    - {house: A, district: 29, name: Jackie R. Mattison, party: D}
+    - {house: S, district: 30, name: John E. Dimon, party: R}
+    - {house: A, district: 30, name: Melvin Cottrell, party: R}
+    - {house: A, district: 30, name: Robert W. Singer, party: R}
+    - {house: S, district: 31, name: Edward T. O'Connor Jr., party: D}
+    - {house: A, district: 31, name: Joseph Charles Jr., party: D}
+    - {house: A, district: 31, name: Joseph V. Doria Jr., party: D}
+    - {house: S, district: 32, name: Thomas F. Cowan, party: D}
+    - {house: A, district: 32, name: Anthony Impreveduto, party: D}
+    - {house: A, district: 32, name: David C. Kronick, party: D}
+    - {house: S, district: 33, name: Robert Menendez, party: D}
+    - {house: A, district: 33, name: Bernard F. Kenny Jr., party: D}
+    - {house: A, district: 33, name: Louis A. Romano, party: D}
+    - {house: S, district: 34, name: Joseph L. Bubba, party: R}
+    - {house: A, district: 34, name: Marion Crecco, party: R}
+    - {house: A, district: 34, name: Gerald H. Zecker, party: R}
+    - {house: S, district: 35, name: John A. Girgenti, party: D}
+    - {house: A, district: 35, name: Frank Catania, party: R}
+    - {house: A, district: 35, name: William J. Pascrell Jr., party: D}
+    - {house: S, district: 36, name: John P. Scott, party: R}
+    - {house: A, district: 36, name: Paul DiGaetano, party: R}
+    - {house: A, district: 36, name: John V. Kelly, party: R}
+    - {house: S, district: 37, name: Matthew Feldman, party: D}
+    - {house: A, district: 37, name: Byron M. Baer, party: D}
+    - {house: A, district: 37, name: D. Bennett Mazur, party: D}
+    - {house: S, district: 38, name: Louis F. Kosco, party: R}
+    - {house: A, district: 38, name: Rose Marie Heck, party: R}
+    - {house: A, district: 38, name: Patrick J. Roma, party: R}
+    - {house: S, district: 39, name: Gerald Cardinale, party: R}
+    - {house: A, district: 39, name: John E. Rooney, party: R}
+    - {house: A, district: 39, name: Charlotte Vandervalk, party: R}
+    - {house: S, district: 40, name: Henry P. McNamara, party: R}
+    - {house: A, district: 40, name: Nicholas R. Felice, party: R}
+    - {house: A, district: 40, name: David C. Russo, party: R}
+  1994:
+    sources:
+    - https://dspace.njstatelib.org/handle/10929/115928
+    - https://www.nj.gov/state/elections/assets/pdf/election-results/1993/1993-general-election-results-state-sen-gen-assembly.pdf
+    district_sources:
+      1: ['https://en.wikipedia.org/wiki/New_Jersey%27s_1st_legislative_district']
+      2: ['https://en.wikipedia.org/wiki/New_Jersey%27s_2nd_legislative_district']
+      3: ['https://en.wikipedia.org/wiki/New_Jersey%27s_3rd_legislative_district']
+      4: ['https://en.wikipedia.org/wiki/New_Jersey%27s_4th_legislative_district']
+      5: ['https://en.wikipedia.org/wiki/New_Jersey%27s_5th_legislative_district']
+      6: ['https://en.wikipedia.org/wiki/New_Jersey%27s_6th_legislative_district']
+      7: ['https://en.wikipedia.org/wiki/New_Jersey%27s_7th_legislative_district']
+      8: ['https://en.wikipedia.org/wiki/New_Jersey%27s_8th_legislative_district']
+      9: ['https://en.wikipedia.org/wiki/New_Jersey%27s_9th_legislative_district']
+      10: ['https://en.wikipedia.org/wiki/New_Jersey%27s_10th_legislative_district']
+      11: ['https://en.wikipedia.org/wiki/New_Jersey%27s_11th_legislative_district']
+      12: ['https://en.wikipedia.org/wiki/New_Jersey%27s_12th_legislative_district']
+      13: ['https://en.wikipedia.org/wiki/New_Jersey%27s_13th_legislative_district']
+      14: ['https://en.wikipedia.org/wiki/New_Jersey%27s_14th_legislative_district']
+      15: ['https://en.wikipedia.org/wiki/New_Jersey%27s_15th_legislative_district']
+      16: ['https://en.wikipedia.org/wiki/New_Jersey%27s_16th_legislative_district']
+      17: ['https://en.wikipedia.org/wiki/New_Jersey%27s_17th_legislative_district']
+      18: ['https://en.wikipedia.org/wiki/New_Jersey%27s_18th_legislative_district']
+      19: ['https://en.wikipedia.org/wiki/New_Jersey%27s_19th_legislative_district']
+      20: ['https://en.wikipedia.org/wiki/New_Jersey%27s_20th_legislative_district']
+      21: ['https://en.wikipedia.org/wiki/New_Jersey%27s_21st_legislative_district']
+      22: ['https://en.wikipedia.org/wiki/New_Jersey%27s_22nd_legislative_district']
+      23: ['https://en.wikipedia.org/wiki/New_Jersey%27s_23rd_legislative_district']
+      24: ['https://en.wikipedia.org/wiki/New_Jersey%27s_24th_legislative_district']
+      25: ['https://en.wikipedia.org/wiki/New_Jersey%27s_25th_legislative_district']
+      26: ['https://en.wikipedia.org/wiki/New_Jersey%27s_26th_legislative_district']
+      27: ['https://en.wikipedia.org/wiki/New_Jersey%27s_27th_legislative_district']
+      28: ['https://en.wikipedia.org/wiki/New_Jersey%27s_28th_legislative_district']
+      29: ['https://en.wikipedia.org/wiki/New_Jersey%27s_29th_legislative_district']
+      30: ['https://en.wikipedia.org/wiki/New_Jersey%27s_30th_legislative_district']
+      31: ['https://en.wikipedia.org/wiki/New_Jersey%27s_31st_legislative_district']
+      32: ['https://en.wikipedia.org/wiki/New_Jersey%27s_32nd_legislative_district']
+      33: ['https://en.wikipedia.org/wiki/New_Jersey%27s_33rd_legislative_district']
+      34: ['https://en.wikipedia.org/wiki/New_Jersey%27s_34th_legislative_district']
+      35: ['https://en.wikipedia.org/wiki/New_Jersey%27s_35th_legislative_district']
+      36: ['https://en.wikipedia.org/wiki/New_Jersey%27s_36th_legislative_district']
+      37: ['https://en.wikipedia.org/wiki/New_Jersey%27s_37th_legislative_district']
+      38: ['https://en.wikipedia.org/wiki/New_Jersey%27s_38th_legislative_district']
+      39: ['https://en.wikipedia.org/wiki/New_Jersey%27s_39th_legislative_district']
+      40: ['https://en.wikipedia.org/wiki/New_Jersey%27s_40th_legislative_district']
+    members:
+    - {house: S, district: 1, name: James S. Cafiero, party: R}
+    - {house: A, district: 1, name: Frank A. LoBiondo, party: R}
+    - {house: A, district: 1, name: John C. Gibson, party: R}
+    - {house: S, district: 2, name: William L. Gormley, party: R}
+    - {house: A, district: 2, name: Thomas C. Foley, party: D}
+    - {house: A, district: 2, name: John F. Gaffney, party: R}
+    - {house: S, district: 3, name: Raymond J. Zane, party: D}
+    - {house: A, district: 3, name: Jack Collins, party: R}
+    - {house: A, district: 3, name: Gary W. Stuhltrager, party: R}
+    - {house: S, district: 4, name: John J. Matheussen, party: R}
+    - {house: A, district: 4, name: Sean F. Dalton, party: D}
+    - {house: A, district: 4, name: George F. Geist, party: R}
+    - {house: S, district: 5, name: Walter Rand, party: D}
+    - {house: A, district: 5, name: Wayne R. Bryant, party: D}
+    - {house: A, district: 5, name: Joseph J. Roberts Jr., party: D}
+    - {house: S, district: 6, name: John H. Adler, party: D}
+    - {house: A, district: 6, name: John A. Rocco Ed.D, party: R}
+    - {house: A, district: 6, name: Lee A. Solomon, party: R}
+    - {house: S, district: 7, name: John Casey, party: D}
+    - {house: A, district: 7, name: Steven M. Petrillo, party: D}
+    - {house: A, district: 7, name: George E. Williams, party: D}
+    - {house: S, district: 8, name: C. William Haines, party: R}
+    - {house: A, district: 8, name: Harold L. Colburn Jr., party: R}
+    - {house: A, district: 8, name: Robert C. Shinn Jr., party: R}
+    - {house: S, district: 9, name: Leonard T. Connors Jr., party: R}
+    - {house: A, district: 9, name: Christopher J. Connors, party: R}
+    - {house: A, district: 9, name: Jeffrey W. Moran, party: R}
+    - {house: S, district: 10, name: Andrew R. Ciesla, party: R}
+    - {house: A, district: 10, name: Virginia E. Haines, party: R}
+    - {house: A, district: 10, name: David W. Wolfe, party: R}
+    - {house: S, district: 11, name: Joseph A. Palaia, party: R}
+    - {house: A, district: 11, name: Steve Corodemus, party: R}
+    - {house: A, district: 11, name: Tom Smith, party: R}
+    - {house: S, district: 12, name: John O. Bennett, party: R}
+    - {house: A, district: 12, name: Michael J. Arnone, party: R}
+    - {house: A, district: 12, name: Clare M. Farragher, party: R}
+    - {house: S, district: 13, name: Joseph M. Kyrillos Jr., party: R}
+    - {house: A, district: 13, name: Joseph Azzolina, party: R}
+    - {house: A, district: 13, name: Joann H. Smith, party: R}
+    - {house: S, district: 14, name: Peter A. Inverso, party: R}
+    - {house: A, district: 14, name: Paul Kramer, party: R}
+    - {house: A, district: 14, name: Barbara Wright, party: R}
+    - {house: S, district: 15, name: Dick LaRossa, party: R}
+    - {house: A, district: 15, name: Shirley K. Turner, party: D}
+    - {house: A, district: 15, name: Joseph F. Yuhas, party: D}
+    - {house: S, district: 16, name: John H. Ewing, party: R}
+    - {house: A, district: 16, name: Christopher Bateman, party: R}
+    - {house: A, district: 16, name: Walter J. Kavanaugh, party: R}
+    - {house: S, district: 17, name: John A. Lynch, party: D}
+    - {house: A, district: 17, name: Jerry Green, party: D}
+    - {house: A, district: 17, name: Robert G. Smith, party: D}
+    - {house: S, district: 18, name: Jack Sinagra, party: R}
+    - {house: A, district: 18, name: Harriet E. Derman, party: R}
+    - {house: A, district: 18, name: Jeff Warsh, party: R}
+    - {house: S, district: 19, name: James E. McGreevey, party: D}
+    - {house: A, district: 19, name: Stephen A. Mikulak, party: R}
+    - {house: A, district: 19, name: Ernest L. Oros, party: R}
+    - {house: S, district: 20, name: Raymond J. Lesniak, party: D}
+    - {house: A, district: 20, name: Neil M. Cohen, party: D}
+    - {house: A, district: 20, name: Joseph Suliga, party: D}
+    - {house: S, district: 21, name: C. Louis Bassano, party: R}
+    - {house: A, district: 21, name: Monroe Jay Lustbader, party: R}
+    - {house: A, district: 21, name: Maureen Ogden, party: R}
+    - {house: S, district: 22, name: Donald T. DiFrancesco, party: R}
+    - {house: A, district: 22, name: Alan M. Augustine, party: R}
+    - {house: A, district: 22, name: Richard H. Bagger, party: R}
+    - {house: S, district: 23, name: William E. Schluter, party: R}
+    - {house: A, district: 23, name: Garabed Haytaian, party: R}
+    - {house: A, district: 23, name: Leonard Lance, party: R}
+    - {house: S, district: 24, name: Robert E. Littell, party: R}
+    - {house: A, district: 24, name: E. Scott Garrett, party: R}
+    - {house: A, district: 24, name: C. Richard Kamin, party: R}
+    - {house: S, district: 25, name: Gordon A. MacInnes, party: D}
+    - {house: A, district: 25, name: Arthur R. Albohn, party: R}
+    - {house: A, district: 25, name: Rodney P. Frelinghuysen, party: R}
+    - {house: S, district: 26, name: Robert J. Martin, party: R}
+    - {house: A, district: 26, name: Alex DeCroce, party: R}
+    - {house: A, district: 26, name: Carol J. Murphy, party: R}
+    - {house: S, district: 27, name: Richard J. Codey, party: D}
+    - {house: A, district: 27, name: Nia H. Gill, party: D}
+    - {house: A, district: 27, name: LeRoy J. Jones Jr., party: D}
+    - {house: S, district: 28, name: Ronald L. Rice, party: D}
+    - {house: A, district: 28, name: Harry A. McEnroe, party: D}
+    - {house: A, district: 28, name: James Zangari, party: D}
+    - {house: S, district: 29, name: Wynona M. Lipman, party: D}
+    - {house: A, district: 29, name: Willie B. Brown, party: D}
+    - {house: A, district: 29, name: Jackie R. Mattison, party: D}
+    - {house: S, district: 30, name: Robert W. Singer, party: R}
+    - {house: A, district: 30, name: Melvin Cottrell, party: R}
+    - {house: A, district: 30, name: Joseph R. Malone III, party: R}
+    - {house: S, district: 31, name: Edward T. O'Connor Jr., party: D}
+    - {house: A, district: 31, name: Joseph Charles Jr., party: D}
+    - {house: A, district: 31, name: Joseph V. Doria Jr., party: D}
+    - {house: S, district: 32, name: Nicholas J. Sacco, party: D}
+    - {house: A, district: 32, name: Anthony Impreveduto, party: D}
+    - {house: A, district: 32, name: Joan M. Quigley, party: D}
+    - {house: S, district: 33, name: Bernard F. Kenny Jr., party: D}
+    - {house: A, district: 33, name: Raul Garcia, party: D}
+    - {house: A, district: 33, name: Louis A. Romano, party: D}
+    - {house: S, district: 34, name: Joseph L. Bubba, party: R}
+    - {house: A, district: 34, name: Marion Crecco, party: R}
+    - {house: A, district: 34, name: Gerald H. Zecker, party: R}
+    - {house: S, district: 35, name: John A. Girgenti, party: D}
+    - {house: A, district: 35, name: Frank Catania, party: R}
+    - {house: A, district: 35, name: William J. Pascrell Jr., party: D}
+    - {house: S, district: 36, name: John P. Scott, party: R}
+    - {house: A, district: 36, name: Paul DiGaetano, party: R}
+    - {house: A, district: 36, name: John V. Kelly, party: R}
+    - {house: S, district: 37, name: Byron M. Baer, party: D}
+    - {house: A, district: 37, name: Loretta Weinberg, party: D}
+    - {house: A, district: 37, name: Charles Zisa, party: D}
+    - {house: S, district: 38, name: Louis F. Kosco, party: R}
+    - {house: A, district: 38, name: Rose Marie Heck, party: R}
+    - {house: A, district: 38, name: Patrick J. Roma, party: R}
+    - {house: S, district: 39, name: Gerald Cardinale, party: R}
+    - {house: A, district: 39, name: John E. Rooney, party: R}
+    - {house: A, district: 39, name: Charlotte Vandervalk, party: R}
+    - {house: S, district: 40, name: Henry P. McNamara, party: R}
+    - {house: A, district: 40, name: Nicholas R. Felice, party: R}
+    - {house: A, district: 40, name: David C. Russo, party: R}
+parties:
+- session: 1994
+  house: A
+  district: 7
+  name: George E. Williams
+  parties:
+  - party: D
+  - party: R
+    since: 1995-06-27
+  sources:
+  - https://en.wikipedia.org/wiki/George_E._Williams_(New_Jersey_politician)
+  - https://en.wikipedia.org/wiki/New_Jersey%27s_7th_legislative_district
+  notes: From Wikipedia only. It cites the Philadelphia Inquirer of June 28, 1995 ("Williams joins GOP, assailing Democrats
+    in Camden County"), which says he "joined the ranks of the Republicans yesterday". I didn't fetch the clipping (newspapers.com/clip/114125398).
+- session: 2000
+  house: S
+  district: 3
+  name: Raymond J. Zane
+  parties:
+  - party: D
+  - party: R
+    since: 2001-02-22
+  sources:
+  - https://en.wikipedia.org/wiki/New_Jersey%27s_3rd_legislative_district
+  - https://en.wikipedia.org/wiki/Raymond_Zane
+  notes: Not in the worklist. The day comes from a footnote in the Wikipedia district table; his article says only "February
+    2001". The Legislative Digests don't record party switches. The spelling is the 1996 roster's; I had no 2000 roster to
+    check against.
+- session: 2002
+  house: A
+  district: 38
+  name: Matt Ahearn
+  parties:
+  - party: D
+  - party: G
+    since: 2003-01-24
+  sources:
+  - https://web.archive.org/web/20141220101140/http://www.gp.org/press/pr_01_27_03.html
+  - https://web.archive.org/web/20070928002329/http://www.gpnj.org/press%20releases/03_01_26%20Ahearn.htm
+  - https://newjerseyglobe.com/legislature/the-year-the-assembly-had-three-party-switchers/
+  notes: 'Green Party of the United States release, Jan. 27, 2003: he ''switched his party affiliation from Democratic to
+    Green on Friday, January 24''. The NJ Green Party release (Jan. 26) and NJ Globe say the same. The 2002 roster shows G.'
+- session: 2002
+  house: A
+  district: 33
+  name: Rafael J. Fraguela
+  parties:
+  - party: D
+  - party: R
+    since: 2003-04
+  - party: D
+    since: 2003-12-18
+  sources:
+  - https://newjerseyglobe.com/legislature/the-year-the-assembly-had-three-party-switchers/
+  - https://en.wikipedia.org/wiki/Rafael_Fraguela
+  - https://web.archive.org/web/20040326091752/http://www.politicsnj.com/fraguela121803.htm
+  - https://pub.njleg.gov/publications/legislative-digest/20031215.htm
+  notes: To R in early April 2003, after losing the Hudson County Democrats' support. NJ Globe says it was ten weeks after
+    Ahearn's Jan. 24 switch, and the Hudson Reporter covered it on Apr. 11, 2003 (cited in Wikipedia; not fetched, the site
+    refuses automated requests). Exact day not found. He was expelled from the Assembly Republican caucus after his vote for
+    the stem-cell bill (S1909, passed 41-32-7 on Dec. 15, 2003, per the digest). His Dec. 18, 2003 press release says he rejoined
+    the Democrats and their caucus, 'effective immediately'. The 2002 roster shows D.
+- session: 2002
+  house: A
+  district: 19
+  name: Arline M. Friscia
+  parties:
+  - party: D
+  - party: R
+    since: 2003-08-05
+  sources:
+  - https://en.wikipedia.org/wiki/New_Jersey%27s_19th_legislative_district
+  - https://newjerseyglobe.com/legislature/the-year-the-assembly-had-three-party-switchers/
+  - https://newjerseyglobe.com/in-memoriam/arline-friscia-former-middlesex-assemblywoman-dies-at-84/
+  notes: Not one of the three flagged; found in the scan. Switched to R after losing the June 2003 Democratic primary, and
+    ran for the Assembly as a Republican in November. NJ Globe gives August 2003. The day (Aug. 5) comes only from an uncited
+    note in Wikipedia's district table. The 2002 roster shows R.
+- session: 2006
+  house: A
+  district: 8
+  name: Francis L. Bodine
+  parties:
+  - party: R
+  - party: D
+    since: 2007-04-05
+  sources:
+  - https://en.wikipedia.org/wiki/Francis_L._Bodine
+  - https://newjerseyglobe.com/in-memoriam/fran-bodine-former-assemblyman-who-switched-parties-dies-at-87/
+  - https://pub.njleg.gov/publications/legislative-digest/20070514.htm
+  notes: 'On Apr. 5, 2007 he announced he was leaving the GOP, would serve the rest of his term as a Democrat, and would run
+    for the Senate as one (Wikipedia, citing The Record of Apr. 6, 2007). No source shows an independent interval. NJ Globe:
+    ''his final nine months in the legislature as a Democrat''. Supporting evidence: the Speaker''s committee changes effective
+    May 11, 2007 (May 14 digest) put Rumpf (R) in his Transportation seat and moved him into Steele''s (D) seat on Homeland
+    Security, i.e. he sat with the Democrats by then. Date of his formal registration change not found. The 2006 roster shows
+    D.'
+changes:
+- session: 1992
+  house: A
+  district: 22
+  name: Robert D. Franks
+  end: 1992-12-07
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115923
+  - https://en.wikipedia.org/wiki/Bob_Franks
+  notes: At the Assembly session of Nov 30, 1992, his letter was read, resigning effective Monday, December 7. Wikipedia says
+    he resigned December 1, 1992.
+- session: 1992
+  house: A
+  district: 22
+  name: Alan M. Augustine
+  added: true
+  party: R
+  start: 1992-12-14
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115923
+  - https://en.wikipedia.org/wiki/Alan_Augustine
+  notes: Sworn in at the Assembly session of Dec 14, 1992.
+- session: 1992
+  house: S
+  district: 26
+  name: Leanna Brown
+  end: 1993-07-07
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115927
+  - https://dspace.njstatelib.org/handle/10929/115924
+  - https://en.wikipedia.org/wiki/Leanna_Brown
+  notes: At the Senate session of Aug 16, 1993, her letter was read, resigning effective Wednesday, July 7, 1993. The 1993
+    General Assembly Minutes footnote "Resigned 7/7/93".
+- session: 1992
+  house: S
+  district: 26
+  name: Robert J. Martin
+  added: true
+  party: R
+  start: 1993-08-16
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115927
+  - https://dspace.njstatelib.org/handle/10929/115924
+  - https://en.wikipedia.org/wiki/Robert_Martin_(New_Jersey_politician)
+  notes: Sworn in at the Senate session of Aug 16, 1993.
+- session: 1992
+  house: A
+  district: 26
+  name: Robert J. Martin
+  end: 1993-08-16
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115924
+  - https://en.wikipedia.org/wiki/Robert_Martin_(New_Jersey_politician)
+  notes: General Assembly Minutes, Sept 13, 1993 session. His letter resigned his Assembly seat effective when he took the
+    Senate oath, about noon on Aug 16, 1993.
+- session: 1992
+  house: A
+  district: 26
+  name: Carol J. Murphy
+  added: true
+  party: R
+  start: 1993-09-13
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115924
+  - https://en.wikipedia.org/wiki/New_Jersey%27s_26th_legislative_district
+  notes: Sworn in at the Assembly session of Sept 13, 1993.
+- session: 1992
+  house: A
+  district: 27
+  name: Stephanie R. Bush
+  end: 1992-09-21
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115923
+  - https://en.wikipedia.org/wiki/Stephanie_R._Bush
+  notes: Her letter of Sept 19, 1992, read at the Assembly session of Sept 21, resigned "as of September 21, 1992", before
+    her oath as Community Affairs Commissioner on Sept 22.
+- session: 1992
+  house: A
+  district: 27
+  name: Quilla E. Talmadge
+  added: true
+  party: D
+  start: 1992-10-15
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115923
+  - https://en.wikipedia.org/wiki/New_Jersey%27s_27th_legislative_district
+  notes: Sworn in at the Assembly session of Oct 15, 1992. She has no Wikipedia article; the district article gives the same
+    date.
+- session: 1992
+  house: S
+  district: 30
+  name: John E. Dimon
+  end: 1993-09-19
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115924
+  - https://en.wikipedia.org/wiki/John_E._Dimon
+  notes: Died. The 1993 General Assembly Minutes footnote "Died 9/19/93".
+- session: 1992
+  house: S
+  district: 30
+  name: Robert W. Singer
+  added: true
+  party: R
+  start: 1993-10-14
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115927
+  - https://dspace.njstatelib.org/handle/10929/115924
+  - https://en.wikipedia.org/wiki/Robert_Singer_(American_politician)
+  notes: Sworn in at the Senate session headed "Monday, October 14, 1993". The weekday is misprinted; Oct 14, 1993 was a Thursday.
+    The 1993 General Assembly Minutes footnote "Sworn in 10/14/93", and his Wikipedia article agrees. The Wikipedia district
+    table says he was appointed Oct 13.
+- session: 1992
+  house: A
+  district: 30
+  name: Robert W. Singer
+  end: 1993-10-13
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115924
+  notes: General Assembly Minutes, Oct 14, 1993 session. His letter, dated Sept 24, resigned "effective 12 Noon on October
+    13, 1993".
+- session: 1992
+  house: A
+  district: 30
+  name: Joseph R. Malone III
+  added: true
+  party: R
+  start: 1993-10-14
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115924
+  - https://en.wikipedia.org/wiki/Joseph_R._Malone
+  notes: Sworn in at the Assembly session of Thursday, Oct 14, 1993.
+- session: 1992
+  house: S
+  district: 33
+  name: Robert Menendez
+  end: 1992-12-17
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115924
+  - https://en.wikipedia.org/wiki/Bob_Menendez
+  notes: The front matter of the 1993 General Assembly Minutes footnotes him "Resigned 12/17/92". Wikidata's 1993-01-03 is
+    wrong.
+- session: 1992
+  house: S
+  district: 33
+  name: Bernard F. Kenny Jr.
+  added: true
+  party: D
+  start: 1993-01-25
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115927
+  - https://dspace.njstatelib.org/handle/10929/115924
+  - https://en.wikipedia.org/wiki/Bernard_Kenny
+  notes: At the Senate session of Jan 25, 1993, his certificate of selection was read and Senate President DiFrancesco swore
+    him in. The 1993 General Assembly Minutes footnote "Sworn in 1/25/93".
+- session: 1992
+  house: A
+  district: 33
+  name: Bernard F. Kenny Jr.
+  end: 1993-01-25
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115924
+  notes: General Assembly Minutes, Feb 1, 1993 session. His letter, dated Jan 19, resigned his Assembly seat effective Jan
+    25, 1993, the day of his Senate oath.
+- session: 1992
+  house: A
+  district: 33
+  name: Raul Garcia
+  added: true
+  party: D
+  start: 1993-02-01
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115924
+  - https://en.wikipedia.org/wiki/Rudy_Garcia_(New_Jersey)
+  notes: Sworn in at the Assembly session of Feb 1, 1993.
+- session: 1992
+  house: A
+  district: 37
+  name: D. Bennett Mazur
+  end: 1992-02-24
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115923
+  - https://en.wikipedia.org/wiki/D._Bennett_Mazur
+  - https://en.wikipedia.org/wiki/New_Jersey%27s_37th_legislative_district
+  notes: General Assembly Minutes, Feb 24, 1992 session, read his letter resigning effective immediately. He was ill on Jan
+    14, 1992, and that day's organization resolution authorized his oath at NYU Medical Center.
+- session: 1992
+  house: A
+  district: 37
+  name: Loretta Weinberg
+  added: true
+  party: D
+  start: 1992-03-16
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115923
+  - https://en.wikipedia.org/wiki/Loretta_Weinberg
+  notes: Sworn in at the Assembly session of Mar 16, 1992. Sworn in again on Dec 17, 1992, after winning the Nov 3, 1992 special
+    election.
+- session: 1994
+  house: A
+  district: 1
+  name: Frank A. LoBiondo
+  end: 1995-01-03
+  sources:
+  - https://en.wikipedia.org/wiki/Frank_LoBiondo
+  notes: Date from the Wikipedia infobox only. The 104th Congress convened Jan 4, 1995, and the Senate Journal's footnotes,
+    compiled after Jan 6, 1995, give no date for him.
+- session: 1994
+  house: A
+  district: 1
+  name: Nicholas Asselta
+  added: true
+  party: R
+  start: 1995-01-23
+  sources:
+  - https://en.wikipedia.org/wiki/Nicholas_Asselta
+  - https://www.nj.gov/bpu/bpu/about/commissioners/asselta.html
+  notes: The day comes from Wikipedia only. His official Board of Public Utilities biography says he was sworn in to the Assembly
+    "in January 1995".
+- session: 1994
+  house: A
+  district: 2
+  name: John F. Gaffney
+  end: 1995-08-27
+  sources:
+  - https://web.archive.org/web/20160916095611/http://articles.philly.com/1995-09-19/news/25717859_1_senior-citizens-freeholder-speaker-garabed-chuck-haytaian
+  - https://en.wikipedia.org/wiki/John_F._Gaffney
+  notes: Died. The Inquirer of Sept 19, 1995 says he "died at his home Aug. 27", and the Wikipedia infobox agrees. Wikipedia's
+    article text says Aug 28 in one place.
+- session: 1994
+  house: A
+  district: 2
+  name: Francis J. Blee
+  added: true
+  party: R
+  start: 1995-09-18
+  sources:
+  - https://web.archive.org/web/20160916095611/http://articles.philly.com/1995-09-19/news/25717859_1_senior-citizens-freeholder-speaker-garabed-chuck-haytaian
+  - https://en.wikipedia.org/wiki/Francis_J._Blee
+  notes: The Inquirer of Sept 19, 1995 says he "was sworn in yesterday".
+- session: 1994
+  house: S
+  district: 5
+  name: Walter Rand
+  end: 1995-01-06
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115928
+  - https://en.wikipedia.org/wiki/Walter_Rand
+  - https://www.nj.gov/infobank/circular/eow31.htm
+  notes: Died. Governor Whitman's Executive Order 31, dated Jan 10, 1995, lowered flags for him on Jan 11.
+- session: 1994
+  house: S
+  district: 5
+  name: Wayne R. Bryant
+  added: true
+  party: D
+  start: 1995-02-09
+  sources:
+  - https://en.wikipedia.org/wiki/Wayne_R._Bryant
+  - https://en.wikipedia.org/wiki/New_Jersey%27s_5th_legislative_district
+  notes: Date from Wikipedia only; no official record was found.
+- session: 1994
+  house: A
+  district: 5
+  name: Wayne R. Bryant
+  end: 1995-02-09
+  sources:
+  - https://en.wikipedia.org/wiki/Wayne_R._Bryant
+  notes: Date from Wikipedia only. It is taken as the day of his Senate oath.
+- session: 1994
+  house: A
+  district: 5
+  name: Nilsa Cruz-Perez
+  added: true
+  party: D
+  start: 1995-02-27
+  sources:
+  - https://en.wikipedia.org/wiki/Nilsa_Cruz-Perez
+  notes: Date from Wikipedia and Wikidata only, which are not independent of each other.
+- session: 1994
+  house: A
+  district: 8
+  name: Robert C. Shinn Jr.
+  end: 1994-02-07
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115928
+  - https://en.wikipedia.org/wiki/Robert_C._Shinn_Jr.
+  notes: The Senate Journal footnote says "Resigned 2/7/94"; Wikipedia and Wikidata say Feb 8, 1994. The Senate confirmed
+    him as Environmental Protection Commissioner on Jan 31, 1994.
+- session: 1994
+  house: A
+  district: 8
+  name: Francis L. Bodine
+  added: true
+  party: R
+  start: 1994-02-28
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115928
+  - https://en.wikipedia.org/wiki/Francis_L._Bodine
+  notes: He won the Nov 8, 1994 special election for the rest of the term.
+- session: 1994
+  house: A
+  district: 8
+  name: Harold L. Colburn Jr.
+  end: 1995-03-01
+  sources:
+  - https://en.wikipedia.org/wiki/Harold_L._Colburn_Jr.
+  - https://web.archive.org/web/20150922145218/http://articles.philly.com/1995-03-10/news/25699955_1_freeholder-board-bark-fall-election
+  notes: The Philadelphia Inquirer of Mar 10, 1995 says he "assumed his new post March 1".
+- session: 1994
+  house: A
+  district: 8
+  name: Martha W. Bark
+  added: true
+  party: R
+  start: 1995-03-13
+  sources:
+  - https://en.wikipedia.org/wiki/Martha_W._Bark
+  - https://web.archive.org/web/20150922145218/http://articles.philly.com/1995-03-10/news/25699955_1_freeholder-board-bark-fall-election
+  notes: The Inquirer of Friday, Mar 10, 1995 says her oath was set for "1:30 p.m. Monday", which was Mar 13.
+- session: 1994
+  house: A
+  district: 10
+  name: James W. Holzapfel
+  added: true
+  party: R
+  start: 1994-08-15
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115928
+  - https://en.wikipedia.org/wiki/James_W._Holzapfel
+  notes: He won the Nov 8, 1994 special election for the rest of the term.
+- session: 1994
+  house: A
+  district: 10
+  name: Virginia E. Haines
+  end: 1994-08-15
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115928
+  - https://en.wikipedia.org/wiki/Virginia_E._Haines
+  - https://webarchive.library.unt.edu/web/20090115034111/http://www.state.nj.us/lottery/general/6-2-2_history.htm
+  notes: The Senate Journal footnote says "Resigned 8/15/94", the day Holzapfel was sworn in. Wikipedia and Wikidata say she
+    resigned June 30, 1994, without a source. The Senate Journal shows the Senate confirmed her as Lottery Director at its
+    session of Thursday, June 30, 1994. The Lottery's own history page says "July 1994 - Senate Confirms" her.
+- session: 1994
+  house: A
+  district: 18
+  name: Harriet E. Derman
+  end: 1994-02-07
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115928
+  - https://en.wikipedia.org/wiki/Harriet_E._Derman
+  notes: The Senate Journal footnote says "Resigned 2/7/94"; Wikipedia says Feb 8, 1994. The Senate confirmed her as Community
+    Affairs Commissioner on Jan 31, 1994.
+- session: 1994
+  house: A
+  district: 18
+  name: Joanna Gregory-Scocchi
+  added: true
+  party: R
+  start: 1994-02-17
+  end: 1994-12-01
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115928
+  - https://en.wikipedia.org/wiki/Joanna_Gregory-Scocchi
+  - https://www.nj.gov/state/elections/assets/pdf/election-results/1994/1994-general-election-results-unexpired-term-gen-assem.pdf
+  notes: The Senate Journal footnote says "Sworn in 2/17/94"; her Wikipedia article says Feb 16 and the Wikipedia district
+    table says Feb 8. Her term ended when Buono, who beat her in the Nov 8, 1994 special election (27,229 to 23,436), was
+    sworn in.
+- session: 1994
+  house: A
+  district: 18
+  name: Barbara Buono
+  added: true
+  party: D
+  start: 1994-12-01
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115928
+  - https://en.wikipedia.org/wiki/Barbara_Buono
+  - https://www.nj.gov/state/elections/assets/pdf/election-results/1994/1994-general-election-results-unexpired-term-gen-assem.pdf
+- session: 1994
+  house: A
+  district: 24
+  name: C. Richard Kamin
+  end: 1994-04-25
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115928
+  - https://en.wikipedia.org/wiki/C._Richard_Kamin
+  notes: The Senate confirmed him as Motor Vehicles Director on June 13, 1994.
+- session: 1994
+  house: A
+  district: 24
+  name: Guy R. Gregg
+  added: true
+  party: R
+  start: 1994-06-16
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115928
+  - https://en.wikipedia.org/wiki/Guy_R._Gregg
+- session: 1994
+  house: A
+  district: 25
+  name: Rodney P. Frelinghuysen
+  end: 1995-01-03
+  sources:
+  - https://en.wikipedia.org/wiki/Rodney_Frelinghuysen
+  notes: Date from the Wikipedia infobox only. It has the same caveat as LoBiondo's, since the 104th Congress convened Jan
+    4, 1995.
+- session: 1994
+  house: A
+  district: 25
+  name: Anthony R. Bucco
+  added: true
+  party: R
+  start: 1995-01-23
+  sources:
+  - https://en.wikipedia.org/wiki/Anthony_R._Bucco
+  notes: Date from Wikipedia only.
+- session: 1994
+  house: A
+  district: 35
+  name: Frank Catania
+  end: 1994-09-26
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115928
+  - https://en.wikipedia.org/wiki/Frank_Catania
+  notes: The Senate Journal footnote says "Resigned 9/26/94"; Wikipedia says Sept 23, 1994. The Senate confirmed him as Gaming
+    Enforcement Director on Sept 12, 1994.
+- session: 1994
+  house: A
+  district: 35
+  name: Donald Hayden
+  added: true
+  party: R
+  start: 1994-10-24
+  sources:
+  - https://dspace.njstatelib.org/handle/10929/115928
+  - https://en.wikipedia.org/wiki/Donald_Hayden
+  notes: The Senate Journal footnote says "Sworn in 10/24/94". Wikidata says 1994-10-01, and Wikipedia says only "in 1994".
+- session: 1996
+  house: S
+  district: 8
+  name: C. William Haines
+  end: 1996-12-18
+  sources:
+  - https://en.wikipedia.org/wiki/C._William_Haines
+  - https://www.nj.gov/infobank/circular/eow64.htm
+  notes: Died. The day comes from Wikipedia, which cites the NYT obituary of Dec 20, 1996. Governor Whitman's Executive Order
+    64, dated Dec 23, 1996, mourns his passing but gives no date.
+- session: 1996
+  house: S
+  district: 8
+  name: Martha W. Bark
+  start: 1997-01-14
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/19970114.PDF
+  - https://en.wikipedia.org/wiki/Martha_W._Bark
+- session: 1996
+  house: A
+  district: 8
+  name: Larry Chatzidakis
+  start: 1997-01-14
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/19970114.PDF
+  - https://en.wikipedia.org/wiki/Larry_Chatzidakis
+- session: 1996
+  house: A
+  district: 8
+  name: Martha W. Bark
+  end: 1997-01-14
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/19970114.PDF
+  - https://en.wikipedia.org/wiki/Martha_W._Bark
+  notes: The Legislative Digest of Jan 14, 1997 says she "has resigned as Assemblywoman" and "was sworn in as Senator". Her
+    Assembly term ends with that Senate oath.
+- session: 1996
+  house: A
+  district: 21
+  name: Monroe Jay Lustbader
+  end: 1996-03-16
+  sources:
+  - https://en.wikipedia.org/wiki/Monroe_Jay_Lustbader
+  - https://pub.njleg.gov/publications/legislative-digest/19960502.PDF
+  notes: Died. The day comes from Wikipedia; the Digest of May 2, 1996 confirms only that he was "deceased".
+- session: 1996
+  house: A
+  district: 21
+  name: Joel Weingarten
+  start: 1996-05-02
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/19960502.PDF
+  - https://en.wikipedia.org/wiki/Joel_Weingarten
+  notes: The Digest of May 2, 1996 says he "was sworn in to replace Monroe Jay Lustbader (21), deceased". He was sworn in
+    again on Dec 12, 1996, after winning the Nov 1996 special election (Digest 19961212).
+- session: 1996
+  house: A
+  district: 29
+  name: Jackie R. Mattison
+  end: 1997-04-11
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/19970502.PDF
+  - https://en.wikipedia.org/wiki/Jackie_Mattison
+  notes: The Digest of May 2, 1997 says he "has resigned as Assemblyman for the 29th Legislative District, effective April
+    11, 1997".
+- session: 1996
+  house: A
+  district: 29
+  name: Albert Coutinho
+  start: 1997-05-22
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/19970522.PDF
+  - https://en.wikipedia.org/wiki/Alberto_Coutinho
+  notes: The Digest of May 22, 1997 spells him "Albert Coutinho", as the roster does; Wikipedia uses "Alberto".
+- session: 1996
+  house: A
+  district: 35
+  name: William J. Pascrell Jr.
+  end: 1997-01-03
+  sources:
+  - https://en.wikipedia.org/wiki/Bill_Pascrell
+  - https://pub.njleg.gov/publications/legislative-digest/19970114.PDF
+  notes: The day comes from the Wikipedia infobox, which has no source; the article text gives Jan 3, 1997 for his resignation
+    as mayor. The Digest of Jan 14, 1997 says only that he "has resigned". The 105th Congress convened Jan 7, 1997.
+- session: 1996
+  house: A
+  district: 35
+  name: Nellie Pou
+  start: 1997-01-29
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/19970129.PDF
+  - https://en.wikipedia.org/wiki/Nellie_Pou
+  notes: The Digest of Jan 29, 1997 says Nelida "Nellie" Pou "was sworn in".
+- session: 1996
+  house: A
+  district: 38
+  name: Patrick J. Roma
+  end: 1997-01-10
+  sources:
+  - https://en.wikipedia.org/wiki/Patrick_J._Roma
+  - https://pub.njleg.gov/publications/legislative-digest/19970114.PDF
+  notes: The day comes from the Wikipedia infobox, which has no source; he left to become a Superior Court judge. The Digest
+    of Jan 14, 1997 says only that he "has resigned".
+- session: 1996
+  house: A
+  district: 38
+  name: Guy F. Talarico
+  start: 1997-02-20
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/19970220.PDF
+  - https://en.wikipedia.org/wiki/Guy_Talarico
+- session: 1998
+  house: A
+  district: 7
+  name: Jack Conners
+  breaks:
+  - from: 1998-09
+    to: 1998-11-23
+  sources:
+  - https://en.wikipedia.org/wiki/Kenneth_William_Faulkner
+  - https://www.leagle.com/decision/19981740719a2d102121692
+  - https://web.archive.org/web/20150919164628/http://articles.philly.com/1998-09-18/news/25755586_1_assembly-seat-assembly-term-popular-vote
+  - https://pub.njleg.gov/publications/legislative-digest/19981123.htm
+  - https://web.archive.org/web/20141220222737/http://articles.philly.com/1998-11-24/news/25733076_1_assembly-election-voting-machine-voting-districts
+  notes: 'Two stints in this session: in office on its first day, removed in Sept 1998 (month only), and sworn in again on
+    Nov 23, 1998. No source gives the day he left. Wikipedia quotes the Inquirer of Sept 3, 1998, which says an appeals court
+    panel "yesterday" (Sept 2) ordered him removed. A Law Division order followed on Sept 10, and the NJ Supreme Court''s
+    order of Sept 15, 1998 (156 N.J. 421) said the vacancy would be filled by Republican county committees. Faulkner was sworn
+    in on Sept 17. For the return, the Digest of Nov 23, 1998 says "Jack Conners was sworn in", and the Inquirer of Nov 24
+    says he was sworn in "yesterday", after he won the Nov 3 special election.'
+- session: 1998
+  house: A
+  district: 7
+  name: Kenneth W. Faulkner
+  start: 1998-09-17
+  end: 1998-11-23
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/19980917.pdf
+  - https://web.archive.org/web/20150919164628/http://articles.philly.com/1998-09-18/news/25755586_1_assembly-seat-assembly-term-popular-vote
+  - https://pub.njleg.gov/publications/legislative-digest/19981123.htm
+  notes: The Digest of Sept 17, 1998 says "Assemblyman-Select Kenneth W. Faulkner was sworn in", and the Inquirer of Sept
+    18 says he joined the Assembly "yesterday". Wikipedia's text says Sept 18. His term ended when Conners was sworn in after
+    the Nov 3, 1998 special election.
+- session: 1998
+  house: S
+  district: 29
+  name: Wynona M. Lipman
+  end: 1999-05-09
+  sources:
+  - https://en.wikipedia.org/wiki/Wynona_Lipman
+  notes: Died. Date from Wikipedia, which cites the NYT obituary of May 12, 1999; no official record of the day was found.
+- session: 1998
+  house: S
+  district: 29
+  name: Sharpe James
+  start: 1999-06-21
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/19990624.htm
+  - https://en.wikipedia.org/wiki/Sharpe_James
+  notes: The Digest of June 24, 1999 says he "was sworn in on Monday, June 21, 1999".
+- session: 2000
+  house: S
+  district: 18
+  name: Jack Sinagra
+  end: 2001-10-23
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20011108.htm
+  - https://en.wikipedia.org/wiki/Jack_Sinagra
+  notes: The Digest of Nov 8, 2001 says he "has resigned effective October 23, 2001".
+- session: 2000
+  house: S
+  district: 18
+  name: David Himelman
+  start: 2001-11-26
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20011126.htm
+  - https://en.wikipedia.org/wiki/David_Himelman
+- session: 2000
+  house: S
+  district: 21
+  name: C. Louis Bassano
+  end: 2001-04-16
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20010503.htm
+  - https://en.wikipedia.org/wiki/C._Louis_Bassano
+  notes: The Digest of May 3, 2001 says he "has resigned effective April 16, 2001".
+- session: 2000
+  house: S
+  district: 21
+  name: Kevin J. O'Toole
+  start: 2001-05-03
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20010503.htm
+  - https://en.wikipedia.org/wiki/Kevin_J._O%27Toole
+  notes: The Digest of May 3, 2001 records his Senate oath. Wikipedia says May 5, 2001, which was a Saturday.
+- session: 2000
+  house: A
+  district: 21
+  name: Kevin J. O'Toole
+  end: 2001-05-03
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20010503.htm
+  notes: The Digest of May 3, 2001 says he "has resigned effective May 3, 2001" from the Assembly and "was sworn in as a member
+    of the Senate". Wikipedia says May 5, 2001, which was a Saturday.
+- session: 2000
+  house: A
+  district: 21
+  name: Eric Munoz
+  start: 2001-05-10
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20010510.htm
+  - https://en.wikipedia.org/wiki/Eric_Munoz
+  notes: The Digest of May 10, 2001 says "Dr. Eric Munoz was sworn in".
+- session: 2000
+  house: A
+  district: 22
+  name: Alan M. Augustine
+  end: 2001-03-31
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20010419.htm
+  - https://en.wikipedia.org/wiki/Alan_Augustine
+  notes: The Digest of Apr 19, 2001 says he "has resigned effective March 31, 2001", and his Wikipedia article agrees. The
+    Wikipedia article on Kean says Mar 21.
+- session: 2000
+  house: A
+  district: 22
+  name: Thomas H. Kean Jr.
+  start: 2001-04-19
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20010419.htm
+  - https://en.wikipedia.org/wiki/Thomas_Kean_Jr.
+- session: 2000
+  house: A
+  district: 26
+  name: Carol J. Murphy
+  end: 2001-02-13
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20010215.htm
+  - https://en.wikipedia.org/wiki/Carol_J._Murphy
+  notes: The Digest of Feb 15, 2001 says she "has resigned effective February 13, 2001".
+- session: 2000
+  house: A
+  district: 26
+  name: Joseph Pennacchio
+  start: 2001-03-08
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20010308.htm
+  - https://en.wikipedia.org/wiki/Joseph_Pennacchio
+  notes: The Digest of Mar 8, 2001 says he "was sworn in". Wikipedia says he was appointed Feb 25, 2001, a Sunday and probably
+    the day he was chosen. The digests of the Feb 26 and Mar 1 Assembly sessions don't mention him.
+- session: 2002
+  house: A
+  district: 2
+  name: Paul R. D'Amato
+  end: 2003-05-16
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030519.htm
+  notes: Resignation effective May 16, 2003, announced in the May 19 digest.
+- session: 2002
+  house: A
+  district: 2
+  name: Kirk W. Conover
+  start: 2003-05-22
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030522.htm
+- session: 2002
+  house: S
+  district: 4
+  name: John J. Matheussen
+  end: 2003-05-28
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030529.htm
+  notes: Resignation effective May 28, 2003 (to head the Delaware River Port Authority, per Wikipedia).
+- session: 2002
+  house: S
+  district: 4
+  name: George F. Geist
+  start: 2003-05-29
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030529.htm
+  - https://en.wikipedia.org/wiki/New_Jersey's_4th_legislative_district
+  notes: Sworn into the Senate May 29, 2003; Wikipedia's district table says May 28.
+- session: 2002
+  house: A
+  district: 4
+  name: George F. Geist
+  end: 2003-05-29
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030529.htm
+  notes: Assembly resignation effective May 29, 2003, the day of his Senate oath.
+- session: 2002
+  house: A
+  district: 4
+  name: Stephen Altamuro
+  start: 2003-06-05
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030605.htm
+- session: 2002
+  house: A
+  district: 9
+  name: Jeffrey W. Moran
+  end: 2003-06-17
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030619.htm
+  notes: Resignation effective June 17, 2003 (to become Ocean County Surrogate, per Wikipedia).
+- session: 2002
+  house: A
+  district: 9
+  name: Brian E. Rumpf
+  start: 2003-06-23
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030623.htm
+- session: 2002
+  house: A
+  district: 11
+  name: Tom Smith
+  end: 2002-09-26
+  sources:
+  - https://en.wikipedia.org/wiki/Thomas_S._Smith_(politician)
+  - https://en.wikipedia.org/wiki/New_Jersey's_11th_legislative_district
+  notes: Died September 26, 2002 (Wikipedia; its source is an AP obituary of Sept. 28, 2002). The digests do not record deaths.
+- session: 2002
+  house: A
+  district: 11
+  name: Sean T. Kean
+  start: 2002-10-28
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20021028.htm
+- session: 2002
+  house: S
+  district: 21
+  name: Richard H. Bagger
+  end: 2003-01-15
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030116.htm
+  notes: Resignation effective January 15, 2003.
+- session: 2002
+  house: S
+  district: 21
+  name: Thomas H. Kean Jr.
+  start: 2003-01-23
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030123.htm
+  notes: Wikipedia's district table says he was appointed March 1, 2003; the digest shows the oath on January 23, 2003.
+- session: 2002
+  house: A
+  district: 21
+  name: Thomas H. Kean Jr.
+  end: 2003-01-23
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030123.htm
+  notes: Assembly resignation effective January 23, 2003, the day of his Senate oath.
+- session: 2002
+  house: A
+  district: 21
+  name: Jon M. Bramnick
+  start: 2003-02-24
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030224.htm
+- session: 2002
+  house: A
+  district: 24
+  name: E. Scott Garrett
+  end: 2003-01-07
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030114.htm
+  notes: Resignation effective January 7, 2003, on election to Congress. Wikipedia's district table says January 3.
+- session: 2002
+  house: A
+  district: 24
+  name: Alison Littell McHose
+  start: 2003-02-04
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030204.htm
+- session: 2002
+  house: A
+  district: 30
+  name: Melvin Cottrell
+  end: 2002-10-09
+  sources:
+  - https://web.archive.org/web/20110711102903/http://tritown.gmnews.com/news/2002-10-17/Front_page/003.html
+  - https://en.wikipedia.org/wiki/Melvin_Cottrell
+  notes: Died October 9, 2002 (Tri-Town News, Oct. 17, 2002). Wikipedia's district table says October 10.
+- session: 2002
+  house: A
+  district: 30
+  name: Ronald S. Dancer
+  start: 2002-11-18
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20021118.htm
+- session: 2002
+  house: S
+  district: 31
+  name: Joseph Charles Jr.
+  end: 2003-08-18
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20031124.htm
+  notes: Resignation effective August 18, 2003 (to become a Superior Court judge, per Wikipedia), announced in the Nov. 24
+    digest.
+- session: 2002
+  house: S
+  district: 31
+  name: L. Harvey Smith
+  start: 2003-11-24
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20031124.htm
+- session: 2002
+  house: S
+  district: 36
+  name: Garry J. Furnari
+  end: 2003-05-08
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030508.htm
+  notes: Resignation effective May 8, 2003.
+- session: 2002
+  house: S
+  district: 36
+  name: Paul A. Sarlo
+  start: 2003-05-19
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030519.htm
+- session: 2002
+  house: A
+  district: 36
+  name: Paul A. Sarlo
+  end: 2003-05-19
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030519.htm
+  notes: Assembly resignation effective May 19, 2003, the day of his Senate oath.
+- session: 2002
+  house: A
+  district: 36
+  name: Frederick Scalera
+  start: 2003-05-22
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20030522.htm
+- session: 2004
+  house: A
+  district: 28
+  name: Donald Kofi Tucker
+  end: 2005-10-17
+  sources:
+  - https://en.wikipedia.org/wiki/Donald_Kofi_Tucker
+  - https://en.wikipedia.org/wiki/211th_New_Jersey_Legislature
+  notes: Died October 17, 2005 (Wikipedia).
+- session: 2004
+  house: A
+  district: 28
+  name: Evelyn Williams
+  start: 2005-12-12
+  end: 2006-01-09
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20051212.htm
+  - https://pub.njleg.gov/publications/legislative-digest/20060109.htm
+  - https://en.wikipedia.org/wiki/Evelyn_Williams_(politician)
+  notes: Resignation announced in the Jan. 9, 2006 digest, with no effective date; Wikipedia says she sent a resignation letter
+    to the Essex County Democratic chair on Jan. 6, 2006. She had also been chosen for the 2006-07 term and never took that
+    seat.
+- session: 2004
+  house: S
+  district: 31
+  name: Glenn D. Cunningham
+  end: 2004-05-25
+  sources:
+  - https://en.wikipedia.org/wiki/Glenn_Cunningham_(New_Jersey_politician)
+  notes: Died May 25, 2004 (Wikipedia).
+- session: 2004
+  house: S
+  district: 31
+  name: Joseph V. Doria Jr.
+  start: 2004-06-10
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20040610.htm
+  - https://en.wikipedia.org/wiki/Joseph_Doria
+  notes: Chosen by the county committees June 9, 2004 (Wikipedia), sworn in June 10. Won the Nov. 2004 special election and
+    took the oath again Dec. 6, 2004, with no break in service.
+- session: 2004
+  house: A
+  district: 32
+  name: Anthony Impreveduto
+  end: 2004-11-18
+  sources:
+  - https://en.wikipedia.org/wiki/Anthony_Impreveduto
+  - https://en.wikipedia.org/wiki/New_Jersey's_32nd_legislative_district
+  - https://pub.njleg.gov/publications/legislative-digest/20041122.htm
+  notes: Wikipedia gives November 18, 2004; the Nov. 22 digest records the resignation with no effective date.
+- session: 2004
+  house: A
+  district: 32
+  name: Vincent Prieto
+  start: 2004-12-13
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20041213.htm
+- session: 2004
+  house: S
+  district: 37
+  name: Byron M. Baer
+  end: 2005-09-08
+  sources:
+  - https://en.wikipedia.org/wiki/Byron_Baer
+  - https://pub.njleg.gov/publications/legislative-digest/20050926.htm
+  - https://newjerseyglobe.com/trailblazer/freedom-rider-byron-baer-spent-34-years-in-the-nj-legislature-and-45-days-in-a-mississippi-prison-9/
+  notes: 'Wikipedia: effective September 8, 2005 (citing The Record of that day). The Sept. 26 digest records it with no date;
+    NJ Globe says only September 2005.'
+- session: 2004
+  house: S
+  district: 37
+  name: Loretta Weinberg
+  start: 2005-11-10
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20051110.htm
+  notes: Won the November 2005 special election.
+- session: 2004
+  house: A
+  district: 37
+  name: Loretta Weinberg
+  end: 2005-11-10
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20051110.htm
+  notes: Resigned from the Assembly the day of her Senate oath. The Assembly seat stayed vacant for the rest of the session.
+- session: 2006
+  house: S
+  district: 2
+  name: William L. Gormley
+  end: 2007-02-15
+  sources:
+  - https://en.wikipedia.org/wiki/New_Jersey's_2nd_legislative_district
+  - https://en.wikipedia.org/wiki/James_J._McCullough
+  - https://pub.njleg.gov/publications/legislative-digest/20070222.htm
+  notes: Wikipedia's district and McCullough articles say February 15, 2007; Gormley's own article says February 17. The Feb.
+    22 digest records the resignation with no date.
+- session: 2006
+  house: S
+  district: 2
+  name: James J. McCullough
+  start: 2007-02-22
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20070222.htm
+  - https://web.archive.org/web/20070926224600/http://www.pressofatlanticcity.com/news/story/7244485p-7100558c.html
+  notes: 'Press of Atlantic City, Feb. 27, 2007: sworn in Thursday (Feb. 22).'
+- session: 2006
+  house: A
+  district: 18
+  name: Peter J. Barnes III
+  start: 2007-03-15
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20070315.htm
+- session: 2006
+  house: A
+  district: 18
+  name: Peter J. Barnes Jr.
+  end: 2007-03-15
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20070315.htm
+  - https://en.wikipedia.org/wiki/Peter_J._Barnes_Jr.
+  notes: The Mar. 15, 2007 digest records his resignation (no effective date), his son's oath, and the Senate confirming him
+    as State Parole Board chair. Wikipedia says he resigned March 14.
+- session: 2006
+  house: A
+  district: 27
+  name: Mims Hackett Jr.
+  end: 2007-09-10
+  sources:
+  - https://en.wikipedia.org/wiki/Mims_Hackett
+  - https://pub.njleg.gov/publications/legislative-digest/110807.htm
+  notes: The Assembly clerk received his resignation letter Monday, Sept. 10, 2007 (Courier-Post, Sept. 11, 2007, quoted in
+    Wikipedia). The Nov. 8 digest records it with no date.
+- session: 2006
+  house: A
+  district: 27
+  name: Mila M. Jasey
+  start: 2007-11-08
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/110807.htm
+  notes: Wikipedia's district table says November 8, 2007.
+- session: 2006
+  house: A
+  district: 28
+  name: Oadline D. Truitt
+  start: 2006-02-09
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20060209.htm
+  - https://en.wikipedia.org/wiki/Oadline_Truitt
+  notes: 'Not on the worklist. The seat was vacant from Jan. 10, 2006: Evelyn Williams, chosen for the new term, resigned
+    before it began.'
+- session: 2006
+  house: S
+  district: 31
+  name: Joseph V. Doria Jr.
+  end: 2007-10-10
+  sources:
+  - https://en.wikipedia.org/wiki/Joseph_Doria
+  - https://pub.njleg.gov/publications/legislative-digest/110807.htm
+  notes: Resigned and became acting Commissioner of Community Affairs on October 10, 2007 (Wikipedia). The Nov. 8 digest records
+    it with no date.
+- session: 2006
+  house: S
+  district: 31
+  name: Sandra B. Cunningham
+  start: 2007-11-08
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/110807.htm
+  - https://en.wikipedia.org/wiki/Sandra_Bolden_Cunningham
+- session: 2006
+  house: A
+  district: 33
+  name: Albio Sires
+  end: 2006-11-13
+  sources:
+  - https://history.house.gov/dropdowntemplate?id=36507224009&htmlContentID=36507224020
+  - https://pub.njleg.gov/publications/legislative-digest/20061120.htm
+  notes: Took the U.S. House oath on November 13, 2006 (House history office). The Nov. 20 digest records his resignation
+    with no date.
+- session: 2006
+  house: A
+  district: 33
+  name: Silverio A. Vega
+  start: 2006-12-11
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/20061211.htm
+- session: 2006
+  house: A
+  district: 35
+  name: Alfred E. Steele Rev.
+  end: 2007-09-10
+  sources:
+  - https://en.wikipedia.org/wiki/Alfred_E._Steele
+  - https://pub.njleg.gov/publications/legislative-digest/110807.htm
+  notes: Resignation letter received by the Assembly clerk on Sept. 10, 2007 (Courier-Post, quoted in Wikipedia's Hackett
+    article).
+- session: 2006
+  house: A
+  district: 35
+  name: Elease Evans
+  start: 2007-11-08
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/110807.htm
+  notes: Wikipedia's district table says November 9, 2007; the digest shows the oath on November 8.
+- session: 2008
+  house: A
+  district: 3
+  name: Douglas H. Fisher
+  end: 2009-03
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/030509.htm
+  - https://www.inquirer.com/inquirer/local/nj/20090211_Fisher_gets_nod_for_N_J__agriculture_secretary.html
+  - https://en.wikipedia.org/wiki/Douglas_H._Fisher
+  notes: Left to become Secretary of Agriculture. The Mar. 5, 2009 digest records the resignation with no date (the Feb. 26
+    digest does not). Wikipedia's March 9 is later than the digest, so it can't be right. The Inquirer of Feb. 11 said he
+    expected to take office in about three weeks.
+- session: 2008
+  house: A
+  district: 3
+  name: Celeste M. Riley
+  start: 2009-03-16
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/031609.htm
+  - https://www.inquirer.com/philly/news/local/20090317_Riley_joins_Assembly__first_female_lawmaker_from_Cumberland_County.html
+  notes: Wikipedia's district table says March 19, 2009; both the digest and the Inquirer give March 16.
+- session: 2008
+  house: S
+  district: 5
+  name: Dana L. Redd
+  end: 2010-01-01
+  sources:
+  - https://inquirer.com/philly/news/new_jersey/20100101_Dana_Redd_takes_office_as_Camden_mayor.html
+  - https://whyy.org/articles/dana-redd-sworn-in-as-mayor-of-camden/
+  - https://pub.njleg.gov/publications/legislative-digest/010710.htm
+  notes: Took office as Camden's mayor just after midnight on Jan. 1, 2010; the Inquirer that day called her a state senator
+    'until today'. WHYY reports a public swearing-in on Jan. 5, which Wikipedia gives as her end date. The Jan. 7 digest records
+    the resignation with no date. Seat vacant to the end of the session.
+- session: 2008
+  house: S
+  district: 6
+  name: John H. Adler
+  end: 2009-01-03
+  sources:
+  - https://en.wikipedia.org/wiki/John_Adler
+  - https://en.wikipedia.org/wiki/New_Jersey's_6th_legislative_district
+  - https://pub.njleg.gov/publications/legislative-digest/011309.htm
+  notes: 'Wikipedia: Senate service ended January 3, 2009, when his U.S. House term began (House oath Jan. 6). The Jan. 13
+    digest records the resignation with no date; no exact effective date found.'
+- session: 2008
+  house: S
+  district: 6
+  name: James Beach
+  start: 2009-01-13
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/011309.htm
+  notes: Wikipedia's district table says he was appointed January 3, 2009; the digest shows the oath on January 13. Won the
+    Nov. 2009 special election and took the oath again Nov. 23, 2009.
+- session: 2008
+  house: A
+  district: 9
+  name: Daniel M. Van Pelt
+  end: 2009-07-31
+  sources:
+  - https://en.wikipedia.org/wiki/Daniel_M._Van_Pelt
+  - https://pub.njleg.gov/publications/legislative-digest/112309.htm
+  notes: Resigned July 31, 2009 (Wikipedia, citing the Press of Atlantic City that day). The Nov. 23 digest records it with
+    no date.
+- session: 2008
+  house: A
+  district: 9
+  name: DiAnne C. Gove
+  start: 2009-12-07
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/120709.htm
+- session: 2008
+  house: A
+  district: 20
+  name: Neil M. Cohen
+  end: 2008-07-28
+  sources:
+  - https://en.wikipedia.org/wiki/Neil_M._Cohen
+  - https://pub.njleg.gov/publications/legislative-digest/091508.htm
+  notes: Letter of resignation 'effective immediately' of July 28, 2008 (Wikipedia, citing PolitickerNJ and The Record). The
+    Sept. 15 digest records it with no date.
+- session: 2008
+  house: A
+  district: 20
+  name: Annette Quijano
+  start: 2008-09-25
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/092508.htm
+  notes: Won the Nov. 2008 special election and took the oath again Dec. 15, 2008.
+- session: 2008
+  house: A
+  district: 21
+  name: Eric Munoz
+  end: 2009-03-30
+  sources:
+  - https://en.wikipedia.org/wiki/Eric_Munoz
+  - https://en.wikipedia.org/wiki/213th_New_Jersey_Legislature
+  notes: Died March 30, 2009 (Wikipedia, citing PolitickerNJ).
+- session: 2008
+  house: A
+  district: 21
+  name: Nancy F. Munoz
+  start: 2009-05-21
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/052109.htm
+- session: 2008
+  house: S
+  district: 23
+  name: Leonard Lance
+  end: 2009-01-03
+  sources:
+  - https://en.wikipedia.org/wiki/Leonard_Lance
+  - https://en.wikipedia.org/wiki/New_Jersey's_23rd_legislative_district
+  - https://pub.njleg.gov/publications/legislative-digest/011309.htm
+  notes: 'Wikipedia: resigned January 3, 2009, when his U.S. House term began (House oath Jan. 6). The Jan. 13 digest records
+    it with no date.'
+- session: 2008
+  house: S
+  district: 23
+  name: Marcia A. Karrow
+  start: 2009-02-09
+  end: 2009-11-23
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/020909.htm
+  - https://pub.njleg.gov/publications/legislative-digest/112309.htm
+  notes: 'Chosen by special convention Jan. 24, 2009. Lost the June 2009 special primary to Doherty, and her term ended when
+    Doherty, the special-election winner, took the oath. The roster''s ''Resigned'' is wrong: she did not resign.'
+- session: 2008
+  house: S
+  district: 23
+  name: Michael J. Doherty
+  start: 2009-11-23
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/112309.htm
+  notes: Won the November 2009 special election.
+- session: 2008
+  house: A
+  district: 23
+  name: Marcia A. Karrow
+  end: 2009-02-09
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/020909.htm
+  notes: Resigned from the Assembly the day of her Senate oath.
+- session: 2008
+  house: A
+  district: 23
+  name: John DiMaio
+  start: 2009-03-16
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/031609.htm
+- session: 2008
+  house: A
+  district: 23
+  name: Michael J. Doherty
+  end: 2009-11-23
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/112309.htm
+  notes: His Assembly seat ended with his Senate oath. The digest records the oath but no separate Assembly resignation.
+- session: 2008
+  house: A
+  district: 23
+  name: Erik Peterson
+  start: 2009-12-07
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/120709.htm
+- session: 2010
+  house: S
+  district: 5
+  name: Donald Norcross
+  start: 2010-01-19
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/011910.htm
+  notes: Not on the worklist. Succeeded Dana L. Redd after the seat sat vacant from Jan. 1, 2010. Won the Nov. 2010 special
+    election and took the oath again Dec. 6, 2010.
+- session: 2010
+  house: A
+  district: 5
+  name: Donald Norcross
+  end: 2010-01-19
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/011910.htm
+  - https://en.wikipedia.org/wiki/New_Jersey's_5th_legislative_district
+  notes: Elected to the Assembly in Nov. 2009 and sworn in with the session on Jan. 12, 2010. Left the Assembly when sworn
+    into the Senate.
+- session: 2010
+  house: A
+  district: 5
+  name: Gilbert L. Wilson
+  start: 2010-01-25
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/012510.htm
+  notes: The digest calls him Gilbert 'Whip' Wilson. Won the Nov. 2010 special election and took the oath again Dec. 13, 2010.
+- session: 2010
+  house: A
+  district: 7
+  name: Jack Conners
+  end: 2011-08-26
+  sources:
+  - https://en.wikipedia.org/wiki/Jack_Conners
+  - https://pub.njleg.gov/publications/legislative-digest/111011.htm
+  notes: Resignation announced Aug. 26, 2011, effective immediately (Wikipedia, citing the Burlington County Times). The Nov.
+    10 digest records it with no date.
+- session: 2010
+  house: A
+  district: 7
+  name: Troy Singleton
+  start: 2011-11-21
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/112111.htm
+- session: 2010
+  house: S
+  district: 8
+  name: Philip E. Haines
+  end: 2010-10-18
+  sources:
+  - https://en.wikipedia.org/wiki/Phil_Haines
+  - https://pub.njleg.gov/publications/legislative-digest/110810.htm
+  notes: Left to become a Superior Court judge, October 18, 2010 (Wikipedia). The Nov. 8 digest records the resignation with
+    no date.
+- session: 2010
+  house: S
+  district: 8
+  name: Dawn Marie Addiego
+  start: 2010-12-06
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/120610.htm
+  - https://www.nbcphiladelphia.com/news/politics/new-nj-senators-get-to-work/1890922/
+  notes: Chosen Nov. 15, 2010. NBC10 reports the oath on Monday, Dec. 6, 2010. Wikipedia's district table says she was appointed
+    Nov. 22.
+- session: 2010
+  house: A
+  district: 8
+  name: Dawn Marie Addiego
+  end: 2010-12-06
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/120610.htm
+  notes: Resigned from the Assembly the day of her Senate oath.
+- session: 2010
+  house: A
+  district: 8
+  name: Patrick Delany
+  start: 2010-12-13
+  end: 2011-08-12
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/121310.htm
+  - https://en.wikipedia.org/wiki/Pat_Delany
+  - https://pub.njleg.gov/publications/legislative-digest/111011.htm
+  notes: 'Wikipedia: resigned August 12, 2011, having announced it July 28. The Nov. 10 digest records it with no date.'
+- session: 2010
+  house: A
+  district: 8
+  name: Gerry Nardello
+  start: 2011-11-21
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/112111.htm
+  notes: The digest calls her Geraldine A. Nardello.
+- session: 2010
+  house: S
+  district: 14
+  name: Bill Baroni
+  end: 2010-03-01
+  sources:
+  - https://en.wikipedia.org/wiki/Bill_Baroni
+  - https://pub.njleg.gov/publications/legislative-digest/030410.htm
+  notes: Resigned March 1, 2010, to become Deputy Executive Director of the Port Authority (Wikipedia). The Mar. 4 digest
+    records it with no date.
+- session: 2010
+  house: S
+  district: 14
+  name: Thomas Goodwin
+  start: 2010-03-15
+  end: 2010-12-06
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/031510.htm
+  - https://pub.njleg.gov/publications/legislative-digest/120610.htm
+  - https://en.wikipedia.org/wiki/Tom_Goodwin_(New_Jersey_politician)
+  notes: 'Interim appointee. Lost the Nov. 2010 special election, and his term ended when Greenstein took the oath. The roster''s
+    ''Resigned'' is wrong: he did not resign. Wikipedia''s district table says he was appointed March 11.'
+- session: 2010
+  house: S
+  district: 14
+  name: Linda R. Greenstein
+  start: 2010-12-06
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/120610.htm
+  - https://www.nbcphiladelphia.com/news/politics/new-nj-senators-get-to-work/1890922/
+  notes: Won the November 2010 special election.
+- session: 2010
+  house: A
+  district: 14
+  name: Linda R. Greenstein
+  end: 2010-12-06
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/120610.htm
+  notes: Resigned from the Assembly the day of her Senate oath.
+- session: 2010
+  house: A
+  district: 14
+  name: Daniel R. Benson
+  start: 2011-01-10
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/011011.htm
+- session: 2010
+  house: A
+  district: 16
+  name: Peter J. Biondi
+  end: 2011-11-10
+  sources:
+  - https://en.wikipedia.org/wiki/Peter_J._Biondi
+  notes: Died November 10, 2011 (Wikipedia, citing PolitickerNJ and The Star-Ledger).
+- session: 2010
+  house: A
+  district: 16
+  name: Jack M. Ciattarelli
+  start: 2011-12-05
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/120511.htm
+- session: 2010
+  house: A
+  district: 26
+  name: Alex DeCroce
+  end: 2012-01-09
+  sources:
+  - https://observer.com/2012/01/bramnick-praises-late-colleague-decroce/
+  - https://en.wikipedia.org/wiki/Alex_DeCroce
+  notes: Died late on 2012-01-09, the last day of the 214th Legislature, after being re-elected.
+- session: 2010
+  house: A
+  district: 31
+  name: Anthony Chiappone
+  end: 2010-07-16
+  sources:
+  - https://en.wikipedia.org/wiki/Anthony_Chiappone
+  - https://pub.njleg.gov/publications/legislative-digest/091310.htm
+  notes: Resigned July 16, 2010, after a guilty plea (Wikipedia, citing the Hudson Reporter of July 18, 2010). The Sept. 13
+    digest records it with no date.
+- session: 2010
+  house: A
+  district: 31
+  name: Jason O'Donnell
+  start: 2010-09-13
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/091310.htm
+  - https://en.wikipedia.org/wiki/Jason_O'Donnell
+  notes: Chosen in July 2010; Wikipedia's district table says appointed July 27. The digest and his own article put the oath
+    on Sept. 13. Won the Nov. 2010 special election and took the oath again Dec. 13, 2010.
+- session: 2010
+  house: A
+  district: 33
+  name: Caridad Rodriguez
+  end: 2011-05-17
+  sources:
+  - https://en.wikipedia.org/wiki/New_Jersey's_33rd_legislative_district
+  - https://en.wikipedia.org/wiki/Caridad_Rodriguez
+  - https://pub.njleg.gov/publications/legislative-digest/052311.htm
+  notes: Resigned to take office as a West New York commissioner. The Jersey Journal of May 18, 2011, quoted in Wikipedia's
+    33rd district article, says she 'resigned from the state Assembly yesterday'. The May 23 digest records it with no date
+    and misspells her 'Rodriquez'. Seat vacant for the rest of the session.
+- session: 2010
+  house: A
+  district: 36
+  name: Frederick Scalera
+  end: 2010-11-29
+  sources:
+  - https://en.wikipedia.org/wiki/Kevin_J._Ryan
+  - https://en.wikipedia.org/wiki/New_Jersey's_36th_legislative_district
+  - https://pub.njleg.gov/publications/legislative-digest/120610.htm
+  notes: PolitickerNJ, Nov. 29, 2010 ('Scalera out of assembly as of today', cited in Wikipedia). The Dec. 6 digest records
+    it with no date. His own Wikipedia article's 'January 2011' is wrong.
+- session: 2010
+  house: A
+  district: 36
+  name: Kevin J. Ryan
+  start: 2011-01-06
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/010611.htm
+  notes: The digest calls him Kevin Joseph Ryan.
+- session: 2010
+  house: A
+  district: 38
+  name: Joan M. Voss
+  end: 2012-01
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/010912.htm
+  - https://en.wikipedia.org/wiki/Joan_Voss
+  notes: Elected Bergen County freeholder in Nov. 2011. The Jan. 9, 2012 digest's 'Notes to the 1/5/2012 Digest' record her
+    resignation, so it was announced by Jan. 5, 2012, with no effective date. Wikipedia gives January 5, 2012, citing that
+    digest. Seat vacant to the session's end.
+- session: 2012
+  house: A
+  district: 1
+  name: Matthew W. Milam
+  end: 2013-02-28
+  sources:
+  - https://observer.com/2013/02/van-drew-swaps-in-war-vet-andrezejcak-for-departing-assemblyman-milam/
+  - https://observer.com/2013/02/milam-announces-his-retirement-from-ld-1-ticket/
+  - https://pub.njleg.gov/publications/legislative-digest/030713.htm
+  notes: Announced his retirement at a Vineland campaign event the evening of Feb 28, effective immediately (Observer); the
+    digest of 2013-03-07 records the resignation.
+- session: 2012
+  house: A
+  district: 1
+  name: Bob Andrzejczak
+  start: 2013-03-21
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/032113.htm
+- session: 2012
+  house: A
+  district: 4
+  name: Gabriela M. Mosquera
+  start: 2012-03-05
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/030512.htm
+  notes: Not on the worklist (the roster shows three Active rows). The digest of 2012-03-05 records her oath, so the seat
+    was vacant from the session's start; the reason was not researched.
+- session: 2012
+  house: A
+  district: 16
+  name: Donna M. Simon
+  start: 2012-01-30
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/013012.htm
+  - https://en.wikipedia.org/wiki/Peter_J._Biondi
+  notes: Not on the worklist (the roster shows three Active rows). The seat was vacant from the session's start (Peter J.
+    Biondi died on 2011-11-10, two days after being re-elected).
+- session: 2012
+  house: A
+  district: 24
+  name: Gary R. Chiusano
+  end: 2013-02-11
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/021113.htm
+  - https://en.wikipedia.org/wiki/Gary_R._Chiusano
+  - https://observer.com/2013/02/assembly-lauds-departing-member-chiusano/
+  - https://observer.com/2013/01/chiusanos-nomination-for-surrogate-before-judiciary/
+  notes: Digest of that day records the resignation; Wikipedia agrees. He had been nominated as Sussex County Surrogate (Observer,
+    Jan 31).
+- session: 2012
+  house: A
+  district: 24
+  name: Parker Space
+  start: 2013-03-21
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/032113.htm
+- session: 2012
+  house: A
+  district: 26
+  name: Alex DeCroce
+  served: false
+  sources:
+  - https://observer.com/2012/01/bramnick-praises-late-colleague-decroce/
+  notes: Re-elected in 2011, but died on 2012-01-09, the day before the 215th Legislature began.
+- session: 2012
+  house: A
+  district: 26
+  name: BettyLou DeCroce
+  start: 2012-02-16
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/021612.htm
+  - https://observer.com/2012/02/bettylou-decroce-sworn-in-to-assembly/
+  notes: Wikipedia gives 2012-01-25 (infobox) and 2012-03-05 (215th Legislature article); the digest and Observer both give
+    Feb 16.
+- session: 2012
+  house: A
+  district: 29
+  name: Albert Coutinho
+  end: 2013-09-11
+  sources:
+  - https://observer.com/2013/09/coutinho-resigns/
+  - https://en.wikipedia.org/wiki/Alberto_Coutinho
+  - https://pub.njleg.gov/publications/legislative-digest/111813.htm
+  notes: Resigned effective immediately (Observer, Sept 11); the digest of 2013-11-18 records it.
+- session: 2012
+  house: A
+  district: 29
+  name: Eliana Pintor Marin
+  start: 2013-11-18
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/111813.htm
+- session: 2012
+  house: A
+  district: 38
+  name: Connie Wagner
+  end: 2013-10-01
+  sources:
+  - https://observer.com/2013/09/wagner-wont-finish-out-term/
+  - https://en.wikipedia.org/wiki/Connie_Wagner
+  - https://newjerseyglobe.com/legislature/the-caretakers-16-interim-n-j-legislators/
+  notes: Observer (Sept 30) reports her resignation effective the next day; Wikipedia agrees.
+- session: 2012
+  house: A
+  district: 38
+  name: Paul J. Contillo
+  start: 2013-11-18
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/111813.htm
+  - https://newjerseyglobe.com/legislature/the-caretakers-16-interim-n-j-legislators/
+- session: 2014
+  house: A
+  district: 3
+  name: Celeste M. Riley
+  end: 2015-01-01
+  sources:
+  - https://en.wikipedia.org/wiki/Celeste_Riley
+  - https://en.wikipedia.org/wiki/216th_New_Jersey_Legislature
+  - https://observer.com/2015/01/dems-coalesce-behind-taliaferro-in-ld3/
+  - https://pub.njleg.gov/publications/legislative-digest/011215.htm
+  notes: 'Day from Wikipedia only. She vacated the seat on being sworn in as Cumberland County Clerk (Observer); Wikipedia''s
+    source is a Daily Journal article of 2015-01-06 titled ''New county clerk officially sworn in'' (refused: HTTP 402), so
+    the oath may have been around Jan 6. Digest of 2015-01-12 records the resignation without a date.'
+- session: 2014
+  house: A
+  district: 3
+  name: Adam J. Taliaferro
+  start: 2015-01-29
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/012915.htm
+  - https://observer.com/2015/01/taliaferro-joins-general-assembly/
+  notes: Wikipedia's vacancy table ends the vacancy on Jan 15, the day Democrats endorsed him; the oath was Jan 29.
+- session: 2014
+  house: S
+  district: 5
+  name: Donald Norcross
+  end: 2014-11-12
+  sources:
+  - https://en.wikipedia.org/wiki/Donald_Norcross
+  - https://en.wikipedia.org/wiki/216th_New_Jersey_Legislature
+  - https://pub.njleg.gov/publications/legislative-digest/120114.htm
+  notes: Sworn into the U.S. House that day (Courier-Post, cited by Wikipedia; courierpostonline.com refused, HTTP 402). Digest
+    of 2014-12-01 records the resignation.
+- session: 2014
+  house: S
+  district: 5
+  name: Nilsa Cruz-Perez
+  start: 2014-12-15
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/121514.htm
+  - https://observer.com/2014/12/colleagues-from-both-parties-embrace-senator-cruz-perez/
+- session: 2014
+  house: A
+  district: 5
+  name: Angel Fuentes
+  end: 2015-06-30
+  sources:
+  - https://observer.com/2015/06/fuentes-submits-letter-of-resignation-in-ld5-sources-say/
+  - https://en.wikipedia.org/wiki/Angel_Fuentes
+  - https://pub.njleg.gov/publications/legislative-digest/062915.htm
+  notes: Resignation letter effective June 30 (Observer); the digest of June 29 already lists it.
+- session: 2014
+  house: A
+  district: 5
+  name: Patricia Egan Jones
+  start: 2015-11-09
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/110915.htm
+- session: 2014
+  house: A
+  district: 5
+  name: Gilbert L. Wilson
+  end: 2015-12-02
+  sources:
+  - https://en.wikipedia.org/wiki/216th_New_Jersey_Legislature
+  - https://observer.com/2015/12/source-whip-wilson-absent-from-meeting-of-county-sheriffs-during-override/
+  - https://pub.njleg.gov/publications/legislative-digest/120315.htm
+  notes: Resigned Dec 2 (Politico NJ, cited by Wikipedia); Observer says he resigned the day before the Dec 3 override vote;
+    the digest of Dec 3 records it. Seat vacant through the end of the session.
+- session: 2014
+  house: A
+  district: 15
+  name: Bonnie Watson Coleman
+  end: 2015-01-03
+  sources:
+  - https://en.wikipedia.org/wiki/Bonnie_Watson_Coleman
+  - https://en.wikipedia.org/wiki/216th_New_Jersey_Legislature
+  - https://observer.com/2015/01/watson-coleman-macarthur-sworn-in-to-114th-congress/
+  - https://pub.njleg.gov/publications/legislative-digest/011215.htm
+  notes: 'Wikipedia''s infobox and vacancy table give Jan 3 (start of the U.S. House term); its district table gives Jan 6,
+    the day she was sworn into the House (Observer). Digest of 2015-01-12 records the resignation without a date. Unresolved:
+    Jan 3 or Jan 6.'
+- session: 2014
+  house: A
+  district: 15
+  name: Elizabeth Maher Muoio
+  start: 2015-02-05
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/020515.htm
+  - https://observer.com/2015/02/muoio-takes-the-oath-of-office-to-represent-ld15/
+- session: 2014
+  house: A
+  district: 17
+  name: Upendra J. Chivukula
+  end: 2014-09-30
+  sources:
+  - https://en.wikipedia.org/wiki/Upendra_J._Chivukula
+  - https://en.wikipedia.org/wiki/216th_New_Jersey_Legislature
+  - https://pub.njleg.gov/publications/legislative-digest/100214.htm
+  notes: Took office as a Board of Public Utilities commissioner (Wikipedia, citing the BPU). Digest of 2014-10-02 records
+    the resignation.
+- session: 2014
+  house: A
+  district: 17
+  name: Joe Danielsen
+  start: 2014-10-16
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/101614.htm
+  - https://observer.com/2014/10/danielsen-sworn-in-as-new-ld17-assemblyman/
+- session: 2014
+  house: A
+  district: 20
+  name: Joseph Cryan
+  end: 2015-01-04
+  sources:
+  - https://observer.com/2015/01/cryan-steps-into-sheriff-role-at-union-county-reorganization/
+  - https://en.wikipedia.org/wiki/Joseph_Cryan
+  - https://pub.njleg.gov/publications/legislative-digest/011215.htm
+  notes: Sworn in as Union County Sheriff that day (Observer).
+- session: 2014
+  house: A
+  district: 20
+  name: Jamel C. Holley
+  start: 2015-02-23
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/022315.htm
+  - https://observer.com/2015/02/roselles-holley-sworn-in-to-assembly/
+  notes: Wikipedia's infobox gives Jan 21, the date of the special election convention.
+- session: 2014
+  house: A
+  district: 24
+  name: Alison Littell McHose
+  end: 2015-10-17
+  sources:
+  - https://en.wikipedia.org/wiki/Alison_Littell_McHose
+  - https://pub.njleg.gov/publications/legislative-digest/110915.htm
+  notes: 'Day from Wikipedia only (its source, the New Jersey Herald, refused: HTTP 402). Digest of 2015-11-09 records the
+    resignation.'
+- session: 2014
+  house: A
+  district: 24
+  name: Gail Phoebus
+  start: 2015-12-03
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/120315.htm
+  - https://observer.com/2015/12/phoebus-sworn-in-as-24th-district-assemblywoman/
+- session: 2016
+  house: S
+  district: 2
+  name: Jim Whelan
+  end: 2017-08-22
+  sources:
+  - https://observer.com/2017/08/nj-senator-jim-whelan-former-atlantic-city-mayor-dies-at-68/
+  - https://www.pressofatlanticcity.com/sen-jim-whelan-suffered-heart-attack-at-atlantic-city-home/article_3905230c-3783-55c6-8e4c-492bc37b4e62.html
+  - https://en.wikipedia.org/wiki/Jim_Whelan
+  notes: Died.
+- session: 2016
+  house: S
+  district: 2
+  name: Colin Bell
+  start: 2017-10-05
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/100517.htm
+  - https://www.insidernj.com/state-senate-update-corrado-bell-assume-oaths-office-month-election-day/
+- session: 2016
+  house: S
+  district: 18
+  name: Peter J. Barnes III
+  end: 2016-04-25
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/042516.htm
+  - https://en.wikipedia.org/wiki/Peter_J._Barnes_III
+- session: 2016
+  house: S
+  district: 18
+  name: Patrick J. Diegnan Jr.
+  start: 2016-05-09
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/050916.htm
+- session: 2016
+  house: A
+  district: 18
+  name: Patrick J. Diegnan Jr.
+  end: 2016-05-09
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/050916.htm
+  - https://pub.njleg.gov/publications/legislative-digest/051216.htm
+  notes: Sworn into the Senate, District 18, that day; the Assembly resignation is recorded in the digest of 2016-05-12.
+- session: 2016
+  house: A
+  district: 18
+  name: Robert J. Karabinchak
+  start: 2016-05-26
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/052616.htm
+- session: 2016
+  house: A
+  district: 29
+  name: L. Grace Spencer
+  end: 2016-06-30
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/063016.htm
+  - https://en.wikipedia.org/wiki/L._Grace_Spencer
+  notes: The Senate confirmed her as a Superior Court judge the same day.
+- session: 2016
+  house: A
+  district: 29
+  name: Blonnie R. Watson
+  start: 2016-07-21
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/072116.htm
+- session: 2016
+  house: A
+  district: 30
+  name: David P. Rible
+  end: 2017-07-17
+  sources:
+  - https://en.wikipedia.org/wiki/Dave_Rible
+  - https://pub.njleg.gov/publications/legislative-digest/062917.htm
+  - https://pub.njleg.gov/publications/legislative-digest/062917C.htm
+  - https://pub.njleg.gov/publications/legislative-digest/073117.htm
+  - https://pub.njleg.gov/publications/legislative-digest/082417.htm
+  - https://www.insidernj.com/assembly-bids-farewell-rible/
+  notes: Day from Wikipedia only (also its start date for him as ABC Director; its nj.com source not fetched). The first digest
+    of 2017-06-29 listed him as resigned but its corrected copy (posted July 10) dropped that; the Assembly bade him farewell
+    on July 4; the digest of 2017-07-31 records the resignation; the Speaker filled his commission seats effective Aug 2.
+- session: 2016
+  house: A
+  district: 30
+  name: Edward H. Thomson
+  start: 2017-08-24
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/082417.htm
+  - https://www.insidernj.com/thomson-sworn-assembly-thursday/
+- session: 2016
+  house: A
+  district: 34
+  name: Sheila Y. Oliver
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/010918.htm
+  - https://newjerseyglobe.com/section-2/democrats-lose-an-assembly-seat-for-now/
+  - https://en.wikipedia.org/wiki/Sheila_Oliver
+  notes: Re-elected in 2017, but the 2018-19 roster leaves her out, and Wikipedia ends her Assembly service on 2018-01-09,
+    the day the 218th Legislature began; the digest of that day lists her as resigned. NJ Globe dates her resignation Jan
+    16, when she became Lieutenant Governor, so she may have sat for that week.
+- session: 2016
+  house: S
+  district: 40
+  name: Kevin J. O'Toole
+  end: 2017-07-01
+  sources:
+  - https://en.wikipedia.org/wiki/Kevin_J._O%27Toole
+  - https://pub.njleg.gov/publications/legislative-digest/062917.htm
+  notes: 'Day from Wikipedia (quoting northjersey.com, refused: HTTP 402); the digest of 2017-06-29 already lists the resignation,
+    filed ahead of its effective date.'
+- session: 2016
+  house: S
+  district: 40
+  name: Kristin M. Corrado
+  start: 2017-10-05
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/100517.htm
+  - https://www.insidernj.com/state-senate-update-corrado-bell-assume-oaths-office-month-election-day/
+- session: 2016
+  house: A
+  district: 40
+  name: Scott T. Rumana
+  end: 2016-10-20
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/102016.htm
+  - https://en.wikipedia.org/wiki/Scott_Rumana
+- session: 2016
+  house: A
+  district: 40
+  name: Kevin J. Rooney
+  start: 2016-12-12
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/121216.htm
+  - https://observer.com/2016/12/rooney-sworn-in-as-new-assemblyman-from-n-j-s-40th-district/
+- session: 2018
+  house: S
+  district: 1
+  name: Jeff Van Drew
+  end: 2019-01-01
+  sources:
+  - https://newjerseyglobe.com/fr/andrzejczak-takes-senate-seat/
+  - https://en.wikipedia.org/wiki/Jeff_Van_Drew
+  - https://pub.njleg.gov/publications/legislative-digest/011519.htm
+  notes: Resigned on Jan 1 to take his U.S. House seat (NJ Globe); Wikipedia gives Dec 31, 2018 as his last day. Digest of
+    2019-01-15 records the resignation.
+- session: 2018
+  house: S
+  district: 1
+  name: Bob Andrzejczak
+  start: 2019-01-15
+  end: 2019-12-05
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/011519.htm
+  - https://pub.njleg.gov/publications/legislative-digest/120519.htm
+  - https://newjerseyglobe.com/fr/andrzejczak-takes-senate-seat/
+  - https://newjerseyglobe.com/legislature/testa-sworn-in/
+  notes: Interim appointee; his term ended when Michael Testa, who beat him in the November 2019 special election, was sworn
+    in. The roster's status Resigned is inaccurate.
+- session: 2018
+  house: S
+  district: 1
+  name: Michael L. Testa Jr.
+  start: 2019-12-05
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/120519.htm
+  - https://newjerseyglobe.com/legislature/testa-sworn-in/
+- session: 2018
+  house: A
+  district: 1
+  name: Bob Andrzejczak
+  end: 2019-01-15
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/011519.htm
+  - https://newjerseyglobe.com/fr/andrzejczak-takes-senate-seat/
+  notes: Resigned from the Assembly and was sworn into the Senate, District 1, that day. Wikipedia gives Jan 14 as his last
+    Assembly day.
+- session: 2018
+  house: A
+  district: 1
+  name: Matthew W. Milam
+  start: 2019-01-31
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/013119.htm
+  - https://newjerseyglobe.com/legislature/milam-sworn-in-as-new-assemblyman/
+- session: 2018
+  house: A
+  district: 5
+  name: Arthur Barclay
+  end: 2018-06-18
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/061818.htm
+  - https://newjerseyglobe.com/legislature/barclay-resigns-after-arrest-on-assault-charges/
+  - https://en.wikipedia.org/wiki/Arthur_Barclay_(American_politician)
+  notes: The digest of June 18 records the resignation; NJ Globe says the letter was dated June 18 but submitted June 20.
+- session: 2018
+  house: A
+  district: 5
+  name: William W. Spearman
+  start: 2018-06-30
+  sources:
+  - https://newjerseyglobe.com/local/camden/spearman-takes-seat-in-assembly/
+  - https://pub.njleg.gov/publications/legislative-digest/070118.htm
+  notes: Sworn in Saturday June 30 (NJ Globe); the digest records the oath under the next session, 2018-07-01.
+- session: 2018
+  house: A
+  district: 15
+  name: Elizabeth Maher Muoio
+  end: 2018-01-15
+  sources:
+  - https://www.insidernj.com/verrelli-formally-announces-ld15-candidacy/
+  - https://en.wikipedia.org/wiki/Elizabeth_Maher_Muoio
+  - https://pub.njleg.gov/publications/legislative-digest/012918.htm
+  - https://newjerseyglobe.com/section-2/democrats-lose-an-assembly-seat-for-now/
+  - https://newjerseyglobe.com/section-2/labor-makes-push-for-muoio-seat/
+  notes: InsiderNJ (Verrelli statement, Jan 22) and Wikipedia say she vacated the seat Monday Jan 15; Wikipedia has her Acting
+    Treasurer from Jan 16. NJ Globe on Jan 16 and Jan 22 described her as still a member who would resign on Senate confirmation
+    (which came Apr 12). The digest of Jan 29 records the resignation without a date.
+- session: 2018
+  house: A
+  district: 15
+  name: Verlina Reynolds-Jackson
+  start: 2018-02-15
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/021518.htm
+- session: 2018
+  house: A
+  district: 15
+  name: Reed Gusciora
+  end: 2018-07-01
+  sources:
+  - https://newjerseyglobe.com/section-2/sayegh-gusciora-pallone-and-melham-take-office-today/
+  - https://en.wikipedia.org/wiki/Reed_Gusciora
+  - https://pub.njleg.gov/publications/legislative-digest/070118.htm
+  notes: Sworn in as Mayor of Trenton that day.
+- session: 2018
+  house: A
+  district: 15
+  name: Anthony S. Verrelli
+  start: 2018-08-06
+  sources:
+  - https://newjerseyglobe.com/legislature/verrelli-sworn-in/
+  - https://pub.njleg.gov/publications/legislative-digest/082718.htm
+  notes: Sworn in Monday Aug 6 (NJ Globe); the digest records the oath under the next session, 2018-08-27.
+- session: 2018
+  house: A
+  district: 22
+  name: Jerry Green
+  end: 2018-04-18
+  sources:
+  - https://newjerseyglobe.com/section-2/assemblyman-jerry-green-dies/
+  - https://en.wikipedia.org/wiki/Jerry_Green_(politician)
+  notes: Died Wednesday evening, Apr 18.
+- session: 2018
+  house: A
+  district: 22
+  name: Linda S. Carter
+  start: 2018-05-24
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/052418.htm
+- session: 2018
+  house: S
+  district: 25
+  name: Anthony R. Bucco
+  end: 2019-09-16
+  sources:
+  - https://newjerseyglobe.com/in-memoriam/senator-anthony-bucco-dies-at-81/
+  - https://en.wikipedia.org/wiki/Anthony_R._Bucco
+  notes: 'Died. The worklist''s four rows are two people repeated (a cross-join of roster keys 148 and 419): Anthony R. Bucco
+    (father, key 148, Deceased) and Anthony M. Bucco (son, key 419, Active).'
+- session: 2018
+  house: S
+  district: 25
+  name: Anthony M. Bucco
+  start: 2019-10-24
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/102419.htm
+  - https://newjerseyglobe.com/legislature/bucco-sworn-in/
+  notes: Son of Anthony R. Bucco; appointed to his father's seat.
+- session: 2018
+  house: A
+  district: 25
+  name: Anthony M. Bucco
+  end: 2019-10-24
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/102419.htm
+  - https://newjerseyglobe.com/legislature/bucco-sworn-in/
+  notes: Resigned from the Assembly and was sworn into the Senate, District 25, that day.
+- session: 2018
+  house: A
+  district: 25
+  name: Aura Dunn
+  start: 2019-11-25
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/112519.htm
+  - https://newjerseyglobe.com/legislature/dunn-sworn-in/
+- session: 2018
+  house: A
+  district: 32
+  name: Vincent Prieto
+  end: 2018-02-26
+  sources:
+  - https://en.wikipedia.org/wiki/Vincent_Prieto
+  - https://newjerseyglobe.com/section-2/prieto-will-finish-term-as-county-chairman/
+  - https://newjerseyglobe.com/section-2/muniz-likely-take-prieto-seat/
+  - https://pub.njleg.gov/publications/legislative-digest/030518.htm
+  notes: Day from Wikipedia only. NJ Globe (Feb 20) said he would resign the next week on starting as head of the Sports and
+    Exposition Authority, and (Mar 5) that he resigned last month. Digest of 2018-03-05 records the resignation.
+- session: 2018
+  house: A
+  district: 32
+  name: Pedro Mejia
+  start: 2018-04-12
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/041218.htm
+  - https://newjerseyglobe.com/press-release/mejia-sworn-in-to-represent-32nd-legislative-district/
+- session: 2018
+  house: A
+  district: 34
+  name: Britnee N. Timberlake
+  start: 2018-01-29
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/012918.htm
+  - https://newjerseyglobe.com/section-2/newest-legislator-takes-oath/
+  notes: Not on the worklist (the roster shows three Active rows); she replaced Oliver.
+- session: 2018
+  house: A
+  district: 36
+  name: Marlene Caride
+  end: 2018-01-16
+  sources:
+  - https://en.wikipedia.org/wiki/Marlene_Caride
+  - https://newjerseyglobe.com/section-2/calabrese-unopposed-for-caride-seat/
+  - https://pub.njleg.gov/publications/legislative-digest/012918.htm
+  notes: Day from Wikipedia; NJ Globe (Jan 24) says she resigned the previous week, following Gov. Murphy's inauguration (Jan
+    16), to become Acting Commissioner of Banking and Insurance. Digest of 2018-01-29 records the resignation.
+- session: 2018
+  house: A
+  district: 36
+  name: Clinton Calabrese
+  start: 2018-02-08
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/020818.htm
+  - https://newjerseyglobe.com/section-2/calabrese-joins-assembly-as-youngest-member/
+- session: 2018
+  house: S
+  district: 38
+  name: Robert M. Gordon
+  end: 2018-04-04
+  sources:
+  - https://www.insidernj.com/gordon-gordon-senate-retirement-reflections/
+  - https://newjerseyglobe.com/section-2/lagana-to-get-senate-seat-eustace-dropping-out/
+  - https://observer.com/2018/04/tim-eustace-resigns-new-jersey-assembly/
+  - https://pub.njleg.gov/publications/legislative-digest/040518.htm
+  notes: Resigned the afternoon of Apr 4 after Gov. Murphy nominated him to the Board of Public Utilities (InsiderNJ, NJ Globe,
+    Observer). Digest of 2018-04-05 records the resignation.
+- session: 2018
+  house: S
+  district: 38
+  name: Joseph A. Lagana
+  start: 2018-04-12
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/041218.htm
+- session: 2018
+  house: A
+  district: 38
+  name: Joseph A. Lagana
+  end: 2018-04-12
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/041218.htm
+  notes: Sworn into the Senate, District 38, that day.
+- session: 2018
+  house: A
+  district: 38
+  name: Tim Eustace
+  end: 2018-04-13
+  sources:
+  - https://en.wikipedia.org/wiki/Tim_Eustace
+  - https://newjerseyglobe.com/section-2/fair-lawn-mayor-likely-to-replace-eustace/
+  - https://observer.com/2018/04/tim-eustace-resigns-new-jersey-assembly/
+  - https://newjerseyglobe.com/section-2/murphy-keeping-caliguire-at-water-commission/
+  - https://pub.njleg.gov/publications/legislative-digest/050718.htm
+  notes: Day from Wikipedia only. NJ Globe (Apr 11) and Observer (Apr 12) say he would resign that week; NJ Globe calls him
+    a former Assemblyman on Apr 16. Digest of 2018-05-07 records the resignation. Same person as the 2012 roster's Timothy
+    J. Eustace; he served in this session from its first day.
+- session: 2018
+  house: A
+  district: 38
+  name: Lisa Swain
+  start: 2018-05-24
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/052418.htm
+- session: 2018
+  house: A
+  district: 38
+  name: P. Christopher Tully
+  start: 2018-05-24
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/052418.htm
+- session: 2020
+  house: S
+  district: 2
+  name: Chris A. Brown
+  end: 2021-07-19
+  sources:
+  - https://newjerseyglobe.com/legislature/brown-to-resign-from-senate-to-join-murphy-administration/
+  - https://en.wikipedia.org/wiki/Chris_A._Brown
+  notes: NJ Globe (Jul 19) says he would resign that day and start at the Department of Community Affairs the next. Wikipedia's
+    infobox gives Jul 21, its 219th Legislature article Jul 19. No digest notice found (the Senate was adjourned).
+- session: 2020
+  house: S
+  district: 2
+  name: Vincent J. Polistina
+  start: 2021-11-08
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/110821.htm
+  - https://newjerseyglobe.com/legislature/polistina-sworn-in-after-months-as-a-senator-elect/
+- session: 2020
+  house: A
+  district: 18
+  name: Nancy J. Pinkin
+  end: 2020-12-31
+  sources:
+  - https://en.wikipedia.org/wiki/Nancy_Pinkin
+  - https://pub.njleg.gov/publications/legislative-digest/010421.htm
+  - https://newjerseyglobe.com/local/middlesex/pinkin-sworn-as-middlesex-clerk-creating-assembly-vacancy/
+  notes: Day from Wikipedia only (unsourced there). The digest of 2021-01-04 already lists her as resigned; she was sworn
+    in as Middlesex County Clerk on Jan 7, 2021 (NJ Globe).
+- session: 2020
+  house: A
+  district: 18
+  name: Sterley S. Stanley
+  start: 2021-01-27
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/012721.htm
+  - https://newjerseyglobe.com/legislature/stanley-sworn-in-finally-giving-middlesex-a-south-asian-legislator/
+- session: 2020
+  house: A
+  district: 25
+  name: Aura K. Dunn
+  start: 2020-02-03
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/020320.htm
+  - https://newjerseyglobe.com/legislature/bucco-would-be-the-5th-sitting-senator-to-run-for-assembly/
+  notes: Not on the worklist (the roster shows three Active rows). The digest of 2020-02-03 records her oath for the 219th,
+    so the seat was vacant from the session's start (Anthony M. Bucco, the Republican Assembly nominee when his father died,
+    ran for this seat in November 2019 with no intention of keeping it, per NJ Globe, and stayed in the Senate).
+- session: 2020
+  house: S
+  district: 37
+  name: Loretta Weinberg
+  end: 2022-01-07
+  sources:
+  - https://newjerseyglobe.com/legislature/sweeney-announces-weinberg-appointment-majority-leader-resigning-senate-seat-tomorrow/
+  - https://en.wikipedia.org/wiki/Loretta_Weinberg
+  - https://pub.njleg.gov/publications/legislative-digest/011022.htm
+  notes: Seat vacant from Jan 7 until the session ended on 2022-01-11.
+- session: 2020
+  house: S
+  district: 39
+  name: Gerald Cardinale
+  end: 2021-02-20
+  sources:
+  - https://newjerseyglobe.com/in-memoriam/senator-gerald-cardinale-dies-at-86/
+  - https://en.wikipedia.org/wiki/Gerald_Cardinale
+  notes: Died.
+- session: 2020
+  house: S
+  district: 39
+  name: Holly T. Schepisi
+  start: 2021-03-25
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/032521.htm
+- session: 2020
+  house: A
+  district: 39
+  name: Holly T. Schepisi
+  end: 2021-03-25
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/032521.htm
+  notes: Resigned from the Assembly and was sworn into the Senate, District 39, that day.
+- session: 2020
+  house: A
+  district: 39
+  name: DeAnne C. DeFuccio
+  start: 2021-04-09
+  sources:
+  - https://newjerseyglobe.com/legislature/defuccio-sworn-in-as-newest-member-of-n-j-assembly/
+  - https://pub.njleg.gov/publications/legislative-digest/050521.htm
+  notes: Sworn in by the Speaker at a small ceremony on Apr 9 (NJ Globe; Wikipedia agrees); the digest records the oath under
+    the next Assembly session, 2021-05-05.
+- session: 2022
+  house: A
+  district: 12
+  name: Ronald S. Dancer
+  end: 2022-07-23
+  sources:
+  - https://newjerseyglobe.com/in-memoriam/ronald-dancer-longtime-assemblyman-dies-at-73/
+  - https://en.wikipedia.org/wiki/Ronald_S._Dancer
+  notes: Died.
+- session: 2022
+  house: A
+  district: 12
+  name: Alex Sauickie
+  start: 2022-09-15
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/091522.htm
+  - https://newjerseyglobe.com/campaigns/sauickie-takes-assembly-seat-as-democrats-pick-his-opponent/
+  notes: Wikipedia's infobox gives Aug 11, the date of the special election convention.
+- session: 2022
+  house: A
+  district: 14
+  name: Daniel R. Benson
+  end: 2023-12-31
+  sources:
+  - https://newjerseyglobe.com/legislature/benson-resigning-assembly-seat-early-mccoy-will-fill-one-day-unexpired-term/
+  - https://en.wikipedia.org/wiki/Daniel_R._Benson
+  notes: Resigned on Dec 31 before taking office as Mercer County Executive (NJ Globe; Wikipedia agrees).
+- session: 2022
+  house: A
+  district: 14
+  name: Tennille R. McCoy
+  start: 2024-01-08
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/010824.htm
+- session: 2022
+  house: S
+  district: 23
+  name: Michael J. Doherty
+  end: 2022-11-30
+  sources:
+  - https://newjerseyglobe.com/legislature/steinhardt-wins-senate-seat-by-acclamation/
+  - https://en.wikipedia.org/wiki/Michael_J._Doherty
+  - https://pub.njleg.gov/publications/legislative-digest/120122.htm
+  notes: Resigned to take office as Warren County Surrogate.
+- session: 2022
+  house: S
+  district: 23
+  name: Douglas J. Steinhardt
+  start: 2022-12-19
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/121922.htm
+  - https://newjerseyglobe.com/legislature/steinhardt-sworn-in-as-state-senates-newest-member/
+- session: 2022
+  house: S
+  district: 28
+  name: Ronald L. Rice
+  end: 2022-08-31
+  sources:
+  - https://newjerseyglobe.com/legislature/leroy-jones-on-ronald-rices-retirement/
+  - https://pub.njleg.gov/publications/legislative-digest/092222.htm
+  notes: NJ Globe (Aug 31) says he ended his tenure that day and calls it his last day in office; read as his last day served,
+    the first day out would be Sept 1. Digest of 2022-09-22 records the resignation.
+- session: 2022
+  house: S
+  district: 28
+  name: Renee C. Burgess
+  start: 2022-09-29
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/092922.htm
+  - https://newjerseyglobe.com/legislature/burgess-sworn-in-as-senate-returns-for-the-fall/
+- session: 2022
+  house: A
+  district: 28
+  name: Ralph R. Caputo
+  end: 2023-03-22
+  sources:
+  - https://newjerseyglobe.com/legislature/caputo-resigns-assembly-seat-nearly-56-years-after-his-first-election/
+  - https://en.wikipedia.org/wiki/Ralph_R._Caputo
+  - https://pub.njleg.gov/publications/legislative-digest/032323.htm
+  notes: Wikipedia's infobox agrees (Mar 22); its 220th Legislature article gives Mar 21.
+- session: 2022
+  house: A
+  district: 28
+  name: Jacqueline S. Yustein
+  start: 2023-05-25
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/052523.htm
+  - https://newjerseyglobe.com/legislature/yustein-begins-her-seven-month-assembly-term/
+- session: 2024
+  house: A
+  district: 6
+  name: Pamela R. Lampitt
+  end: 2024-12-31
+  sources:
+  - https://en.wikipedia.org/wiki/Pamela_Rosen_Lampitt
+  - https://newjerseyglobe.com/legislature/with-three-legislators-leaving-the-jockeying-for-seats-and-leadership-begins/
+  - https://newjerseyglobe.com/legislature/gold-star-mother-appears-headed-for-n-j-state-assembly/
+  - https://pub.njleg.gov/publications/legislative-digest/011425.htm
+  notes: 'Day from Wikipedia only. NJ Globe: she had to resign by Jan 1 to become Camden County Clerk (Dec 3), and resigned
+    the previous week (Jan 8). Digest of 2025-01-14 records the resignation.'
+- session: 2024
+  house: A
+  district: 6
+  name: Melinda Kane
+  start: 2025-01-23
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/012325.htm
+- session: 2024
+  house: A
+  district: 7
+  name: Herb Conaway Jr.
+  end: 2025-01-01
+  sources:
+  - https://en.wikipedia.org/wiki/Herb_Conaway
+  - https://newjerseyglobe.com/legislature/with-three-legislators-leaving-the-jockeying-for-seats-and-leadership-begins/
+  - https://newjerseyglobe.com/congress/new-jerseys-three-new-house-members-on-their-goals-for-2025/
+  - https://pub.njleg.gov/publications/legislative-digest/011425.htm
+  notes: Day from Wikipedia only. He had to resign before his U.S. House term began; sworn into the House Jan 3 (NJ Globe).
+    Digest of 2025-01-14 records the resignation.
+- session: 2024
+  house: A
+  district: 7
+  name: Balvir Singh
+  start: 2025-01-30
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/013025.htm
+  - https://newjerseyglobe.com/legislature/wimberly-singh-sworn-into-legislature/
+- session: 2024
+  house: S
+  district: 35
+  name: Nellie Pou
+  end: 2025-01-01
+  sources:
+  - https://en.wikipedia.org/wiki/Nellie_Pou
+  - https://newjerseyglobe.com/legislature/passaic-dems-will-screen-senate-candidates-to-replace-pou-on-january-4/
+  - https://newjerseyglobe.com/congress/new-jerseys-three-new-house-members-on-their-goals-for-2025/
+  - https://pub.njleg.gov/publications/legislative-digest/011425.htm
+  notes: Day from Wikipedia only. She had to resign before her U.S. House term began; sworn into the House Jan 3 (NJ Globe).
+    Digest of 2025-01-14 records the resignation.
+- session: 2024
+  house: S
+  district: 35
+  name: Benjie E. Wimberly
+  start: 2025-01-30
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/013025.htm
+  - https://newjerseyglobe.com/legislature/wimberly-singh-sworn-into-legislature/
+- session: 2024
+  house: A
+  district: 35
+  name: Benjie E. Wimberly
+  end: 2025-01-16
+  sources:
+  - https://newjerseyglobe.com/legislature/wimberly-elected-to-n-j-senate-to-replace-pou/
+  - https://pub.njleg.gov/publications/legislative-digest/012325.htm
+  notes: Resigned from the Assembly the evening of Jan 16, right after winning the Senate convention, so his Assembly seat
+    could be filled that night (NJ Globe). Digest of 2025-01-23 records the resignation.
+- session: 2024
+  house: A
+  district: 35
+  name: Al Abdelaziz
+  start: 2025-01-23
+  sources:
+  - https://pub.njleg.gov/publications/legislative-digest/012325.htm

@@ -11,6 +11,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 API = "https://www.wikidata.org/w/api.php"
+SPARQL = "https://query.wikidata.org/sparql"
 USER_AGENT = "electeds (NJ elected officials database; https://github.com/hudcostreets/electeds)"
 BATCH = 50  # `wbgetentities` takes at most 50 ids
 PAUSE = 1.0  # seconds between requests
@@ -38,13 +39,23 @@ def _get(params: dict) -> dict:
     return out
 
 
+def sparql(query: str) -> list[dict[str, str]]:
+    """The query service's rows, each as {variable: value}; unbound variables are left out."""
+    url = f"{SPARQL}?{urlencode({'query': query, 'format': 'json'})}"
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json"}
+    with urlopen(Request(url, headers=headers), timeout=300) as r:
+        out = json.load(r)
+    time.sleep(PAUSE)
+    return [{k: v["value"] for k, v in b.items()} for b in out["results"]["bindings"]]
+
+
 def entities(qids: Iterable[str], props: str = "labels|descriptions|claims|sitelinks") -> dict[str, dict]:
     """Items by QID, in batches. A merged item comes back under the id it was merged into, so key by what was asked."""
     qids = sorted(set(qids))
     out: dict[str, dict] = {}
     for i in range(0, len(qids), BATCH):
         batch = qids[i:i + BATCH]
-        got = _get({"action": "wbgetentities", "ids": "|".join(batch), "props": props, "languages": "en"})["entities"]
+        got = _get({"action": "wbgetentities", "ids": "|".join(batch), "props": props, "languages": "en|mul"})["entities"]
         for q in batch:
             e = got.get(q) or next((e for e in got.values() if e.get("redirects", {}).get("from") == q), None)
             if e is None or "missing" in e:
@@ -54,7 +65,9 @@ def entities(qids: Iterable[str], props: str = "labels|descriptions|claims|sitel
 
 
 def label(e: dict) -> str | None:
-    return e.get("labels", {}).get("en", {}).get("value")
+    """The English label, else the language-neutral (`mul`) one many people's items now have instead."""
+    labels = e.get("labels", {})
+    return (labels.get("en") or labels.get("mul") or {}).get("value")
 
 
 def description(e: dict) -> str | None:

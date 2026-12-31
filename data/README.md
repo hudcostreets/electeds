@@ -201,7 +201,10 @@ contacts:
 
 - `congress-<year>.yml`, one per map of New Jersey's congressional districts since 1972: the map's districts (with boundary sources, for 1992 on) and everyone elected on it; `congress-2022.yml` has only those on today's map who have left. `us-senate.yml`: the state's senators since 1973, but for those in office.
 - `electeds history congress` writes them from [congress-legislators] (CC0), with corrections in [`electeds/history.py`] where it's wrong (each cited in the file's notes). It also adds Bioguide and Wikidata ids to `people.yml`, and moves today's House members' `start` in `congress.yml` to their first day on today's map.
-- The Legislature since 1991, and Hudson County's commissioners, are next.
+- `legislature-<year>.yml`, one per map of the Legislature's districts since 1991 (the 1991, 2001 and 2011 maps): the map's 40 districts, with boundary sources, and everyone who sat on it since 1992, a term for each unbroken stretch in one seat with one party; `legislature-2023.yml` has only those on today's map who have left.
+- `electeds history legislature` writes them from the Legislature's rosters and [`sources/legislature-history.yml`]. The rosters are the bulk downloads' `ROSTER` tables for each session since 1996–97 (`electeds history rosters` fetches them; `sources/njleg-rosters.yml` and `sources/njleg.yml` list them with checksums), and the curated file has the rest, each entry with its sources: the 1992–93 and 1994–95 rosters; the days members joined or left mid-session, from the Legislature's daily digests (online since 2001), news and Wikipedia; members who changed party mid-session; and which roster spellings are the same person, and which legislators are people already here in another office. The generator refuses to write while a seat holds more members than it has on some day, or someone a roster says left has no end. It also moves today's members' `start` in `legislature.yml` to their first day on today's map.
+- `electeds history wikidata` adds legislators' Wikidata items to `people.yml`, matching Wikidata's statements that someone held a seat (same name, house and district, overlapping dates), and lists those it can't settle; `electeds links` then adds their Wikipedia and Ballotpedia pages.
+- Hudson County's commissioners before the 2022 map are next.
 
 ## Checks
 
@@ -224,8 +227,9 @@ contacts:
 [every week]: ../README.md#weekly-updates
 [congress-legislators]: https://github.com/unitedstates/congress-legislators
 [`electeds/history.py`]: ../electeds/history.py
+[`sources/legislature-history.yml`]: ../sources/legislature-history.yml
 [NJ.gov terms]: https://www.nj.gov/nj/legal.shtml
 [`specs/done/headshots.md`]: ../specs/done/headshots.md
 [Local development]: ../README.md#local-development
 [`src/terms.ts`]: ../src/terms.ts
-[appointed spec]: ../specs/appointed-offices.md
+[appointed spec]: ../specs/done/appointed-offices.md

@@ -54,7 +54,7 @@ Ryan chose an area per map, and history as far back as public sources go: "that'
 
 1. **Done.** The model: dated areas, `@` ids, `at` on `/point` and `/areas`, past terms on area and person pages.
 2. **Done, back to 1973.** Congress since the 1972 map: every House term on the 1972, 1982, 1984, 1992, 2002 and 2012 maps, and the Senate since 1973. Shapes for the 1992, 2002 and 2012 maps; the three before have districts but no boundary yet (phase 5).
-3. The Legislature since the 1991 map: the rosters since 1996, Wikipedia and Wikidata before that, Senate terms from the 2-4-4 cycle. Keep what consumers already rely on: earlier maps' ids match `\d{2}-(ld|cd)-(\d+)@(\d{4})` (`34-ld-13@2011`), `since` joins a person's terms in one office into unbroken runs, and `history/` files have no `as_of`. Today's legislators' `start` will move to their first day on today's map (2024-01-09), as the House's did.
+3. **Done.** The Legislature since the 1991 map (see below).
 4. Hudson's county commissioners (freeholders) before the 2022 map: the county precinct layer's `FH_Dist` has the old districts.
 5. Earlier maps and members, town by town and Congress by Congress.
 
@@ -66,6 +66,16 @@ Ryan chose an area per map, and history as far back as public sources go: "that'
 - **Overlaps with earlier maps** need a district to take in more than 0.3 km² of a town or ward 200 m inside its lines, as the Census's archived lines don't quite meet today's town lines. Checked by hand against TIGERweb's own point queries in Hudson.
 - **The site**: earlier maps' district pages ("…, 1992 map", with the dates the map was in use), the date picker reaching back to them, person pages listing past terms latest first. Hovering an official, a town or a past term draws its district on the page's map.
 
+### What landed (phase 3)
+
+- **Every member since 1992**, 454 people, on the 1991, 2001 and 2011 maps' districts (`34-ld-13@2011`, seat `district-13@2011`), each term an unbroken stretch in one seat with one party. `since` joins them as before: O'Scanlon's Senate service is since 2018-01-09, his Assembly service from 2008 to 2018 is its own run.
+- **Today's legislators' `start_date`** moved to 2024-01-09, the first day on today's map, or the day they were sworn in since.
+- **Sources**: the Legislature's bulk-download rosters for each session since 1996–97 (DBF, text and, for 2022–23, an Access database); for 1992–93 and 1994–95, rosters checked against Wikipedia's district tables, the Assembly Minutes and Senate Journals, and the official election returns. Mid-session changes (about 250) are dated from the daily Legislative Digest (online from 1996), the journals, news and Wikipedia, each entry with its sources and, where sources disagree, the alternatives in its notes; [`sources/legislature-history.yml`] holds them. Roster ids are reused for different people, so identity rests on names, with each match to someone already in the seeds confirmed by hand.
+- **Corrections to the rosters**, each cited: a status of "Resigned" for interim appointees whose terms ended when the winner of a special election was sworn in (Karrow, Goodwin, Andrzejczak); Alex DeCroce, re-elected but dead the day before his term; Sheila Oliver, left off the 2018–19 roster; members who changed party mid-session (Ahearn, Fraguela, Friscia, Bodine, George E. Williams, Zane), whom the rosters show only in their party at export.
+- **Wikidata**: `electeds history wikidata` matched 307 more legislators to their items (by name, house, district and dates; it agreed with every item already set), and `electeds links` added their Wikipedia and Ballotpedia pages.
+- **Boundaries and outlines** for all 120 districts of the three maps, from the Census.
+
+[`sources/legislature-history.yml`]: ../../sources/legislature-history.yml
 [unitedstates/congress-legislators]: https://github.com/unitedstates/congress-legislators
 [prevgenz]: https://www2.census.gov/geo/tiger/PREVGENZ/
 

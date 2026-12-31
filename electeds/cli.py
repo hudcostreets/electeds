@@ -15,7 +15,7 @@ import yaml
 
 from electeds import people, photos, wikidata
 from electeds.boundaries import build as build_boundaries
-from electeds import contacts, leg, nominations
+from electeds import contacts, leg, leg_history, nominations
 from electeds.changes import Change, Commit, HistoryError, history
 from electeds.history import congress as congress_history, fetch_legislators
 from electeds.rosters import ROSTER, compare, fetch, fetch_page
@@ -271,12 +271,15 @@ def name_variants(name: str) -> list[str]:
 @option("-a", "--all", "everyone", is_flag=True, help="Also search for people searched for before")
 @data_dir_opt
 @option("-l", "--log", type=ClickPath(dir_okay=False, path_type=Path), default=WIKIDATA_SEARCHED, help="Who was searched for, and when")
-def wikidata_search_cmd(everyone: bool, data_dir: Path, log: Path):
+@option("-p", "--person", "only", multiple=True, help="Search for only these people (ids; repeatable)")
+def wikidata_search_cmd(everyone: bool, data_dir: Path, log: Path, only: tuple[str, ...]):
     """Search Wikidata for the items of people who have none, and print the humans it finds, with the positions they
     held, for a person to judge: a name alone isn't enough. Records who was searched for, so they aren't again."""
     seeds = _load(data_dir)
     searched = yaml.safe_load(log.read_text()) or {} if log.exists() else {}
-    todo = sorted(p.id for p in seeds.people.values() if not p.wikidata and (everyone or p.id not in searched))
+    if unknown := [pid for pid in only if pid not in seeds.people]:
+        sys.exit(f"no such people: {', '.join(unknown)}")
+    todo = sorted(p.id for p in seeds.people.values() if not p.wikidata and (everyone or p.id not in searched) and (not only or p.id in only))
     where: dict[str, set[str]] = {}
     for t in seeds.terms:
         seat = seeds.seats[t.seat_id]
@@ -362,6 +365,84 @@ def history_congress_cmd(data_dir: Path, source: Path | None):
     changed = set_starts(data_dir / "34" / "congress.yml", "34-us-house", names)
     err(f"wrote {len(out.files)} files; {len(out.people)} people's ids; moved {len(changed)} House terms' starts to today's map: {', '.join(changed)}")
     _load(data_dir)
+
+
+ROSTER_SESSIONS = tuple(range(1996, 2024, 2))  # in the bulk downloads, before those `sources/njleg.yml` mirrors
+
+
+@history_cmd.command("rosters")
+@archive_opt
+def history_rosters_cmd(archive: Path):
+    """Download the Legislature's rosters for 1996-97 to 2022-23 where they changed (`sources/njleg-rosters.yml`)."""
+    path = ROOT / leg_history.ROSTER_MANIFEST
+    manifest = leg.read_manifest(path)
+    changed = leg.fetch([leg_history.roster_path(s) for s in ROSTER_SESSIONS], archive, manifest, date.today().isoformat())
+    leg.write_manifest(path, manifest, "electeds history rosters")
+    for p in changed:
+        print(p)
+    err(f"{len(ROSTER_SESSIONS)} files, {len(changed)} changed")
+
+
+@history_cmd.command("legislature")
+@archive_opt
+@data_dir_opt
+def history_legislature_cmd(archive: Path, data_dir: Path):
+    """The Legislature's members since the 1991 map, from its rosters (`electeds history rosters`, `electeds leg fetch`)
+    and `sources/legislature-history.yml`: one file per map. Also starts today's members' terms on today's map."""
+    texts = {
+        str(f): f.read_text() for f in sorted(data_dir.rglob("*.yml"))
+        if f.name != "people.yml" and not (f.parent == data_dir / "34" / "history" and f.name.startswith("legislature-"))
+    }
+    seeds = load_texts(texts)
+    last = leg_history.CURRENT.sessions[-1]
+    sessions = list(range(1996, last + 2, 2))
+    try:
+        rosters = leg_history.read_rosters(archive, [ROOT / leg_history.ROSTER_MANIFEST, LEG_MANIFEST], sessions)
+        out = leg_history.legislature(rosters, leg_history.Changes.read(ROOT / leg_history.CHANGES), seeds, last, date.today().isoformat())
+    except (leg.LegError, leg_history.HistoryError) as e:
+        sys.exit(str(e))
+    for rel, text in out.files.items():
+        (data_dir / rel).write_text(text)
+    changed = set_starts(data_dir / "34" / "legislature.yml", "34-state-senate", out.current)
+    changed += set_starts(data_dir / "34" / "legislature.yml", "34-state-assembly", out.current)
+    for m in out.mismatches:
+        err(f"start differs: {m}")
+    err(f"wrote {len(out.files)} files; moved {len(changed)} terms' starts to today's map")
+    _load(data_dir)
+
+
+@history_cmd.command("wikidata")
+@data_dir_opt
+def history_wikidata_cmd(data_dir: Path):
+    """Add Wikidata items to `people.yml` for the Legislature's members who have none, matched to Wikidata's statements
+    that someone held a seat in its houses (see `leg_history.match_wikidata`). Lists those it can't settle, for
+    `electeds wikidata-search` and a person to judge, and items that differ from ones already set. Follow with `electeds
+    links`."""
+    seeds = _load(data_dir)
+    house_of = {office: house for house, office in leg_history.OFFICES.items()}
+    legislators: dict[str, tuple[str, list[tuple[str, int, str, str | None]]]] = {}
+    for t in seeds.terms:
+        seat = seeds.seats[t.seat_id]
+        if seat.office_id not in house_of:
+            continue
+        district = int(seat.area_id.split("-")[2].split("@")[0])
+        served = legislators.setdefault(t.person_id, (seeds.people[t.person_id].name, []))[1]
+        served.append((house_of[seat.office_id], district, t.start, t.end))
+    statements = leg_history.held(wikidata.sparql(leg_history.WIKIDATA_QUERY))
+    one, several, none = leg_history.match_wikidata(legislators, statements)
+    have = {pid: seeds.people[pid].wikidata for pid in legislators}
+    for pid, q in sorted(one.items()):
+        if have[pid] and have[pid] != q:
+            err(f"{pid}: has {have[pid]}; Wikidata's statements match {q}")
+    added = {pid: {"wikidata": q} for pid, q in one.items() if not have[pid]}
+    people.update(data_dir / "people.yml", added)
+    for pid, qs in sorted(several.items()):
+        if not have[pid]:
+            err(f"{pid}: several items fit: {', '.join(qs)}")
+    unmatched = [pid for pid in none if not have[pid]]
+    if unmatched:
+        err(f"no item fits {len(unmatched)}: {', '.join(unmatched)}")
+    err(f"{len(legislators)} legislators: added {len(added)} Wikidata items")
 
 
 @cli.group("contacts")

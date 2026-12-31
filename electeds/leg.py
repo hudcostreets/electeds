@@ -112,9 +112,9 @@ def read_manifest(path: Path) -> dict[str, Mirrored]:
     return {p: Mirrored(**{k: str(v) if k != "size" else v for k, v in m.items()}) for p, m in (yaml.safe_load(path.read_text()) or {}).items()}
 
 
-def write_manifest(path: Path, files: dict[str, Mirrored]) -> None:
+def write_manifest(path: Path, files: dict[str, Mirrored], command: str = "electeds leg fetch") -> None:
     head = (
-        "# Files from the New Jersey Legislature's bulk downloads (https://pub.njleg.gov/), as `electeds leg fetch` last\n"
+        f"# Files from the New Jersey Legislature's bulk downloads (https://pub.njleg.gov/), as `{command}` last\n"
         "# mirrored them: size, SHA-256 of the content (of a zip: its files' names and bytes), the server's Last-Modified,\n"
         "# and the date downloaded. Generated; do not edit.\n"
     )
