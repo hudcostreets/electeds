@@ -6,8 +6,9 @@
  */
 import { api } from './api'
 import type { Env } from './env'
-import { pageMeta, SITE_DESCRIPTION, type Meta } from './meta'
+import { pageMeta, SITE_DESCRIPTION, titled, websiteJsonLd, type Meta } from './meta'
 import { serveCard } from './og/serve'
+import { SITE_NAME } from './site'
 
 async function servePage(request: Request, url: URL, env: Env): Promise<Response> {
   const res = await env.ASSETS.fetch(request)
@@ -19,9 +20,9 @@ async function servePage(request: Request, url: URL, env: Env): Promise<Response
   } catch (e) {
     // The page still works without its preview: serve it with the site's.
     console.error(`meta ${path}:`, e)
-    meta = { title: env.SITE_NAME, tab: env.SITE_NAME, description: SITE_DESCRIPTION, card: 'home' }
+    meta = { title: SITE_NAME, tab: SITE_NAME, description: SITE_DESCRIPTION, card: 'home' }
   }
-  const { title, tab, description, card } = meta ?? { title: 'Not found', tab: `Not found · ${env.SITE_NAME}`, description: SITE_DESCRIPTION, card: 'home' }
+  const { title, tab, description, card } = meta ?? { ...titled('Not found'), description: SITE_DESCRIPTION, card: 'home' }
   const set = (value: string) => ({ element(el: Element) { el.setAttribute('content', value) } })
   const image = `${url.origin}/og/${card}.png`
   const page = new HTMLRewriter()
@@ -30,6 +31,8 @@ async function servePage(request: Request, url: URL, env: Env): Promise<Response
     .on('meta[property="og:title"], meta[name="twitter:title"]', set(title))
     .on('meta[property="og:image"], meta[name="twitter:image"]', set(image))
     .on('meta[property="og:url"]', set(`${url.origin}/${path}`))
+    .on('meta[property="og:site_name"]', set(SITE_NAME))
+    .on('head', { element(el) { if (path === '') el.append(`<script type="application/ld+json">${websiteJsonLd(url.origin)}</script>`, { html: true }) } })
     .transform(res)
   return meta ? page : new Response(page.body, { status: 404, headers: page.headers })
 }

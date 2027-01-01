@@ -1,6 +1,7 @@
 /** Page → title, description and preview card, for link unfurls (the site sets its own titles once loaded). */
 import { getArea, getPerson } from './api'
 import type { Env } from './env'
+import { SITE_ALT_NAMES, SITE_NAME } from './site'
 import { areaSubtitle, ownTerms, shortTitle } from './og/card'
 import { shownAt } from './areas'
 import { personTitles, roleTitles, sortTerms, status, termDates } from './terms'
@@ -17,13 +18,16 @@ export interface Meta {
   card: string
 }
 
+export const titled = (title: string) => ({ title, tab: `${title} · ${SITE_NAME}` })
+
+/** The home page's statement of the site's name, which search engines read (schema.org's `WebSite`). */
+export function websiteJsonLd(origin: string): string {
+  return JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, alternateName: SITE_ALT_NAMES, url: `${origin}/` })
+}
+
 /** Null for a page that doesn't exist. */
 export async function pageMeta(path: string, env: Env): Promise<Meta | null> {
-  const site = env.SITE_NAME
-  const titled = (title: string) => ({ title, tab: `${title} · ${site}` })
-  if (path === '') {
-    return { title: 'Who represents New Jersey', tab: `${site}: who represents New Jersey`, description: SITE_DESCRIPTION, card: 'home' }
-  }
+  if (path === '') return { ...titled('Who represents New Jersey'), description: SITE_DESCRIPTION, card: 'home' }
   if (path === 'changes') {
     return {
       ...titled('Recent changes'),

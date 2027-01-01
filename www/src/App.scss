@@ -104,7 +104,9 @@ header.site {
   }
   nav {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    a { white-space: nowrap; }
   }
   .search {
     margin-left: auto;

@@ -1,8 +1,8 @@
-# electeds
+# NJ Electeds DB
 
 **https://electeds.hccs.dev**
 
-![Electeds preview card: New Jersey's counties, its statewide officials and its House delegation](https://electeds.hccs.dev/og/home.png)
+![NJ Electeds DB preview card: New Jersey's counties, its statewide officials and its House delegation](https://electeds.hccs.dev/og/home.png)
 
 A shared database of **elected officials**, and the officials they appoint (the [rule][appointed]): who held which seat, when, and what area each seat represents, with a site to browse it and [look up who represents an address]. Other projects can join their data against it for "stats during X's time in office" (crashes, vehicle ownership, auto debt) and "who represents this place" (see [Users](#users)).
 

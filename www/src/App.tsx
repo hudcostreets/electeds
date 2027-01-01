@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { SITE_NAME } from '../../src/site'
 import { LookupModal, Omnibar, ShortcutsModal, SpeedDial, useActions, useHotkeysContext, type SpeedDialAction } from 'use-kbd'
 import { GitHubIcon, ThemeIcon } from './components/icons'
 import { Search } from './components/Search'
@@ -51,7 +52,7 @@ export default function App() {
   return (
     <>
       <header className="site">
-        <Link to="/" className="brand">Electeds</Link>
+        <Link to="/" className="brand">{SITE_NAME}</Link>
         <nav>
           <Link to="/find">Look up</Link>
           <Link to="/nj">New Jersey</Link>

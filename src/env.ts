@@ -6,5 +6,4 @@ export interface Env {
   /** This host serves the API at its root, and nothing else. */
   API_HOST: string
   REPO_URL: string
-  SITE_NAME: string
 }

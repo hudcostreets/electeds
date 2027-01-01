@@ -1,6 +1,7 @@
 /** Small shared pieces. */
 import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { SITE_NAME } from '../../../src/site'
 import { HttpError } from '../lib/api'
 import { Tooltip } from 'tk-tooltip'
 
@@ -21,7 +22,7 @@ export function Crumbs({ items }: { items: { path: string, name: string }[] }) {
 
 export function useTitle(title: string | null) {
   useEffect(() => {
-    if (title) document.title = `${title} · Electeds`
+    if (title) document.title = `${title} · ${SITE_NAME}`
   }, [title])
 }
 

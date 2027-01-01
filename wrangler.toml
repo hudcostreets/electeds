@@ -30,7 +30,6 @@ database_id = "ba912bf7-0126-48bb-aa1c-dae63c233bff"
 binding = "CF_VERSION_METADATA"
 
 [vars]
-SITE_NAME = "Electeds"
 API_HOST = "electeds-api.hccs.dev"
 REPO_URL = "https://github.com/hudcostreets/electeds"  # `/changes` links each commit
 
