@@ -13,7 +13,6 @@ import { areaCard, cardGroups, personCard, siteCard, type CardOpts, type PersonM
 import { ensureWasm, FONT_FILES, svgToPng } from './render'
 import { bounds, decodeShapes, PAST_SHAPES_PATH, SHAPES_PATH, type Shapes } from './shapes'
 
-export const SITE_DESCRIPTION = 'New Jersey’s elected officials, and the people they appoint: who holds each office, the places they represent, and when that changes.'
 const HOME_SUBTITLE = 'From town hall to Congress, and since when'
 
 async function asset(env: Env, origin: string, path: string): Promise<Response> {
