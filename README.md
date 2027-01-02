@@ -9,10 +9,12 @@ A shared database of **elected officials**, and the officials they appoint (the 
 ## Architecture
 
 - **Seed files** (YAML, [`data/`]) are the source of truth, with sources and a `basis` on each term. Format: [`data/README.md`].
-- **`electeds` CLI** (Python, [`electeds/`]) checks the seeds and renders `build/seed.sql`, which drops every table, recreates it from [`schema.sql`], and loads the rows, plus a changelog diffed from git history.
+- **`electeds` CLI** (Python, [`electeds/`]) checks the seeds and renders `build/seed.sql`, which drops every table, recreates it from [`schema.sql`], and loads the rows, plus a changelog diffed from git history; `electeds load` brings D1 up to it, writing only what changed.
 - **D1** (SQLite on Cloudflare) serves the data, through a **Worker** ([`src/index.ts`]) with two hosts:
   - https://electeds-api.hccs.dev: read-only JSON ([Hono], [`src/api.ts`]).
   - https://electeds.hccs.dev: the site ([`www/`]; React, built to `dist/`), and the same API under `/api/`. The Worker sets each page's title, description and preview image, and draws those images on request (`/og/<page path>.png`, [`src/og/`]).
+
+Pages: an area's is at its path (`/nj/hudson/jersey-city`). A person's is at the name they go by, without middle initials or "Jr." (`/declan-oscanlon`, `/bill-odea`), which lists call them too; where others go by the same name, their page is at their id (`/donald-m-payne-jr`), lists give their full name, and the short name lists them all (`/donald-payne`). A person's id leads to their page, as do the old `/people/<id>` links. One-part paths are areas' first (`/nj`, `/port-district`); the build keeps people's off those and the site's own (`RESERVED` in [`electeds/paths.py`]). A page path can change, when someone new shares a name; the id never does.
 
 D1 is a derived artifact, rebuilt from the seeds on every deploy rather than edited in place, so schema changes need no migrations. Git history is the change record (D1's own [Time Travel] is point-in-time restore for 30 days, not a log), and the build turns it into one: `electeds build` loads the seeds at every commit that touched `data/`, diffs each against the one before, and loads the result into `commits` and `changes`, served at `/changes`.
 
@@ -23,7 +25,7 @@ D1 is a derived artifact, rebuilt from the seeds on every deploy rather than edi
 | table | one row per |
 |---|---|
 | `areas` | state, county or muni (the id is its Census GEOID), or district or ward (`34-ld-33`, `34-cd-8`, `34017-commissioner-district-5`), with `parent_id`, and `geoid` if the Census has it. A GEOID is unique only within a `kind`: Salem County and Legislative District 33 are both `34033`. Districts that have been redrawn have `start_date` (the day officials elected on that map took office) and, for earlier maps, `end_date`; an earlier map's district is its own area, its id ending in the year of the map's first election (`34-cd-4@1992`) |
-| `people` | person, with their last name for short labels; external ids (Bioguide, Ballotpedia, Wikidata) and photo (with its source, credit and license) when known |
+| `people` | person, with their page's path (`handle`), what lists call them (`label`) and the name they go by (`short_name`), their last name for short labels; external ids (Bioguide, Ballotpedia, Wikidata) and photo (with its source, credit and license) when known |
 | `offices` | elected or appointed body or position in a jurisdiction (e.g. Hudson County's Board of County Commissioners); seats in Congress are under their state. `type` is one of the [office types] |
 | `seats` | seat on an office, and the area it represents; interchangeable ones (a board's at-large members, a district's two Assembly members) are one seat with `members` > 1. `selection` is `elected`, `appointed`, `ex_officio` or `hired`; an appointed seat has `appointed_by` (the office whose holder fills it) and, if someone must consent, `confirmed_by`; an ex officio seat has `ex_officio` (the office whose holder sits in it); a hired seat (a chief executive) has the board that hires in `appointed_by`. `position` is its place in its office's list in the seeds, which orders a board's seats |
 | `terms` | person × seat × dates, with party, `basis` (`official` \| `secondary`) and notes, and `since`: the start of their unbroken service in the office, across redrawn districts, re-elections and changes of party (terms up to 31 days apart count as unbroken). An appointee's term may have `acting`, `nominated_on`, `confirmed_on`, `expires` (the end of a fixed term, which they may serve past) and `appointer_id`: who held the appointing office when they were nominated |
@@ -44,8 +46,8 @@ Dates are `YYYY-MM-DD`; windows are half-open, `[start_date, end_date)`. A term 
 | `/areas/:id` | the area, its ancestors, its children and overlaps (those in use on `at`), and the terms of seats in scope, with their officer roles |
 | `/areas/:id/officials.csv` | everyone the area's page lists, as a spreadsheet: those in office on `at` (default: today) and, looking ahead, those about to take office, by office and seat, with a `level` column (federal, state, county, municipal). The site links it from each area's page |
 | `/point?lat=…&lon=…` | who represents a point: the areas it's in (broadest first), the terms of their seats, and `near`, areas just across a line from it |
-| `/people` | everyone, each with the seat that best identifies them (current, else next, else last) |
-| `/people/:id` | a person, with all their terms (and each term's sources) and roles |
+| `/people` | everyone, each with the seat that best identifies them (current, else next, else last); `name` (a short name's slug, `donald-payne`) limits it to those who go by it |
+| `/people/:id` | a person, by id or page path, with all their terms (and each term's sources) and roles, and `namesakes`: others who go by the same name |
 | `/turnover` | terms that start or end between `from` (default: today) and `to` (default: 90 days later); `area` limits it to that area and everything under it |
 | `/commits` | commits in the changelog, newest first, with how many changes each made; same `area`, `person`, `entity` filters as `/changes` |
 | `/changes` | changelog, newest first: each added / removed / changed area, office, seat, person, term or role, with its commit |
@@ -205,6 +207,7 @@ See [`TODO.md`].
 [`data/README.md`]: data/README.md
 [`TODO.md`]: TODO.md
 [`electeds/`]: electeds
+[`electeds/paths.py`]: electeds/paths.py
 [`electeds/boundaries.py`]: electeds/boundaries.py
 [`src/index.ts`]: src/index.ts
 [`src/api.ts`]: src/api.ts

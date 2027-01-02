@@ -1,5 +1,5 @@
 /** Page → title, description and preview card, for link unfurls (the site sets its own titles once loaded). */
-import { getArea, getPerson } from './api'
+import { getArea, getPeople, getPerson } from './api'
 import type { Env } from './env'
 import { SITE_ALT_NAMES, SITE_NAME } from './site'
 import { areaSubtitle, ownTerms, shortTitle } from './og/card'
@@ -18,6 +18,13 @@ export interface Meta {
   card: string
 }
 
+/** Send the request on: a person's old path (`people/<id>`), or their id where their page is at their short name. */
+export interface Redirect {
+  redirect: string
+  /** Permanent (301) only where the target can't change: `people/x` → `x`. A person's page path can (`paths.py`). */
+  permanent: boolean
+}
+
 export const titled = (title: string) => ({ title, tab: `${title} · ${SITE_NAME}` })
 
 /** The home page's statement of the site's name, which search engines read (schema.org's `WebSite`). */
@@ -26,7 +33,7 @@ export function websiteJsonLd(origin: string): string {
 }
 
 /** Null for a page that doesn't exist. */
-export async function pageMeta(path: string, env: Env): Promise<Meta | null> {
+export async function pageMeta(path: string, env: Env): Promise<Meta | Redirect | null> {
   if (path === '') return { ...titled('Who represents New Jersey'), description: SITE_DESCRIPTION, card: 'home' }
   if (path === 'changes') {
     return {
@@ -49,29 +56,43 @@ export async function pageMeta(path: string, env: Env): Promise<Meta | null> {
       card: 'home',
     }
   }
-  if (path.startsWith('people/')) {
-    const p = await getPerson(env.DB, path.slice('people/'.length))
-    if (!p) return null
-    const terms = sortTerms(p.terms)
-    // Each office they hold; else their next or last.
-    const now = terms.filter(t => status(t) === 'current')
-    return {
-      ...titled(`${p.person.name}: ${personTitles(p.terms)}`),
-      description: (now.length ? now : terms.slice(0, 1))
-        .map(t => [t.acting ? `Acting ${t.title}` : t.title, ...roleTitles(t.roles), termDates(t)].filter(Boolean).join(' · ')).join('; '),
-      card: path,
-    }
+  if (path.startsWith('people/') && !path.slice('people/'.length).includes('/')) {
+    return { redirect: `/${path.slice('people/'.length)}`, permanent: true }
   }
   const all = await getArea(env.DB, path, { by: 'path', at: null })
-  if (!all) return null
+  if (!all) return path.includes('/') ? null : personMeta(path, env)
   // Those in office today, or on an earlier map's district's last day.
   const r = { ...all, terms: all.terms.filter(t => status(t, shownAt(all.area)) === 'current') }
   const { shown, more } = ownTerms(r, 9)
   return {
     ...titled(`${r.area.name} elected officials`),
     description: shown.length
-      ? shown.map(t => `${t.person.name} (${shortTitle(t, r.area.id)})`).join(', ') + (more ? `, and ${more} more` : '')
+      ? shown.map(t => `${t.person.label} (${shortTitle(t, r.area.id)})`).join(', ') + (more ? `, and ${more} more` : '')
       : areaSubtitle(r),
     card: path,
+  }
+}
+
+/** A one-part path that isn't an area's: someone's page, by its path or their id; else those who go by that name. */
+async function personMeta(key: string, env: Env): Promise<Meta | Redirect | null> {
+  const p = await getPerson(env.DB, key)
+  if (p) {
+    if (p.person.handle !== key) return { redirect: `/${p.person.handle}`, permanent: false }
+    const terms = sortTerms(p.terms)
+    // Each office they hold; else their next or last.
+    const now = terms.filter(t => status(t) === 'current')
+    return {
+      ...titled(`${p.person.label}: ${personTitles(p.terms)}`),
+      description: (now.length ? now : terms.slice(0, 1))
+        .map(t => [t.acting ? `Acting ${t.title}` : t.title, ...roleTitles(t.roles), termDates(t)].filter(Boolean).join(' · ')).join('; '),
+      card: `people/${p.person.id}`,
+    }
+  }
+  const namesakes = await getPeople(env.DB, key)
+  if (!namesakes.length) return null
+  return {
+    ...titled(namesakes[0].short_name),
+    description: namesakes.map(n => `${n.label}: ${n.title}`).join('; '),
+    card: 'home',
   }
 }

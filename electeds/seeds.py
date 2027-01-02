@@ -15,14 +15,14 @@ except ImportError:  # PyYAML built without libyaml: the same loader, slower
     from yaml import SafeLoader as YamlLoader
 
 from electeds import photos
-from electeds.paths import area_path, slug
+from electeds.paths import RESERVED, area_path, slug
 
 BASES = ("official", "secondary")
 SELECTIONS = ("elected", "appointed", "ex_officio", "hired")  # how a seat is filled
 ROLES = ("director", "deputy_director", "mayor", "deputy_mayor")
 PEOPLE_FILE = "people.yml"
 PERSON_ATTRS = (
-    "last_name", "bioguide_id", "ballotpedia", "wikidata", "wikipedia", "photo_url", "photo_source", "photo_credit", "photo_license", "photo_crop",
+    "known_as", "last_name", "bioguide_id", "ballotpedia", "wikidata", "wikipedia", "photo_url", "photo_source", "photo_credit", "photo_license", "photo_crop",
     "notes",
 )
 
@@ -100,6 +100,7 @@ class Area:
 class Person:
     id: str
     name: str
+    known_as: str | None = None  # only if it isn't `name` without initials or suffix (`paths.short_name`)
     last_name: str | None = None  # only if it isn't the last word of `name` (`paths.last_name`)
     bioguide_id: str | None = None
     ballotpedia: str | None = None
@@ -541,13 +542,16 @@ def check(seeds: Seeds, errors: list[str]) -> None:
         for c in a.covers:
             if c not in seeds.areas:
                 errors.append(f"area {a.id!r}: covers {c!r}, which isn't defined")
+    by_path: dict[str, str] = {}
     if not errors:  # a path needs every ancestor
-        by_path: dict[str, str] = {}
         for a in seeds.areas.values():
             path = area_path(seeds.areas, a.id)
             other = by_path.setdefault(path, a.id)
             if other != a.id:
                 errors.append(f"areas {other!r} and {a.id!r} share the path {path!r}")
+    for id in seeds.people:  # an id is also a path to their page (`paths.person_paths`)
+        if id in RESERVED or id in by_path:
+            errors.append(f"person {id!r}: the site uses /{id} for something else; set `person` on their terms")
     by_geoid: dict[tuple[str, str | None, str], str] = {}
     for a in seeds.areas.values():  # unique within a kind and map: a county and a legislative district can share one
         other = by_geoid.setdefault((a.kind, a.start, a.census_geoid), a.id) if a.census_geoid else a.id

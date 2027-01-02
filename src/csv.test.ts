@@ -16,7 +16,7 @@ const term = (
   const id = name.toLowerCase().replace(/\W+/g, '-')
   const officeId = `${office.jurisdiction.id}-${office.type}`
   return {
-    id: 0, person: { id, name, last_name: name, headshot_url: null }, title: '', party: 'D', basis: 'official', notes: null, roles,
+    id: 0, person: { id, name, handle: id, label: name, short_name: name, last_name: name, headshot_url: null }, title: '', party: 'D', basis: 'official', notes: null, roles,
     acting: false, appointment: null,
     start_date: dates.start ?? null, end_date: dates.end ?? null, observed_on: dates.observed ?? null, since: dates.since ?? dates.start ?? null,
     office: {
@@ -54,12 +54,12 @@ test('officialsCsv: by office and seat, successors after the holders they replac
   expect(csv.startsWith('\uFEFF')).toBe(true)
   expect(rows(csv)).toEqual([
     'level,office,seat,name,party,role,since,takes_office,leaves,email,phone,address,website,contact_form,page,selection',
-    'county,Hudson County Commissioner,District 1,Kenneth Kopacz,D,,,,,,,,,,https://electeds.hccs.dev/people/kenneth-kopacz,elected',
-    'county,Hudson County Commissioner,District 5,Anthony L. Romano,D,Chair,,,2027-01-01,,,,,,https://electeds.hccs.dev/people/anthony-l-romano,elected',
-    'county,Hudson County Commissioner,District 5,Ron Bautista,D,,,2027-01-01,,,,,,,https://electeds.hccs.dev/people/ron-bautista,elected',
+    'county,Hudson County Commissioner,District 1,Kenneth Kopacz,D,,,,,,,,,,https://electeds.hccs.dev/kenneth-kopacz,elected',
+    'county,Hudson County Commissioner,District 5,Anthony L. Romano,D,Chair,,,2027-01-01,,,,,,https://electeds.hccs.dev/anthony-l-romano,elected',
+    'county,Hudson County Commissioner,District 5,Ron Bautista,D,,,2027-01-01,,,,,,,https://electeds.hccs.dev/ron-bautista,elected',
     'county,Hudson County Sheriff,,James M. Davis,D,,2026-01-01,,,,(201) 795-6300,"257 Cornelison Avenue, Jersey City, NJ 07302",'
-    + 'https://www.hcsonj.org/,https://www.hcsonj.org/contact-us,https://electeds.hccs.dev/people/james-m-davis,elected',
-    'federal,U.S. Senator from New Jersey,,Andy Kim,D,,2024-12-09,,,,,,,,https://electeds.hccs.dev/people/andy-kim,elected',
+    + 'https://www.hcsonj.org/,https://www.hcsonj.org/contact-us,https://electeds.hccs.dev/james-m-davis,elected',
+    'federal,U.S. Senator from New Jersey,,Andy Kim,D,,2024-12-09,,,,,,,,https://electeds.hccs.dev/andy-kim,elected',
     '',
   ])
 })
@@ -73,7 +73,7 @@ test('officialsCsv: from January 1, only the new board; on a past date, only who
 test('officialsCsv: quotes cells with commas or quotes', () => {
   const odea = term('William "Bill" O\'Dea', commissioners, 'District 2', { start: '2024-01-01' })
   expect(rows(officialsCsv([odea], '2026-12-28', '2026-12-28'))[1]).toBe(
-    'county,Hudson County Commissioner,District 2,"William ""Bill"" O\'Dea",D,,2024-01-01,,,,,,,,https://electeds.hccs.dev/people/william-bill-o-dea,elected',
+    'county,Hudson County Commissioner,District 2,"William ""Bill"" O\'Dea",D,,2024-01-01,,,,,,,,https://electeds.hccs.dev/william-bill-o-dea,elected',
   )
 })
 
@@ -83,9 +83,9 @@ test('officialsCsv: appointees, after the elected offices of their level; an act
   const prosecutor = appointed(term('Pat Acting', { type: 'county_prosecutor', jurisdiction: hudson }, null, { start: '2025-03-01' }), true)
   const governor = term('Mikie Sherrill', { type: 'governor', jurisdiction: nj }, null, { start: '2026-01-20' })
   expect(rows(officialsCsv([ag, prosecutor, governor], '2026-12-28', '2026-12-28')).slice(1, -1)).toEqual([
-    'county,Hudson County Prosecutor,,Pat Acting,D,,2025-03-01,,,,,,,,https://electeds.hccs.dev/people/pat-acting,acting',
-    'state,Governor of New Jersey,,Mikie Sherrill,D,,2026-01-20,,,,,,,,https://electeds.hccs.dev/people/mikie-sherrill,elected',
-    'state,Attorney General of New Jersey,,Jennifer Davenport,D,,2026-01-20,,,,,,,,https://electeds.hccs.dev/people/jennifer-davenport,appointed',
+    'county,Hudson County Prosecutor,,Pat Acting,D,,2025-03-01,,,,,,,,https://electeds.hccs.dev/pat-acting,acting',
+    'state,Governor of New Jersey,,Mikie Sherrill,D,,2026-01-20,,,,,,,,https://electeds.hccs.dev/mikie-sherrill,elected',
+    'state,Attorney General of New Jersey,,Jennifer Davenport,D,,2026-01-20,,,,,,,,https://electeds.hccs.dev/jennifer-davenport,appointed',
   ])
 })
 

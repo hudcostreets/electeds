@@ -10,7 +10,7 @@ from collections.abc import Sequence
 from dataclasses import asdict
 
 from electeds.changes import Change, Commit
-from electeds.paths import area_path, last_name
+from electeds.paths import area_path, last_name, person_paths
 from electeds.photos import LICENSES
 from electeds.seeds import Seeds
 
@@ -129,16 +129,17 @@ def render(
         stmts += inserts("overlaps", ("area_id", "district_id", "share"), [tuple(o) for o in boundaries["overlaps"]])
     # An area with no boundary names the places wholly inside it (the Port District: Hudson County, …).
     stmts += inserts("overlaps", ("area_id", "district_id", "share"), [(c, a.id, 1.0) for a in areas for c in a.covers])
+    paths = person_paths(seeds.people.values(), taken=[p for a in areas if "/" not in (p := area_path(seeds.areas, a.id))])
     stmts += inserts(
         "people",
         (
-            "id", "name", "last_name", "bioguide_id", "ballotpedia", "wikidata", "wikipedia",
-            "photo_url", "photo_source", "photo_credit", "photo_license", "photo_license_url", "notes",
+            "id", "name", "handle", "label", "short_name", "short_key", "last_name", "bioguide_id", "ballotpedia", "wikidata",
+            "wikipedia", "photo_url", "photo_source", "photo_credit", "photo_license", "photo_license_url", "notes",
         ),
         [
             (
-                p.id, p.name, p.last_name or last_name(p.name), p.bioguide_id, p.ballotpedia, p.wikidata, p.wikipedia,
-                p.photo_url, p.photo_source, p.photo_credit, p.photo_license, LICENSES.get(p.photo_license), p.notes,
+                p.id, p.name, *paths[p.id], p.last_name or last_name(p.name), p.bioguide_id, p.ballotpedia, p.wikidata,
+                p.wikipedia, p.photo_url, p.photo_source, p.photo_credit, p.photo_license, LICENSES.get(p.photo_license), p.notes,
             )
             for p in seeds.people.values()
         ],

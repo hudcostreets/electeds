@@ -1,15 +1,17 @@
-import { useParams } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
+import { useEffect } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { sameMap } from '../../../src/areas'
 import { STATE_DISTRICTS } from '../../../src/kinds'
 import { appointment, fmtDate, listed, officeTitle, personParty, roleTitles, sortTerms, status, termDates, today } from '../../../src/terms'
-import type { Person, Term } from '../../../src/types'
+import type { Person, PersonSummary, Term } from '../../../src/types'
 import { AreaMap } from '../components/AreaMap'
-import { AreaLink } from '../components/Cards'
+import { AreaLink, PersonLink } from '../components/Cards'
 import { ChangeLog } from '../components/ChangeLog'
 import { ContactDetails } from '../components/Contact'
 import { Officials } from '../components/Officials'
 import { Crumbs, Failed, Loading, Party, Section, useTitle } from '../components/bits'
-import { useArea, useAreas, usePerson } from '../lib/api'
+import { HttpError, personQuery, useArea, useAreas, usePeople, usePerson } from '../lib/api'
 import { Points } from '../lib/hover'
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
@@ -43,7 +45,7 @@ function Headshot({ person }: { person: Person }) {
   const { photo_credit, photo_license, photo_license_url, photo_source } = person
   return (
     <figure className="photo">
-      <img src={`/photos/${person.id}.jpg`} alt={person.name} />
+      <img src={`/photos/${person.id}.jpg`} alt={person.label} />
       <figcaption>
         Photo: <a href={photo_source!} target="_blank" rel="noreferrer">{photo_credit}</a>
         {' '}({photo_license_url ? <a href={photo_license_url} target="_blank" rel="noreferrer">{photo_license}</a> : photo_license}), cropped
@@ -111,13 +113,45 @@ function SeatMap({ term }: { term: Term }) {
   )
 }
 
-export default function PersonPage() {
-  const { id = '' } = useParams()
-  const { data, error } = usePerson(id)
-  useTitle(data?.person.name ?? null)
+const STATUS: Record<PersonSummary['status'], string> = { current: '', upcoming: 'Incoming: ', unconfirmed: '', past: 'Former: ' }
+
+/** Those who go by the name a path spells (`/donald-payne`), where it isn't anyone's page. */
+function Namesakes({ slug, missing }: { slug: string, missing: Error }) {
+  const { data, error } = usePeople(slug)
+  const people = data?.people ?? []
+  useTitle(people[0]?.short_name ?? null)
   if (error) return <Failed error={error} what="official" />
   if (!data) return <Loading />
-  const { person } = data
+  if (!people.length) return <Failed error={missing} what="official" />
+  return (
+    <section>
+      <h1>{people[0].short_name}</h1>
+      <p>{people.length} officials go by this name:</p>
+      <ul className="namesakes">
+        {people.map(p => (
+          <li key={p.id}><PersonLink person={p} /> <Party party={p.party} /> <span className="muted">{STATUS[p.status]}{p.title}</span></li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/** Someone's page, at `/<handle>`; their id leads here too. */
+export default function PersonPage({ slug }: { slug: string }) {
+  const { data, error } = usePerson(slug)
+  const client = useQueryClient()
+  const navigate = useNavigate()
+  const { search, hash } = useLocation()
+  const handle = data?.person.handle
+  useEffect(() => {
+    if (!data || !handle || handle === slug) return
+    client.setQueryData(personQuery(handle).queryKey, data)
+    navigate(`/${handle}${search}${hash}`, { replace: true })
+  }, [client, data, handle, hash, navigate, search, slug])
+  useTitle(data?.person.label ?? null)
+  if (error) return error instanceof HttpError && error.status === 404 ? <Namesakes slug={slug} missing={error} /> : <Failed error={error} what="official" />
+  if (!data) return <Loading />
+  const { person, namesakes } = data
   const terms = sortTerms(data.terms)
   const [main] = terms
   return (
@@ -125,7 +159,13 @@ export default function PersonPage() {
       <section className="split">
         <div>
           <Crumbs items={[main.office.jurisdiction, ...(main.seat.area_id === main.office.jurisdiction_id ? [] : [main.seat.area])]} />
-          <h1>{person.name} <Party party={personParty(terms)} /></h1>
+          <h1>{person.label} <Party party={personParty(terms)} /></h1>
+          {person.label !== person.name && <p className="muted full-name">Full name: {person.name}</p>}
+          {namesakes.length > 0 && (
+            <p className="muted">
+              Not to be confused with {namesakes.map((n, i) => <span key={n.id}>{i > 0 && (i === namesakes.length - 1 ? ' or ' : ', ')}<PersonLink person={n} /></span>)}.
+            </p>
+          )}
           {person.photo_url && <Headshot person={person} />}
           {person.notes && <p>{person.notes}</p>}
           <ul className="terms">{terms.map(t => <TermCard key={t.id} term={t} />)}</ul>

@@ -6,7 +6,7 @@
  */
 import { api } from './api'
 import type { Env } from './env'
-import { pageMeta, SITE_DESCRIPTION, titled, websiteJsonLd, type Meta } from './meta'
+import { pageMeta, SITE_DESCRIPTION, titled, websiteJsonLd, type Meta, type Redirect } from './meta'
 import { serveCard } from './og/serve'
 import { SITE_NAME } from './site'
 
@@ -14,7 +14,7 @@ async function servePage(request: Request, url: URL, env: Env): Promise<Response
   const res = await env.ASSETS.fetch(request)
   if (!(res.headers.get('content-type') ?? '').includes('text/html')) return res
   const path = decodeURIComponent(url.pathname).replace(/^\/+|\/+$/g, '')
-  let meta: Meta | null
+  let meta: Meta | Redirect | null
   try {
     meta = await pageMeta(path, env)
   } catch (e) {
@@ -22,6 +22,7 @@ async function servePage(request: Request, url: URL, env: Env): Promise<Response
     console.error(`meta ${path}:`, e)
     meta = { title: SITE_NAME, tab: SITE_NAME, description: SITE_DESCRIPTION, card: 'home' }
   }
+  if (meta && 'redirect' in meta) return Response.redirect(`${url.origin}${meta.redirect}${url.search}`, meta.permanent ? 301 : 302)
   const { title, tab, description, card } = meta ?? { ...titled('Not found'), description: SITE_DESCRIPTION, card: 'home' }
   const set = (value: string) => ({ element(el: Element) { el.setAttribute('content', value) } })
   const image = `${url.origin}/og/${card}.png`

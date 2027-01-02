@@ -36,7 +36,8 @@ const useApi = <T,>(path: string | null, params: Params = {}) =>
 
 /** Every area, earlier maps' districts too: pages pick those in use on their date (`inUse`). */
 export const useAreas = () => useApi<{ areas: AreaSummary[] }>('/areas', { at: 'all' })
-export const usePeople = () => useApi<{ people: PersonSummary[] }>('/people')
+/** Everyone; or, `name` a short name's slug (`donald-payne`), those who go by it. */
+export const usePeople = (name: string | null = null) => useApi<{ people: PersonSummary[] }>('/people', { name })
 export const personQuery = (id: string) => apiQuery<PersonResponse>(`/people/${encodeURIComponent(id)}`)
 export const usePerson = (id: string) => useQuery(personQuery(id))
 /** Every term, past and future: pages pick a date client-side. */

@@ -5,6 +5,7 @@ import { useOmnibarEndpoint, type EndpointPagination, type OmnibarEntry } from '
 import { inUse } from '../../../src/areas'
 import { KIND } from '../../../src/kinds'
 import { useAreas, usePeople } from '../lib/api'
+import { personPath } from './Cards'
 
 /** "cedeno" finds "Cedeño". */
 const fold = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
@@ -41,11 +42,11 @@ export function Search() {
   }, [areas, navigate])
   const officials = useMemo(() => matcher((people?.people ?? []).map(p => ({
     id: `person:${p.id}`,
-    label: p.name,
+    label: p.label,
     description: { current: '', upcoming: 'Incoming: ', unconfirmed: '', past: 'Former: ' }[p.status] + p.title,
     group: 'People',
-    keywords: [p.area.name],
-    handler: () => navigate(`/people/${p.id}`),
+    keywords: [p.name, p.area.name],
+    handler: () => navigate(personPath(p)),
   }))), [people, navigate])
   useOmnibarEndpoint('places', { filter: places, group: 'Places', minQueryLength: 1, pageSize: 10 })
   useOmnibarEndpoint('people', { filter: officials, group: 'People', minQueryLength: 1, pageSize: 10 })

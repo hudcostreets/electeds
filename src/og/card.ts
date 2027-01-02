@@ -376,7 +376,7 @@ function drawGroups(groups: Group[], size: Size, here: string, at: string, y0: n
         const cx = X + (i % STRIP.cols) * cw + cw / 2
         const top = y + Math.floor(i / STRIP.cols) * STRIP.row
         out.push(
-          avatar(t.person.id, t.person.name, cx, top + STRIP.r + 2, STRIP.r, o.photos, n++, colors.get(t.seat.area_id)),
+          avatar(t.person.id, t.person.label, cx, top + STRIP.r + 2, STRIP.r, o.photos, n++, colors.get(t.seat.area_id)),
           text(cx, top + 2 * STRIP.r + 22, clip(t.person.last_name, cw - 6, 14, 600), 14, { fill: status(t, at) === 'upcoming' ? ACCENT : INK, weight: 600, anchor: 'middle' }),
         )
       })
@@ -397,8 +397,8 @@ function drawGroups(groups: Group[], size: Size, here: string, at: string, y0: n
       const time = served(t, at)
       const tw = time ? textWidth(time, size.sub, 600) + 8 : 0
       out.push(
-        avatar(t.person.id, t.person.name, left + r, cy, r, o.photos, n++, colors.get(t.seat.area_id)),
-        text(tx, cy - 3, clip(t.person.name, w - tw, size.name, 600), size.name, { weight: 600 }),
+        avatar(t.person.id, t.person.label, left + r, cy, r, o.photos, n++, colors.get(t.seat.area_id)),
+        text(tx, cy - 3, clip(t.person.label, w - tw, size.name, 600), size.name, { weight: 600 }),
         time ? text(tx + w, cy - 3, time, size.sub, { fill: MUTED, weight: 600, anchor: 'end' }) : '',
         text(tx, cy + size.sub + 2, clip(soon ? `${title}, from ${fmtDate(t.start_date!)}` : title, w, size.sub), size.sub, { fill: soon ? ACCENT : MUTED }),
       )
@@ -715,7 +715,7 @@ export function personCard(p: PersonResponse, m: PersonMap, shapes: Shapes, o: C
   const subtitle = [titles, local(titles)]
     .map(t => [t, party && (PARTY[party] ?? party)].filter(Boolean).join(' · '))
     .find(s => wrap(s, width, 24, 400, 2).join(' ') === s) ?? local(titles)
-  const { svg, y: hy } = heading(p.person.name, subtitle, { x: X + PHOTO + 24, y: top + 44, width, size: 44 })
+  const { svg, y: hy } = heading(p.person.label, subtitle, { x: X + PHOTO + 24, y: top + 44, width, size: 44 })
   const y0 = Math.max(hy, top + PHOTO * 1.25 + 32)
   const all = lanes(terms, at)
   const contact = terms.find(t => listed(t, at) && t.contact)?.contact
@@ -726,7 +726,7 @@ export function personCard(p: PersonResponse, m: PersonMap, shapes: Shapes, o: C
   const more = all.slice(shown.length).reduce((n, l) => n + l.terms.length, 0)
   const panel = areaMap(m.area, parts(m.area, m.kind), m.siblings, shapes, m.lit)
   const tl = timeline(shown, y0, room, at)
-  return frame(panel.svg + portrait(p.person.id, p.person.name, X, top, PHOTO, o.photos) + svg + tl.svg + contactLines(contact, tl.y + 4), o, more)
+  return frame(panel.svg + portrait(p.person.id, p.person.label, X, top, PHOTO, o.photos) + svg + tl.svg + contactLines(contact, tl.y + 4), o, more)
 }
 
 /** A card for a page of the whole site's (recent changes): the state and its counties, each in a color. */

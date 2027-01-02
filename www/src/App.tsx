@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { SITE_NAME } from '../../src/site'
 import { LookupModal, Omnibar, ShortcutsModal, SpeedDial, useActions, useHotkeysContext, type SpeedDialAction } from 'use-kbd'
 import { GitHubIcon, ThemeIcon } from './components/icons'
@@ -10,6 +10,9 @@ import ChangesPage from './pages/ChangesPage'
 import FindPage from './pages/FindPage'
 import Home from './pages/Home'
 import PersonPage from './pages/PersonPage'
+import { useQuery } from '@tanstack/react-query'
+import { Loading } from './components/bits'
+import { personQuery, useAreas } from './lib/api'
 
 export const REPO = 'https://github.com/hudcostreets/electeds'
 
@@ -23,6 +26,28 @@ function useTheme() {
   }, [theme])
   const cycle = useCallback(() => setTheme(t => THEMES[(THEMES.indexOf(t) + 1) % THEMES.length]), [])
   return { theme, cycle }
+}
+
+/** People's pages were at `/people/<id>`. */
+function OldPersonPath() {
+  const { id = '' } = useParams()
+  const { search, hash } = useLocation()
+  return <Navigate to={`/${id}${search}${hash}`} replace />
+}
+
+/**
+ * An area's page (`/nj/hudson`; `/nj` and `/port-district` at the top), else a person's (`/declan-oscanlon`): no one's
+ * page path is a top-level area's (`electeds/paths.py`).
+ */
+function PathPage() {
+  const path = decodeURIComponent(useLocation().pathname).replace(/^\/+|\/+$/g, '')
+  const top = !path.includes('/')
+  const areas = useAreas()
+  // Fetch the person while the list of areas loads: most top-level paths are people's.
+  useQuery({ ...personQuery(path), enabled: top && !areas.data })
+  if (!top || areas.error) return <AreaPage />
+  if (!areas.data) return <Loading />
+  return areas.data.areas.some(a => a.path === path) ? <AreaPage /> : <PersonPage slug={path} />
 }
 
 export default function App() {
@@ -69,8 +94,8 @@ export default function App() {
           <Route path="/cards" element={<CardsPage />} />
           <Route path="/changes" element={<ChangesPage />} />
           <Route path="/find" element={<FindPage />} />
-          <Route path="/people/:id" element={<PersonPage />} />
-          <Route path="*" element={<AreaPage />} />
+          <Route path="/people/:id" element={<OldPersonPath />} />
+          <Route path="*" element={<PathPage />} />
         </Routes>
       </main>
       <footer className="site">

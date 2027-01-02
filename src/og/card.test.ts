@@ -12,7 +12,7 @@ const ld = (n: number) => area(`34-ld-${n}`, `New Jersey Legislative District ${
 
 let ids = 0
 const term = (name: string, type: string, where: Area, roles: Role[] = []): Term => ({
-  id: ids++, person: { id: name, name, last_name: name, headshot_url: null }, title: '', party: null, basis: 'official', notes: null, roles,
+  id: ids++, person: { id: name, name, handle: name, label: name, short_name: name, last_name: name, headshot_url: null }, title: '', party: null, basis: 'official', notes: null, roles,
   start_date: '2024-01-09', end_date: null, observed_on: null, since: '2024-01-09', acting: false, appointment: null,
   office: { id: type, type, name: type, jurisdiction_id: '34', jurisdiction: nj },
   seat: {

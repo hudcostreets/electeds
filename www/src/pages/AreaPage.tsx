@@ -54,7 +54,7 @@ function Locator({ data, children, at }: { data: AreaResponse, children: Area[],
   const kind = picked && kinds.includes(picked) ? picked : kinds[0]
   const mapAreas = useMemo<MapArea[]>(() => {
     const detail = (a: Pick<Area, 'id' | 'kind'>) =>
-      lead(terms, a, at).map(t => <div key={t.id}>{t.person.name} <Party party={t.party} /></div>)
+      lead(terms, a, at).map(t => <div key={t.id}>{t.person.label} <Party party={t.party} /></div>)
     return kind
       ? children.filter(c => c.kind === kind).map(c => ({ ...c, detail: detail(c) }))
       : areas?.areas.filter(a => sameMap(a, area)) ?? []

@@ -1,6 +1,9 @@
+import re
+from pathlib import Path
+
 import pytest
 
-from electeds.paths import area_path, last_name, slug
+from electeds.paths import RESERVED, area_path, last_name, person_paths, short_name, slug
 from electeds.seeds import Area, Contact, Location, Office, Person, Role, Seat, SeedError, Term, load
 from electeds.sql import LOAD_META, IdCollision, render, stable_id, stable_ids
 from fixtures import COUNTY, STATE, write
@@ -23,6 +26,56 @@ def test_slug(name, expected):
 ])
 def test_last_name(name, expected):
     assert last_name(name) == expected
+
+
+@pytest.mark.parametrize("name, expected", [
+    ("Declan J. O'Scanlon, Jr.", "Declan O'Scanlon"),
+    ('William "Bill" O\'Dea', "Bill O'Dea"),
+    ('Arthur L. "Art" Marchand II', "Art Marchand"),
+    ('J. "Jay" Smith', "Jay Smith"),
+    ("E. Junior Maldonado", "Junior Maldonado"),
+    ("Peter H. B. Frelinghuysen Jr.", "Peter Frelinghuysen"),
+    ("Bonnie Watson Coleman", "Bonnie Watson Coleman"),
+    ("Lewis Van Blarcom", "Lewis Van Blarcom"),
+    ("J. Smith", "J. Smith"),  # one word left: keep it all
+])
+def test_short_name(name, expected):
+    assert short_name(name) == expected
+
+
+def test_person_paths():
+    """A short name of one's own is a path; one that's shared, taken, or another person's id isn't."""
+    people = [
+        Person("declan-j-oscanlon-jr", "Declan J. O'Scanlon, Jr."),
+        Person("donald-m-payne", "Donald M. Payne"),
+        Person("donald-m-payne-jr", "Donald M. Payne Jr."),
+        Person("thomas-h-kean-jr", "Thomas H. Kean Jr.", known_as="Tom Kean Jr."),
+        Person("john-kelly", "John Kelly"),
+        Person("john-kelly-2", "John P. Kelly", known_as="Jack Kelly"),
+        Person("ann-b-lee", "Ann B. Lee"),
+        Person("ann-lee", "Ann Lee (the other)", known_as="Annie Lee"),
+        Person("port-x-district", "Port X. District"),
+    ]
+    assert person_paths(people, taken=["nj", "port-district"]) == {
+        "declan-j-oscanlon-jr": ("declan-oscanlon", "Declan O'Scanlon", "Declan O'Scanlon", "declan-oscanlon"),
+        "donald-m-payne": ("donald-m-payne", "Donald M. Payne", "Donald Payne", "donald-payne"),
+        "donald-m-payne-jr": ("donald-m-payne-jr", "Donald M. Payne Jr.", "Donald Payne", "donald-payne"),
+        "thomas-h-kean-jr": ("tom-kean-jr", "Tom Kean Jr.", "Tom Kean Jr.", "tom-kean-jr"),
+        "john-kelly": ("john-kelly", "John Kelly", "John Kelly", "john-kelly"),
+        "john-kelly-2": ("jack-kelly", "Jack Kelly", "Jack Kelly", "jack-kelly"),
+        "ann-b-lee": ("ann-b-lee", "Ann B. Lee", "Ann Lee", "ann-lee"),  # `ann-lee` is someone's id
+        "ann-lee": ("annie-lee", "Annie Lee", "Annie Lee", "annie-lee"),
+        "port-x-district": ("port-x-district", "Port X. District", "Port District", "port-district"),  # an area's
+    }
+
+
+def test_reserved_paths():
+    """Every top-level path the site serves that isn't an area's or a person's is reserved."""
+    root = Path(__file__).parent.parent
+    routes = re.findall(r'<Route path="/([^/":*]+)"', (root / "www/src/App.tsx").read_text())
+    worker = re.findall(r"pathname\.startsWith\('/([^/']+)/'\)", (root / "src/index.ts").read_text())
+    assets = re.findall(r'"!/([^/"*]+)/\*"', (root / "wrangler.toml").read_text())
+    assert sorted({*routes, *worker, *assets}) == sorted(RESERVED - {"people"})  # `/people/<id>` redirects
 
 
 def test_load(tmp_path):
@@ -439,6 +492,14 @@ def test_area_paths(tmp_path):
     }
 
 
+def test_person_id_reserved(tmp_path):
+    """An id is also a path to someone's page, so it can't be an area's or the site's."""
+    county = COUNTY.replace("- name: James M. Davis\n", "- name: James M. Davis\n        person: changes\n")
+    with pytest.raises(SeedError) as e:
+        load(write(tmp_path, {"34/state.yml": STATE, "34/counties/017-hudson.yml": county}))
+    assert e.value.errors == ["person 'changes': the site uses /changes for something else; set `person` on their terms"]
+
+
 def test_duplicate_path(tmp_path):
     muni = "area: {{id: '{id}', kind: muni, name: Union, parent: '34017'}}\n"
     files = {"34/state.yml": STATE, "34/counties/017-hudson.yml": COUNTY}
@@ -528,12 +589,16 @@ def test_render(tmp_path):
         "('34017', -74.2, 40.6, -73.9, 40.9, 'https://example.gov/layer', '2026-02-05');",
         "INSERT INTO overlaps (area_id, district_id, share) VALUES",
         "('34017', '34017-commissioner-district-5', 0.5);",
-        "INSERT INTO people (id, name, last_name, bioguide_id, ballotpedia, wikidata, wikipedia, "
-        "photo_url, photo_source, photo_credit, photo_license, photo_license_url, notes) VALUES",
-        "('anthony-l-romano', 'Anthony L. Romano', 'Romano', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
-        "('ron-bautista', 'Ron Bautista', 'Bautista', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
-        "('fanny-cedeno', 'Fanny Cedeño', 'Cedeño', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
-        "('james-m-davis', 'James M. Davis', 'Davis', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);",
+        "INSERT INTO people (id, name, handle, label, short_name, short_key, last_name, bioguide_id, ballotpedia, wikidata, "
+        "wikipedia, photo_url, photo_source, photo_credit, photo_license, photo_license_url, notes) VALUES",
+        "('anthony-l-romano', 'Anthony L. Romano', 'anthony-romano', 'Anthony Romano', 'Anthony Romano', 'anthony-romano', "
+        "'Romano', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
+        "('ron-bautista', 'Ron Bautista', 'ron-bautista', 'Ron Bautista', 'Ron Bautista', 'ron-bautista', "
+        "'Bautista', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
+        "('fanny-cedeno', 'Fanny Cedeño', 'fanny-cedeno', 'Fanny Cedeño', 'Fanny Cedeño', 'fanny-cedeno', "
+        "'Cedeño', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),",
+        "('james-m-davis', 'James M. Davis', 'james-davis', 'James Davis', 'James Davis', 'james-davis', "
+        "'Davis', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);",
         "INSERT INTO offices (id, type, name, jurisdiction_id) VALUES",
         "('34017-commissioner', 'county_commissioner', 'Hudson County Board of County Commissioners', '34017'),",
         "('34017-sheriff', 'sheriff', 'Hudson County Sheriff', '34017');",

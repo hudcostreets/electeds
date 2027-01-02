@@ -138,10 +138,12 @@ A new type needs a title and a place in the order, in [`src/terms.ts`].
 
 ## People
 
-`people.yml`, at the top of `data/`, holds per-person attributes, keyed by person id: `last_name`, `bioguide_id`, `ballotpedia` (the page name, e.g. `Craig_Guy`), `wikidata`, `wikipedia` (the English article's title), `notes`, and a photo.
+`people.yml`, at the top of `data/`, holds per-person attributes, keyed by person id: `known_as`, `last_name`, `bioguide_id`, `ballotpedia` (the page name, e.g. `Craig_Guy`), `wikidata`, `wikipedia` (the English article's title), `notes`, and a photo.
 
 - `electeds links` fills in `wikipedia` and `ballotpedia` from each person's Wikidata item, keeping (and listing) any value already there that differs.
 - `electeds wikidata-search` searches Wikidata for the items of people who have none, and prints the people it finds with the positions they held. Match them by office and place, not by name: namesakes abound. It records who was searched for, and when, in `sources/wikidata-search.yml`, so they aren't searched again (`-a` searches everyone).
+
+`known_as` is the name someone goes by, where it isn't their name without middle initials, "Jr." and the like, with a quoted nickname for the first name (`Declan J. O'Scanlon, Jr.` → Declan O'Scanlon; `William "Bill" O'Dea` → Bill O'Dea). Lists call them by it and their page is at its slug (`/declan-oscanlon`), unless someone else goes by the same name: then both pages are at their ids and lists give full names (`electeds/paths.py`). A person's id is also a path to their page, so it can't be a top-level area's path or one of the site's (`changes`, `find`, …).
 
 `last_name` is for short labels. Set it only where it isn't the last word of the name, leaving out "Jr." and the like (`Watson Coleman`, `Van Drew`).
 

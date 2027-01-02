@@ -74,7 +74,7 @@ export function officialRows(terms: Term[], at = today(), now = today()): Offici
         address: c?.locations.find(l => l.address)?.address ?? '',
         website: c?.web ?? '',
         contact_form: c?.form ?? '',
-        page: `${SITE}/people/${t.person.id}`,
+        page: `${SITE}/${t.person.handle}`,
         selection: t.acting ? 'acting' : t.seat.selection,
         term: t,
       }

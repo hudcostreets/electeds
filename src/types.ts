@@ -31,10 +31,17 @@ export interface Role {
 
 export interface PersonRef {
   id: string
+  /** Their full name, as official records give it: "Declan J. O'Scanlon, Jr.". */
   name: string
+  /** Their page is `/<handle>`: their short name's slug ('declan-oscanlon'), or their id where others go by the same. */
+  handle: string
+  /** What lists call them: their short name, or their full name where others go by the same ('Donald M. Payne Jr.'). */
+  label: string
+  /** What they go by: 'Declan O'Scanlon', 'Donald Payne'. */
+  short_name: string
   /** For short labels: "Watson Coleman". */
   last_name: string
-  /** Our cropped copy of their photo (320×400, or smaller). Its credit and license are on `/people/:id`. */
+  /** Our cropped copy of their photo (320×400, or smaller). Its credit and license are on their page. */
   headshot_url: string | null
   /** Their English Wikipedia article, if Wikidata knows one. */
   wikipedia_url: string | null
@@ -70,6 +77,9 @@ export interface Named {
   id: string
   name: string
 }
+
+/** A person, by name, with what a link to their page needs. */
+export type PersonName = Pick<PersonRef, 'id' | 'name' | 'handle' | 'label'>
 
 /** How an appointee got their seat. */
 export interface Appointment {
@@ -176,6 +186,8 @@ export interface Person extends PersonRef {
 
 export interface PersonResponse {
   person: Person
+  /** Others who go by the same name: Donald M. Payne, for Donald M. Payne Jr. */
+  namesakes: PersonName[]
   terms: Term[]
   /** The terms of those they appointed (as of when they were nominated), whether or not still in office. */
   appointees: Term[]
@@ -214,7 +226,7 @@ export interface Change {
   area_id: string | null
   person_id: string | null
   area: AreaRef | null
-  person: { id: string, name: string } | null
+  person: PersonName | null
   /** The seat or office involved, if it still exists: "Hudson County Commissioner, District 5". */
   title: string | null
   /** added / removed: the entity's fields; changed: `{field: [old, new]}`. */

@@ -55,7 +55,7 @@ export function OfficialsTable({ terms, at }: { terms: Term[], at: string }) {
   // Ascending, descending, then back to the CSV's order.
   const resort = (key: Column) => setSort(s => s?.key !== key ? { key, desc: false } : s.desc ? null : { key, desc: true })
   const cell = (r: OfficialRow, c: Column) => {
-    if (c === 'name') return <PersonLink person={r.term.person} />
+    if (c === 'name') return <PersonLink person={r.term.person}>{r.term.person.name}</PersonLink>  // full names, as the CSV has
     if (c === 'seat' && r.seat) return <AreaLink area={r.term.seat.area}>{r.seat}</AreaLink>
     if (c === 'email' && r.email) return <a href={`mailto:${r.email}`}>{r.email}</a>
     if (c === 'phone' && r.phone) return <Phone phone={r.phone} />

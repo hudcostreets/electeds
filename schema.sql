@@ -54,6 +54,12 @@ CREATE INDEX idx_overlaps_district ON overlaps(district_id);
 CREATE TABLE people (
   id TEXT PRIMARY KEY,           -- slug of the name, unless a seed sets `person`
   name TEXT NOT NULL,
+  -- Derived (`electeds/paths.py`'s `person_paths`): their page is `/<handle>`, the slug of their `short_name` unless
+  -- someone else's is the same, in which case it's their id and `label` is their full name.
+  handle TEXT NOT NULL UNIQUE,   -- 'declan-oscanlon'; 'donald-m-payne-jr'
+  label TEXT NOT NULL,           -- what lists call them: 'Declan O''Scanlon'; 'Donald M. Payne Jr.'
+  short_name TEXT NOT NULL,      -- what they go by: their `known_as`, else `name` without initials or suffix
+  short_key TEXT NOT NULL,       -- its slug; `/<short_key>` lists everyone who shares it
   last_name TEXT NOT NULL,       -- for short labels: 'Watson Coleman'
   bioguide_id TEXT UNIQUE,
   ballotpedia TEXT,              -- page name, e.g. 'Craig_Guy'
@@ -66,6 +72,7 @@ CREATE TABLE people (
   photo_license_url TEXT,        -- NULL: public domain
   notes TEXT
 );
+CREATE INDEX idx_people_short_key ON people(short_key);
 
 -- An elected body or position in a jurisdiction, e.g. Hudson County's Board of
 -- County Commissioners.

@@ -7,7 +7,7 @@ import { officialsCsv } from './csv'
 import { boundaryLoader, boxed, locate } from './locate'
 import { personParty, personTitles, seatTitle, sortTerms, status, today } from './terms'
 import type {
-  Appointment, Area, AreaRef, AreaResponse, AreaSummary, ChangesResponse, CommitsResponse, Contact, Entity, Op, Overlap, Person, PersonResponse, PersonSummary,
+  Appointment, Area, AreaRef, AreaResponse, AreaSummary, ChangesResponse, CommitsResponse, Contact, Entity, Op, Overlap, Person, PersonName, PersonResponse, PersonSummary,
   PointResponse, Role, Scope, Selection, Term, TurnoverResponse,
 } from './types'
 
@@ -15,6 +15,9 @@ interface TermRow {
   term_id: number
   person_id: string
   person_name: string
+  person_handle: string
+  person_label: string
+  person_short_name: string
   person_last_name: string
   has_photo: number
   person_wikipedia: string | null
@@ -83,6 +86,8 @@ interface ChangeRow {
   area_path: string | null
   person_id: string | null
   person_name: string | null
+  person_handle: string | null
+  person_label: string | null
   office_id: string | null
   office_type: string | null
   office_name: string | null
@@ -138,8 +143,8 @@ const SCOPE_CTE: Record<Scope, string> = {
 const CONTACT_COLS = ['web', 'email', 'form', 'locations', 'sources', 'checked', 'notes'] as const
 
 const TERM_COLS = `
-  t.id AS term_id, p.id AS person_id, p.name AS person_name,
-  p.last_name AS person_last_name, p.photo_url IS NOT NULL AS has_photo,
+  t.id AS term_id, p.id AS person_id, p.name AS person_name, p.handle AS person_handle, p.label AS person_label,
+  p.short_name AS person_short_name, p.last_name AS person_last_name, p.photo_url IS NOT NULL AS has_photo,
   p.wikipedia AS person_wikipedia, p.ballotpedia AS person_ballotpedia, t.party,
   t.start_date, t.end_date, t.observed_on, t.since, t.basis, t.notes,
   s.id AS seat_id, s.label AS seat_label, s.members AS seat_members, s.position AS seat_position, s.selection AS seat_selection,
@@ -216,6 +221,9 @@ function shapeTerm(t: TermRow, roles: RoleRow[]): Term {
     person: {
       id: t.person_id,
       name: t.person_name,
+      handle: t.person_handle,
+      label: t.person_label,
+      short_name: t.person_short_name,
       last_name: t.person_last_name,
       headshot_url: headshot(t.person_id, !!t.has_photo),
       wikipedia_url: wikipediaUrl(t.person_wikipedia),
@@ -311,26 +319,34 @@ export async function getArea(
   }
 }
 
-export async function getPerson(db: D1Database, id: string): Promise<PersonResponse | null> {
-  const [people, terms, roles, sources, appointees] = await db.batch([
-    db.prepare(`SELECT * FROM people WHERE id = ?`).bind(id),
+/** Someone by their page's path (`handle`) or their id: no one's handle is anyone else's id. */
+const WHO = `(SELECT id FROM people WHERE handle = ?1 OR id = ?1)`
+
+export async function getPerson(db: D1Database, key: string): Promise<PersonResponse | null> {
+  const [people, namesakes, terms, roles, sources, appointees] = await db.batch([
+    db.prepare(`SELECT * FROM people WHERE handle = ?1 OR id = ?1`).bind(key),
+    db.prepare(`
+      SELECT id, name, handle, label FROM people
+      WHERE short_key = (SELECT short_key FROM people WHERE id = ${WHO}) AND id != ${WHO}
+      ORDER BY name, id`,
+    ).bind(key),
     db.prepare(`
       SELECT ${TERM_COLS} ${TERM_JOINS}
-      WHERE t.person_id = ?
+      WHERE t.person_id = ${WHO}
       ORDER BY COALESCE(t.start_date, t.observed_on, t.end_date)`,
-    ).bind(id),
-    db.prepare(`SELECT * FROM roles WHERE person_id = ? ORDER BY COALESCE(start_date, observed_on)`).bind(id),
+    ).bind(key),
+    db.prepare(`SELECT * FROM roles WHERE person_id = ${WHO} ORDER BY COALESCE(start_date, observed_on)`).bind(key),
     db.prepare(`
       SELECT ts.term_id, src.url FROM term_sources ts
       JOIN sources src ON src.id = ts.source_id
       JOIN terms t ON t.id = ts.term_id
-      WHERE t.person_id = ?
+      WHERE t.person_id = ${WHO}
       ORDER BY ts.term_id, ts.position`,
-    ).bind(id),
-    db.prepare(`SELECT ${TERM_COLS} ${TERM_JOINS} WHERE t.appointer_id = ? ORDER BY COALESCE(t.start_date, t.observed_on)`).bind(id),
+    ).bind(key),
+    db.prepare(`SELECT ${TERM_COLS} ${TERM_JOINS} WHERE t.appointer_id = ${WHO} ORDER BY COALESCE(t.start_date, t.observed_on)`).bind(key),
   ]) as [
-    D1Result<Omit<Person, 'headshot_url' | 'wikipedia_url' | 'ballotpedia_url'>>, D1Result<TermRow>, D1Result<RoleRow>,
-    D1Result<{ term_id: number, url: string }>, D1Result<TermRow>,
+    D1Result<Omit<Person, 'headshot_url' | 'wikipedia_url' | 'ballotpedia_url'>>, D1Result<PersonName>, D1Result<TermRow>,
+    D1Result<RoleRow>, D1Result<{ term_id: number, url: string }>, D1Result<TermRow>,
   ]
   const person = people.results[0]
   if (!person) return null
@@ -341,6 +357,7 @@ export async function getPerson(db: D1Database, id: string): Promise<PersonRespo
       wikipedia_url: wikipediaUrl(person.wikipedia),
       ballotpedia_url: ballotpediaUrl(person.ballotpedia),
     },
+    namesakes: namesakes.results,
     terms: terms.results.map(t => ({
       ...shapeTerm(t, roles.results),
       sources: sources.results.filter(s => s.term_id === t.term_id).map(s => s.url),
@@ -431,24 +448,27 @@ api.get('/point', async (c) => {
 })
 
 // Everyone, with the one seat that best identifies them (for search).
-api.get('/people', async (c) => {
-  const [rows, roles] = await c.env.DB.batch([
-    c.env.DB.prepare(`SELECT ${TERM_COLS} ${TERM_JOINS} ORDER BY p.name, p.id`),
-    c.env.DB.prepare(`SELECT * FROM roles WHERE role = 'mayor'`),
+/** Everyone, each with their current seat (else the next, else the last); or, `name` a short name's slug, those who go by it. */
+export async function getPeople(db: D1Database, name: string | null = null): Promise<PersonSummary[]> {
+  const [rows, roles] = await db.batch([
+    db.prepare(`SELECT ${TERM_COLS} ${TERM_JOINS} WHERE ?1 IS NULL OR p.short_key = ?1 ORDER BY p.name, p.id`).bind(name),
+    db.prepare(`SELECT * FROM roles WHERE role = 'mayor'`),
   ]) as [D1Result<TermRow>, D1Result<RoleRow>]
   const byPerson = new Map<string, Term[]>()
   for (const row of rows.results) {
     const t = shapeTerm(row, roles.results)
     byPerson.set(t.person.id, [...byPerson.get(t.person.id) ?? [], t])
   }
-  const people: PersonSummary[] = [...byPerson.values()].map(terms => {
+  return [...byPerson.values()].map(terms => {
     const [t] = sortTerms(terms)
     return { ...t.person, party: personParty(terms), title: personTitles(terms), area: t.seat.area, status: status(t) }
   })
-  return c.json({ people })
-})
+}
 
-// One person, with all their terms (and each term's sources) and roles.
+// `name`: only those who go by that name (its slug: `donald-payne`), as `/donald-payne` lists them.
+api.get('/people', async (c) => c.json({ people: await getPeople(c.env.DB, c.req.query('name') ?? null) }))
+
+// One person, by their page's path or their id, with all their terms (and each term's sources) and roles.
 api.get('/people/:id', async (c) => {
   const person = await getPerson(c.env.DB, c.req.param('id'))
   return person ? c.json(person) : c.json({ error: 'not found' }, 404)
@@ -510,7 +530,8 @@ api.get('/changes', async (c) => {
   // Keys (`electeds/changes.py`): terms '<seat>/<person>', roles '<office>/<person>/…', others the entity's id.
   const rows = await c.env.DB.prepare(`
     ${CHANGE_SCOPE}
-    SELECT ch.*, cm.date, cm.subject, p.name AS person_name, a.name AS area_name, a.path AS area_path,
+    SELECT ch.*, cm.date, cm.subject, p.name AS person_name, p.handle AS person_handle, p.label AS person_label,
+      a.name AS area_name, a.path AS area_path,
       se.id AS seat_id, se.label AS seat_label,
       o.id AS office_id, o.type AS office_type, o.name AS office_name, j.name AS jurisdiction_name
     FROM changes ch
@@ -537,7 +558,9 @@ api.get('/changes', async (c) => {
     area_id: r.area_id,
     person_id: r.person_id,
     area: r.area_id && r.area_name ? { id: r.area_id, name: r.area_name, path: r.area_path } as AreaRef : null,
-    person: r.person_id && r.person_name ? { id: r.person_id, name: r.person_name } : null,
+    person: r.person_id && r.person_name
+      ? { id: r.person_id, name: r.person_name, handle: r.person_handle ?? r.person_id, label: r.person_label ?? r.person_name }
+      : null,
     title: changeTitle(r),
     fields: JSON.parse(r.fields),
   }))

@@ -18,7 +18,10 @@ import { Party } from './bits'
 import { ContactLine } from './Contact'
 
 /** What a link to someone knows of them; the card fetches the rest. */
-type Who = Pick<PersonRef, 'id' | 'name'> & Partial<PersonRef>
+type Who = Pick<PersonRef, 'id' | 'name' | 'handle' | 'label'> & Partial<PersonRef>
+
+/** Their page's path. */
+export const personPath = (person: Pick<PersonRef, 'handle'>) => `/${person.handle}`
 
 export function PersonLink({ person, className, children }: { person: Who, className?: string, children?: ReactNode }) {
   const client = useQueryClient()
@@ -26,9 +29,9 @@ export function PersonLink({ person, className, children }: { person: Who, class
     <HoverCard
       content={() => <PersonCard person={person} />}
       onIntent={() => void client.prefetchQuery(personQuery(person.id))}
-      cardProps={{ 'aria-label': person.name }}
+      cardProps={{ 'aria-label': person.label }}
     >
-      <Link className={className} to={`/people/${person.id}`}>{children ?? person.name}</Link>
+      <Link className={className} to={personPath(person)}>{children ?? person.label}</Link>
     </HoverCard>
   )
 }
@@ -99,7 +102,7 @@ function PersonCard({ person: ref }: { person: Who }) {
     <div className="person-card">
       {person.headshot_url && <img className="headshot" src={`/photos/${person.id}.jpg`} alt="" width={64} height={80} />}
       <div>
-        <div className="name"><Link to={`/people/${person.id}`}>{person.name}</Link> <Party party={terms?.[0]?.party ?? null} /></div>
+        <div className="name"><Link to={personPath(person)}>{person.label}</Link> <Party party={terms?.[0]?.party ?? null} /></div>
         {error
           ? <p className="error">Couldn’t load this: {error.message}</p>
           : shown
@@ -196,7 +199,7 @@ function AreaCard({ area: ref }: { area: AreaRef }) {
                       <dd>
                         {ts.map((t, i) => (
                           <Fragment key={t.id}>
-                            {i > 0 && ', '}<Link to={`/people/${t.person.id}`}>{t.person.name}</Link>
+                            {i > 0 && ', '}<Link to={personPath(t.person)}>{t.person.label}</Link>
                             {status(t) === 'upcoming' && <span className="soon"> from {fmtDate(t.start_date!)}</span>}
                             {status(t) === 'current' && t.end_date && <span className="soon"> until {fmtDate(t.end_date)}</span>}
                           </Fragment>
