@@ -1,0 +1,122 @@
+checked: 2027-01-02
+sources:
+- https://essexcountynj.org/county-directory/
+- https://ecfnj.com/cms/26/Members
+notes: |-
+  The commissioners' site (ecfnj.com) and the county directory still list the 2026 board, so the commissioners who take office in 2027 (Abdur R. Yasin, Christine McGrath, Deborah Engel, Wilson A. Pichardo, Medinah Muhammad) have no entries here.
+contacts:
+- office: 34013-commissioner
+  web: https://ecfnj.com/
+  email: kbrown@commissioners.essexcountynj.org  # Deputy Clerk of the Board Kathy Brown's
+  locations:
+  - label: Board of County Commissioners
+    address: Hall of Records, Room 558, 465 Dr. Martin Luther King Jr. Blvd., Newark, NJ 07102
+    phone: (973) 621-4486
+    fax: (973) 621-5695
+  sources:
+  - https://ecfnj.com/cms/22/Contact-Us
+  - https://essexcountynj.org/county-directory/
+- office: 34013-commissioner
+  person: carlos-m-pomares
+  web: https://ecfnj.com/cms/39/Carlos-Pomares
+  email: cpomares@commissioners.essexcountynj.org
+  locations:
+  - label: Room 502, Hall of Records
+    phone: (973) 621-4467
+  sources:
+  - https://ecfnj.com/cms/39/Carlos-Pomares
+  - https://essexcountynj.org/county-directory/
+- office: 34013-commissioner
+  person: adorian-murray-thomas
+  web: https://ecfnj.com/cms/44/Dorian-Murray
+  email: amurraythomas@commissioners.essexcountynj.org
+  locations:
+  - label: Room 504, Hall of Records
+    phone: (973) 621-4483
+  sources:
+  - https://ecfnj.com/cms/44/Dorian-Murray
+  - https://essexcountynj.org/county-directory/
+- office: 34013-commissioner
+  person: wayne-l-richardson
+  web: https://ecfnj.com/cms/33/Wayne-Richardson
+  email: wrichardson@commissioners.essexcountynj.org
+  locations:
+  - label: Room 507, Hall of Records
+    phone: (973) 621-6457
+  sources:
+  - https://ecfnj.com/cms/33/Wayne-Richardson
+  - https://essexcountynj.org/county-directory/
+- office: 34013-commissioner
+  person: leonard-m-luciano
+  web: https://ecfnj.com/cms/38/Leonard-Luciano
+  email: lluciano@commissioners.essexcountynj.org
+  locations:
+  - label: Room 507-A, Hall of Records
+    phone: (973) 621-4481
+  sources:
+  - https://ecfnj.com/cms/38/Leonard-Luciano
+  - https://essexcountynj.org/county-directory/
+- office: 34013-executive
+  person: joseph-n-divincenzo-jr
+  web: https://essexcountynj.org/essex-county-executive-2/
+  email: joedi@admin.essexcountynj.org
+  locations:
+  - label: Office of the County Executive
+    address: Hall of Records, Room 405, 465 Dr. Martin Luther King Jr. Boulevard, Newark, NJ 07102
+    phone: (973) 621-4400
+    fax: (973) 621-6343
+  sources:
+  - https://essexcountynj.org/essex-county-executive-2/
+  - https://essexcountynj.org/county-directory/
+- office: 34013-clerk
+  person: christopher-j-durkin
+  web: https://www.essexclerk.com/
+  email: info@clerk.essexcountynj.org  # the Clerk's Office's
+  locations:
+  - label: County Clerk's Office
+    address: Dr. Martin Luther King Justice Building, 495 Martin Luther King Jr. Boulevard, Newark, NJ 07102
+    phone: (973) 621-4920
+  - phone: (973) 621-4922  # the county directory's number for the County Clerk
+    fax: (973) 621-6440
+  sources:
+  - https://www.essexclerk.com/
+  - https://essexcountynj.org/county-directory/
+- office: 34013-register
+  person: juan-m-rivera-jr
+  web: https://essexregisternj.gov/
+  email: info@essexregisternj.gov  # the Register's office's
+  locations:
+  - label: Register of Deeds and Mortgages
+    address: Hall of Records, Room 130, 465 Martin Luther King, Jr. Blvd., Newark, NJ 07102
+    phone: (973) 621-4960
+    fax: (973) 621-2590
+  sources:
+  - https://essexregisternj.gov/contact-us/
+  - https://essexcountynj.org/county-directory/
+- office: 34013-sheriff
+  person: amir-jones
+  web: https://www.essexsheriff.com/sheriff/
+  email: ajones@essexsheriff.com
+  form: https://www.essexsheriff.com/contact-us/
+  locations:
+  - label: Sheriff's Office
+    address: 50 W Market St, Newark, NJ 07102
+    phone: (973) 621-4111
+  - phone: (973) 621-4105  # the county directory's number for the Sheriff (the Sheriff's site gives it as the Public Information Officer's)
+    fax: (973) 621-4066
+  sources:
+  - https://www.essexsheriff.com/sheriff/
+  - https://www.essexsheriff.com/contact-us/
+  - https://essexcountynj.org/county-directory/
+- office: 34013-surrogate
+  person: alturrick-kenney
+  web: https://essexsurrogate.com/
+  email: info@surrogate.essexcountynj.org  # the Surrogate's Court's
+  locations:
+  - label: Surrogate's Court
+    address: Martin Luther King, Jr. Justice Building, 495 Dr. Martin Luther King, Jr. Blvd., Room 212, Newark, NJ 07102
+    phone: (973) 621-4901
+    fax: (973) 621-2647
+  sources:
+  - https://essexsurrogate.com/
+  - https://essexcountynj.org/county-directory/

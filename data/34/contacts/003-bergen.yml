@@ -1,0 +1,117 @@
+checked: 2027-01-02
+sources:
+- https://bergencountynj.gov/bergen-county-board-of-commissioners/
+- https://bergencountynj.gov/constitutional-officers/
+- https://bergencountynj.gov/wp-content/uploads/2026/06/BC_Directory_-2026.pdf
+contacts:
+- office: 34003-commissioner
+  web: https://bergencountynj.gov/bergen-county-board-of-commissioners/
+  locations:
+  - label: Clerk to the Board
+    address: One Bergen County Plaza, 5th Floor, Hackensack, NJ 07601-7076
+    phone: (201) 336-6526
+    fax: (201) 336-6290
+  sources:
+  - https://bergencountynj.gov/bergen-county-board-of-commissioners/
+- office: 34003-commissioner
+  person: steven-a-tanelli
+  web: https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-steven-a-tanelli/
+  email: STanelli@bergencountynj.gov
+  locations:
+  - phone: (201) 336-6278
+  sources:
+  - https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-steven-a-tanelli/
+- office: 34003-commissioner
+  person: tracy-silna-zur
+  web: https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-tracy-silna-zur/
+  email: Tracyzur@bergencountynj.gov
+  locations:
+  - phone: (201) 336-6281
+  sources:
+  - https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-tracy-silna-zur/
+- office: 34003-commissioner
+  person: joan-m-voss
+  web: https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-chair-pro-tempore-dr-joan-m-voss/
+  email: jvoss@bergencountynj.gov
+  locations:
+  - phone: (201) 336-6279
+  sources:
+  - https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-chair-pro-tempore-dr-joan-m-voss/
+- office: 34003-commissioner
+  person: mary-j-amoroso
+  web: https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-mary-j-amoroso/
+  email: mamoroso@bergencountynj.gov
+  locations:
+  - phone: (201) 336-6275
+  sources:
+  - https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-mary-j-amoroso/
+- office: 34003-commissioner
+  person: rafael-marte
+  web: https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-rafael-marte/
+  email: RMarte@bergencountynj.gov
+  locations:
+  - phone: (201) 336-6280
+  sources:
+  - https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-rafael-marte/
+- office: 34003-commissioner
+  person: germaine-m-ortiz
+  web: https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-germaine-m-ortiz/
+  email: gortiz@bergencountynj.gov
+  locations:
+  - phone: (201) 336-6276
+  sources:
+  - https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-germaine-m-ortiz/
+- office: 34003-commissioner
+  person: thomas-j-sullivan
+  web: https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-thomas-j-sullivan/
+  email: tsullivan@bergencountynj.gov
+  locations:
+  - phone: (201) 336-6277
+  sources:
+  - https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-thomas-j-sullivan/
+- office: 34003-executive
+  person: james-j-tedesco-iii
+  web: https://bergencountynj.gov/bergen-county-executive/
+  email: countyexecutive@bergencountynj.gov
+  locations:
+  - label: Office of the County Executive
+    address: One Bergen County Plaza, 5th Floor, Room 580, Hackensack, NJ 07601-7076
+    phone: (201) 336-7300
+    fax: (201) 336-7304  # the county's 2026 directory
+  sources:
+  - https://bergencountynj.gov/bergen-county-executive/
+  - https://bergencountynj.gov/wp-content/uploads/2026/06/BC_Directory_-2026.pdf
+- office: 34003-clerk
+  person: john-s-hogan
+  web: https://www.bergencountyclerk.gov/
+  email: countyclerk@bergencountynj.gov
+  locations:
+  - label: County Clerk's Office
+    address: One Bergen County Plaza, Room 122, Hackensack, NJ 07601-7076
+    phone: (201) 336-7000
+    fax: (201) 336-7002
+  - phone: (201) 336-7006  # his line in the county's 2026 directory
+  sources:
+  - https://www.bergencountyclerk.gov/Contact
+  - https://bergencountynj.gov/wp-content/uploads/2026/06/BC_Directory_-2026.pdf
+- office: 34003-sheriff
+  person: anthony-cureton
+  web: https://www.bcsd.us/
+  locations:
+  - label: Sheriff's Office
+    address: Two Bergen County Plaza, Hackensack, NJ 07601
+    phone: (201) 336-3500
+    fax: (201) 487-5137
+  sources:
+  - https://www.bcsd.us/index.php/resources/contact-us
+- office: 34003-surrogate
+  person: linda-h-schwager
+  web: https://surrogate.bergencountynj.gov/
+  email: bersurrcorrespondence@bergencountynj.gov  # the Surrogate's Court's address for correspondence
+  locations:
+  - label: Surrogate's Court
+    address: Two Bergen County Plaza, Suite 5000, Hackensack, NJ 07601
+    phone: (201) 336-6700
+  notes: She took office in January 2027; the Surrogate's Court's site doesn't name a Surrogate yet.
+  sources:
+  - https://surrogate.bergencountynj.gov/about-us/

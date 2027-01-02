@@ -1,0 +1,82 @@
+checked: 2027-01-02
+sources:
+- https://www.salemcountynj.gov/county-commissioners/
+- https://www.salemcountynj.gov/departments/
+notes: |-
+  The county's Board of County Commissioners page still lists Ed Ramsay, whom Charles Hassler unseated in Nov 2026, and has no entry for Hassler yet, so he has none here.
+contacts:
+- office: 34033-commissioner
+  web: https://www.salemcountynj.gov/county-commissioners/
+  form: https://www.salemcountynj.gov/government/clerk-of-the-board/  # "Contact the Clerk"
+  locations:
+  - label: Clerk of the Board
+    address: 110 Fifth Street, Suite 400, Salem, NJ 08079
+    phone: (856) 935-7510 ext. 8204
+    fax: (856) 935-9102  # the county's departments page
+  sources:
+  - https://www.salemcountynj.gov/county-commissioners/
+  - https://www.salemcountynj.gov/government/clerk-of-the-board/
+  - https://www.salemcountynj.gov/departments/
+- office: 34033-commissioner
+  person: benjamin-h-laury
+  web: https://www.salemcountynj.gov/county-commissioners/
+  form: https://www.salemcountynj.gov/county-commissioners/  # "Contact County Commissioner Laury", under his bio on the board's page
+  sources:
+  - https://www.salemcountynj.gov/county-commissioners/
+- office: 34033-commissioner
+  person: virgil-c-taylor
+  web: https://www.salemcountynj.gov/county-commissioners/
+  form: https://www.salemcountynj.gov/county-commissioners/  # "Contact County Commissioner Taylor", under his bio on the board's page
+  sources:
+  - https://www.salemcountynj.gov/county-commissioners/
+- office: 34033-commissioner
+  person: daniel-s-timmerman
+  web: https://www.salemcountynj.gov/county-commissioners/
+  form: https://www.salemcountynj.gov/county-commissioners/  # "Contact County Commissioner Timmerman", under his bio on the board's page
+  sources:
+  - https://www.salemcountynj.gov/county-commissioners/
+- office: 34033-commissioner
+  person: john-ayars
+  web: https://www.salemcountynj.gov/county-commissioners/
+  form: https://www.salemcountynj.gov/county-commissioners/  # "Contact County Commissioner Ayars", under his entry on the board's page
+  sources:
+  - https://www.salemcountynj.gov/county-commissioners/
+- office: 34033-clerk
+  person: dale-a-cross
+  web: https://salemcountyclerk.org/
+  email: dale.cross@salemcountynj.gov
+  form: https://salemcountyclerk.org/contact-us/
+  locations:
+  - label: County Clerk's Office
+    address: 110 Fifth Street, Suite 200, Salem, NJ 08079
+    phone: (856) 935-7510 ext. 8605  # the County Clerk's extension
+    fax: (856) 935-8882
+  sources:
+  - https://salemcountyclerk.org/
+  - https://salemcountyclerk.org/contact-us/
+- office: 34033-sheriff
+  person: charles-m-miller-iii
+  web: https://www.salemcountysheriff.com/
+  email: Charles.Miller@salemcountynj.gov
+  locations:
+  - phone: (856) 935-7510 ext. 8606  # under "Charles M. Miller, Sheriff" on the Sheriff's Office's homepage
+  - label: Sheriff, Corrections & Communications
+    phone: (856) 935-7510 ext. 8375  # the county's departments page
+  sources:
+  - https://www.salemcountysheriff.com/
+  - https://www.salemcountynj.gov/departments/
+- office: 34033-surrogate
+  person: gordon-j-ostrum-jr
+  web: https://surrogate.salemcountynj.gov/
+  email: Gordon.Ostrum@salemcountynj.gov  # the Surrogate's Court's is Surrogate@salemcountynj.gov
+  form: https://surrogate.salemcountynj.gov/contact-us/
+  locations:
+  - phone: (856) 935-7510 ext. 8621
+  - label: Surrogate's Court
+    address: Salem County Courthouse, 92 Market Street, Suite A122, Salem, NJ 08079
+    phone: (856) 935-7510 ext. 8323
+    fax: (856) 339-9359  # the county's departments page
+  sources:
+  - https://surrogate.salemcountynj.gov/
+  - https://surrogate.salemcountynj.gov/contact-us/
+  - https://www.salemcountynj.gov/departments/

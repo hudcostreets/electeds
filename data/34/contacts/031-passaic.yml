@@ -1,0 +1,33 @@
+checked: 2027-01-02
+sources:
+- https://nj.gov/state/elections/vote-county-election-officials.shtml
+contacts:
+
+# Passaic County: the county's site (passaiccountynj.org) refused automated requests, so its pages weren't read. The web addresses below are the county's pages for each office as search results list them; the commissioners' own pages, emails and phones are still to be read from the site in a browser.
+
+- office: 34031-commissioner
+  web: https://www.passaiccountynj.org/government/passaic-county-board-of-county-commissioners
+  sources:
+  - https://www.passaiccountynj.org/government/passaic-county-board-of-county-commissioners
+- office: 34031-clerk
+  person: danielle-ireland-imhof
+  locations:
+  - label: County Clerk
+    address: 401 Grand Street, Room 130, Paterson, NJ 07505
+    phone: (973) 881-4127
+    fax: (973) 742-5744
+- office: 34031-sheriff
+  person: thomas-adamo
+  web: https://www.pcsheriff.org/about_us/sheriff_thomas_adamo/index.php
+  locations:
+  - label: Passaic County Sheriff's Office
+    address: 435 Hamburg Turnpike, Wayne, NJ 07470
+    phone: (973) 389-5900
+  sources:
+  - https://www.pcsheriff.org/
+  - https://www.pcsheriff.org/about_us/sheriff_thomas_adamo/index.php
+- office: 34031-surrogate
+  person: zoila-s-cassanova
+  web: https://www.passaiccountynj.org/government/passaic-county-surrogate/our-surrogate
+  sources:
+  - https://www.passaiccountynj.org/government/passaic-county-surrogate/our-surrogate

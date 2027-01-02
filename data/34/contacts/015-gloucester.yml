@@ -1,0 +1,103 @@
+checked: 2027-01-02
+sources:
+- https://www.gloucestercountynj.gov/164/Commissioners
+- https://www.gloucestercountynj.gov/directory.aspx
+contacts:
+- office: 34015-commissioner
+  web: https://www.gloucestercountynj.gov/164/Commissioners
+  email: lburns@co.gloucester.nj.us  # Clerk of the Board Laurie J. Burns's
+  locations:
+  - label: Clerk of the Board
+    phone: (856) 853-3271
+  - label: Gloucester County Administration Building
+    address: 2 South Broad Street, PO Box 337, Woodbury, NJ 08096
+    phone: (856) 853-3200
+  sources:
+  - https://www.gloucestercountynj.gov/164/Commissioners
+  - https://www.gloucestercountynj.gov/directory.aspx
+- office: 34015-commissioner
+  person: jim-jefferson
+  web: https://www.gloucestercountynj.gov/205/Jim-Jefferson
+  email: jjefferson@co.gloucester.nj.us
+  locations:
+  - phone: (856) 853-3384
+    fax: (856) 853-3298
+  sources:
+  - https://www.gloucestercountynj.gov/205/Jim-Jefferson
+- office: 34015-commissioner
+  person: thomas-bianco
+  web: https://www.gloucestercountynj.gov/1489/Thomas-A-Bianco-III
+  email: tbianco@co.gloucester.nj.us
+  locations:
+  - phone: (856) 853-3382
+    fax: (856) 853-3324
+  sources:
+  - https://www.gloucestercountynj.gov/1489/Thomas-A-Bianco-III
+- office: 34015-commissioner
+  person: nicholas-desilvio
+  web: https://www.gloucestercountynj.gov/1309/Nicholas-DeSilvio
+  email: ndesilvio@co.gloucester.nj.us
+  locations:
+  - phone: (856) 853-3481
+    fax: (856) 853-3482
+  sources:
+  - https://www.gloucestercountynj.gov/1309/Nicholas-DeSilvio
+- office: 34015-commissioner
+  person: joann-gattinelli
+  web: https://www.gloucestercountynj.gov/1422/Joann-Gattinelli
+  email: jgattinelli@co.gloucester.nj.us
+  locations:
+  - phone: (856) 853-3380
+    fax: (856) 853-3379
+  sources:
+  - https://www.gloucestercountynj.gov/1422/Joann-Gattinelli
+- office: 34015-commissioner
+  person: matt-weng
+  web: https://www.gloucestercountynj.gov/1421/Matthew-Weng
+  email: mweng@co.gloucester.nj.us
+  locations:
+  - phone: (856) 853-3378
+    fax: (856) 853-3396
+  sources:
+  - https://www.gloucestercountynj.gov/1421/Matthew-Weng
+- office: 34015-commissioner
+  person: christopher-konawel-jr
+  web: https://www.gloucestercountynj.gov/1310/Christopher-Konawel-Jr
+  email: ckonawel@co.gloucester.nj.us
+  locations:
+  - phone: (856) 853-3469
+    fax: (856) 251-6769
+  sources:
+  - https://www.gloucestercountynj.gov/1310/Christopher-Konawel-Jr
+- office: 34015-sheriff
+  person: carmel-morina
+  web: https://www.gloucestercountynj.gov/1457/Carmel-Morina
+  email: cmorina@co.gloucester.nj.us
+  locations:
+  - label: Sheriff's Office
+    address: 70 Hunter Street, Woodbury, NJ 08096
+    phone: (856) 384-4600
+  sources:
+  - https://www.gloucestercountynj.gov/1457/Carmel-Morina
+  - https://www.gloucestercountynj.gov/directory.aspx
+- office: 34015-surrogate
+  person: giuseppe-chila
+  web: https://www.gloucestercountynj.gov/1130/Giuseppe-Chila
+  email: surrogate@co.gloucester.nj.us  # the Surrogate Court's
+  locations:
+  - label: Surrogate Court
+    address: 17 North Broad Street, Woodbury, NJ 08096
+    phone: (856) 853-3282
+    fax: (856) 853-3311
+  sources:
+  - https://www.gloucestercountynj.gov/1130/Giuseppe-Chila
+  - https://www.gloucestercountynj.gov/directory.aspx
+- office: 34015-clerk
+  person: frank-j-dimarco
+  web: https://www.gloucestercountynj.gov/1128/Frank-J-DiMarco
+  email: fdimarco@co.gloucester.nj.us
+  locations:
+  - address: 1 North Broad Street, Woodbury, NJ 08096
+    phone: (856) 853-3237
+  sources:
+  - https://www.gloucestercountynj.gov/1128/Frank-J-DiMarco

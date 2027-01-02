@@ -1,0 +1,79 @@
+checked: 2027-01-02
+sources:
+- https://www.co.monmouth.nj.us/page.aspx?Id=3201
+- https://www.co.monmouth.nj.us/page.aspx?ID=855
+contacts:
+
+# Monmouth County: the county's pages still show the 2026 board, so Commissioners Chelsey Tanner and Sofia J. Ugarte, sworn in on 2027-01-01, have no page, email or phone there yet.
+
+- office: 34025-commissioner
+  web: https://www.co.monmouth.nj.us/page.aspx?Id=3201
+  email: Tamara.Brown@co.monmouth.nj.us  # the Clerk of the Board's
+  form: https://mcapps.co.monmouth.nj.us/FreeholderContact/FreeholderContact.aspx
+  locations:
+  - label: Clerk of the Board
+    phone: (732) 431-7387
+  sources:
+  - https://www.co.monmouth.nj.us/page.aspx?Id=3201
+  - https://www.co.monmouth.nj.us/page.aspx?ID=1559
+  - https://www.co.monmouth.nj.us/page.aspx?ID=855
+- office: 34025-commissioner
+  person: thomas-a-arnone
+  web: https://www.visitmonmouth.com/page.aspx?Id=3835
+  form: https://mcapps.co.monmouth.nj.us/FreeholderContact/FreeholderContact.aspx  # his page's "Click here to email"
+  locations:
+  - phone: (732) 431-7396
+  sources:
+  - https://www.visitmonmouth.com/page.aspx?Id=3835
+- office: 34025-commissioner
+  person: dominick-dirocco
+  web: https://www.visitmonmouth.com/page.aspx?Id=4966
+  form: https://mcapps.co.monmouth.nj.us/FreeholderContact/FreeholderContact.aspx  # his page's "Click here to email"
+  locations:
+  - phone: (732) 431-7411
+  sources:
+  - https://www.visitmonmouth.com/page.aspx?Id=4966
+- office: 34025-commissioner
+  person: susan-m-kiley
+  web: https://www.visitmonmouth.com/page.aspx?Id=4876
+  form: https://mcapps.co.monmouth.nj.us/FreeholderContact/FreeholderContact.aspx  # her page's "Click here to email"
+  locations:
+  - phone: (732) 683-8836
+  sources:
+  - https://www.visitmonmouth.com/page.aspx?Id=4876
+- office: 34025-clerk
+  person: christine-giordano-hanlon
+  web: https://www.monmouthcountyclerk.com/  # linked from the county's site; it refused automated requests, so wasn't read
+  locations:
+  - label: County Clerk
+    phone: (732) 431-7324  # the county phone directory's
+  - label: County Clerk, elections
+    address: 300 Halls Mill Road, Freehold, NJ 07728
+    phone: (732) 431-7790
+    fax: (732) 409-4887
+  sources:
+  - https://www.co.monmouth.nj.us/page.aspx?ID=855
+  - https://nj.gov/state/elections/vote-county-election-officials.shtml
+- office: 34025-sheriff
+  person: shaun-golden
+  web: https://mcsonj.org/introducing-sheriff-shaun-golden/
+  locations:
+  - label: Sheriff's Office headquarters
+    address: 2500 Kozloski Road, Freehold, NJ 07728
+    phone: (732) 431-6400
+  - phone: (732) 431-7139  # the county phone directory's number for the Sheriff
+  sources:
+  - https://mcsonj.org/introducing-sheriff-shaun-golden/
+  - https://mcsonj.org/contact-us/
+  - https://www.co.monmouth.nj.us/page.aspx?ID=855
+- office: 34025-surrogate
+  person: anthony-l-cherry
+  web: https://www.co.monmouth.nj.us/page.aspx?ID=130
+  email: Surrogate@Co.Monmouth.nj.us  # the Surrogate's Court's
+  locations:
+  - label: Surrogate's Court, Hall of Records
+    address: One East Main Street, Freehold, NJ 07728
+    phone: (732) 431-7330
+    fax: (732) 303-7656
+  sources:
+  - https://www.co.monmouth.nj.us/page.aspx?ID=130

@@ -1,0 +1,131 @@
+checked: 2027-01-02
+sources:
+- https://ucnj.org/commissioners/
+notes: |-
+  Each commissioner's page gives an office phone and an email. Mirabella's and Neron's give the same number, (908) 527-4111.
+contacts:
+- office: 34039-commissioner
+  web: https://ucnj.org/commissioners/
+  email: jpellettiere@ucnj.org  # the Clerk of the Board's
+  locations:
+  - label: Clerk of the Board
+    address: 10 Elizabethtown Plaza, Elizabeth, NJ 07207
+    phone: (908) 527-4140
+    fax: (908) 558-0915
+  sources:
+  - https://ucnj.org/commissioners/contact-the-board/
+- office: 34039-commissioner
+  person: rebecca-l-williams
+  web: https://ucnj.org/commissioners/rebecca-williams/
+  email: rebecca.williams@ucnj.org
+  locations:
+  - phone: (908) 527-4115
+  sources:
+  - https://ucnj.org/commissioners/rebecca-williams/
+- office: 34039-commissioner
+  person: alexander-mirabella
+  web: https://ucnj.org/commissioners/commissioner-alexander-mirabella/
+  email: amirabella@ucnj.org
+  locations:
+  - phone: (908) 527-4111
+  sources:
+  - https://ucnj.org/commissioners/commissioner-alexander-mirabella/
+- office: 34039-commissioner
+  person: james-e-baker-jr
+  web: https://ucnj.org/commissioners/commissioner-james-e-baker-jr/
+  email: jbaker@ucnj.org
+  locations:
+  - phone: (908) 527-4109
+  sources:
+  - https://ucnj.org/commissioners/commissioner-james-e-baker-jr/
+- office: 34039-commissioner
+  person: joseph-c-bodek
+  web: https://ucnj.org/commissioners/commissionerjoseph-bodek/
+  email: Joseph.Bodek@ucnj.org
+  locations:
+  - phone: (908) 527-4113
+  sources:
+  - https://ucnj.org/commissioners/commissionerjoseph-bodek/
+- office: 34039-commissioner
+  person: michele-s-delisfort
+  web: https://ucnj.org/commissioners/commissionerbr-michele-s-delisfort/
+  email: michele.delisfort@ucnj.org
+  locations:
+  - phone: (908) 527-4110
+  sources:
+  - https://ucnj.org/commissioners/commissionerbr-michele-s-delisfort/
+- office: 34039-commissioner
+  person: lourdes-m-leon
+  web: https://ucnj.org/commissioners/commissioner-lourdes-m-leon/
+  email: Lourdes.Leon@ucnj.org
+  locations:
+  - phone: (908) 527-4112
+  sources:
+  - https://ucnj.org/commissioners/commissioner-lourdes-m-leon/
+- office: 34039-commissioner
+  person: stanley-j-neron
+  web: https://ucnj.org/commissioners/commissioner-stan-j-neron/
+  email: Stanley.Neron@ucnj.org
+  locations:
+  - phone: (908) 527-4111
+  sources:
+  - https://ucnj.org/commissioners/commissioner-stan-j-neron/
+- office: 34039-commissioner
+  person: kimberly-palmieri-mouded
+  web: https://ucnj.org/commissioners/commissioner-kimberly-palmieri-mouded/
+  email: Kimberly.Mouded@ucnj.org
+  locations:
+  - phone: (908) 527-4116
+  sources:
+  - https://ucnj.org/commissioners/commissioner-kimberly-palmieri-mouded/
+- office: 34039-commissioner
+  person: joseph-signorello-iii
+  web: https://ucnj.org/commissioners/commissioner-joseph-signorello-iii/
+  email: JSignorello@ucnj.org
+  locations:
+  - phone: (908) 527-4117
+  sources:
+  - https://ucnj.org/commissioners/commissioner-joseph-signorello-iii/
+- office: 34039-clerk
+  person: tai-cooper
+  web: https://ucnj.org/county-clerk/about-the-county-clerk/
+  locations:
+  - label: County Clerk, Elizabeth Main Office
+    address: 2 Broad Street, Elizabeth, NJ 07207
+    phone: (908) 527-4787
+    fax: (908) 558-2589
+  - label: County Clerk, Westfield Satellite Office
+    address: 300 North Avenue East, Westfield, NJ 07090
+    phone: (908) 654-9859
+  sources:
+  - https://ucnj.org/county-clerk/about-the-county-clerk/
+  - https://ucnj.org/county-clerk/
+- office: 34039-sheriff
+  person: peter-corvelli
+  web: https://ucnj.org/sheriff/about-the-sheriff/
+  email: peter.corvelli@ucnj.org
+  locations:
+  - label: Sheriff's Office
+    address: 10 Elizabethtown Plaza, Elizabeth, NJ 07207
+    phone: (908) 527-4450
+    fax: (908) 527-4455
+  sources:
+  - https://ucnj.org/sheriff/
+  - https://ucnj.org/sheriff/about-the-sheriff/
+  - https://ucnj.org/sheriff/contact/
+- office: 34039-surrogate
+  person: christopher-e-hudak
+  web: https://ucnj.org/surrogate/about-the-surrogate/
+  email: UCSurrogate@ucnj.org  # the Surrogate's office's
+  form: https://ucnj.org/surrogate/contact-us/
+  locations:
+  - label: Surrogate's Court, Elizabeth Office
+    address: Union County Courthouse, 2 Broad Street, Second Floor, Old Annex, Elizabeth, NJ 07207
+    phone: (908) 527-4280
+    fax: (908) 351-9212
+  - label: Surrogate's Court, Westfield Office (by appointment)
+    address: Colleen Fraser Building, 300 North Avenue East, Westfield, NJ 07090
+  sources:
+  - https://ucnj.org/surrogate/
+  - https://ucnj.org/surrogate/about-the-surrogate/
+  - https://ucnj.org/surrogate/contact-us/

@@ -1,0 +1,85 @@
+checked: 2027-01-02
+sources:
+- https://www.sussex.nj.us/164/Board-of-County-Commissioners
+- https://www.sussex.nj.us/Directory.aspx
+notes: |-
+  The directory gives Commissioners DeGroot and Henderson the Clerk of the Board's number, (973) 579-0240, kept on the board's entry; Space and Silverthorne have (973) 579-0210. The Surrogate's own site, sussexcountysurrogate.com, refuses automated requests; the Surrogate's address and phone are from the Judiciary's roster of surrogates.
+contacts:
+- office: 34037-commissioner
+  web: https://www.sussex.nj.us/164/Board-of-County-Commissioners
+  email: clerk@sussex.nj.us  # the Clerk of the Board's
+  locations:
+  - label: Clerk of the Board
+    address: One Spring Street, Newton, NJ 07860
+    phone: (973) 579-0240
+    fax: (973) 383-1124
+  sources:
+  - https://www.sussex.nj.us/164/Board-of-County-Commissioners
+  - https://www.sussex.nj.us/Directory.aspx?did=86
+- office: 34037-commissioner
+  person: jill-space
+  web: https://www.sussex.nj.us/Directory.aspx?EID=149
+  email: jspace@sussex.nj.us
+  locations:
+  - phone: (973) 579-0210
+  sources:
+  - https://www.sussex.nj.us/Directory.aspx?EID=149
+- office: 34037-commissioner
+  person: jack-degroot
+  web: https://www.sussex.nj.us/Directory.aspx?EID=146
+  email: jdegroot@sussex.nj.us
+  sources:
+  - https://www.sussex.nj.us/Directory.aspx?EID=146
+- office: 34037-commissioner
+  person: alan-henderson
+  web: https://www.sussex.nj.us/Directory.aspx?EID=145
+  email: ahenderson@sussex.nj.us
+  sources:
+  - https://www.sussex.nj.us/Directory.aspx?EID=145
+- office: 34037-commissioner
+  person: david-silverthorne
+  web: https://www.sussex.nj.us/Directory.aspx?EID=144
+  email: dsilverthorne@sussex.nj.us
+  locations:
+  - phone: (973) 579-0210
+  sources:
+  - https://www.sussex.nj.us/Directory.aspx?EID=144
+- office: 34037-clerk
+  person: chris-carney
+  web: https://www.sussexcountyclerk.org/
+  email: info@sussexcountyclerk.org  # the County Clerk's Office's
+  locations:
+  - phone: (973) 579-0900 ext. 1500  # the county directory's, for the County Clerk
+  - label: County Clerk's Office
+    address: Hall of Records, Cochran House Building, 83 Spring Street, Suite 304, Newton, NJ 07860
+    phone: (973) 579-0900
+    fax: (973) 383-7493
+  sources:
+  - https://www.sussexcountyclerk.org/
+  - https://www.sussexcountyclerk.org/203/Contact-Info
+  - https://www.sussex.nj.us/Directory.aspx?EID=191
+  - https://www.sussex.nj.us/Directory.aspx?did=93
+- office: 34037-sheriff
+  person: michael-f-strada
+  web: https://www.sussexcountysheriff.com/about
+  email: mstrada@sussexcountysheriff.com  # the county directory's, in its Steering Committee listing
+  locations:
+  - label: Sheriff's Office
+    address: 39 High Street, Newton, NJ 07860
+    phone: (973) 579-0850
+    fax: (973) 579-7884
+  sources:
+  - https://www.sussexcountysheriff.com/
+  - https://www.sussexcountysheriff.com/about
+  - https://www.sussex.nj.us/Directory.aspx?EID=178
+  - https://www.sussex.nj.us/Directory.aspx?did=69
+- office: 34037-surrogate
+  person: gary-r-chiusano
+  web: https://www.sussex.nj.us/684/Sussex-County-Surrogates-Office
+  locations:
+  - label: Surrogate's Office
+    address: 3 High Street, Suite 1, Newton, NJ 07860
+    phone: (973) 579-0920
+  sources:
+  - https://www.sussex.nj.us/684/Sussex-County-Surrogates-Office
+  - https://www.njcourts.gov/public/directories/court-services/county-surrogates

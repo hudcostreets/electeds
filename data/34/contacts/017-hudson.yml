@@ -7,7 +7,7 @@ sources:
 - https://www.boroughofeastnewark.com/Directory
 - https://www.guttenbergnj.org/Directory
 - https://www.townofharrison.com/184/Mayor-City-Council
-- https://www.hobokennj.gov/city-directory
+- https://www.hobokennj.gov/government/city_council/members/index.php
 - https://www.jerseycitynj.gov/cityhall/CityCouncil
 - https://www.kearnynj.org/department-directory/
 - https://www.northbergen.org/Directory
@@ -53,6 +53,13 @@ contacts:
   sources:
   - https://www.hcnj.us/countycommissioners/celeste-williams/
 - office: 34017-commissioner
+  person: pam-johnson  # her page gives no email
+  web: https://www.hcnj.us/countycommissioners/pam-johnson/
+  locations:
+  - phone: (201) 795-6001 ext. 6013
+  sources:
+  - https://www.hcnj.us/countycommissioners/pam-johnson/
+- office: 34017-commissioner
   person: yraida-aponte-lipski
   web: https://www.hcnj.us/countycommissioners/bio-yraida-aponte-lipski/
   email: yapontelipski@hcnj.us
@@ -69,6 +76,13 @@ contacts:
   - phone: (201) 795-6001 ext. 6009
   sources:
   - https://www.hcnj.us/countycommissioners/bio-anthony-l-romano-jr/
+- office: 34017-commissioner
+  person: ron-bautista  # his page gives no email
+  web: https://www.hcnj.us/countycommissioners/ron-bautista/
+  locations:
+  - phone: (201) 795-6001 ext. 6009
+  sources:
+  - https://www.hcnj.us/countycommissioners/ron-bautista/
 - office: 34017-commissioner
   person: fanny-cedeno
   web: https://www.hcnj.us/countycommissioners/bio-fanny-j-cedeno/
@@ -99,6 +113,13 @@ contacts:
   - phone: (973) 482-1180  # second number on the county's bio page, unlabeled
   sources:
   - https://www.hcnj.us/countycommissioners/bio-albert-j-cifelli/
+- office: 34017-commissioner
+  person: alex-valdez  # his page gives no email
+  web: https://www.hcnj.us/countycommissioners/alex-valdez/
+  locations:
+  - phone: (201) 795-6001 ext. 6011
+  sources:
+  - https://www.hcnj.us/countycommissioners/alex-valdez/
 - office: 34017-executive
   person: craig-guy
   web: https://www.hcnj.us/county-executive/
@@ -109,6 +130,27 @@ contacts:
     phone: (201) 795-6200
   sources:
   - https://www.hcnj.us/county-executive/
+  - https://www.hcnj.us/directory/?staff-page-no=8
+- office: 34017-clerk
+  person: e-junior-maldonado
+  web: https://www.hudsoncountyclerk.org/  # linked from his directory entry; the site answers automated requests with a challenge, so unread
+  email: countyclerk@hcnj.us  # the one his directory entry gives
+  locations:
+  - phone: (201) 369-3470 ext. 2756
+    fax: (201) 369-3478
+  sources:
+  - https://www.hcnj.us/directory/?staff-page-no=7
+- office: 34017-register
+  person: jeffrey-dublin
+  web: https://hudsoncountyregister.org/jeffrey-dublin/
+  email: Hudsonregisters@hcnj.us  # the Register's Office's
+  locations:
+  - label: Register of Deeds and Mortgages
+    address: 257 Cornelison Avenue, 2nd Floor, Jersey City, NJ 07302
+    phone: (201) 395-4760
+    fax: (201) 395-4766
+  sources:
+  - https://hudsoncountyregister.org/jeffrey-dublin/
   - https://www.hcnj.us/directory/?staff-page-no=8
 - office: 34017-sheriff
   person: james-m-davis
@@ -121,6 +163,18 @@ contacts:
   - https://www.hcsonj.org/
   - https://www.hcsonj.org/contact-us
   - https://www.hcsonj.org/telephone-directory
+  - https://www.hcnj.us/directory/?staff-page-no=8
+- office: 34017-surrogate
+  person: tilo-e-rivas
+  web: https://www.hudsonsurrogate.org/
+  email: trivas@hcnj.us  # the county directory's; the Surrogate's Court's own is hcsurrogate@hcnj.us
+  locations:
+  - label: Surrogate's Court
+    address: Frank J. Guarini Justice Complex, 24 Central Avenue, Room 1-4000, Jersey City, NJ 07306  # since July 15, 2026, by appointment only
+    phone: (201) 795-6378
+    fax: (201) 795-5488
+  sources:
+  - https://www.hudsonsurrogate.org/
   - https://www.hcnj.us/directory/?staff-page-no=8
 
 # Bayonne
@@ -350,21 +404,21 @@ contacts:
   sources:
   - https://www.townofharrison.com/184/Mayor-City-Council
 
-# Hoboken: each council member's page gives a City Hall extension and/or a mobile, an email, and the City Clerk's Office as their address.
+# Hoboken (re-read 2027-01-02, on the city's new site): each council member's page gives a City Hall extension and/or a mobile, an email, and the City Clerk's Office as their address.
 
 - office: 3401732250-council
-  web: https://www.hobokennj.gov/council-members
-  email: cityclerk@hobokennj.gov
+  web: https://www.hobokennj.gov/government/city_council/members/index.php
+  email: jfarina@hobokennj.gov  # the Municipal Clerk's
   locations:
   - label: City Clerk
     address: 94 Washington Street, Hoboken, NJ 07030
     phone: (201) 420-2000 ext. 1030
   sources:
-  - https://www.hobokennj.gov/council-members
-  - https://www.hobokennj.gov/departments/city-clerk
+  - https://www.hobokennj.gov/government/city_council/members/index.php
+  - https://www.hobokennj.gov/departments/administration/city_clerk/index.php
 - office: 3401732250-council
   person: caitlin-layson
-  web: https://www.hobokennj.gov/members/caitlin-layson
+  web: https://www.hobokennj.gov/government/city_council/members/caitlin_layson.php
   email: clayson@hobokennj.gov
   locations:
   - label: City Clerk's Office
@@ -372,10 +426,10 @@ contacts:
   - label: Mobile
     phone: (201) 855-6771  # listed on the city's site
   sources:
-  - https://www.hobokennj.gov/members/caitlin-layson
+  - https://www.hobokennj.gov/government/city_council/members/caitlin_layson.php
 - office: 3401732250-council
   person: joseph-quintero
-  web: https://www.hobokennj.gov/members/joe-quintero
+  web: https://www.hobokennj.gov/government/city_council/members/joe_quintero.php
   email: councilmanquintero@gmail.com  # listed on the city's site
   locations:
   - label: City Clerk's Office
@@ -384,10 +438,10 @@ contacts:
   - label: Mobile
     phone: (201) 701-1031  # listed on the city's site
   sources:
-  - https://www.hobokennj.gov/members/joe-quintero
+  - https://www.hobokennj.gov/government/city_council/members/joe_quintero.php
 - office: 3401732250-council
   person: steve-firestone
-  web: https://www.hobokennj.gov/members/steve-firestone
+  web: https://www.hobokennj.gov/government/city_council/members/steve_firestone.php
   email: sfirestone@hobokennj.gov
   locations:
   - label: City Clerk's Office
@@ -395,10 +449,10 @@ contacts:
   - label: Mobile
     phone: (201) 736-8648  # listed on the city's site
   sources:
-  - https://www.hobokennj.gov/members/steve-firestone
+  - https://www.hobokennj.gov/government/city_council/members/steve_firestone.php
 - office: 3401732250-council
   person: paul-presinzano
-  web: https://www.hobokennj.gov/members/paul-presinzano
+  web: https://www.hobokennj.gov/government/city_council/members/paul_presinzano.php
   email: ppresinzano@hobokennj.gov
   locations:
   - label: City Clerk's Office
@@ -407,10 +461,10 @@ contacts:
   - label: Mobile
     phone: (201) 424-0401  # listed on the city's site
   sources:
-  - https://www.hobokennj.gov/members/paul-presinzano
+  - https://www.hobokennj.gov/government/city_council/members/paul_presinzano.php
 - office: 3401732250-council
   person: tiffanie-fisher
-  web: https://www.hobokennj.gov/members/tiffanie-fisher
+  web: https://www.hobokennj.gov/government/city_council/members/tiffanie_fisher.php
   email: hoboken2nd@gmail.com  # listed on the city's site
   locations:
   - label: City Clerk's Office
@@ -419,10 +473,10 @@ contacts:
   - label: Mobile
     phone: (201) 208-1674  # listed on the city's site
   sources:
-  - https://www.hobokennj.gov/members/tiffanie-fisher
+  - https://www.hobokennj.gov/government/city_council/members/tiffanie_fisher.php
 - office: 3401732250-council
   person: michael-russo
-  web: https://www.hobokennj.gov/members/michael-russo
+  web: https://www.hobokennj.gov/government/city_council/members/michael_russo.php
   email: councilmanrusso@gmail.com  # listed on the city's site
   locations:
   - label: City Clerk's Office
@@ -431,10 +485,10 @@ contacts:
   - label: Mobile
     phone: (201) 401-9687  # listed on the city's site, "text is best"
   sources:
-  - https://www.hobokennj.gov/members/michael-russo
+  - https://www.hobokennj.gov/government/city_council/members/michael_russo.php
 - office: 3401732250-council
   person: ruben-ramos-jr
-  web: https://www.hobokennj.gov/members/ruben-ramos-jr
+  web: https://www.hobokennj.gov/government/city_council/members/ruben_ramos_jr.php
   email: councilmanramos4@gmail.com  # listed on the city's site
   locations:
   - label: City Clerk's Office
@@ -443,20 +497,20 @@ contacts:
   - label: Mobile
     phone: (201) 401-7947  # listed on the city's site
   sources:
-  - https://www.hobokennj.gov/members/ruben-ramos-jr
+  - https://www.hobokennj.gov/government/city_council/members/ruben_ramos_jr.php
 - office: 3401732250-council
   person: phil-cohen
-  web: https://www.hobokennj.gov/members/phil-cohen
+  web: https://www.hobokennj.gov/government/city_council/members/phil_cohen.php
   email: pcohen@hobokennj.gov
   locations:
   - label: City Clerk's Office
     address: 94 Washington Street, Hoboken, NJ 07030
     phone: (201) 420-2000 ext. 2005
   sources:
-  - https://www.hobokennj.gov/members/phil-cohen
+  - https://www.hobokennj.gov/government/city_council/members/phil_cohen.php
 - office: 3401732250-council
   person: diane-imus
-  web: https://www.hobokennj.gov/members/diane-imus-2
+  web: https://www.hobokennj.gov/government/city_council/members/diane_imus.php
   email: dianeforhoboken6@gmail.com  # listed on the city's site
   locations:
   - label: City Clerk's Office
@@ -464,18 +518,17 @@ contacts:
   - label: Mobile
     phone: (551) 999-0912  # listed on the city's site, as both her telephone and mobile
   sources:
-  - https://www.hobokennj.gov/members/diane-imus-2
+  - https://www.hobokennj.gov/government/city_council/members/diane_imus.php
 - office: 3401732250-mayor
   person: emily-b-jabbour
-  web: https://www.hobokennj.gov/departments/mayor-emily-b-jabbour
-  email: ejabbour@hobokennj.gov
+  web: https://www.hobokennj.gov/government/mayor.php
+  email: mayor@hobokennj.gov
   locations:
   - label: Mayor's Office
     address: 94 Washington Street, Hoboken, NJ 07030
-    phone: (201) 420-2000 ext. 1081  # the city directory's Mayor's Office line
+    phone: (201) 420-2000 ext. 1001
   sources:
-  - https://www.hobokennj.gov/departments/mayor-emily-b-jabbour
-  - https://www.hobokennj.gov/city-directory
+  - https://www.hobokennj.gov/government/mayor.php
 
 # Jersey City
 

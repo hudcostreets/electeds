@@ -1,0 +1,41 @@
+checked: 2027-01-02
+sources:
+- https://www.warrencountynj.gov/government/board-of-county-commissioners
+notes: |-
+  The county's site, warrencountynj.gov, refuses automated requests (403), so its pages weren't read: the pages here are as a search engine indexes them, and the commissioners' emails and phones are still to be added from a browser. The County Clerk's address and phones are from the state's list of county election officials, and the Surrogate's from the Judiciary's roster of surrogates; the Sheriff's are from the Sheriff's Office's own site.
+contacts:
+- office: 34041-commissioner
+  web: https://www.warrencountynj.gov/government/board-of-county-commissioners
+- office: 34041-clerk
+  person: holly-mackey
+  web: https://www.warrencountynj.gov/government/warren-county-clerk-s-office
+  locations:
+  - label: County Clerk
+    address: Court House, 413 Second Street, Belvidere, NJ 07823-1500
+    phone: (908) 475-6211
+    fax: (908) 475-6208
+  sources:
+  - https://nj.gov/state/elections/vote-county-election-officials.shtml
+  - https://www.warrencountynj.gov/government/warren-county-clerk-s-office
+- office: 34041-sheriff
+  person: james-mcdonald-sr
+  web: https://www.wcsheriffnj.gov/about
+  email: jmcdonald@co.warren.nj.us
+  locations:
+  - label: Sheriff's Office
+    address: Warren County Courthouse, 413 Second Street, Belvidere, NJ 07823
+    phone: (908) 475-6309
+    fax: (908) 475-6360
+  sources:
+  - https://www.wcsheriffnj.gov/
+  - https://www.wcsheriffnj.gov/about
+- office: 34041-surrogate
+  person: michael-j-doherty
+  web: https://www.warrencountynj.gov/government/warren-county-surrogate-s-court
+  locations:
+  - label: Surrogate's Court
+    address: Warren County Courthouse, 323 Front Street, Belvidere, NJ 07823
+    phone: (908) 475-6225
+  sources:
+  - https://www.njcourts.gov/public/directories/court-services/county-surrogates
+  - https://www.warrencountynj.gov/government/warren-county-surrogate-s-court

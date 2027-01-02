@@ -1,0 +1,76 @@
+checked: 2027-01-02
+sources:
+- https://www.co.hunterdon.nj.us/864/Board-of-County-Commissioners
+notes: |-
+  The commissioners' page lists the Director's seat as vacant, and John E. Lanza's directory entry is gone, so he has no entry here.
+contacts:
+- office: 34019-commissioner
+  web: https://www.co.hunterdon.nj.us/864/Board-of-County-Commissioners
+  email: commissioners@co.hunterdon.nj.us
+  locations:
+  - label: Clerk to the Board of County Commissioners
+    address: 71 Main Street, Building 1, 3rd Floor, Flemington, NJ 08822
+    phone: (908) 788-1102
+  sources:
+  - https://www.co.hunterdon.nj.us/864/Board-of-County-Commissioners
+  - https://www.co.hunterdon.nj.us/873/Clerk-to-the-Board-of-County-Commissione
+- office: 34019-commissioner
+  person: jeff-kuhl
+  web: https://www.co.hunterdon.nj.us/directory.aspx?EID=172
+  email: jkuhl@co.hunterdon.nj.us
+  sources:
+  - https://www.co.hunterdon.nj.us/directory.aspx?EID=172
+- office: 34019-commissioner
+  person: zachary-t-rich
+  web: https://www.co.hunterdon.nj.us/Directory.aspx?EID=117
+  email: zrich@co.hunterdon.nj.us
+  sources:
+  - https://www.co.hunterdon.nj.us/Directory.aspx?EID=117
+- office: 34019-commissioner
+  person: susan-soloway
+  web: https://www.co.hunterdon.nj.us/Directory.aspx?EID=118
+  email: ssoloway@co.hunterdon.nj.us
+  sources:
+  - https://www.co.hunterdon.nj.us/Directory.aspx?EID=118
+- office: 34019-commissioner
+  person: shaun-c-van-doren
+  web: https://www.co.hunterdon.nj.us/Directory.aspx?EID=119
+  email: svandoren@co.hunterdon.nj.us
+  sources:
+  - https://www.co.hunterdon.nj.us/Directory.aspx?EID=119
+- office: 34019-clerk
+  person: mary-h-melfi
+  web: https://www.co.hunterdon.nj.us/236/County-Clerk
+  email: countyclerk@co.hunterdon.nj.us  # the Clerk's Office's; her message on the page gives it for reaching her
+  locations:
+  - label: County Clerk's Office
+    address: 71 Main Street, Flemington, NJ 08822
+    phone: (908) 788-1221
+    fax: (908) 782-4068
+  - phone: (908) 788-1214  # her message on the page: "contact me … by phone at (908)788-1214"
+  sources:
+  - https://www.co.hunterdon.nj.us/236/County-Clerk
+- office: 34019-sheriff
+  person: fredrick-w-brown
+  web: https://www.co.hunterdon.nj.us/362/County-Sheriff
+  email: sheriff@co.hunterdon.nj.us  # the Sheriff's Office's
+  locations:
+  - label: County Sheriff's Office
+    address: 71 Main Street, Building 1, 1st Floor, Flemington, NJ 08822
+    phone: (908) 788-1166
+    fax: (908) 806-4624
+  sources:
+  - https://www.co.hunterdon.nj.us/362/County-Sheriff
+- office: 34019-surrogate
+  person: heidi-rohrbach
+  web: https://www.co.hunterdon.nj.us/1478/Meet-Surrogate-Rohrbach
+  email: hcsurrogate@co.hunterdon.nj.us  # the Surrogate's Office's
+  locations:
+  - label: Surrogate's Office
+    address: Hunterdon County Justice Center, 65 Park Avenue, Second Floor, Flemington, NJ 08822
+    phone: (908) 788-1156
+    fax: (908) 788-1586
+  sources:
+  - https://www.co.hunterdon.nj.us/329/Surrogates-Court
+  - https://www.co.hunterdon.nj.us/1476/Contact-Us
+  - https://www.co.hunterdon.nj.us/1478/Meet-Surrogate-Rohrbach

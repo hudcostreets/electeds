@@ -1,0 +1,80 @@
+checked: 2027-01-02
+sources:
+- https://capemaycountynj.gov/586/Board-of-County-Commissioners
+- https://capemaycountynj.gov/Directory.aspx?DID=66
+contacts:
+- office: 34009-commissioner
+  web: https://capemaycountynj.gov/586/Board-of-County-Commissioners
+  locations:
+  - label: Board of County Commissioners
+    address: William E. Sturm, Jr. Administration Building, 4 Moore Road, Cape May Court House, NJ 08210
+    phone: (609) 465-1065  # also the number each commissioner's directory entry gives, but Rosenello's
+    fax: (609) 465-6189
+  sources:
+  - https://capemaycountynj.gov/586/Board-of-County-Commissioners
+  - https://capemaycountynj.gov/Directory.aspx?DID=66
+- office: 34009-commissioner
+  person: leonard-c-desiderio
+  web: https://capemaycountynj.gov/Directory.aspx?EID=77
+  email: len.desiderio@co.cape-may.nj.us
+  sources:
+  - https://capemaycountynj.gov/586/Board-of-County-Commissioners
+  - https://capemaycountynj.gov/Directory.aspx?EID=77
+- office: 34009-commissioner
+  person: andrew-bulakowski
+  web: https://capemaycountynj.gov/Directory.aspx?EID=82
+  email: andrew.bulakowski@co.cape-may.nj.us
+  sources:
+  - https://capemaycountynj.gov/586/Board-of-County-Commissioners
+  - https://capemaycountynj.gov/Directory.aspx?EID=82
+- office: 34009-commissioner
+  person: robert-barr
+  web: https://capemaycountynj.gov/directory.aspx?EID=266
+  email: bobby.barr@co.cape-may.nj.us
+  sources:
+  - https://capemaycountynj.gov/586/Board-of-County-Commissioners
+  - https://capemaycountynj.gov/directory.aspx?EID=266
+- office: 34009-commissioner
+  person: patrick-rosenello
+  web: https://capemaycountynj.gov/directory.aspx?EID=358
+  email: patrick.rosenello@capemaycountynj.gov
+  locations:
+  - phone: (609) 465-1000 ext. 1072
+  sources:
+  - https://capemaycountynj.gov/586/Board-of-County-Commissioners
+  - https://capemaycountynj.gov/directory.aspx?EID=358
+- office: 34009-clerk
+  person: rita-m-rothberg
+  web: https://capemaycountynj.gov/189/County-Clerk
+  email: coclerk@co.cape-may.nj.us  # the one her directory entry gives; the Clerk's page also has rita.rothberg@capemaycountynj.gov, for sealed-record requests
+  locations:
+  - label: County Clerk's Office
+    address: 7 N Main Street, P.O. Box 5000, Cape May Court House, NJ 08210-5000
+    phone: (609) 465-1010
+    fax: (609) 465-8625
+  - phone: (609) 465-1018  # her directory entry's
+  sources:
+  - https://capemaycountynj.gov/189/County-Clerk
+  - https://capemaycountynj.gov/directory.aspx?EID=17
+- office: 34009-sheriff
+  person: robert-a-nolan
+  web: https://capemaycountynj.gov/1355/Sheriffs-Page
+  email: sheriff@cmcsheriff.net
+  locations:
+  - label: Sheriff's Office headquarters
+    address: 9 North Main Street, Cape May Court House, NJ 08210
+    phone: (609) 463-6430  # the administrative line; also his directory entry's
+  sources:
+  - https://capemaycountynj.gov/1355/Sheriffs-Page
+  - https://capemaycountynj.gov/directory.aspx?EID=283
+- office: 34009-surrogate
+  person: e-marie-hayes
+  web: https://capemaycountynj.gov/directory.aspx?EID=325
+  email: marie.hayes@capemaycountynj.gov
+  locations:
+  - label: Surrogate's Office
+    address: 9 N Main Street, 3rd Floor, Cape May Court House, NJ 08210  # by mail: 4 Moore Road, DN 207
+    phone: (609) 463-6666
+  sources:
+  - https://capemaycountynj.gov/545/Surrogate
+  - https://capemaycountynj.gov/directory.aspx?EID=325

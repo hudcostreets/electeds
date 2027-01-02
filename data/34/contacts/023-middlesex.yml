@@ -1,0 +1,30 @@
+checked: 2027-01-02
+sources:
+- https://nj.gov/state/elections/vote-county-election-officials.shtml
+contacts:
+
+# Middlesex County: the county's site (middlesexcountynj.gov) refused automated requests, so its pages weren't read. The web addresses below are the county's pages for each office as search results list them; the commissioners' own pages, emails and phones are still to be read from the site in a browser.
+
+- office: 34023-commissioner
+  web: https://www.middlesexcountynj.gov/government/board-of-county-commissioners
+  sources:
+  - https://www.middlesexcountynj.gov/government/board-of-county-commissioners
+- office: 34023-clerk
+  person: nancy-j-pinkin
+  locations:
+  - label: County Clerk
+    address: 26 Kennedy Boulevard, Suite B, East Brunswick, NJ 08816
+    phone: (732) 745-4202
+    fax: (732) 745-2170
+  - label: County Clerk, mail
+    address: P.O. Box 1110, New Brunswick, NJ 08903-9925
+- office: 34023-sheriff
+  person: mildred-s-scott
+  web: https://www.middlesexcountynj.gov/government/departments/department-of-public-safety-and-health/office-of-the-county-sheriff
+  sources:
+  - https://www.middlesexcountynj.gov/government/departments/department-of-public-safety-and-health/office-of-the-county-sheriff
+- office: 34023-surrogate
+  person: claribel-cortes
+  web: https://www.middlesexcountynj.gov/government/departments/department-of-community-services/office-of-the-surrogate
+  sources:
+  - https://www.middlesexcountynj.gov/government/departments/department-of-community-services/office-of-the-surrogate

@@ -1,12 +1,19 @@
 # Other databases' ids for people in the seeds, and portraits (see README.md).
+abdur-r-yasin:
+  instagram: yasinforessex
+  facebook: yasinforessex
+  youtube: '@yasinforessex'
+  socials_sources: ['https://www.yasinforessex.com/']
 adam-hamawy:
   wikidata: Q138845735
   wikipedia: Adam Hamawy
   x: HamawyForNJ
   instagram: drhamawy
+  facebook: '61586742410220'
   tiktok: hamawyfornj
   youtube: UCRV6zeZeJTo135rRx1pV1_Q
   linkedin: drhamawy
+  socials_sources: ['https://hamawyfornj.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/1/11/Adam_Hamawy_in_2025.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Adam_Hamawy_in_2025.jpg
   photo_credit: Office of Congresswoman Bonnie Watson Coleman
@@ -20,6 +27,9 @@ adam-j-taliaferro:
 al-abdelaziz:
   wikidata: Q132175168
   wikipedia: Al Abdelaziz
+  instagram: asmalabdelaziz
+  facebook: al.abdelaziz
+  socials_sources: ['https://njdacc.com/lds/ld-35/']
 al-barlas:
   wikidata: Q124254920
   wikipedia: Al Barlas
@@ -48,14 +58,28 @@ alex-decroce:
 alex-sauickie:
   wikidata: Q114284651
   wikipedia: Alex Sauickie
+  facebook: assemblymanalex
+  socials_sources: ['https://assemblymanalex.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Alex_Sauickie_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Alex_Sauickie_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Alex_Sauickie_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 59, 960, 1200]
+alex-valdez:
+  x: AlexValdezNJ
+  instagram: alexvaldeznj
+  facebook: '100087163552808'
+  socials_sources: ['https://www.alexvaldeznj.com/']
+alexander-mirabella:
+  instagram: alexandermirabella
+  facebook: alexander.mirabella.7
+  socials_sources: ['https://ucnj.org/commissioners/commissioner-alexander-mirabella/']
 alexander-schnall:
   wikidata: Q124225259
   wikipedia: Avi Schnall
+  x: Avi_schnall
+  facebook: '61557367839625'
+  socials_sources: ['https://njdacc.com/lds/ld-30/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Avi_Schnall_USDA.jpg/960px-Avi_Schnall_USDA.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Avi_Schnall_USDA.jpg
   photo_credit: Paul Sale, U.S. Department of Agriculture
@@ -70,6 +94,14 @@ alison-littell-mchose:
 alixon-collazos-gill:
   wikidata: Q124231931
   wikipedia: Alixon Collazos-Gill
+  x: AlixonCollazos
+  instagram: alixoncollazos
+  facebook: alixon.collazos
+  socials_sources: ['https://njdacc.com/lds/ld-27/']
+amir-jones:
+  instagram: amirjonesforsheriff
+  facebook: amirjonesforsheriff
+  socials_sources: ['https://www.amirjonesforsheriff.com/']
 amy-h-handlin:
   wikidata: Q4749227
   wikipedia: Amy Handlin
@@ -78,9 +110,12 @@ analilia-mejia:
   ballotpedia: Analilia_Mejia
   wikidata: Q138142530
   wikipedia: Analilia Mejia
-  x: [RepAnalilia, Analilia_Mejia]
+  x: [RepAnalilia, Analilia_Mejia, analiliafornj]
   instagram: [repanalilia, analiliafornj]
   facebook: [repanalilia, AnaliliaForNJ]
+  tiktok: analiliafornj
+  youtube: '@AnaliliaForNJ'
+  socials_sources: ['https://www.analiliafornj.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Analilia_Mejia_2026_Official_Portrait.jpg/960px-Analilia_Mejia_2026_Official_Portrait.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Analilia_Mejia_2026_Official_Portrait.jpg
   photo_credit: Nate Payne
@@ -89,6 +124,11 @@ analilia-mejia:
 andrea-katz:
   wikidata: Q123943413
   wikipedia: Andrea Katz
+  x: AswAndreaKatz
+  instagram: aswandreakatz
+  facebook: AswAndreaKatz
+  tiktok: aswandreakatz
+  socials_sources: ['https://njdacc.com/lds/ld-8/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/NJDOMVA_Andrea_Katz_%28cropped%29.jpg/960px-NJDOMVA_Andrea_Katz_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Andrea_Katz_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -97,6 +137,10 @@ andrea-katz:
 andrew-macurdy:
   wikidata: Q136721408
   wikipedia: Andrew Macurdy
+  x: AndrewMacurdy
+  instagram: [macurdy4senate, macurdy4assembly]
+  facebook: [andrewmacurdyforsenate, andrewmacurdyforassembly]
+  socials_sources: ['https://www.andrewmacurdy.com/', 'https://njdacc.com/lds/ld-21/']
 andrew-r-ciesla:
   wikidata: Q4758341
   wikipedia: Andrew R. Ciesla
@@ -105,6 +149,10 @@ andrew-zwicker:
   wikidata: Q16195886
   wikipedia: Andrew Zwicker
   x: AndrewZwicker
+  instagram: senatorandrewzwicker
+  facebook: AndrewZwickerNJ
+  linkedin: andrew-zwicker-34a5028a
+  socials_sources: ['https://www.njsendems.org/senators/andrew_zwicker_16th_district.php']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/d/db/Andrew_Zwicker.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Andrew_Zwicker.jpg
   photo_credit: New Jersey LCV
@@ -115,13 +163,14 @@ andy-kim:
   ballotpedia: Andrew_Kim_(New_Jersey)
   wikidata: Q55639180
   wikipedia: Andy Kim
-  x: [RepAndyKimNJ, AndyKimNJ]
+  x: [RepAndyKimNJ, AndyKimNJ, senatorandykim]
   bluesky: kim.senate.gov
   instagram: [SenatorAndyKim, andykimnj, repandykimnj]
   facebook: [SenatorAndyKim, AndyKimNJ, RepAndyKimNJ]
-  threads: andykimnj
+  threads: [andykimnj, senatorandykim]
   youtube: [UCn_FREkpMfHfTU-bSwcM0sw, UC8MizkUgpluL4Xgr_CAKlfg]
   linkedin: andy-kim-511969
+  socials_sources: ['https://www.kim.senate.gov/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Sen_Andy_Kim_118th_Congress_%28cropped3%29.jpg/960px-Sen_Andy_Kim_118th_Congress_%28cropped3%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Sen_Andy_Kim_118th_Congress_(cropped3).jpg
   photo_credit: U.S. Senate Photographic Studio
@@ -134,7 +183,10 @@ angela-v-mcknight:
   ballotpedia: Angela_McKnight
   wikidata: Q26704790
   wikipedia: Angela V. McKnight
-  x: AswMcKnight
+  x: [AswMcKnight, SenatorMcKnight]
+  instagram: senatorangelavmcknight
+  facebook: senatorangelavmcknight
+  socials_sources: ['https://www.njsendems.org/senators/angela_v_mcknight_31st_district.php']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Revitalized_Army_Reserve_center_opens_doors_in_northern_New_Jersey_-_Angela_McKnight_%28cropped%29.jpg/960px-Revitalized_Army_Reserve_center_opens_doors_in_northern_New_Jersey_-_Angela_McKnight_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Revitalized_Army_Reserve_center_opens_doors_in_northern_New_Jersey_-_Angela_McKnight_(cropped).jpg
   photo_credit: Shawn Morris, U.S. Army
@@ -154,7 +206,10 @@ annette-quijano:
   ballotpedia: Annette_Quijano
   wikidata: Q4769112
   wikipedia: Annette Quijano
-  x: AnnetteQuijano
+  x: [AnnetteQuijano, aswquijano]
+  instagram: aswquijano
+  facebook: aswquijano
+  socials_sources: ['https://njdacc.com/lds/ld-20/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/%284-12-25%29_Annette_Quijano.jpg/960px-%284-12-25%29_Annette_Quijano.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:(4-12-25)_Annette_Quijano.jpg
   photo_credit: New Jersey National Guard
@@ -163,6 +218,10 @@ annette-quijano:
 anthony-angelozzi:
   wikidata: Q136719580
   wikipedia: Anthony Angelozzi
+  x: angelozzi_ant
+  instagram: asm_anthonyangelozzi
+  tiktok: asmangelozzi
+  socials_sources: ['https://njdacc.com/lds/ld-8/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/9/98/Angelozzi_headshot.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Angelozzi_headshot.jpg
   photo_credit: Aangelozzi8
@@ -197,6 +256,9 @@ anthony-s-verrelli:
   wikidata: Q56091646
   wikipedia: Anthony Verrelli
   x: asmverrelli
+  instagram: asmverrelli
+  facebook: asmverrelli
+  socials_sources: ['https://njdacc.com/lds/ld-15/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Anthony_Verrelli.jpg/960px-Anthony_Verrelli.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Anthony_Verrelli.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -225,6 +287,9 @@ aura-k-dunn:
   wikidata: Q76335269
   wikipedia: Aura K. Dunn
   x: AswAuraDunn
+  instagram: aswauradunn
+  facebook: AswAuraDunn
+  socials_sources: ['https://www.auradunnforassembly.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Aura_K._Dunn_%28cropped%29.jpg/960px-Aura_K._Dunn_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Aura_K._Dunn_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -233,6 +298,13 @@ aura-k-dunn:
 balvir-singh:
   wikidata: Q44451354
   wikipedia: Balvir Singh
+  x: BalvirSinghNJ
+  bluesky: balvirsingh.bsky.social
+  instagram: balvirsinghnj
+  facebook: BalvirSinghNJ
+  tiktok: balvirsinghnj
+  linkedin: BalvirSingh
+  socials_sources: ['https://njdacc.com/lds/ld-7/', 'https://www.balvirsinghnj.com/home']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/NJDOMVA_Balvir_Singh_%28cropped%29.jpg/960px-NJDOMVA_Balvir_Singh_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Balvir_Singh_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -253,6 +325,10 @@ benjie-e-wimberly:
   wikidata: Q16195868
   wikipedia: Benjie Wimberly
   x: BenjieWimberly
+  instagram: benjieewimberly
+  facebook: BenjieWimberly
+  linkedin: benjie-e-wimberly-50111846
+  socials_sources: ['https://www.njsendems.org/senators/benjie_e_wimberly_35th_district.php']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Benjie_Wimberly_%28cropped%29.jpg/960px-Benjie_Wimberly_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Benjie_Wimberly_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -320,6 +396,8 @@ bob-smith:
   wikidata: Q1173492
   wikipedia: Bob Smith (New Jersey politician)
   x: D17Senator
+  facebook: '100057950234913'
+  socials_sources: ['https://www.njsendems.org/senators/bob_smith_17th_district.php']
 bonnie-watson-coleman:
   last_name: Watson Coleman
   bioguide_id: W000822
@@ -347,6 +425,10 @@ brian-bergen:
   wikidata: Q83689094
   wikipedia: Brian Bergen
   x: votebergen
+  instagram: votebergen
+  facebook: AsmBergen
+  youtube: '@brianbergen1493'
+  socials_sources: ['https://votebergen.com/']
 brian-e-rumpf:
   ballotpedia: Brian_Rumpf
   wikidata: Q4963648
@@ -360,9 +442,11 @@ brian-p-stack:
   ballotpedia: Brian_Stack
   wikidata: Q4964974
   wikipedia: Brian P. Stack
-  x: mayorstack
+  x: [mayorstack, brianstacknj]
+  instagram: brianstacknj
   facebook: mayorbrianstack
   youtube: UCjkTdWJ1j6UvSQDrtPhrptQ
+  socials_sources: ['https://www.njsendems.org/senators/brian_p_stack_33rd_district.php', 'https://www.unioncityfirst.org/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/5/52/Brian_P._Stack.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Brian_P._Stack.jpg
   photo_credit: Theornamentalist
@@ -372,7 +456,11 @@ britnee-n-timberlake:
   ballotpedia: Britnee_Timberlake
   wikidata: Q47517332
   wikipedia: Britnee Timberlake
-  x: AswTimberlake
+  x: [AswTimberlake, NJSenTimberlake]
+  instagram: britneetimberlake
+  facebook: SenTimberlake
+  linkedin: britneetimberlake
+  socials_sources: ['https://www.njsendems.org/senators/britnee_n_timberlake_34th_district.php']
 byron-m-baer:
   wikidata: Q5004298
   wikipedia: Byron Baer
@@ -385,6 +473,9 @@ c-richard-kamin:
 c-william-haines:
   wikidata: Q27909325
   wikipedia: C. William Haines
+caitlin-layson:
+  instagram: caitlin4hoboken
+  socials_sources: ['https://www.emilyjabbourforhoboken.com/meet-team-emily']
 caridad-rodriguez:
   ballotpedia: Caridad_Rodriguez
   wikidata: Q5039538
@@ -403,6 +494,9 @@ carmen-f-amato-jr:
 carmen-theresa-morales:
   wikidata: Q124288511
   wikipedia: Carmen Morales (New Jersey politician)
+  instagram: asw_carmenmorales
+  facebook: AssemblywomanCarmenMorales
+  socials_sources: ['https://njdacc.com/lds/ld-34/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/NJDOMVA_Carmen_Morales_%28cropped%29.jpg/960px-NJDOMVA_Carmen_Morales_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Carmen_Morales_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -415,7 +509,11 @@ carol-a-murphy:
   ballotpedia: Carol_Murphy_(New_Jersey)
   wikidata: Q47230362
   wikipedia: Carol A. Murphy
-  x: carolmurphyNJ
+  x: [carolmurphyNJ, AswCarolMurphy]
+  instagram: aswcarolmurphy
+  facebook: AswCarolMurphy
+  tiktok: carolmurphy617
+  socials_sources: ['https://njdacc.com/lds/ld-7/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Carol_A._Murphy_%28cropped%29.jpg/960px-Carol_A._Murphy_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Carol_A._Murphy_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -431,9 +529,17 @@ caroline-casagrande:
   wikidata: Q5045005
   wikipedia: Caroline Casagrande
   linkedin: caroline-casagrande
+cassandra-lazzara:
+  facebook: CommissionerSandiLazzara
+  socials_sources: ['https://www.pcdems.com/teamed']
 celeste-m-riley:
   wikidata: Q5057863
   wikipedia: Celeste Riley
+  facebook: '61557228020454'
+  socials_sources: ['https://celesteriley.com/']
+charles-e-tomaro:
+  instagram: Charles.Tomaro
+  socials_sources: ['https://mcdonj.org/campaigns/', 'https://mcdonj.org/charles-tomaro/']
 charles-mainor:
   wikidata: Q5080592
   wikipedia: Charles Mainor
@@ -450,6 +556,9 @@ charlotte-vandervalk:
 chigozie-u-onyema:
   wikidata: Q136735547
   wikipedia: Chigozie Onyema
+  instagram: chigozieonyema_
+  facebook: ChigozieUOnyema
+  socials_sources: ['https://njdacc.com/lds/ld-28/', 'https://chigozieonyema.com/']
 chris-a-brown:
   ballotpedia: Chris_Brown_(New_Jersey)
   wikidata: Q5105666
@@ -459,16 +568,29 @@ chris-tully:
   ballotpedia: Chris_Tully
   wikidata: Q55183429
   wikipedia: Chris Tully
+  instagram: christullynj
+  socials_sources: ['https://njdacc.com/lds/ld-38/']
 christian-e-barranco:
   ballotpedia: Christian_Barranco
   wikidata: Q110486722
   wikipedia: Christian Barranco
+christine-giordano-hanlon:
+  instagram: christinegiordanohanlon
+  facebook: '363152910551580'
+  socials_sources: ['https://christinehanlon.vote/']
+christine-mcgrath:
+  instagram: christineforessex
+  facebook: Christineforessex
+  socials_sources: ['https://christineforessex.com/']
 christopher-bateman:
   ballotpedia: Christopher_Bateman
   wikidata: Q5111922
   wikipedia: Kip Bateman
   x: kipbateman
   facebook: kipbateman
+christopher-e-hudak:
+  facebook: SurrogateChristopherHudak
+  socials_sources: ['https://ucnj.org/surrogate/']
 christopher-h-smith:
   bioguide_id: S000522
   ballotpedia: Chris_Smith_(New_Jersey)
@@ -502,11 +624,20 @@ claire-s-swift:
 clare-m-farragher:
   wikidata: Q5126160
   wikipedia: Clare Farragher
+claribel-cortes:
+  x: ClaribelTCortes
+  instagram: claribeltcortes
+  facebook: claribeltcortes
+  linkedin: claribelcortes
+  socials_sources: ['https://mcdonj.org/campaigns/']
 cleopatra-g-tucker:
   ballotpedia: Cleopatra_Tucker
   wikidata: Q5131741
   wikipedia: Cleopatra Tucker
   x: AswTucker
+  instagram: assemblywomancleopatratucker
+  facebook: AssemblywomanCleopatraTucker
+  socials_sources: ['https://njdacc.com/lds/ld-28/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/c/cc/Cleopatra_Tucker.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Cleopatra_Tucker.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -520,7 +651,11 @@ clinton-calabrese:
   ballotpedia: Clinton_Calabrese
   wikidata: Q48387785
   wikipedia: Clinton Calabrese
-  x: ClintonCalabre1
+  x: [ClintonCalabre1, ClintCalabrese]
+  instagram: assemblymancalabrese
+  facebook: assemblymancalabrese
+  youtube: UCAkfl7WTBis_V9jIIYObKUg
+  socials_sources: ['https://njdacc.com/lds/ld-36/', 'https://www.meetclintnj.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Brig._Gen._Mays_meets_with_legislators_Clinton_Calabrese_%28cropped%29.jpg/960px-Brig._Gen._Mays_meets_with_legislators_Clinton_Calabrese_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Brig._Gen._Mays_meets_with_legislators_Clinton_Calabrese_(cropped).jpg
   photo_credit: New Jersey National Guard
@@ -529,6 +664,8 @@ clinton-calabrese:
 cody-d-miller:
   wikidata: Q124217233
   wikipedia: Cody Miller (politician)
+  tiktok: assemblyman.miller
+  socials_sources: ['https://njdacc.com/lds/ld-4/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/240127-Z-AL508-1648_-_53496263751_%28crop%29.jpg/960px-240127-Z-AL508-1648_-_53496263751_%28crop%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:240127-Z-AL508-1648_-_53496263751_(crop).jpg
   photo_credit: Mark C. Olsen, New Jersey National Guard
@@ -574,6 +711,8 @@ craig-j-coughlin:
   wikidata: Q5180849
   wikipedia: Craig Coughlin
   x: SpeakerCoughlin
+  instagram: speakercoughlin
+  socials_sources: ['https://njdacc.com/lds/ld-19/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/ESGR_recognizes_N.J._Assembly_Speaker_%28cropped%29.jpg/960px-ESGR_recognizes_N.J._Assembly_Speaker_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:ESGR_recognizes_N.J._Assembly_Speaker_(cropped).jpg
   photo_credit: Mark C. Olsen, New Jersey National Guard
@@ -601,10 +740,19 @@ daniel-r-benson:
   ballotpedia: Daniel_Benson
   wikidata: Q5218512
   wikipedia: Daniel R. Benson
-  x: DanielRBenson
+  x: [DanielRBenson, DanBensonNJ]
+  facebook: DanBensonNJ
+  socials_sources: ['https://bensonformercer.com/']
+darrin-russo:
+  facebook: DarrinRussoForSheriff
+  socials_sources: ['https://web.archive.org/web/20200425032351/https://russomarano.com/']
 david-bailey-jr:
   wikidata: Q124166426
   wikipedia: David Bailey (New Jersey politician)
+  x: dbailey67
+  instagram: asmdavebailey
+  tiktok: njasmbailey
+  socials_sources: ['https://njdacc.com/lds/ld-3/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Assemblymember_David_Bailey_%28cropped%29.jpg/960px-Assemblymember_David_Bailey_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Assemblymember_David_Bailey_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -645,15 +793,28 @@ deanne-c-defuccio:
   ballotpedia: DeAnne_DeFuccio
   wikidata: Q106457611
   wikipedia: DeAnne DeFuccio
+deborah-engel:
+  instagram: debengelforessex
+  facebook: debengelforessex
+  tiktok: debengelforessex
+  socials_sources: ['https://www.debengelforessex.com/']
 declan-j-oscanlon-jr:
   ballotpedia: 'Declan_O''Scanlon,_Jr.'
   wikidata: Q5249386
   wikipedia: Declan O'Scanlon
   x: declanoscanlon
+  instagram: declanoscanlon
   facebook: declan.oscanlon
+  linkedin: declan-o-scanlon-a028a96
+  socials_sources: ['https://www.declanoscanlon.com/']
 denise-m-coyle:
   wikidata: Q5257643
   wikipedia: Denise Coyle
+denise-ridley:
+  x: deniseridleyjc
+  instagram: iamdridley
+  facebook: deniseridleyjc
+  socials_sources: ['https://web.archive.org/web/20251104184935/https://deniseridleyjc.com/']
 dennis-levinson:
   wikidata: Q5258646
 diane-b-allen:
@@ -712,7 +873,9 @@ donald-norcross:
   bluesky: norcross.house.gov
   instagram: [donaldnorcross, donald_norcross]
   facebook: DonaldNorcrossNJ
+  threads: donaldnorcross
   youtube: UC7kXK_PyDiOT8YrdP0jYZHw
+  socials_sources: ['https://norcross.house.gov/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Donald_Norcross_official_photo.png/960px-Donald_Norcross_official_photo.png
   photo_source: https://commons.wikimedia.org/wiki/File:Donald_Norcross_official_photo.png
   photo_credit: U.S. House of Representatives
@@ -731,6 +894,11 @@ douglas-h-fisher:
 douglas-j-steinhardt:
   wikidata: Q43866398
   wikipedia: Doug Steinhardt
+  x: DSteinhardtEsq
+  instagram: djsteinhardtesq
+  facebook: DougSteinhardt
+  linkedin: douglas-steinhardt-7b1532b
+  socials_sources: ['https://www.steinhardt4senate.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/9/96/Senator_Doug_Steinhardt_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Senator_Doug_Steinhardt_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -739,6 +907,11 @@ douglas-j-steinhardt:
 ed-rodriguez:
   wikidata: Q136892471
   wikipedia: Ed Rodriguez (New Jersey politician)
+  x: EdRodriguezNJ
+  bluesky: edrodrigueznj.bsky.social
+  instagram: EdRodriguezNJ
+  facebook: '61595831226016'
+  socials_sources: ['https://njdacc.com/lds/ld-20/', 'https://ld-20.com/']
 edward-durr:
   ballotpedia: Edward_R._Durr
   wikidata: Q109408280
@@ -764,6 +937,13 @@ edwin-b-forsythe:
 elba-perez-cinciarelli:
   wikidata: Q97062636
   wikipedia: Elba Perez-Cinciarelli
+eleana-little:
+  x: EleanaLittle
+  instagram: eleanalittle
+  facebook: EleanaLittleNJ
+  threads: eleanalittle
+  youtube: UC9hegxVqGUtc3hEyiAGR7Zg
+  socials_sources: ['https://web.archive.org/web/20250306225955/https://www.littleforjc.com/']
 elease-evans:
   wikidata: Q5354446
   wikipedia: Elease Evans
@@ -773,7 +953,12 @@ eliana-pintor-marin:
   wikidata: Q16734560
   wikipedia: Eliana Pintor Marin
   x: AswPintorMarin
+  instagram: aswepintormarin
   facebook: elianapintormarin
+  socials_sources: ['https://njdacc.com/lds/ld-29/']
+elizabeth-graner:
+  x: GranerElizabeth
+  socials_sources: ['https://web.archive.org/web/20211231141107/https://winld21in21.com/']
 elizabeth-maher-muoio:
   wikidata: Q20880694
   wikipedia: Elizabeth Maher Muoio
@@ -781,6 +966,8 @@ ellen-j-park:
   ballotpedia: Ellen_Park
   wikidata: Q109580732
   wikipedia: Ellen Park
+  facebook: daoriginalellenpark
+  socials_sources: ['https://njdacc.com/lds/ld-37/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/NJDOMVA_Ellen_Park_%28cropped%29.jpg/960px-NJDOMVA_Ellen_Park_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Ellen_Park_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -792,6 +979,10 @@ ellen-karcher:
 emily-b-jabbour:
   wikidata: Q137192517
   wikipedia: Emily Jabbour
+  instagram: emily4hoboken
+  facebook: hobokenemily
+  tiktok: hobokenemily
+  socials_sources: ['https://www.emilyjabbourforhoboken.com/']
 eric-houghtaling:
   ballotpedia: Eric_Houghtaling
   wikidata: Q25197129
@@ -839,6 +1030,11 @@ frank-a-lobiondo:
 frank-catania:
   wikidata: Q62109688
   wikipedia: Frank Catania
+frank-e-gilmore:
+  x: EducationalGil1
+  instagram: frankgilmorejc
+  facebook: Coach.Woo
+  socials_sources: ['https://web.archive.org/web/20251104184923/https://www.gilmoreforwardf.org/']
 frank-j-guarini-jr:
   bioguide_id: G000511
   wikidata: Q1306225
@@ -862,6 +1058,11 @@ frank-r-lautenberg:
   bioguide_id: L000123
   wikidata: Q508752
   wikipedia: Frank Lautenberg
+frank-sadeghi:
+  instagram: commissionerfranksadeghi
+  facebook: '100095346403344'
+  youtube: '@commissionerfranksadeghi'
+  socials_sources: ['https://www.franksadeghi.com/']
 frank-thompson-jr:
   bioguide_id: T000200
   wikidata: Q913444
@@ -878,9 +1079,15 @@ frederick-p-nickles:
 frederick-scalera:
   wikidata: Q5498702
   wikipedia: Frederick Scalera
+fredrick-w-brown:
+  facebook: FredBrown4Sheriff
+  socials_sources: ['https://www.fredbrown4sheriff.com/', 'https://www.hunterdongop.com/officials']
 gabriel-rodriguez:
   wikidata: Q124249722
   wikipedia: Gabe Rodriguez
+  instagram: [asmgabrielrodriguez, gabrielwny]
+  facebook: mr.gabrielrodriguez
+  socials_sources: ['https://njdacc.com/lds/ld-33/', 'https://gabrielandlarryforassembly.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Yvette_Mays_and_Gabe_Rodriguez_%28cropped%29.jpg/960px-Yvette_Mays_and_Gabe_Rodriguez_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Yvette_Mays_and_Gabe_Rodriguez_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -913,7 +1120,10 @@ gary-s-schaer:
   ballotpedia: Gary_Schaer
   wikidata: Q5525888
   wikipedia: Gary Schaer
-  x: GarySchaerNJ
+  x: [GarySchaerNJ, asmgaryschaer]
+  instagram: asmgaryschaer
+  facebook: asmgaryschaer
+  socials_sources: ['https://njdacc.com/lds/ld-36/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Gary_Schaer.jpg/960px-Gary_Schaer.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Gary_Schaer.jpg
   photo_credit: New Jersey National Guard
@@ -980,6 +1190,9 @@ gordon-m-johnson:
   wikidata: Q5585478
   wikipedia: Gordon M. Johnson
   x: GMJohnsonNJ
+  instagram: senator_gordon_johnson
+  facebook: gmjnj
+  socials_sources: ['https://www.njsendems.org/senators/gordon_m_johnson_37th_district_assistant_majority_leader.php']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/%2805-08-2025%29_Gordon_Johnson.jpg/960px-%2805-08-2025%29_Gordon_Johnson.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:(05-08-2025)_Gordon_Johnson.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -1027,6 +1240,8 @@ harry-a-mcenroe:
 heather-simmons:
   wikidata: Q124166790
   wikipedia: Heather Simmons (politician)
+  facebook: AswHeatherSimmons
+  socials_sources: ['https://njdacc.com/lds/ld-3/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_%28cropped%29.jpg/960px-Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_(cropped).jpg
   photo_credit: New Jersey National Guard
@@ -1050,8 +1265,9 @@ herbert-c-conaway-jr:
   wikipedia: Herb Conaway
   x: [RepHerbConaway, herbconaway]
   instagram: repherbconaway
-  facebook: DrConaway
+  facebook: [DrConaway, Repherbconaway]
   threads: repherbconaway
+  socials_sources: ['https://conaway.house.gov/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/8/81/Conaway_Herb_119th_Congress.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Conaway_Herb_119th_Congress.jpg
   photo_credit: Ike Hayman, House Creative Services
@@ -1078,6 +1294,9 @@ jack-collins:
 jack-conners:
   wikidata: Q6111779
   wikipedia: Jack Conners
+jack-degroot:
+  facebook: CommissionerJackDeGroot
+  socials_sources: ['https://www.jackdegrootforcommissioner.com/']
 jack-g-sinagra:
   wikidata: Q6115174
   wikipedia: Jack Sinagra
@@ -1093,6 +1312,11 @@ jacqueline-s-yustein:
 jake-ephros:
   ballotpedia: Jake_Ephros
   wikidata: Q138079444
+  instagram: jake_ephros
+  facebook: '61565043331751'
+  tiktok: jc_jakee
+  youtube: '@JakeforJC'
+  socials_sources: ['https://www.jakeforjc.com/']
 jamel-c-holley:
   ballotpedia: Jamel_Holley
   wikidata: Q16202261
@@ -1125,6 +1349,9 @@ james-j-kennedy:
   wikidata: Q16185415
   wikipedia: James J. Kennedy
   x: asmjimkennedy
+  instagram: asmjameskennedy
+  facebook: assemblymankennedy
+  socials_sources: ['https://njdacc.com/lds/ld-22/']
 james-j-mccullough:
   wikidata: Q6136729
   wikipedia: James J. McCullough
@@ -1137,12 +1364,22 @@ james-j-tedesco-iii:
   photo_crop: [160, 156, 708, 885]
 james-m-davis:
   wikidata: Q131426028
+james-m-gannon:
+  facebook: '806978852760888'
+  socials_sources: ['https://www.gannonforsheriff.com/']
+james-mcdonald-sr:
+  facebook: jimmcdonaldforsheriff
+  socials_sources: ['http://web.archive.org/web/20221104214120/http://www.mcdonaldforsheriff.com/']
 james-s-cafiero:
   wikidata: Q6130846
   wikipedia: James Cafiero
 james-s-solomon:
   wikidata: Q137427286
   wikipedia: James Solomon (politician)
+  x: SolomonforJC
+  instagram: solomonforjc
+  facebook: solomonforjc
+  socials_sources: ['https://solomonforjc.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/James-Solomon-2025-01_%28cropped%29.jpg/960px-James-Solomon-2025-01_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:James-Solomon-2025-01_(cropped).jpg
   photo_credit: DutchTreat
@@ -1157,6 +1394,11 @@ james-w-holzapfel:
 james-zangari:
   wikidata: Q56042459
   wikipedia: James Zangari
+jason-j-sarnoski:
+  x: sarnoski_jason
+  instagram: sarnoski_for_assembly
+  facebook: SarnoskiForNJ
+  socials_sources: ['http://web.archive.org/web/20230519145553/https://www.sarnoskiforassembly.com/']
 jason-odonnell:
   wikidata: Q6163196
   wikipedia: Jason O'Donnell
@@ -1165,6 +1407,8 @@ jay-webber:
   wikidata: Q6167317
   wikipedia: Jay Webber
   x: JayWebberNJ
+  facebook: jaywebbernj
+  socials_sources: ['https://www.jaywebber.org/']
 jean-stanfield:
   ballotpedia: Jean_Stanfield
   wikidata: Q80752741
@@ -1175,6 +1419,9 @@ jeff-chiesa:
   wikidata: Q13420124
   wikipedia: Jeffrey Chiesa
   x: ChiesaNews
+jeff-kuhl:
+  facebook: Commissioner-Jeff-Kuhl-104253845755462
+  socials_sources: ['https://www.hunterdongop.com/officials']
 jefferson-van-drew:
   last_name: Van Drew
   bioguide_id: V000133
@@ -1182,9 +1429,10 @@ jefferson-van-drew:
   wikidata: Q6175202
   wikipedia: Jeff Van Drew
   x: Congressman_JVD
-  instagram: jeffvandrew
-  facebook: CongressmanJVD
+  instagram: [jeffvandrew, vandrewforcongress]
+  facebook: [CongressmanJVD, VanDrewForCongress]
   youtube: UCc5AGO_bQLeiv313Bbr35fg
+  socials_sources: ['https://vandrewforcongress.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Representative_Jeff_Van_Drew.jpg/960px-Representative_Jeff_Van_Drew.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Representative_Jeff_Van_Drew.jpg
   photo_credit: Office of Congressman Jeff Van Drew
@@ -1202,6 +1450,9 @@ jerry-green:
 jerry-walker:
   wikidata: Q62577225
   wikipedia: Jerry Walker (politician)
+  instagram: jerrywalkernj
+  facebook: '61560459240624'
+  socials_sources: ['https://njdacc.com/lds/ld-31/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/a/aa/Veterans_Health_Fair_and_Luncheon_held_in_Jersey_City_Jerry_Walker_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Veterans_Health_Fair_and_Luncheon_held_in_Jersey_City_Jerry_Walker_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -1246,9 +1497,17 @@ joe-danielsen:
   wikidata: Q18392777
   wikipedia: Joseph Danielsen
   x: JoeDanielsen17
+  instagram: joedanielsen17
+  facebook: FriendsofJoeDanielsen
+  socials_sources: ['https://njdacc.com/lds/ld-17/']
 joe-howarth:
   wikidata: Q27915190
   wikipedia: Joe Howarth (politician)
+joel-a-brooks:
+  x: JoelBrooks4JC
+  instagram: joelbrooks4jc
+  facebook: votejoelbrooks
+  socials_sources: ['https://joelforjc.com/', 'https://www.billodeajc.com/teamodea/brooks']
 joel-m-weingarten:
   wikidata: Q6214091
   wikipedia: Joel Weingarten
@@ -1303,6 +1562,9 @@ john-f-mckeon:
   wikidata: Q6232458
   wikipedia: John F. McKeon
   x: JohnFMcKeon
+  instagram: johnfmckeon
+  facebook: JohnFMcKeon
+  socials_sources: ['https://www.njsendems.org/senators/john_f_mckeon_27th_district.php']
 john-h-adler:
   bioguide_id: A000364
   wikidata: Q976160
@@ -1332,6 +1594,10 @@ john-o-bennett:
 john-p-scott:
   wikidata: Q6251699
   wikipedia: John P. Scott
+john-s-hogan:
+  instagram: johnhoganclerk
+  facebook: john.hogan.3194
+  socials_sources: ['https://www.bergencountyclerk.gov/']
 john-s-penn:
   wikidata: Q28018681
   wikipedia: John S. Penn
@@ -1344,6 +1610,10 @@ john-s-wisniewski:
 john-v-azzariti-jr:
   wikidata: Q124254632
   wikipedia: John V. Azzariti
+  x: JohnAzzaritiNJ
+  instagram: azzaritinj
+  facebook: JohnAzzaritiNJ
+  socials_sources: ['https://johnazzariti.com/']
 john-v-kelly:
   wikidata: Q6261663
   wikipedia: John V. Kelly
@@ -1365,6 +1635,13 @@ jon-s-corzine:
   wikidata: Q380570
   wikipedia: Jon Corzine
   x: [JonCorzine_, joncorzine]
+jonathan-chebra:
+  x: jchebra
+  instagram: jonathanchebra
+  socials_sources: ['https://jonathanchebra.com/']
+jonathan-marcellus:
+  facebook: jonathan.marcellus.5
+  socials_sources: ['https://jonathanmarcellus.com/']
 jose-f-sosa:
   wikidata: Q47029782
   wikipedia: José F. Sosa
@@ -1384,6 +1661,9 @@ joseph-a-palaia:
 joseph-azzolina:
   wikidata: Q6281201
   wikipedia: Joseph Azzolina
+joseph-c-bodek:
+  facebook: '61571862938246'
+  socials_sources: ['https://ucnj.org/commissioners/commissionerjoseph-bodek/']
 joseph-charles-jr:
   wikidata: Q6282076
   wikipedia: Joseph Charles
@@ -1395,7 +1675,9 @@ joseph-f-vitale:
   wikidata: Q6287620
   wikipedia: Joe F. Vitale
   x: SenJoeVitale
-  facebook: senatorjoevitale
+  instagram: jvitalenj
+  facebook: [senatorjoevitale, Senator-Joe-Vitale-169053736583944]
+  socials_sources: ['https://www.njsendems.org/senators/joseph_f_vitale_19th_district.php']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/New_Jersey_Department_of_Corrections%E2%80%99_Enhancing_Veterans_Reentry_Services_ceremonial_signing_Joseph_F._Vitale_%28cropped%29.jpg/960px-New_Jersey_Department_of_Corrections%E2%80%99_Enhancing_Veterans_Reentry_Services_ceremonial_signing_Joseph_F._Vitale_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Corrections%E2%80%99_Enhancing_Veterans_Reentry_Services_ceremonial_signing_Joseph_F._Vitale_(cropped).jpg
   photo_credit: New Jersey Department of Veterans Affairs
@@ -1429,7 +1711,9 @@ joseph-p-cryan:
   wikidata: Q6282358
   wikipedia: Joseph Cryan
   x: SenatorJoeCryan
+  instagram: cryanjoseph
   facebook: senatorjoecryan
+  socials_sources: ['https://www.njsendems.org/senators/joseph_p_cryan_20th_district.php']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Joe_Cryan_%28cropped%29.jpg/960px-Joe_Cryan_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Joe_Cryan_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -1440,12 +1724,25 @@ joseph-pennacchio:
   wikidata: Q6286171
   wikipedia: Joseph Pennacchio
   x: joepennacchio
-  facebook: joepennacchionj
+  facebook: [joepennacchionj, senatorjoepennacchio]
+  socials_sources: ['https://www.senatorjoe.com/']
+joseph-quintero:
+  x: joeqesq
+  instagram: joeq4hoboken
+  facebook: JoeQEsq
+  socials_sources: ['https://joequintero.com/', 'https://www.emilyjabbourforhoboken.com/meet-team-emily']
 joseph-r-malone-iii:
   wikidata: Q6286423
   wikipedia: Joseph R. Malone
 joseph-signorello-iii:
   wikidata: Q131675278
+  x: SignorelloForNJ
+  instagram: SignorelloForNJ
+  facebook: [joesig, SignorelloForNJ]
+  threads: signorellofornj
+  tiktok: SignorelloForNJ
+  youtube: '@joesignorello24'
+  socials_sources: ['https://ucnj.org/commissioners/commissioner-joseph-signorello-iii/', 'http://web.archive.org/web/20231003184135/https://signorellofornj.com/', 'http://web.archive.org/web/20230605140602/https://www.sigforsenate.com/']
 joseph-suliga:
   wikidata: Q6287245
   wikipedia: Joseph Suliga
@@ -1464,10 +1761,12 @@ josh-gottheimer:
   ballotpedia: Josh_Gottheimer
   wikidata: Q6288908
   wikipedia: Josh Gottheimer
-  x: RepJoshG
-  instagram: RepJoshG
-  facebook: RepJoshG
+  x: [RepJoshG, josh4jersey]
+  instagram: [RepJoshG, josh4jersey]
+  facebook: [RepJoshG, josh4jersey]
   threads: repjoshg
+  youtube: '@josh4jersey'
+  socials_sources: ['https://josh4jersey.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Josh_Gottheimer_Photo.jpg/960px-Josh_Gottheimer_Photo.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Josh_Gottheimer_Photo.jpg
   photo_credit: Kristie Boyd; U.S. House Office of Photography
@@ -1476,9 +1775,20 @@ josh-gottheimer:
 julio-marenco:
   wikidata: Q124249729
   wikipedia: Julio Marenco
+kathy-hochul:
+  x: govkathyhochul
+  instagram: govkathyhochul
+  facebook: govkathyhochul
+  youtube: UCQJp4eSJgbFroNySGthEiqA
+  socials_sources: ['https://www.governor.ny.gov/']
 katie-brennan:
   wikidata: Q136913888
   wikipedia: Katie Brennan (politician)
+  x: katiebrennan_32
+  instagram: katiebrennanfornj32
+  facebook: KatieBrennanforAssembly
+  tiktok: katie.e.brennan
+  socials_sources: ['https://njdacc.com/lds/ld-32/', 'https://www.katiebrennanfornj.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Katie_Brennan_at_No_Kings_Rally%2C_2025_%28cropped%29.jpg/960px-Katie_Brennan_at_No_Kings_Rally%2C_2025_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Katie_Brennan_at_No_Kings_Rally,_2025_(cropped).jpg
   photo_credit: MustardPizza
@@ -1497,6 +1807,11 @@ kenneth-w-faulkner:
 kenyatta-stewart:
   wikidata: Q136735541
   wikipedia: Kenyatta Stewart
+  x: kenyattastewart
+  instagram: asmkenyattastewart
+  facebook: [AssemblymanKenyattaStewart, kenyatta.stewart.35]
+  tiktok: mrkenyattastewart
+  socials_sources: ['https://njdacc.com/lds/ld-35/', 'https://www.kenyattastewartesq.com/']
 kevin-j-otoole:
   wikidata: Q6396574
   wikipedia: Kevin J. O'Toole
@@ -1511,6 +1826,12 @@ kevin-j-ryan:
 kevin-p-egan:
   wikidata: Q124353025
   wikipedia: Kevin Egan (politician)
+  instagram: asmkevinegan
+  facebook: AssemblymanKevinEgan
+  socials_sources: ['https://njdacc.com/lds/ld-17/']
+kimberly-palmieri-mouded:
+  facebook: Freeholder-Kimberly-Palmieri-Mouded-242659933300933
+  socials_sources: ['https://ucnj.org/commissioners/commissioner-kimberly-palmieri-mouded/']
 kirk-w-conover:
   wikidata: Q16186193
   wikipedia: Kirk W. Conover
@@ -1525,6 +1846,10 @@ kristin-m-corrado:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [212, 0, 748, 935]
+kyle-gornick:
+  instagram: gornickforatlanticcommissioner
+  facebook: '61588002098941'
+  socials_sources: ['https://gornickforcommissioner.com/']
 l-grace-spencer:
   wikidata: Q6456474
   wikipedia: L. Grace Spencer
@@ -1552,6 +1877,10 @@ larry-chatzidakis:
 larry-wainstein:
   wikidata: Q136888293
   wikipedia: Larry Wainstein
+  x: larrywainstein1
+  instagram: larrywainstein
+  facebook: [larry.wainstein.2025, larrywainstein1]
+  socials_sources: ['https://njdacc.com/lds/ld-33/', 'https://gabrielandlarryforassembly.com/']
 latham-tiver:
   wikidata: Q124257420
   wikipedia: Latham Tiver
@@ -1579,12 +1908,19 @@ leonard-t-connors-jr:
 leroy-j-jones-jr:
   wikidata: Q6506431
   wikipedia: LeRoy J. Jones Jr.
+leslie-koppel:
+  instagram: leslie.koppel
+  facebook: FreeholderLeslieKoppel
+  linkedin: leslie-koppel-29347728
+  socials_sources: ['https://mcdonj.org/campaigns/', 'https://mcdonj.org/leslie-koppel/']
 linda-r-greenstein:
   ballotpedia: Linda_Greenstein
   wikidata: Q6551906
   wikipedia: Linda R. Greenstein
   x: SenGreenstein
+  instagram: lindargreenstein
   facebook: SenatorLindaGreenstein
+  socials_sources: ['https://www.njsendems.org/senators/linda_r_greenstein_14th_district_assistant_majority_leader.php']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/a/ac/Linda_R._Greenstein.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Linda_R._Greenstein.jpg
   photo_credit: slgckgc
@@ -1595,19 +1931,34 @@ linda-s-carter:
   wikidata: Q55616884
   wikipedia: Linda S. Carter
   x: ASWCarter
+  instagram: aswlindacarter
+  facebook: aswcarter
+  socials_sources: ['https://njdacc.com/lds/ld-22/']
 linda-stender:
   wikidata: Q6551992
   wikipedia: Linda Stender
+lisa-bender:
+  instagram: elect.lisabender
+  facebook: ElectLisaBender
+  linkedin: lisamermanbender
+  socials_sources: ['https://electlisabender.com/']
 lisa-swain:
   ballotpedia: Lisa_Swain
   wikidata: Q55183417
   wikipedia: Lisa Swain
+  instagram: thereallisaswain
+  facebook: LisaSwainNJ
+  socials_sources: ['https://njdacc.com/lds/ld-38/']
 loretta-weinberg:
   ballotpedia: Loretta_Weinberg
   wikidata: Q6680994
   wikipedia: Loretta Weinberg
   x: SenatorLorettaW
   facebook: senatorlorettaweinberg
+lori-ciesla:
+  x: LoriCiesla
+  facebook: LoriCieslaCommissioner
+  socials_sources: ['https://www.cieslaforcommissioner.com/']
 louis-a-romano:
   wikidata: Q6688086
   wikipedia: Louis Romano
@@ -1616,12 +1967,19 @@ louis-d-greenwald:
   wikidata: Q6687291
   wikipedia: Louis Greenwald
   x: LouGreenwald
+  instagram: lougreenwald
+  facebook: lougreenwald
+  tiktok: lougreenwald
+  socials_sources: ['https://njdacc.com/lds/ld-6/']
 louis-f-kosco:
   wikidata: Q16092824
   wikipedia: Louis F. Kosco
 louis-m-manzo:
   wikidata: Q6687750
   wikipedia: Louis Manzo
+lourdes-m-leon:
+  facebook: CommissionerLourdesLeon
+  socials_sources: ['https://ucnj.org/commissioners/commissioner-lourdes-m-leon/']
 luanne-m-peterpaul:
   ballotpedia: Luanne_Peterpaul
   wikidata: Q123459173
@@ -1643,7 +2001,13 @@ m-teresa-ruiz:
   wikidata: Q7702213
   wikipedia: Teresa Ruiz (politician)
   x: SenMTeresaRuiz
+  instagram: senmteresaruiz
   facebook: mteresaruiznj
+  socials_sources: ['https://www.njsendems.org/senators/m_teresa_ruiz_29th_district_senate_majority_leader.php']
+mamta-singh:
+  instagram: mamta.s.2005
+  facebook: '100089187315050'
+  socials_sources: ['https://web.archive.org/web/20230918072505/https://www.mamtasinghforjc.com/']
 marcia-a-karrow:
   wikidata: Q6757079
   wikipedia: Marcia A. Karrow
@@ -1667,6 +2031,11 @@ marion-crecco:
 marisa-sweeney:
   wikidata: Q136720544
   wikipedia: Marisa Sweeney
+  x: Queen_Sweeeen
+  instagram: queen_sweeen
+  facebook: '61591535567847'
+  tiktok: queen_sweeen
+  socials_sources: ['https://njdacc.com/lds/ld-25/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/0/0d/Marisa_Sweeney_Headshot.png
   photo_source: https://commons.wikimedia.org/wiki/File:Marisa_Sweeney_Headshot.png
   photo_credit: JerseyThroughandThrough
@@ -1678,6 +2047,9 @@ marlene-caride:
 martha-w-bark:
   wikidata: Q6774586
   wikipedia: Martha W. Bark
+mary-j-amoroso:
+  instagram: commissionermaryamoroso
+  socials_sources: ['https://bergencountynj.gov/bergen-county-board-of-commissioners/commissioner-mary-j-amoroso/']
 mary-pat-angelini:
   wikidata: Q6780488
   wikipedia: Mary Pat Angelini
@@ -1715,9 +2087,15 @@ maureen-ogden:
 maureen-rowan:
   wikidata: Q136800656
   wikipedia: Maureen Rowan
+  instagram: [assemblywomanrowan, maureenrowannj]
+  facebook: [AssemblywomanRowan, maureenrowannj]
+  socials_sources: ['https://njdacc.com/lds/ld-2/', 'https://maureenrowannj.org']
 melinda-kane:
   wikidata: Q132156574
   wikipedia: Melinda Kane
+  instagram: aswmelindakane
+  facebook: melinda.h.kane
+  socials_sources: ['https://njdacc.com/lds/ld-6/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/a/ae/%2804-13-2023%29_Melinda_Kane.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:(04-13-2023)_Melinda_Kane.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -1725,6 +2103,9 @@ melinda-kane:
   photo_crop: [32, 0, 600, 750]
 melissa-godesky-rodriguez:
   last_name: Godesky Rodriguez
+melonie-marano:
+  facebook: marano4fh
+  socials_sources: ['https://web.archive.org/web/20200425032351/https://russomarano.com/']
 melvin-cottrell:
   wikidata: Q6813948
   wikipedia: Melvin Cottrell
@@ -1769,6 +2150,13 @@ michael-l-testa-jr:
 michael-patrick-carroll:
   wikidata: Q6833399
   wikipedia: Michael Patrick Carroll
+michael-russo:
+  x: michaelrussonj
+  instagram: dr.michaelrussonj
+  facebook: michaelrussonj
+  tiktok: drmichaelrussonj
+  youtube: '@MichaelRussoHoboken'
+  socials_sources: ['https://russoforhoboken.com/']
 michael-torrissi-jr:
   ballotpedia: Michael_Torrissi_Jr.
   wikidata: Q110513224
@@ -1776,10 +2164,18 @@ michael-torrissi-jr:
 michael-venezia:
   wikidata: Q124286102
   wikipedia: Michael Venezia (politician)
+  x: michaelvenezia
+  instagram: assemblyman_mike
+  facebook: VeneziaforAssembly
+  tiktok: mjv1130
+  socials_sources: ['https://njdacc.com/lds/ld-34/', 'https://www.electmikevenezia.com/']
 michele-matsikoudis:
   ballotpedia: Michele_Matsikoudis
   wikidata: Q110469596
   wikipedia: Michele Matsikoudis
+michele-s-delisfort:
+  facebook: '61555233094841'
+  socials_sources: ['https://ucnj.org/commissioners/commissionerbr-michele-s-delisfort/']
 mike-ferguson:
   bioguide_id: F000443
   wikidata: Q543078
@@ -1789,12 +2185,13 @@ mikie-sherrill:
   ballotpedia: Mikie_Sherrill
   wikidata: Q47087146
   wikipedia: Mikie Sherrill
-  x: [MikieSherrill, RepSherrill]
-  instagram: mikiesherrill
-  facebook: [RepMikieSherrill, MikieSherrillForNewJersey]
+  x: [MikieSherrill, RepSherrill, GovSherrillNJ]
+  instagram: [mikiesherrill, govsherrillnj]
+  facebook: [RepMikieSherrill, MikieSherrillForNewJersey, GovMikieSherrill]
   threads: repsherrill
   youtube: [UCt32kuHrxtXlv2JI5FDn0kg, UCR3vtY_9uTyhWmiF2R8awzg]
   linkedin: mikie-sherrill-6500275a
+  socials_sources: ['https://www.nj.gov/governor/']
   photo_url: https://www.nj.gov/governor/library/official/GovSherrill_hr.jpg
   photo_source: https://www.nj.gov/governor/news/presskits/
   photo_credit: Office of the Governor
@@ -1815,6 +2212,8 @@ mims-hackett-jr:
 mitchelle-drulis:
   wikidata: Q124225151
   wikipedia: Mitchelle Drulis
+  instagram: assemblywomanmitchelledrulis
+  socials_sources: ['https://njdacc.com/lds/ld-16/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/NJDOMVA_Mitchelle_Drulis_%28cropped%29.jpg/960px-NJDOMVA_Mitchelle_Drulis_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Mitchelle_Drulis_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -1823,6 +2222,10 @@ mitchelle-drulis:
 monroe-jay-lustbader:
   wikidata: Q6902222
   wikipedia: Monroe Jay Lustbader
+nakia-white-barr:
+  instagram: nakiaformercercounty
+  facebook: '61583749709931'
+  socials_sources: ['https://sites.google.com/view/nakiaformercercounty']
 nancy-f-munoz:
   ballotpedia: Nancy_Munoz
   wikidata: Q6962863
@@ -1842,8 +2245,9 @@ nellie-pou:
   wikidata: Q6990132
   wikipedia: Nellie Pou
   x: [RepNellie, NelliePou]
-  instagram: RepNellie
-  facebook: [congresswomannelliepou, senatorpou]
+  instagram: [RepNellie, nelliepounj]
+  facebook: [congresswomannelliepou, senatorpou, senatornelliepou]
+  socials_sources: ['https://nelliepoufornewjersey.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Representative_Nellie_Pou_Official_Portrait.jpg/960px-Representative_Nellie_Pou_Official_Portrait.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Representative_Nellie_Pou_Official_Portrait.jpg
   photo_credit: Ike Hayman, House Creative Services
@@ -1880,8 +2284,11 @@ nicholas-p-scutari:
   ballotpedia: Nicholas_Scutari
   wikidata: Q7026187
   wikipedia: Nicholas Scutari
-  x: SenatorScutari
+  x: [SenatorScutari, SenPresScutari]
+  instagram: senscutari
   facebook: senscutari
+  linkedin: nicholas-scutari-1244269b
+  socials_sources: ['https://www.njsendems.org/senators/nicholas_p_scutari.php']
 nicholas-r-felice:
   wikidata: Q16090489
   wikipedia: Nicholas Felice
@@ -1910,6 +2317,10 @@ owen-henry:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [104, 1, 856, 1070]
+pam-johnson:
+  instagram: pamjohnson4jc
+  facebook: PamJohnsonForJerseyCity
+  socials_sources: ['https://www.billodeajc.com/teamodea/johnson']
 parker-space:
   ballotpedia: Parker_Space
   wikidata: Q16201358
@@ -1931,7 +2342,9 @@ patrick-j-diegnan-jr:
   wikidata: Q7146796
   wikipedia: Patrick J. Diegnan
   x: PatrickDiegnan
-  facebook: pdiegnan
+  instagram: patrickdiegnan
+  facebook: [pdiegnan, '100076029854847']
+  socials_sources: ['https://www.njsendems.org/senators/patrick_j_diegnan_jr_18th_district.php']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Patrick_Diegnan_%28cropped%29.jpg/960px-Patrick_Diegnan_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Patrick_Diegnan_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -1967,6 +2380,12 @@ paul-kanitra:
 paul-kramer:
   wikidata: Q7151854
   wikipedia: Paul Kramer
+paul-presinzano:
+  x: presinzano4hob1
+  instagram: presinzano4hoboken
+  facebook: Presinzano4Hob1
+  youtube: UCEH2nZRAw0SXcaxpvL-U8qw
+  socials_sources: ['https://www.presinzano4hoboken.com/']
 paul-r-damato:
   wikidata: Q124332548
   wikipedia: Paul R. D'Amato
@@ -1980,6 +2399,9 @@ peter-a-inverso:
 peter-c-eagler:
   wikidata: Q7173126
   wikipedia: Peter C. Eagler
+peter-corvelli:
+  facebook: SheriffPeterCorvelli
+  socials_sources: ['https://ucnj.org/sheriff/about-the-sheriff/']
 peter-h-b-frelinghuysen-jr:
   bioguide_id: F000371
   wikidata: Q612300
@@ -1997,6 +2419,11 @@ peter-w-rodino-jr:
   bioguide_id: R000374
   wikidata: Q2078864
   wikipedia: Peter W. Rodino
+phil-cohen:
+  x: PhilipHCohen
+  instagram: philiphcohen
+  facebook: Philcohenforcouncil
+  socials_sources: ['https://www.philcohen.org/']
 philip-e-haines:
   wikidata: Q7181951
   wikipedia: Phil Haines
@@ -2015,7 +2442,10 @@ raj-mukherji:
   wikipedia: Raj Mukherji
   x: RajMukherji
   instagram: rajmukherji
+  facebook: mukherji
   threads: rajmukherji
+  linkedin: rajmukherji
+  socials_sources: ['https://www.njsendems.org/senators/raj_mukherji_32nd_district.php']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/5/5e/Ceremonial_check_presentation_at_Jersey_City_Armory_Raj_Mukherji_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Ceremonial_check_presentation_at_Jersey_City_Armory_Raj_Mukherji_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -2036,6 +2466,10 @@ ravi-s-bhalla:
   wikidata: Q42839309
   wikipedia: Ravinder Bhalla
   x: RaviBhalla
+  instagram: asmravibhalla
+  facebook: RaviBhallaHoboken
+  tiktok: ravibhallanj
+  socials_sources: ['https://njdacc.com/lds/ld-32/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/12.19.17RaviBhallaByLuigiNovi1.jpg/960px-12.19.17RaviBhallaByLuigiNovi1.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:12.19.17RaviBhallaByLuigiNovi1.jpg
   photo_credit: Luigi Novi
@@ -2062,6 +2496,10 @@ rebecca-bennett:
   photo_credit: Office of Senator Andy Kim
   photo_license: public domain
   photo_crop: [2, 0, 244, 305]
+rebecca-l-williams:
+  instagram: rebelwill7
+  facebook: rebeccarebelwill
+  socials_sources: ['https://ucnj.org/commissioners/rebecca-williams/']
 reed-gusciora:
   ballotpedia: Reed_Gusciora
   wikidata: Q2136473
@@ -2084,6 +2522,9 @@ richard-h-bagger:
   wikidata: Q7323904
   wikipedia: Richard Bagger
   linkedin: richbagger
+richard-healey:
+  facebook: electrichardhealey
+  socials_sources: ['https://healeyforcommissioner.com/']
 richard-j-codey:
   ballotpedia: Richard_Codey
   wikidata: Q880166
@@ -2104,9 +2545,12 @@ rob-menendez:
   wikidata: Q115137457
   wikipedia: Rob Menendez
   x: [RepMenendez, RobMenendez4NJ]
-  bluesky: menendez.house.gov
-  instagram: repmenendez
-  facebook: repmenendez
+  bluesky: [menendez.house.gov, robmenendez.com]
+  instagram: [repmenendez, robmenendez4nj]
+  facebook: [repmenendez, RobMenendez4NJ]
+  threads: robmenendez4nj
+  youtube: '@RepMenendez'
+  socials_sources: ['https://menendez.house.gov/', 'https://www.robmenendez.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/3/31/Rep._Rob_Menendez_Jr._-_118th_Congress.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Rep._Rob_Menendez_Jr._-_118th_Congress.jpg
   photo_credit: U.S. House of Representatives
@@ -2150,6 +2594,9 @@ robert-j-karabinchak:
   wikidata: Q25999484
   wikipedia: Robert Karabinchak
   x: RKarabinchak
+  instagram: robkarabinchak
+  facebook: robkarabinchak
+  socials_sources: ['https://njdacc.com/lds/ld-18/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/2025_NJ_Veterans_Memorial_Home_Menlo_Park_Volunteer_Appreciation_Luncheon_-_Robert_Karabinchak_%28cropped%29.jpg/960px-2025_NJ_Veterans_Memorial_Home_Menlo_Park_Volunteer_Appreciation_Luncheon_-_Robert_Karabinchak_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:2025_NJ_Veterans_Memorial_Home_Menlo_Park_Volunteer_Appreciation_Luncheon_-_Robert_Karabinchak_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -2192,6 +2639,9 @@ robert-w-singer:
   wikipedia: Robert Singer (American politician)
   x: bobsingernj
   facebook: bobsingernj
+rodney-devore:
+  facebook: '61557229967939'
+  socials_sources: ['https://www.pcdems.com/teamed']
 rodney-p-frelinghuysen:
   bioguide_id: F000372
   wikidata: Q338190
@@ -2199,6 +2649,15 @@ rodney-p-frelinghuysen:
   instagram: usreprodney
   facebook: rfrelinghuysen
   youtube: UCePp5KwEKTtu3GM6gkVIkmg
+rolando-r-lavarro-jr:
+  x: RLavarro
+  instagram: rlavarro
+  facebook: rolandolavarrojr
+  socials_sources: ['https://web.archive.org/web/20250109030357/https://www.lavarroforjc.com/']
+ron-bautista:
+  x: RonBautistaNJ
+  instagram: ronbautistanj
+  socials_sources: ['https://ronbautistanj.com/']
 ronald-l-rice:
   ballotpedia: Ronald_Rice
   wikidata: Q7365222
@@ -2211,6 +2670,12 @@ ronald-s-dancer:
 rosaura-bagolie:
   wikidata: Q124228428
   wikipedia: Rosy Bagolie
+  x: rosybagolie
+  instagram: [aswrosybagolie, rosybagolie]
+  facebook: [AswRosyBagolie, '100080118055154']
+  tiktok: rosybagolie
+  youtube: '@RosyBagolie'
+  socials_sources: ['https://njdacc.com/lds/ld-27/', 'https://rosybagolie.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/NJDOMVA_Rosy_Bagolie_%28cropped%29.jpg/960px-NJDOMVA_Rosy_Bagolie_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Rosy_Bagolie_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -2224,6 +2689,8 @@ roy-freiman:
   wikidata: Q47451034
   wikipedia: Roy Freiman
   x: AsmRoyFreiman
+  instagram: freimanforassembly
+  socials_sources: ['https://njdacc.com/lds/ld-16/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Roy_Freiman_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Roy_Freiman_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Roy_Freiman_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -2232,6 +2699,10 @@ roy-freiman:
 ruben-ramos-jr:
   wikidata: Q7375976
   wikipedia: Ruben Ramos (politician)
+  x: RubenRamosJr
+  instagram: [ramos4hoboken, rubenjr1973]
+  facebook: ramos4hoboken
+  socials_sources: ['https://www.ramos4hoboken.com/']
 rush-holt:
   bioguide_id: H001032
   wikidata: Q528359
@@ -2263,6 +2734,15 @@ sandra-b-cunningham:
 sandra-love:
   wikidata: Q7416684
   wikipedia: Sandra Love
+sara-sooy:
+  x: SaraSooyNJ
+  bluesky: sarasooynj.bsky.social
+  instagram: sarasooynj
+  facebook: sarasooynj
+  threads: sarasooynj
+  tiktok: sarasooynj
+  youtube: '@SaraSooyNJ'
+  socials_sources: ['https://sarasooy.com/', 'https://web.archive.org/web/20260107125049/https://sarasooyforcongress.com/']
 scott-garrett:
   bioguide_id: G000548
   ballotpedia: Scott_Garrett
@@ -2284,6 +2764,11 @@ sean-connors:
 sean-f-dalton:
   wikidata: Q7440981
   wikipedia: Sean F. Dalton
+sean-riggin:
+  instagram: rigginforsheriff
+  facebook: '61587219233432'
+  linkedin: sean-riggin-95352735
+  socials_sources: ['https://www.rigginforsheriff.com/']
 sean-t-kean:
   ballotpedia: Sean_Kean
   wikidata: Q7441471
@@ -2298,21 +2783,38 @@ shama-a-haider:
   ballotpedia: Shama_Haider
   wikidata: Q109454121
   wikipedia: Shama Haider
+  facebook: shamabibi
+  socials_sources: ['https://njdacc.com/lds/ld-37/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/NJDOMVA_Shama_Haider_%28cropped%29.jpg/960px-NJDOMVA_Shama_Haider_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJDOMVA_Shama_Haider_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 55, 960, 1200]
+shanel-y-robinson:
+  x: Shanel4Congress
+  instagram: shanel4congress
+  facebook: '61583496398955'
+  socials_sources: ['https://web.archive.org/web/20261103124822/https://shanel4congress.com/']
 shanique-speight:
   ballotpedia: Shanique_Speight
   wikidata: Q47451446
   wikipedia: Shanique Speight
   x: Speight4NJ
+  instagram: shanique_speight
+  facebook: shaniquespeight4nj
+  tiktok: shaniquespeight
+  socials_sources: ['https://njdacc.com/lds/ld-29/']
+sharon-ashe-nadrowski:
+  instagram: sharonforbayonne
+  facebook: '61586652981965'
+  socials_sources: ['https://www.sharonforbayonne.com/']
 sharpe-james:
   wikidata: Q7490387
   wikipedia: Sharpe James
 shaun-c-van-doren:
   last_name: Van Doren
+  facebook: CommissionerVanDoren
+  socials_sources: ['https://www.hunterdongop.com/officials']
 shavonda-e-sumter:
   ballotpedia: Shavonda_Sumter
   wikidata: Q7491121
@@ -2326,7 +2828,9 @@ shirley-k-turner:
   wikidata: Q7498870
   wikipedia: Shirley Turner
   x: NJSenTurner
+  instagram: njsenturner
   facebook: NJSenatorTurner
+  socials_sources: ['https://www.njsendems.org/senators/shirley_k_turner_15th_district_senate_president_pro_tempore.php']
 shirley-u-emehelu:
   wikidata: Q141591320
   wikipedia: Shirley Emehelu
@@ -2338,6 +2842,9 @@ shirley-u-emehelu:
 silverio-a-vega:
   wikidata: Q7516710
   wikipedia: Silverio Vega
+stanley-j-neron:
+  facebook: ucnj.neron
+  socials_sources: ['https://ucnj.org/commissioners/commissioner-stan-j-neron/']
 stephanie-r-bush:
   wikidata: Q62082751
   wikipedia: Stephanie R. Bush
@@ -2358,6 +2865,9 @@ sterley-s-stanley:
   ballotpedia: Sterley_Stanley
   wikidata: Q106705009
   wikipedia: Sterley Stanley
+  instagram: asmsterleystanley
+  facebook: AssemblymanSterleyStanley
+  socials_sources: ['https://njdacc.com/lds/ld-18/']
 steve-corodemus:
   wikidata: Q7612272
   wikipedia: Steve Corodemus
@@ -2375,14 +2885,26 @@ steven-v-oroho:
   wikipedia: Steve Oroho
   x: stevenoroho
   facebook: steveoroho
+susan-soloway:
+  facebook: CommissionerSueSoloway
+  socials_sources: ['https://www.hunterdongop.com/officials']
 tennille-r-mccoy:
   wikidata: Q124225195
   wikipedia: Tennille McCoy
+  x: aswmccoy
+  instagram: aswtennillermccoy
+  facebook: aswtennillermccoy
+  tiktok: aswtennillermccoy
+  socials_sources: ['https://njdacc.com/lds/ld-14/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/NJ_Assemblymember_Tennille_McCoy_2024_%28cropped%29.jpg/960px-NJ_Assemblymember_Tennille_McCoy_2024_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJ_Assemblymember_Tennille_McCoy_2024_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 61, 960, 1200]
+thomas-adamo:
+  instagram: thomasadamoforsheriff
+  facebook: adamoforsheriff
+  socials_sources: ['https://www.adamoforsheriff.com/']
 thomas-c-foley:
   wikidata: Q133270204
   wikipedia: Tom Foley (New Jersey politician)
@@ -2400,9 +2922,11 @@ thomas-h-kean-jr:
   ballotpedia: Thomas_Kean_Jr.
   wikidata: Q7791445
   wikipedia: Thomas Kean Jr.
-  x: [CongressmanKean, tomkean]
-  instagram: congressmankean
-  facebook: [CongressmanKean, tomkeanjr]
+  x: [CongressmanKean, tomkean, keanforcongress]
+  instagram: [congressmankean, tomkean]
+  facebook: [CongressmanKean, tomkeanjr, TomKeanPolitical, KeanForCongress]
+  youtube: '@congressmankean'
+  socials_sources: ['https://kean.house.gov/', 'https://tomkean.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Rep._Tom_Kean_official_photo%2C_118th_Congress_%28cropped%29.jpg/960px-Rep._Tom_Kean_official_photo%2C_118th_Congress_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Rep._Tom_Kean_official_photo,_118th_Congress_(cropped).jpg
   photo_credit: Office of Congressman Tom Kean
@@ -2420,6 +2944,18 @@ thomas-p-giblin:
   ballotpedia: Thomas_Giblin
   wikidata: Q7792929
   wikipedia: Thomas P. Giblin
+thomas-zuppa-jr:
+  x: TomZuppaJC
+  instagram: [tomzuppajc, zuppaforjc]
+  facebook: ZuppaforWardC
+  socials_sources: ['https://web.archive.org/web/20260718025026/https://votezuppa.com/', 'https://www.billodeajc.com/teamodea/zuppa']
+tiffanie-fisher:
+  x: Tiffanie_Fisher
+  instagram: tiffanieforhoboken
+  facebook: [TiffanieForHoboken, '1621682544760602']
+  youtube: '@tiffanieforhoboken'
+  linkedin: tiffaniefisher
+  socials_sources: ['https://www.hobokennj.gov/government/city_council/members/tiffanie_fisher.php', 'https://www.tiffanieforhoboken.com/', 'https://www.hoboken2ndward.com/']
 tim-eustace:
   wikidata: Q7803474
   wikipedia: Tim Eustace
@@ -2449,7 +2985,10 @@ troy-singleton:
   wikidata: Q7846954
   wikipedia: Troy Singleton
   x: Troy4NJ7
+  instagram: realtroysingletonnj
   facebook: officialtroysingleton
+  linkedin: troy-singleton-8a75b5140
+  socials_sources: ['https://www.njsendems.org/senators/troy_singleton_7th_district_majority_caucus_chair.php']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Troy_Singleton.jpg/960px-Troy_Singleton.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Troy_Singleton.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -2468,6 +3007,10 @@ verlina-reynolds-jackson:
   wikidata: Q48444389
   wikipedia: Verlina Reynolds-Jackson
   x: ASWReyJackson
+  instagram: aswreynoldsjackson
+  facebook: AssemblywomanVerlinaReynoldsJackson
+  linkedin: assemblywoman-verlina-reynolds-jackson-9863a234
+  socials_sources: ['https://njdacc.com/lds/ld-15/', 'https://www.aswreynoldsjackson.com/']
 victoria-a-flynn:
   ballotpedia: Victoria_Flynn
   wikidata: Q109649143
@@ -2477,7 +3020,9 @@ vin-gopal:
   wikidata: Q43906368
   wikipedia: Vin Gopal
   x: vingopal
+  instagram: vin.gopal
   facebook: senatorgopal
+  socials_sources: ['https://www.njsendems.org/senators/vin_gopal_11th_district_majority_whip.php']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Vin_Gopal.jpg/960px-Vin_Gopal.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:Vin_Gopal.jpg
   photo_credit: Mackintoshw
@@ -2490,6 +3035,10 @@ vincent-j-polistina:
 vincent-m-kearney:
   wikidata: Q136721410
   wikipedia: Vincent Kearney (politician)
+  instagram: kearneyforassembly
+  facebook: kearneyforassembly
+  tiktok: vnkearney
+  socials_sources: ['https://njdacc.com/lds/ld-21/', 'https://kearneyforassembly.com/']
 vincent-mazzeo:
   ballotpedia: Vincent_Mazzeo
   wikidata: Q16732200
@@ -2513,6 +3062,9 @@ wayne-p-deangelo:
   wikidata: Q7976176
   wikipedia: Wayne DeAngelo
   x: DeAngeloLD14
+  instagram: asmwdeangelo
+  facebook: '100058188247042'
+  socials_sources: ['https://njdacc.com/lds/ld-14/', 'https://www.waynedeangelo.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/NJ_Assemblymember_Wayne_DeAngelo_2024_%28cropped%29.jpg/960px-NJ_Assemblymember_Wayne_DeAngelo_2024_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:NJ_Assemblymember_Wayne_DeAngelo_2024_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -2530,6 +3082,9 @@ william-b-sampson-iv:
   ballotpedia: William_Sampson
   wikidata: Q110552309
   wikipedia: William Sampson (politician)
+  instagram: assemblyman_sampson
+  facebook: '61586965580750'
+  socials_sources: ['https://njdacc.com/lds/ld-31/']
 william-b-widnall:
   bioguide_id: W000445
   wikidata: Q2577938
@@ -2545,6 +3100,10 @@ william-f-moen-jr:
   wikidata: Q82094298
   wikipedia: Bill Moen
   x: BillMoen
+  instagram: billmoen
+  facebook: BillMoenNJ
+  tiktok: billmoennj
+  socials_sources: ['https://njdacc.com/lds/ld-5/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Bill_Moen_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Bill_Moen_%28cropped%29.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Bill_Moen_(cropped).jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -2564,13 +3123,18 @@ william-l-gormley:
 william-odea:
   ballotpedia: William_O’Dea
   wikidata: Q8016236
-  x: WilliamBillOdea
-  facebook: FreeholderBillODea
+  x: [WilliamBillOdea, billodeajc]
+  instagram: billodeajc
+  facebook: [FreeholderBillODea, BillODeaforJC]
+  socials_sources: ['https://www.billodeajc.com/']
 william-w-spearman:
   ballotpedia: William_Spearman
   wikidata: Q55356944
   wikipedia: William Spearman
   x: AsmBillSpearman
+  instagram: asmbillspearman
+  facebook: AsmBillSpearman
+  socials_sources: ['https://njdacc.com/lds/ld-5/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/William_Spearman.jpg/960px-William_Spearman.jpg
   photo_source: https://commons.wikimedia.org/wiki/File:William_Spearman.jpg
   photo_credit: New Jersey Department of Military and Veterans Affairs
@@ -2595,13 +3159,17 @@ yvonne-lopez:
   photo_credit: New Jersey Department of Military and Veterans Affairs
   photo_license: public domain
   photo_crop: [0, 80, 600, 750]
+zachary-t-rich:
+  facebook: ZachRichforFreeholder
+  socials_sources: ['https://www.hunterdongop.com/officials']
 zack-mullock:
   wikidata: Q131752057
   wikipedia: Zack Mullock
   x: ZMullock
-  instagram: zackmullock
+  instagram: [zackmullock, zmullock]
   facebook: MullockforCongress
   linkedin: zack-mullock-a96b8790
+  socials_sources: ['https://mullockforcongress.com/']
   photo_url: https://upload.wikimedia.org/wikipedia/commons/4/4c/New_Jersey_House_Democrats_Nov_2026_%28Mullock-cropped%29.jpeg
   photo_source: https://commons.wikimedia.org/wiki/File:New_Jersey_House_Democrats_Nov_2026_(Mullock-cropped).jpeg
   photo_credit: Office of Congresswoman Nellie Pou

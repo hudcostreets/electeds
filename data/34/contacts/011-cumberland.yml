@@ -1,0 +1,83 @@
+checked: 2027-01-02
+sources:
+- https://www.cumberlandcountynj.gov/commissioners
+- https://www.cumberlandcountynj.gov/filestorage/22641/24559/2026_Cumberland_County_Directory.pdf
+notes: |-
+  The county's site has no pages yet for the commissioners who took office in Dec 2026 and Jan 2027 (Albert Jones, Joseph Pepitone, Ronald J. Franceschini Jr., LaRae H. Smith), and its 2026 directory predates them, so they have no entries here. The directory gives the Clerk to the Board's email on a misspelled domain (`cumbelandcountynj.gov`), so it's left out.
+contacts:
+- office: 34011-commissioner
+  web: https://www.cumberlandcountynj.gov/commissioners
+  form: https://www.cumberlandcountynj.gov/contact-commissioners
+  locations:
+  - label: Administrator/Clerk to the Board of County Commissioners
+    address: 164 W. Broad Street, Bridgeton, NJ 08302
+    phone: (856) 453-2125
+    fax: (856) 451-8243
+  sources:
+  - https://www.cumberlandcountynj.gov/contact-commissioners
+  - https://www.cumberlandcountynj.gov/filestorage/22641/24559/2026_Cumberland_County_Directory.pdf
+- office: 34011-commissioner
+  person: john-capizola-jr
+  web: https://www.cumberlandcountynj.gov/john-capizola
+  email: johnca@cumberlandcountynj.gov
+  form: https://www.cumberlandcountynj.gov/contact-capizola
+  sources:
+  - https://www.cumberlandcountynj.gov/john-capizola
+  - https://www.cumberlandcountynj.gov/contact-capizola
+  - https://www.cumberlandcountynj.gov/filestorage/22641/24559/2026_Cumberland_County_Directory.pdf
+- office: 34011-commissioner
+  person: antonio-romero
+  web: https://www.cumberlandcountynj.gov/antonio-romero
+  email: antonioro@cumberlandcountynj.gov
+  form: https://www.cumberlandcountynj.gov/contact-romero
+  sources:
+  - https://www.cumberlandcountynj.gov/antonio-romero
+  - https://www.cumberlandcountynj.gov/contact-romero
+  - https://www.cumberlandcountynj.gov/filestorage/22641/24559/2026_Cumberland_County_Directory.pdf
+- office: 34011-commissioner
+  person: yolanda-garcia-balicki
+  web: https://www.cumberlandcountynj.gov/yolanda-balicki
+  email: yolandaga@cumberlandcountynj.gov
+  form: https://www.cumberlandcountynj.gov/contact-balicki
+  sources:
+  - https://www.cumberlandcountynj.gov/yolanda-balicki
+  - https://www.cumberlandcountynj.gov/contact-balicki
+  - https://www.cumberlandcountynj.gov/filestorage/22641/24559/2026_Cumberland_County_Directory.pdf
+- office: 34011-clerk
+  person: celeste-m-riley
+  web: https://www.ccclerknj.com/  # the office's site, as the county directory gives it; it refuses automated requests
+  email: celesteri@cumberlandcountynj.gov
+  locations:
+  - label: County Clerk's Office
+    address: Cumberland County Courthouse, 60 W. Broad Street, Bridgeton, NJ 08302
+    phone: (856) 453-4860
+    fax: (856) 455-1410
+  - label: Cumberland County Store
+    address: Cumberland Mall, 3849 S. Delsea Drive, Unit B18, Vineland, NJ 08360
+    phone: (856) 453-4870
+  sources:
+  - https://www.cumberlandcountynj.gov/filestorage/22641/24559/2026_Cumberland_County_Directory.pdf
+- office: 34011-sheriff
+  person: robert-a-austino  # the county's site has no sheriff's page; the office's address and numbers are from the 2026 directory, which names his predecessor
+  locations:
+  - label: Sheriff's Office
+    address: 220 N. Laurel Street, Bridgeton, NJ 08302
+    phone: (856) 451-4449
+    fax: (856) 453-1902
+  sources:
+  - https://www.cumberlandcountynj.gov/filestorage/22641/24559/2026_Cumberland_County_Directory.pdf
+- office: 34011-surrogate
+  person: rudolph-a-luisi
+  web: https://www.cumberlandcountynj.gov/surrogate
+  email: skiplu@cumberlandcountynj.gov
+  locations:
+  - label: Surrogate Court, Bridgeton
+    address: Cumberland County Court House, 60 W. Broad Street, Suite A-111, Bridgeton, NJ 08302
+    phone: (856) 453-4800
+    fax: (856) 451-7356
+  - label: Surrogate Office, Vineland
+    address: 2745 S Delsea Dr, Vineland, NJ 08360
+    phone: (856) 453-4808
+  sources:
+  - https://www.cumberlandcountynj.gov/surrogate
+  - https://www.cumberlandcountynj.gov/filestorage/22641/24559/2026_Cumberland_County_Directory.pdf

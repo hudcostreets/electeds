@@ -16,7 +16,7 @@ sources:
 notes: |-
   2026 (Clarity, updated 11/16/2026): Gattinelli 69,380, Jefferson 69,205 and Weng 67,800 (D) re-elected over Republicans McCormick 46,541, Falcone 45,507 and Cartier 44,526; board stays 5D-2R. No sheriff race in 2026: Morina (D) beat incumbent Republican Jonathan Sammons in Nov 2024, 79,465 to 78,896; term ends 2027. Jan 2, 2026 reorganization minutes: DiMarco Director, Jefferson Deputy Director; DiMarco (re-elected) and Bianco sworn in. Nov 2025: DiMarco and Bianco beat Byron Driscoll and Sammons; Bianco took the seat of Denice DiCarlo, who resigned 2025-07-03. Wikipedia still lists DiCarlo (stale).
 
-  Pending (at-large, Frank J. DiMarco): On 2026-11-30 Gov. Sherrill nominated DiMarco to replace retiring County Clerk Jim Hogan; Senate confirmation not done as of 2026-12-04 (Inquirer). If confirmed he vacates his commissioner seat; per County Administrator Steve Sweeney, Jefferson would become Director and Weng Deputy Director, the board has 30 days to appoint a replacement, and the seat is up in Nov 2027.
+  DiMarco's seat (at-large): On 2026-11-30 Gov. Sherrill nominated DiMarco to replace retiring County Clerk Jim Hogan; the Senate confirmed him 2026-12-18, and by 2027-01-02 the county's site gave him as clerk and listed six commissioners without him. Vacating his seat: per County Administrator Steve Sweeney, Jefferson would become Director and Weng Deputy Director, the board has 30 days to appoint a replacement, and the seat is up in Nov 2027.
 
   Past prosecutors (researched 2026-12-30): 1864–1879 from the Senate Journals in the State Library's DSpace (none of 1869 is online, so that reappointment's dates are inferred from the 1874 one's); 1879–1923 from the Legislative Manuals of 1882–1922, which list each county's prosecutor and the year the term runs out (starts are five years before, the term the 1844 Constitution set); nominations and confirmations from the Senate Journals (1923, 1944 on) and the Legislature's nominations data (1996 on); acting prosecutors from Attorney General releases. Starts are Senate confirmations where no swearing-in date was found. Missing: before 1864 (Prowell's History of Camden County says Thomas P. Carpenter was appointed prosecutor of the pleas on October 26, 1838); 1929–1944 (the Senate Journals of 1927–43 aren't online; Lynwood Lord held the office until 1944); 1959–1965 (Guy Lee Jr.'s leaving and Alvin E. Granite's first appointment; no Senate Journal of 1960 is online); and February–May 2002, when the Attorney General superseded the office after Andrew N. Yurick's term ran out.
 offices:
@@ -31,6 +31,11 @@ offices:
   - name: Frank J. DiMarco
     seat: at-large
     party: D
+    end: 2027-01-02
+    sources:
+    - https://www.gloucestercountynj.gov/164/Commissioners
+    - https://newjerseyglobe.com/legislature/174126/
+    notes: Left the board to become county clerk (confirmed 2026-12-18). The end is the day the county's site was seen without him, a bound; the day he took the clerk's oath hasn't been reported.
     roles:
     - role: director
       end: 2027-01-01
@@ -76,6 +81,16 @@ offices:
     - https://newjerseyglobe.com/legislature/174126/
     - https://newjerseyglobe.com/local/hogan-still-mulling-re-election-bid-in-gloucester/
     notes: First elected Nov 1997, as a Republican; a Democrat since 2002. Retired 2026-11-30. Start is the statutory date (N.J.S.A. 40A:9-63.1). Deputy Clerk Heather L. Pool acted from 2026-12-01. The Senate confirmed Commissioner Director Frank J. DiMarco as clerk on 2026-12-18; his swearing-in has not been reported.
+  - name: Frank J. DiMarco
+    party: D
+    appointed_by: 34-governor
+    confirmed: 2026-12-18
+    observed: 2027-01-02
+    basis: official
+    sources:
+    - https://www.gloucestercountynj.gov/1128/Frank-J-DiMarco
+    - https://newjerseyglobe.com/local/dimarco-slated-to-become-new-gloucester-county-clerk/
+    notes: Appointed to the vacancy until a successor is elected. The county's site gives him as clerk by 2027-01-02; the day he was sworn in hasn't been reported. He had been Commissioner Director until 2027-01-01.
 - id: 34015-surrogate
   type: county_surrogate
   name: Gloucester County Surrogate

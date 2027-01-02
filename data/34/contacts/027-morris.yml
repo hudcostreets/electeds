@@ -1,0 +1,87 @@
+checked: 2027-01-02
+sources:
+- https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners
+contacts:
+
+# Morris County: the county's pages still show the 2026 board, so Commissioner Christopher "Chris" Russo, sworn in on 2027-01-01, has no page or email there yet.
+
+- office: 34027-commissioner
+  web: https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners
+  locations:
+  - label: Clerk of the Board
+    address: Morris County Administration & Records Building, P.O. Box 900, Morristown, NJ 07963-0900
+    phone: (973) 285-6010
+    fax: (973) 539-6466
+- office: 34027-commissioner
+  person: stephen-h-shaw
+  web: https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners/Stephen-H.-Shaw
+  email: StephenS@co.morris.nj.us
+  sources:
+  - https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners
+  - https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners/Stephen-H.-Shaw
+- office: 34027-commissioner
+  person: john-krickus
+  web: https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners/John-Krickus
+  email: JohnK@co.morris.nj.us
+  sources:
+  - https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners
+  - https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners/John-Krickus
+- office: 34027-commissioner
+  person: douglas-r-cabana
+  web: https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners/Douglas-R.-Cabana
+  email: DouglasC@co.morris.nj.us
+  sources:
+  - https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners
+  - https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners/Douglas-R.-Cabana
+- office: 34027-commissioner
+  person: thomas-j-mastrangelo
+  web: https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners/Thomas-J.-Mastrangelo
+  email: ThomasM@co.morris.nj.us
+  sources:
+  - https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners
+  - https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners/Thomas-J.-Mastrangelo
+- office: 34027-commissioner
+  person: christine-myers
+  web: https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners/Christine-Myers
+  email: ChristineM@co.morris.nj.us
+  sources:
+  - https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners
+  - https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners/Christine-Myers
+- office: 34027-commissioner
+  person: deborah-smith
+  web: https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners/Deborah-Smith
+  email: DeborahS@co.morris.nj.us
+  sources:
+  - https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners
+  - https://www.morriscountynj.gov/Departments/Board-of-County-Commissioners/Deborah-Smith
+- office: 34027-clerk
+  person: ann-f-grossi
+  web: https://www.morriscountynj.gov/Departments/County-Clerk
+  email: ccemail@co.morris.nj.us  # the County Clerk's office's
+  locations:
+  - label: Hall of Records Administration Building
+    address: 10 Court Street, P.O. Box 315, Morristown, NJ 07963-0315
+    phone: (973) 285-6120
+  sources:
+  - https://www.morriscountynj.gov/Departments/County-Clerk
+- office: 34027-sheriff
+  person: james-m-gannon
+  web: https://www.morriscountynj.gov/Departments/Sheriff
+  locations:
+  - label: Morris County Courthouse
+    address: 56 Washington Street, Morristown, NJ 07960
+    phone: (973) 285-6600
+  sources:
+  - https://www.morriscountynj.gov/Departments/Sheriff
+- office: 34027-surrogate
+  person: heather-j-darling
+  web: https://www.morrissurrogate.com/Surrogate-Heather-J.-Darling-Esq
+  email: surrogate@co.morris.nj.us  # the Surrogate's Court's
+  locations:
+  - label: Surrogate's Court
+    address: 10 Court Street, 5th Floor, Morristown, NJ 07960
+    phone: (973) 285-6500
+  sources:
+  - https://www.morriscountynj.gov/Departments/Morris-County-Surrogate
+  - https://www.morrissurrogate.com/Home
+  - https://www.morrissurrogate.com/Surrogate-Heather-J.-Darling-Esq

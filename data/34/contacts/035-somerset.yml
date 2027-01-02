@@ -1,0 +1,57 @@
+checked: 2027-01-02
+sources:
+- https://www.somersetcountynj.gov/government/elected-officials/county-commissioners
+notes: |-
+  The county's site, somersetcountynj.gov, refuses automated requests (403), so its pages weren't read: the pages here are as a search engine indexes them, and the emails and phones on them are still to be added from a browser. The County Clerk's address and phones are from the state's list of county election officials, and the Surrogate's from the Judiciary's roster of surrogates.
+contacts:
+- office: 34035-commissioner
+  web: https://www.somersetcountynj.gov/government/elected-officials/county-commissioners
+- office: 34035-commissioner
+  person: shanel-y-robinson
+  web: https://www.somersetcountynj.gov/government/elected-officials/county-commissioners/shanel-y-robinson-director
+  sources:
+  - https://www.somersetcountynj.gov/government/elected-officials/county-commissioners/shanel-y-robinson-director
+- office: 34035-commissioner
+  person: paul-m-drake
+  web: https://www.somersetcountynj.gov/government/elected-officials/county-commissioners/paul-drake
+  sources:
+  - https://www.somersetcountynj.gov/government/elected-officials/county-commissioners/paul-drake
+- office: 34035-commissioner
+  person: sara-sooy
+  web: https://www.somersetcountynj.gov/government/elected-officials/county-commissioners/sara-sooy-deputy-director
+  sources:
+  - https://www.somersetcountynj.gov/government/elected-officials/county-commissioners/sara-sooy-deputy-director
+- office: 34035-commissioner
+  person: melonie-marano
+  web: https://www.somersetcountynj.gov/government/elected-officials/county-commissioners/melonie-marano
+  sources:
+  - https://www.somersetcountynj.gov/government/elected-officials/county-commissioners/melonie-marano
+- office: 34035-commissioner
+  person: elizabeth-graner
+  web: https://www.somersetcountynj.gov/government/elected-officials/county-commissioners/elizabeth-graner
+  sources:
+  - https://www.somersetcountynj.gov/government/elected-officials/county-commissioners/elizabeth-graner
+- office: 34035-clerk
+  person: steve-peter
+  web: https://www.somersetcountynj.gov/government/elected-officials/county-clerk
+  locations:
+  - label: County Clerk
+    address: 20 Grove Street, P.O. Box 3000, Somerville, NJ 08876-1262
+    phone: (908) 231-7013
+    fax: (908) 575-3930
+  sources:
+  - https://nj.gov/state/elections/vote-county-election-officials.shtml
+- office: 34035-sheriff
+  person: darrin-russo
+  web: https://www.somersetcountynj.gov/government/elected-officials/sheriff-s-office
+  sources:
+  - https://www.somersetcountynj.gov/government/elected-officials/sheriff-s-office
+- office: 34035-surrogate
+  person: bernice-jalloh
+  web: https://www.somersetcountynj.gov/government/elected-officials/surrogate
+  locations:
+  - label: Surrogate's Office
+    address: 20 Grove Street, P.O. Box 3000, Somerville, NJ 08876
+    phone: (908) 231-7003
+  sources:
+  - https://www.njcourts.gov/public/directories/court-services/county-surrogates

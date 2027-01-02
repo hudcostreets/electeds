@@ -1,0 +1,51 @@
+# atlanticcountynj.gov (and atlantic-county.org, which redirects there) refuses automated requests, so the commissioners' own pages
+# are unread; these entries come from the County Clerk's site, which lists the county's offices.
+checked: 2027-01-02
+sources:
+- https://www.atlanticcountyclerk.org/about/contacts/county-offices/
+contacts:
+- office: 34001-commissioner
+  web: https://www.atlanticcountynj.gov/government/county-government/board-of-county-commissioners  # unread: the site refuses automated requests
+  locations:
+  - label: Board of County Commissioners
+    address: 201 Shore Road, Northfield, NJ 08225
+    phone: (609) 645-5900
+- office: 34001-executive
+  person: dennis-levinson
+  locations:
+  - label: Department of Executive and Administrator
+    address: 1333 Atlantic Avenue, 8th Floor, Atlantic City, NJ 08401
+    phone: (609) 343-2201  # the Executive Office's
+- office: 34001-clerk
+  person: lisa-bender
+  web: https://www.atlanticcountyclerk.org/
+  email: info@atlanticcountyclerk.org  # the office's, for general inquiries
+  locations:
+  - label: County Clerk's Office, Historic Court House Complex
+    address: 5901 Main Street, Mays Landing, NJ 08330-1701
+    phone: (609) 625-4011
+    fax: (609) 909-5111
+  - label: County Clerk's Office, County Office Building
+    address: 1333 Atlantic Avenue, Atlantic City, NJ 08401
+    phone: (609) 625-7000 ext. 5246
+    fax: (609) 343-2167
+  notes: She took office in January 2027; the Clerk's site still names Joseph J. Giralo.
+  sources:
+  - https://www.atlanticcountyclerk.org/
+  - https://www.atlanticcountyclerk.org/contact/
+- office: 34001-sheriff
+  person: sean-riggin
+  web: https://www.atlanticcountynj.gov/government/county-government/atlantic-county-sheriff-s-office  # the Clerk's site's link; unread: the site refuses automated requests
+  locations:
+  - label: Sheriff's Office
+    address: 4997 Unami Boulevard, Mays Landing, NJ 08330
+    phone: (609) 909-7200
+- office: 34001-surrogate
+  person: james-curcio
+  locations:
+  - label: Surrogate's Office
+    address: 5911 Main Street, Mays Landing, NJ 08330
+    phone: (609) 645-5800
+  - label: Surrogate's Office, Atlantic City
+    address: 1201 Bacharach Boulevard, Atlantic City, NJ 08401
+    phone: (609) 343-2341

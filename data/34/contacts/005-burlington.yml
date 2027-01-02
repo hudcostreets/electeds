@@ -1,0 +1,66 @@
+checked: 2027-01-02
+sources:
+- https://www.burlingtoncountynj.gov/2207/Board-of-Commissioners
+contacts:
+- office: 34005-commissioner
+  web: https://www.burlingtoncountynj.gov/2207/Board-of-Commissioners
+  email: commissioners@co.burlington.nj.us  # the one each commissioner's directory entry gives
+  form: https://burlingtoncountynj.formstack.com/forms/contact_commissioners
+  locations:
+  - label: Board of Commissioners
+    address: 49 Rancocas Road, Room 123, P.O. Box 6000, Mount Holly, NJ 08060
+    phone: (609) 265-5020
+    fax: (609) 702-7000
+  sources:
+  - https://www.burlingtoncountynj.gov/2207/Board-of-Commissioners
+  - https://www.burlingtoncountynj.gov/directory.aspx?EID=336
+- office: 34005-commissioner
+  person: felicia-hopson
+  web: https://www.burlingtoncountynj.gov/directory.aspx?EID=336
+  sources:
+  - https://www.burlingtoncountynj.gov/directory.aspx?EID=336
+- office: 34005-commissioner
+  person: allison-eckel
+  web: https://www.burlingtoncountynj.gov/directory.aspx?EID=449
+  sources:
+  - https://www.burlingtoncountynj.gov/directory.aspx?EID=449
+- office: 34005-commissioner
+  person: randy-brolo
+  web: https://www.burlingtoncountynj.gov/directory.aspx?EID=552
+  sources:
+  - https://www.burlingtoncountynj.gov/directory.aspx?EID=552
+- office: 34005-commissioner
+  person: tyler-burrell
+  web: https://www.burlingtoncountynj.gov/directory.aspx?EID=547
+  sources:
+  - https://www.burlingtoncountynj.gov/directory.aspx?EID=547
+- office: 34005-clerk
+  person: joanne-schwartz
+  web: https://www.burlingtoncountynj.gov/192/County-Clerk
+  email: countyclerk@co.burlington.nj.us
+  locations:
+  - label: County Clerk's Office
+    address: 50 Rancocas Road, P.O. Box 6000, Mount Holly, NJ 08060
+    phone: (609) 265-5122
+  sources:
+  - https://www.burlingtoncountynj.gov/192/County-Clerk
+- office: 34005-sheriff
+  person: james-h-kostoplis
+  web: https://www.burlingtoncountynj.gov/1246/Meet-the-Sheriff
+  locations:
+  - label: Sheriff's Office
+    address: 49 Rancocas Road, Mount Holly, NJ 08060
+    phone: (609) 265-5127
+  sources:
+  - https://www.burlingtoncountynj.gov/1246/Meet-the-Sheriff
+  - https://www.burlingtoncountynj.gov/2141/Sheriffs-Office
+- office: 34005-surrogate
+  person: brian-j-carlin
+  web: https://www.burlingtoncountynj.gov/538/Surrogate
+  email: surrogates@co.burlington.nj.us
+  locations:
+  - label: Surrogate's Office
+    address: 50 Rancocas Road, 1st Floor, P.O. Box 6000, Mount Holly, NJ 08060
+    phone: (609) 265-5005
+  sources:
+  - https://www.burlingtoncountynj.gov/538/Surrogate

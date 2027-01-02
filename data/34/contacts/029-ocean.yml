@@ -1,0 +1,88 @@
+checked: 2027-01-02
+sources:
+- https://www.co.ocean.nj.us/frmContactCommissioners.aspx
+- https://www.co.ocean.nj.us/frmGovDirPage.aspx?ID=274
+contacts:
+
+# Ocean County
+
+- office: 34029-commissioner
+  form: https://www.co.ocean.nj.us/frmContactCommissioners.aspx
+  locations:
+  - label: Office of the Commissioners
+    address: 101 Hooper Avenue, Toms River, NJ 08753
+    phone: (732) 506-5040  # the county directory's number for the Board; the contact page gives the county's main line, (732) 244-2121
+  - label: Clerk of the Board
+    phone: (732) 929-2005
+- office: 34029-commissioner
+  person: frank-sadeghi
+  web: https://www.co.ocean.nj.us/frmGovDirPage.aspx?ID=173
+  email: CommissionerSadeghi@oceancountynj.gov
+  locations:
+  - phone: (732) 929-2002
+  sources:
+  - https://www.co.ocean.nj.us/frmGovDirPage.aspx?ID=173
+- office: 34029-commissioner
+  person: jennifer-bacchione
+  web: https://www.co.ocean.nj.us/frmGovDirPage.aspx?ID=177
+  email: CommissionerBacchione@oceancountynj.gov
+  locations:
+  - phone: (732) 929-2001
+  sources:
+  - https://www.co.ocean.nj.us/frmGovDirPage.aspx?ID=177
+- office: 34029-commissioner
+  person: ray-gormley
+  web: https://www.co.ocean.nj.us/frmGovDirPage.aspx?ID=2671
+  email: CommissionerGormley@oceancountynj.gov
+  locations:
+  - phone: (732) 929-2004
+  sources:
+  - https://www.co.ocean.nj.us/frmGovDirPage.aspx?ID=2671
+- office: 34029-commissioner
+  person: robert-s-arace
+  web: https://www.co.ocean.nj.us/frmGovDirPage.aspx?ID=5578
+  email: CommissionerArace@oceancountynj.gov
+  locations:
+  - phone: (732) 929-2116
+  sources:
+  - https://www.co.ocean.nj.us/frmGovDirPage.aspx?ID=5578
+- office: 34029-commissioner
+  person: sam-shmuel-ellenbogen
+  web: https://www.co.ocean.nj.us/frmGovDirPage.aspx?ID=175
+  email: CommissionerEllenbogen@oceancountynj.gov
+  locations:
+  - phone: (732) 929-2003
+  sources:
+  - https://www.co.ocean.nj.us/frmGovDirPage.aspx?ID=175
+- office: 34029-clerk
+  person: john-p-kelly
+  web: https://clerk.co.ocean.nj.us/
+  form: https://clerk.co.ocean.nj.us/frmContact
+  locations:
+  - label: Ocean County Courthouse
+    address: 118 Washington Street, Toms River, NJ 08753
+    phone: (732) 929-2018
+  sources:
+  - https://clerk.co.ocean.nj.us/frmContact
+- office: 34029-sheriff
+  person: michael-g-mastronardy
+  web: https://sheriff.co.ocean.nj.us/frmSheriff.aspx
+  form: https://sheriff.co.ocean.nj.us/frmContact
+  locations:
+  - label: Sheriff's Office
+    address: 120 Hooper Avenue, Toms River, NJ 08754
+    phone: (732) 929-2044
+    fax: (732) 349-1909
+  sources:
+  - https://sheriff.co.ocean.nj.us/frmSheriff.aspx
+  - https://sheriff.co.ocean.nj.us/frmContact
+- office: 34029-surrogate
+  person: jeffrey-w-moran
+  web: https://co.ocean.nj.us/OC/surrogate/frmHome.aspx
+  form: https://co.ocean.nj.us/OC/surrogate/frmContact.aspx
+  locations:
+  - label: Surrogate's Court
+    address: 118 Washington Street, 2nd Floor, Room 216, Toms River, NJ 08753
+    phone: (732) 929-2011
+  sources:
+  - https://co.ocean.nj.us/OC/surrogate/frmContact.aspx
