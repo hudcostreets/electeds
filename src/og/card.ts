@@ -4,7 +4,7 @@
  */
 import { shownAt } from '../areas'
 import { interstate, KIND, STATE_DISTRICTS } from '../kinds'
-import { elected, fmtDate, listed, officeTitle, personParty, personTitles, roleTitles, sortTerms, status, tenure, today, ymd } from '../terms'
+import { elected, fmtDate, listed, officeTitle, personHeadline, personParty, roleTitles, sortTerms, status, tenure, today, ymd } from '../terms'
 import type { Area, AreaResponse, Contact, PersonResponse, Term } from '../types'
 import { around, bounds, pathD, projector, rings, type Bounds, type Box, type Project, type Shape, type Shapes } from './shapes'
 import { ACCENT, BG, EDGE, H, INK, MUTED, PANEL, W, clip, r1, rect, text, textWidth, wrap } from './svg'
@@ -710,7 +710,7 @@ export function personCard(p: PersonResponse, m: PersonMap, shapes: Shapes, o: C
   const top = 48
   const party = personParty(terms, at)
   const width = TEXT_W - PHOTO - 24
-  const titles = personTitles(terms, at)
+  const titles = personHeadline(terms, at)
   // Without "New Jersey" if that's what it takes to fit.
   const subtitle = [titles, local(titles)]
     .map(t => [t, party && (PARTY[party] ?? party)].filter(Boolean).join(' · '))

@@ -187,7 +187,7 @@ export interface Person extends PersonRef {
 export interface PersonResponse {
   person: Person
   /** Others who go by the same name: Donald M. Payne, for Donald M. Payne Jr. */
-  namesakes: PersonName[]
+  namesakes: PersonSummary[]
   terms: Term[]
   /** The terms of those they appointed (as of when they were nominated), whether or not still in office. */
   appointees: Term[]

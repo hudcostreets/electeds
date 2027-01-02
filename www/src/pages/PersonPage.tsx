@@ -3,8 +3,8 @@ import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { sameMap } from '../../../src/areas'
 import { STATE_DISTRICTS } from '../../../src/kinds'
-import { appointment, fmtDate, listed, officeTitle, personParty, roleTitles, sortTerms, status, termDates, today } from '../../../src/terms'
-import type { Person, PersonSummary, Term } from '../../../src/types'
+import { appointment, fmtDate, headline, listed, officeTitle, personParty, roleTitles, sortTerms, status, termDates, today } from '../../../src/terms'
+import type { Person, PersonSummary, Status, Term } from '../../../src/types'
 import { AreaMap } from '../components/AreaMap'
 import { AreaLink, PersonLink } from '../components/Cards'
 import { ChangeLog } from '../components/ChangeLog'
@@ -113,7 +113,14 @@ function SeatMap({ term }: { term: Term }) {
   )
 }
 
-const STATUS: Record<PersonSummary['status'], string> = { current: '', upcoming: 'Incoming: ', unconfirmed: '', past: 'Former: ' }
+/** Someone in a list of namesakes, muted if they're out of office, with what they hold (or held, or will). */
+function Namesake({ person, lower }: { person: PersonSummary, lower?: boolean }) {
+  const title = headline(person.status, person.title, lower)
+  return <><PersonLink person={person} className={person.status === 'past' ? 'former' : undefined} /> <Party party={person.party} /> <span className="muted">{lower ? `(${title})` : title}</span></>
+}
+
+/** Beside the name of someone out of office, or not in it yet. */
+const BADGE: Partial<Record<Status, string>> = { past: 'Former', upcoming: 'Incoming' }
 
 /** Those who go by the name a path spells (`/donald-payne`), where it isn't anyone's page. */
 function Namesakes({ slug, missing }: { slug: string, missing: Error }) {
@@ -129,7 +136,7 @@ function Namesakes({ slug, missing }: { slug: string, missing: Error }) {
       <p>{people.length} officials go by this name:</p>
       <ul className="namesakes">
         {people.map(p => (
-          <li key={p.id}><PersonLink person={p} /> <Party party={p.party} /> <span className="muted">{STATUS[p.status]}{p.title}</span></li>
+          <li key={p.id}><Namesake person={p} /></li>
         ))}
       </ul>
     </section>
@@ -154,16 +161,17 @@ export default function PersonPage({ slug }: { slug: string }) {
   const { person, namesakes } = data
   const terms = sortTerms(data.terms)
   const [main] = terms
+  const badge = BADGE[status(main)]
   return (
     <>
       <section className="split">
         <div>
           <Crumbs items={[main.office.jurisdiction, ...(main.seat.area_id === main.office.jurisdiction_id ? [] : [main.seat.area])]} />
-          <h1>{person.label} <Party party={personParty(terms)} /></h1>
+          <h1>{person.label} <Party party={personParty(terms)} />{badge && <span className={`role ${badge.toLowerCase()}`}>{badge}</span>}</h1>
           {person.label !== person.name && <p className="muted full-name">Full name: {person.name}</p>}
           {namesakes.length > 0 && (
             <p className="muted">
-              Not to be confused with {namesakes.map((n, i) => <span key={n.id}>{i > 0 && (i === namesakes.length - 1 ? ' or ' : ', ')}<PersonLink person={n} /></span>)}.
+              Not to be confused with {namesakes.map((n, i) => <span key={n.id}>{i > 0 && (i === namesakes.length - 1 ? ' or ' : ', ')}<Namesake person={n} lower /></span>)}.
             </p>
           )}
           {person.photo_url && <Headshot person={person} />}

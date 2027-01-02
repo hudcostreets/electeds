@@ -4,7 +4,7 @@ import type { Env } from './env'
 import { SITE_ALT_NAMES, SITE_NAME } from './site'
 import { areaSubtitle, ownTerms, shortTitle } from './og/card'
 import { shownAt } from './areas'
-import { personTitles, roleTitles, sortTerms, status, termDates } from './terms'
+import { headline, personHeadline, roleTitles, sortTerms, status, termDates } from './terms'
 
 export const SITE_DESCRIPTION = 'New Jersey’s elected officials, and the people they appoint: who holds each office, the places they represent, and when that changes.'
 
@@ -82,7 +82,7 @@ async function personMeta(key: string, env: Env): Promise<Meta | Redirect | null
     // Each office they hold; else their next or last.
     const now = terms.filter(t => status(t) === 'current')
     return {
-      ...titled(`${p.person.label}: ${personTitles(p.terms)}`),
+      ...titled(`${p.person.label}: ${personHeadline(p.terms)}`),
       description: (now.length ? now : terms.slice(0, 1))
         .map(t => [t.acting ? `Acting ${t.title}` : t.title, ...roleTitles(t.roles), termDates(t)].filter(Boolean).join(' · ')).join('; '),
       card: `people/${p.person.id}`,
@@ -92,7 +92,7 @@ async function personMeta(key: string, env: Env): Promise<Meta | Redirect | null
   if (!namesakes.length) return null
   return {
     ...titled(namesakes[0].short_name),
-    description: namesakes.map(n => `${n.label}: ${n.title}`).join('; '),
+    description: namesakes.map(n => `${n.label}: ${headline(n.status, n.title)}`).join('; '),
     card: 'home',
   }
 }

@@ -47,7 +47,7 @@ Dates are `YYYY-MM-DD`; windows are half-open, `[start_date, end_date)`. A term 
 | `/areas/:id/officials.csv` | everyone the area's page lists, as a spreadsheet: those in office on `at` (default: today) and, looking ahead, those about to take office, by office and seat, with a `level` column (federal, state, county, municipal). The site links it from each area's page |
 | `/point?lat=…&lon=…` | who represents a point: the areas it's in (broadest first), the terms of their seats, and `near`, areas just across a line from it |
 | `/people` | everyone, each with the seat that best identifies them (current, else next, else last); `name` (a short name's slug, `donald-payne`) limits it to those who go by it |
-| `/people/:id` | a person, by id or page path, with all their terms (and each term's sources) and roles, and `namesakes`: others who go by the same name |
+| `/people/:id` | a person, by id or page path, with all their terms (and each term's sources) and roles, and `namesakes`: others who go by the same name, each as `/people` lists them |
 | `/turnover` | terms that start or end between `from` (default: today) and `to` (default: 90 days later); `area` limits it to that area and everything under it |
 | `/commits` | commits in the changelog, newest first, with how many changes each made; same `area`, `person`, `entity` filters as `/changes` |
 | `/changes` | changelog, newest first: each added / removed / changed area, office, seat, person, term or role, with its commit |

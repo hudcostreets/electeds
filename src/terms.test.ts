@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { appointment, fmtDate, listed, officeRank, personParty, personTitle, personTitles, roleTitles, seatTitle, sortTerms, status, tenure, termDates, today, ymd } from './terms'
+import { appointment, fmtDate, headline, listed, officeRank, personHeadline, personParty, personTitle, personTitles, roleTitles, seatTitle, sortTerms, status, tenure, termDates, today, ymd } from './terms'
 import type { Role, Term } from './types'
 
 const dates = (start_date: string | null, end_date: string | null, observed_on: string | null = null) => ({ start_date, end_date, observed_on })
@@ -197,6 +197,26 @@ test('appointment: who put an appointee there, and when; an acting one; a holdov
   expect(appointment(appointee(true, { by: null, confirmed_by: null }))).toEqual(['Acting'])
   expect(appointment(term('Zoe', 'mayor', 'X', 1, '2022-01-01'))).toEqual([])
   expect(personTitle({ ...appointee(true, {}), title: 'Hudson County Prosecutor' })).toBe('Acting Hudson County Prosecutor')
+})
+
+test('personHeadline: titles said to be former or incoming, where they hold no office now. headline: mid-sentence', () => {
+  const rep: Term = { ...term('Rep', 'us_house', 'District 10', 1, '2012-11-15'), title: 'U.S. Representative, District 10', end_date: '2024-04-24' }
+  const senator: Term = { ...term('Sen', 'state_senate', 'District 33', 1, '2027-01-12'), title: 'State Senator, District 33' }
+  expect([
+    personHeadline([rep], '2024-04-23'),
+    personHeadline([rep], '2024-04-24'),
+    personHeadline([rep, senator], '2026-12-29'),
+    personHeadline([rep, senator], '2027-01-12'),
+    headline('past', 'U.S. Representative, District 10', true),
+    headline('unconfirmed', 'State Senator, District 33'),
+  ]).toEqual([
+    'U.S. Representative, District 10',
+    'Former U.S. Representative, District 10',
+    'Incoming State Senator, District 33',
+    'State Senator, District 33',
+    'former U.S. Representative, District 10',
+    'State Senator, District 33',
+  ])
 })
 
 test('appointment and personTitles: an ex officio seat, and a hired chief', () => {

@@ -7,7 +7,7 @@ import { officialsCsv } from './csv'
 import { boundaryLoader, boxed, locate } from './locate'
 import { personParty, personTitles, seatTitle, sortTerms, status, today } from './terms'
 import type {
-  Appointment, Area, AreaRef, AreaResponse, AreaSummary, ChangesResponse, CommitsResponse, Contact, Entity, Op, Overlap, Person, PersonName, PersonResponse, PersonSummary,
+  Appointment, Area, AreaRef, AreaResponse, AreaSummary, ChangesResponse, CommitsResponse, Contact, Entity, Op, Overlap, Person, PersonResponse, PersonSummary,
   PointResponse, Role, Scope, Selection, Term, TurnoverResponse,
 } from './types'
 
@@ -323,13 +323,11 @@ export async function getArea(
 const WHO = `(SELECT id FROM people WHERE handle = ?1 OR id = ?1)`
 
 export async function getPerson(db: D1Database, key: string): Promise<PersonResponse | null> {
-  const [people, namesakes, terms, roles, sources, appointees] = await db.batch([
+  const NAMESAKES = `(SELECT id FROM people WHERE short_key = (SELECT short_key FROM people WHERE id = ${WHO}) AND id != ${WHO})`
+  const [people, namesakes, namesakeRoles, terms, roles, sources, appointees] = await db.batch([
     db.prepare(`SELECT * FROM people WHERE handle = ?1 OR id = ?1`).bind(key),
-    db.prepare(`
-      SELECT id, name, handle, label FROM people
-      WHERE short_key = (SELECT short_key FROM people WHERE id = ${WHO}) AND id != ${WHO}
-      ORDER BY name, id`,
-    ).bind(key),
+    db.prepare(`SELECT ${TERM_COLS} ${TERM_JOINS} WHERE t.person_id IN ${NAMESAKES} ORDER BY p.name, p.id`).bind(key),
+    db.prepare(`SELECT * FROM roles WHERE person_id IN ${NAMESAKES}`).bind(key),
     db.prepare(`
       SELECT ${TERM_COLS} ${TERM_JOINS}
       WHERE t.person_id = ${WHO}
@@ -345,8 +343,8 @@ export async function getPerson(db: D1Database, key: string): Promise<PersonResp
     ).bind(key),
     db.prepare(`SELECT ${TERM_COLS} ${TERM_JOINS} WHERE t.appointer_id = ${WHO} ORDER BY COALESCE(t.start_date, t.observed_on)`).bind(key),
   ]) as [
-    D1Result<Omit<Person, 'headshot_url' | 'wikipedia_url' | 'ballotpedia_url'>>, D1Result<PersonName>, D1Result<TermRow>,
-    D1Result<RoleRow>, D1Result<{ term_id: number, url: string }>, D1Result<TermRow>,
+    D1Result<Omit<Person, 'headshot_url' | 'wikipedia_url' | 'ballotpedia_url'>>, D1Result<TermRow>, D1Result<RoleRow>,
+    D1Result<TermRow>, D1Result<RoleRow>, D1Result<{ term_id: number, url: string }>, D1Result<TermRow>,
   ]
   const person = people.results[0]
   if (!person) return null
@@ -357,7 +355,7 @@ export async function getPerson(db: D1Database, key: string): Promise<PersonResp
       wikipedia_url: wikipediaUrl(person.wikipedia),
       ballotpedia_url: ballotpediaUrl(person.ballotpedia),
     },
-    namesakes: namesakes.results,
+    namesakes: summaries(namesakes.results, namesakeRoles.results),
     terms: terms.results.map(t => ({
       ...shapeTerm(t, roles.results),
       sources: sources.results.filter(s => s.term_id === t.term_id).map(s => s.url),
@@ -454,9 +452,14 @@ export async function getPeople(db: D1Database, name: string | null = null): Pro
     db.prepare(`SELECT ${TERM_COLS} ${TERM_JOINS} WHERE ?1 IS NULL OR p.short_key = ?1 ORDER BY p.name, p.id`).bind(name),
     db.prepare(`SELECT * FROM roles WHERE role = 'mayor'`),
   ]) as [D1Result<TermRow>, D1Result<RoleRow>]
+  return summaries(rows.results, roles.results)
+}
+
+/** Each person's summary, from their terms' rows (in the order they're first seen) and roles. */
+function summaries(rows: TermRow[], roles: RoleRow[]): PersonSummary[] {
   const byPerson = new Map<string, Term[]>()
-  for (const row of rows.results) {
-    const t = shapeTerm(row, roles.results)
+  for (const row of rows) {
+    const t = shapeTerm(row, roles)
     byPerson.set(t.person.id, [...byPerson.get(t.person.id) ?? [], t])
   }
   return [...byPerson.values()].map(terms => {

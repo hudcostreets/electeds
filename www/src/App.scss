@@ -324,6 +324,13 @@ footer.site {
   margin: 0 .4rem 0 .1rem;
 }
 
+// Someone out of office, or not in it yet: beside their name on their page, and their name in a list.
+.role.former, .role.incoming { background: none; border: 1px solid currentColor; }
+.role.former, a.former { color: var(--muted); }
+a.former { text-decoration: underline 1px var(--line); text-underline-offset: .2em; }
+.role.incoming { color: var(--soon); }
+h1 .role { vertical-align: middle; font-weight: 500; margin-left: .5rem; }
+
 .soon { color: var(--soon); }
 
 .office h3 { margin-bottom: .2rem; }

@@ -119,6 +119,19 @@ export function personTitles(terms: Term[], at = today()): string {
   return `${titles.slice(0, -1).join(sep)}${sep}and ${titles.at(-1)}`
 }
 
+/** What a title is, said of someone whose leading term is `status`: "Former …" if it's over, "Incoming …" if it's to come. */
+const WHEN: Partial<Record<Status, string>> = { past: 'Former', upcoming: 'Incoming' }
+
+/** A title, as someone whose leading term is `status` holds it: "Former U.S. Representative…"; `lower` mid-sentence. */
+export function headline(status: Status, title: string, lower = false): string {
+  const when = WHEN[status]
+  return when ? `${lower ? when.toLowerCase() : when} ${title}` : title
+}
+
+/** `personTitles`, said to be former or incoming where they hold no office now. */
+export const personHeadline = (terms: Term[], at = today()): string =>
+  headline(status(sortTerms(terms, at)[0], at), personTitles(terms, at))
+
 /** Someone's party: that of their first term (current first) to have one, as town elections are nonpartisan. */
 export const personParty = (terms: Term[], at = today()): string | null =>
   sortTerms(terms, at).find(t => t.party)?.party ?? null
