@@ -6,7 +6,7 @@ import { inUse } from '../../../src/areas'
 import { KIND } from '../../../src/kinds'
 import { headline, STATUS_ORDER } from '../../../src/terms'
 import { useAreas, usePeople } from '../lib/api'
-import { matcher, shortNames } from '../lib/search'
+import { matcher, shortNames, shortNamesOnMap } from '../lib/search'
 import { personPath } from './Cards'
 
 export function Search() {
@@ -21,6 +21,7 @@ export function Search() {
       description: [KIND[a.kind] ?? a.kind, a.parent_id && byId.get(a.parent_id)?.name].filter(Boolean).join(' · '),
       group: 'Places',
       keywords: shortNames(a.name),
+      why: shortNames(a.name),
       handler: () => navigate(`/${a.path}`),
     })))
   }, [areas, navigate])
@@ -30,7 +31,8 @@ export function Search() {
     label: p.label,
     description: headline(p.status, p.title),
     group: 'People',
-    keywords: [p.name, p.area.name, ...shortNames(p.area.name)],
+    keywords: [p.name, p.area.name, ...shortNames(p.area.name), ...shortNames(p.title ?? '')],
+    why: [...new Set([...shortNamesOnMap(p.title ?? ''), ...shortNamesOnMap(p.area.name), p.area.name, p.name])],
     handler: () => navigate(personPath(p)),
   }))), [people, navigate])
   useOmnibarEndpoint('places', { filter: places, group: 'Places', minQueryLength: 1, pageSize: 10 })
