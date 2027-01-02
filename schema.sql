@@ -137,6 +137,15 @@ CREATE INDEX idx_roles_person ON roles(person_id);
 
 -- Public contact details (`data/34/contacts/`): an office's own (person_id NULL: its page, its clerk), or an
 -- officeholder's, while they hold it.
+-- Their accounts elsewhere (`people.yml`): each platform's handles, in the order given there.
+CREATE TABLE socials (
+  person_id TEXT NOT NULL REFERENCES people(id),
+  platform TEXT NOT NULL,        -- x | bluesky | instagram | facebook | threads | tiktok | youtube | linkedin
+  handle TEXT NOT NULL,          -- as the platform's URLs spell it (`src/socials.ts`); YouTube: a channel id or an @handle
+  position INTEGER NOT NULL,
+  PRIMARY KEY (person_id, platform, handle)
+) WITHOUT ROWID;
+
 CREATE TABLE contacts (
   office_id TEXT NOT NULL REFERENCES offices(id),
   person_id TEXT REFERENCES people(id),

@@ -16,7 +16,7 @@ from electeds.seeds import Seeds
 
 # Children before parents, so drops don't trip foreign keys.
 TABLES = (
-    "changes", "commits", "contacts", "term_sources", "roles", "terms", "sources", "seats", "offices", "people", "overlaps", "boundaries",
+    "changes", "commits", "socials", "contacts", "term_sources", "roles", "terms", "sources", "seats", "offices", "people", "overlaps", "boundaries",
     "areas",
 )
 MAX_STATEMENT = 50_000  # bytes; D1 caps a statement at 100 KB
@@ -192,6 +192,11 @@ def render(
             )
             for c in seeds.contacts
         ],
+    )
+    stmts += inserts(
+        "socials",
+        ("person_id", "platform", "handle", "position"),
+        [(p.id, platform, h, i) for p in seeds.people.values() for platform, hs in p.socials.items() for i, h in enumerate(hs)],
     )
     stmts += inserts("sources", ("id", "url"), [(i, url) for url, i in source_ids.items()])
     stmts += inserts("term_sources", ("term_id", "source_id", "position"), term_sources)

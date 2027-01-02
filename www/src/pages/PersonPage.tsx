@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { sameMap } from '../../../src/areas'
 import { STATE_DISTRICTS } from '../../../src/kinds'
+import { PLATFORMS } from '../../../src/socials'
 import { appointment, fmtDate, headline, listed, officeTitle, personParty, roleTitles, sortTerms, status, termDates, today } from '../../../src/terms'
 import type { Person, PersonSummary, Status, Term } from '../../../src/types'
 import { AreaMap } from '../components/AreaMap'
@@ -54,19 +55,37 @@ function Headshot({ person }: { person: Person }) {
   )
 }
 
-/** Their pages on other sites, from their Wikidata item. */
+/** Their pages on other sites, from their Wikidata item, and their accounts, by platform ("X: @SenBooker, @CoryBooker"). */
 function Elsewhere({ person }: { person: Person }) {
   const links = [
     ['Wikipedia', person.wikipedia_url],
     ['Ballotpedia', person.ballotpedia_url],
   ].filter((l): l is [string, string] => !!l[1])
-  if (!links.length) return null
+  const platforms = [...new Set(person.socials.map(s => s.platform))]
   return (
-    <p className="elsewhere">
-      Also on {links.map(([name, url], i) => (
-        <span key={name}>{i ? ' · ' : ''}<a href={url} target="_blank" rel="noreferrer">{name}</a></span>
-      ))}
-    </p>
+    <>
+      {links.length > 0 && (
+        <p className="elsewhere">
+          Also on {links.map(([name, url], i) => (
+            <span key={name}>{i ? ' · ' : ''}<a href={url} target="_blank" rel="noreferrer">{name}</a></span>
+          ))}
+        </p>
+      )}
+      {platforms.length > 0 && (
+        <ul className="socials">
+          {platforms.map(platform => (
+            <li key={platform}>
+              {PLATFORMS[platform].name}: {person.socials.filter(s => s.platform === platform).map((s, i, all) => (
+                <span key={s.handle}>
+                  {i ? ', ' : ''}
+                  <a href={s.url} target="_blank" rel="noreferrer">{PLATFORMS[platform].show(s.handle) ?? (all.length > 1 ? `channel ${i + 1}` : 'channel')}</a>
+                </span>
+              ))}
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   )
 }
 

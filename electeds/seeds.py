@@ -15,6 +15,7 @@ except ImportError:  # PyYAML built without libyaml: the same loader, slower
     from yaml import SafeLoader as YamlLoader
 
 from electeds import photos
+from electeds.socials import PLATFORMS, valid
 from electeds.paths import RESERVED, area_path, slug
 
 BASES = ("official", "secondary")
@@ -22,8 +23,8 @@ SELECTIONS = ("elected", "appointed", "ex_officio", "hired")  # how a seat is fi
 ROLES = ("director", "deputy_director", "mayor", "deputy_mayor")
 PEOPLE_FILE = "people.yml"
 PERSON_ATTRS = (
-    "known_as", "last_name", "bioguide_id", "ballotpedia", "wikidata", "wikipedia", "photo_url", "photo_source", "photo_credit", "photo_license", "photo_crop",
-    "notes",
+    "known_as", "last_name", "bioguide_id", "ballotpedia", "wikidata", "wikipedia", *PLATFORMS, "socials_sources",
+    "photo_url", "photo_source", "photo_credit", "photo_license", "photo_crop", "notes",
 )
 
 FILE_KEYS = {"area", "as_of", "basis", "sources", "notes", "areas", "offices"}
@@ -112,6 +113,8 @@ class Person:
     photo_license: str | None = None
     photo_crop: list[int] | None = None
     notes: str | None = None
+    socials: dict[str, list[str]] = field(default_factory=dict)  # platform (`socials.PLATFORMS`) → their handles there
+    socials_sources: list[str] = field(default_factory=list)  # pages linking accounts not from Wikidata or Congress's data
 
 
 @dataclass
@@ -445,7 +448,14 @@ def load_people(path: str, doc: dict, seeds: Seeds, errors: list[str]) -> None:
             continue
         _check_keys(attrs, set(PERSON_ATTRS), where, errors)
         for k in PERSON_ATTRS:
-            if k in attrs:
+            if k not in attrs:
+                continue
+            if k in PLATFORMS:
+                handles = attrs[k] if isinstance(attrs[k], list) else [attrs[k]]
+                if bad := [h for h in handles if not isinstance(h, str) or not valid(k, h)]:
+                    errors.append(f"{where}: not {k} handles: {bad}")
+                person.socials[k] = handles
+            else:
                 setattr(person, k, attrs[k])
 
 

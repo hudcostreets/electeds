@@ -10,6 +10,7 @@ import { HoverCard } from 'tk-tooltip'
 import { inUse, sameMap } from '../../../src/areas'
 import { DISTRICTS, KIND } from '../../../src/kinds'
 import { around, bounds, pathD, projector } from '../../../src/og/shapes'
+import { PLATFORMS, type Social } from '../../../src/socials'
 import { elected, fmtDate, listed, personTitle, roleTitle, sortTerms, status, tenure, termDates } from '../../../src/terms'
 import type { AreaRef, AreaResponse, Overlap, PersonRef, Term } from '../../../src/types'
 import { areaQuery, personQuery, useArea, useAreas, usePerson, useShapes } from '../lib/api'
@@ -77,8 +78,10 @@ function TermLine({ term }: { term: Term }) {
   )
 }
 
-function Elsewhere({ person }: { person: Who }) {
-  const links = [['Wikipedia', person.wikipedia_url], ['Ballotpedia', person.ballotpedia_url]]
+/** Their pages on other sites, then the first of their accounts on each platform. */
+function Elsewhere({ person, socials = [] }: { person: Who, socials?: Social[] }) {
+  const first = socials.filter((s, i) => socials.findIndex(o => o.platform === s.platform) === i)
+  const links = [['Wikipedia', person.wikipedia_url], ['Ballotpedia', person.ballotpedia_url], ...first.map(s => [PLATFORMS[s.platform].name, s.url])]
     .filter((l): l is [string, string] => !!l[1])
   if (!links.length) return null
   return (
@@ -110,7 +113,7 @@ function PersonCard({ person: ref }: { person: Who }) {
             : <p className="muted">Loading…</p>}
         {reach && <ContactLine contact={reach} />}
         {earlier > 0 && <div className="muted more">and {earlier} earlier {earlier === 1 ? 'term' : 'terms'}</div>}
-        <Elsewhere person={person} />
+        <Elsewhere person={person} socials={data?.person.socials} />
       </div>
     </div>
   )

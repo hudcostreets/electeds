@@ -13,7 +13,7 @@ from pathlib import Path
 from click import Choice, Path as ClickPath, argument, group, option
 import yaml
 
-from electeds import people, photos, wikidata
+from electeds import people, photos, socials, wikidata
 from electeds.boundaries import build as build_boundaries
 from electeds import contacts, leg, leg_history, nominations
 from electeds.changes import Change, Commit, HistoryError, history
@@ -291,6 +291,35 @@ def links_cmd(data_dir: Path):
     people.update(data_dir / "people.yml", updates)
     n = {k: sum(k in u for u in updates.values()) for k in ("wikipedia", "ballotpedia")}
     err(f"{len(qids)} people with a Wikidata item: added {n['wikipedia']} Wikipedia articles, {n['ballotpedia']} Ballotpedia pages")
+
+
+CONGRESS_SOCIAL = "https://unitedstates.github.io/congress-legislators/legislators-social-media.json"
+
+
+@cli.command("socials")
+@data_dir_opt
+def socials_cmd(data_dir: Path):
+    """Add people's accounts elsewhere (`x`, `bluesky`, … in `people.yml`) from their Wikidata items and, for members of
+    Congress, congress-legislators (their official accounts, listed first). Only adds: handles already there stay first."""
+    seeds = _load(data_dir)
+    qids = {p.id: p.wikidata for p in seeds.people.values() if p.wikidata}
+    items = wikidata.entities(qids.values(), "claims")
+    congress = {e["id"]["bioguide"]: e.get("social", {}) for e in json.loads(fetch_page(CONGRESS_SOCIAL))}
+    updates: dict[str, dict[str, str | list[str] | None]] = {}
+    for pid, person in sorted(seeds.people.items()):
+        official = socials.from_congress(congress[person.bioguide_id]) if person.bioguide_id in congress else {}
+        found = socials.merge(official, socials.from_wikidata(items[qids[pid]]) if pid in qids else {})
+        for platform, handles in found.items():
+            if bad := [h for h in handles if not socials.valid(platform, h)]:
+                err(f"{pid}: skipped {platform} {bad}: not handles")
+                found[platform] = [h for h in handles if socials.valid(platform, h)]
+        merged = socials.merge(person.socials, found)
+        if changed := {k: v[0] if len(v) == 1 else v for k, v in merged.items() if v != person.socials.get(k)}:
+            updates[pid] = changed
+    people.update(data_dir / "people.yml", updates)
+    n = sum(len(v) if isinstance(v, list) else 1 for u in updates.values() for v in u.values())
+    err(f"{len(qids)} people with a Wikidata item, {len(congress)} members of Congress: {len(updates)} people gained {n} accounts")
+    _load(data_dir)
 
 
 def name_variants(name: str) -> list[str]:

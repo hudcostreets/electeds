@@ -1,5 +1,7 @@
 /** API response shapes, shared by the Worker and the site (`www/`). */
 
+import type { Social } from './socials'
+
 export interface Area {
   id: string
   kind: string
@@ -182,6 +184,8 @@ export interface Person extends PersonRef {
   /** Null for the public domain. */
   photo_license_url: string | null
   notes: string | null
+  /** Their accounts elsewhere, by platform (`src/socials.ts`), each platform's in the order the seeds give. */
+  socials: Social[]
 }
 
 export interface PersonResponse {

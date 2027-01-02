@@ -5,6 +5,7 @@ import type { Env } from './env'
 import { SQL_IN_USE } from './areas'
 import { officialsCsv } from './csv'
 import { boundaryLoader, boxed, locate } from './locate'
+import { socials } from './socials'
 import { personParty, personTitles, seatTitle, sortTerms, status, today } from './terms'
 import type {
   Appointment, Area, AreaRef, AreaResponse, AreaSummary, ChangesResponse, CommitsResponse, Contact, Entity, Op, Overlap, Person, PersonResponse, PersonSummary,
@@ -324,8 +325,9 @@ const WHO = `(SELECT id FROM people WHERE handle = ?1 OR id = ?1)`
 
 export async function getPerson(db: D1Database, key: string): Promise<PersonResponse | null> {
   const NAMESAKES = `(SELECT id FROM people WHERE short_key = (SELECT short_key FROM people WHERE id = ${WHO}) AND id != ${WHO})`
-  const [people, namesakes, namesakeRoles, terms, roles, sources, appointees] = await db.batch([
+  const [people, accounts, namesakes, namesakeRoles, terms, roles, sources, appointees] = await db.batch([
     db.prepare(`SELECT * FROM people WHERE handle = ?1 OR id = ?1`).bind(key),
+    db.prepare(`SELECT platform, handle FROM socials WHERE person_id = ${WHO} ORDER BY platform, position`).bind(key),
     db.prepare(`SELECT ${TERM_COLS} ${TERM_JOINS} WHERE t.person_id IN ${NAMESAKES} ORDER BY p.name, p.id`).bind(key),
     db.prepare(`SELECT * FROM roles WHERE person_id IN ${NAMESAKES}`).bind(key),
     db.prepare(`
@@ -343,7 +345,8 @@ export async function getPerson(db: D1Database, key: string): Promise<PersonResp
     ).bind(key),
     db.prepare(`SELECT ${TERM_COLS} ${TERM_JOINS} WHERE t.appointer_id = ${WHO} ORDER BY COALESCE(t.start_date, t.observed_on)`).bind(key),
   ]) as [
-    D1Result<Omit<Person, 'headshot_url' | 'wikipedia_url' | 'ballotpedia_url'>>, D1Result<TermRow>, D1Result<RoleRow>,
+    D1Result<Omit<Person, 'headshot_url' | 'wikipedia_url' | 'ballotpedia_url' | 'socials'>>, D1Result<{ platform: string, handle: string }>,
+    D1Result<TermRow>, D1Result<RoleRow>,
     D1Result<TermRow>, D1Result<RoleRow>, D1Result<{ term_id: number, url: string }>, D1Result<TermRow>,
   ]
   const person = people.results[0]
@@ -354,6 +357,7 @@ export async function getPerson(db: D1Database, key: string): Promise<PersonResp
       headshot_url: headshot(person.id, !!person.photo_url),
       wikipedia_url: wikipediaUrl(person.wikipedia),
       ballotpedia_url: ballotpediaUrl(person.ballotpedia),
+      socials: socials(accounts.results),
     },
     namesakes: summaries(namesakes.results, namesakeRoles.results),
     terms: terms.results.map(t => ({

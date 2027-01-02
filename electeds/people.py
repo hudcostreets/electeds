@@ -4,6 +4,7 @@ Comments and the lines not edited are kept as they are."""
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from pathlib import Path
 
 import yaml
@@ -14,14 +15,14 @@ PERSON_LINE = re.compile(r"^([a-z0-9-]+):\s*$")
 ATTR_LINE = re.compile(r"^  ([a-z_]+): ")
 
 
-def scalar(value: str) -> str:
-    """`value` as a YAML scalar on one line, quoted only if it has to be."""
+def scalar(value: str | list[str]) -> str:
+    """`value` as a YAML scalar (or a list, as a flow sequence) on one line, quoted only if it has to be."""
     out = yaml.safe_dump([value], default_flow_style=True, allow_unicode=True, width=1_000_000).strip()
     assert out.startswith("[") and out.endswith("]"), out
     return out[1:-1]
 
 
-def update(path: Path, updates: dict[str, dict[str, str | None]]) -> None:
+def update(path: Path, updates: Mapping[str, Mapping[str, str | list[str] | None]]) -> None:
     """Set attributes of people in `people.yml`; `None` removes one. Adds anyone not there yet, in id order."""
     lines = path.read_text().splitlines(keepends=True)
     order = {k: i for i, k in enumerate(PERSON_ATTRS)}
