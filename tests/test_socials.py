@@ -1,7 +1,7 @@
 import pytest
 
-from electeds.seeds import SeedError, load
-from electeds.socials import from_congress, from_wikidata, merge
+from electeds.seeds import Person, SeedError, load
+from electeds.socials import additions, from_congress, from_wikidata, merge
 from fixtures import COUNTY, STATE, write
 
 
@@ -44,3 +44,28 @@ def test_bad_handle(tmp_path):
     with pytest.raises(SeedError) as e:
         load(write(tmp_path, {"34/state.yml": STATE, "34/counties/017-hudson.yml": COUNTY, "people.yml": people}))
     assert str(e.value).replace(f"{tmp_path}/", "").split("\n") == ["people.yml: anthony-l-romano: not x handles: ['https://x.com/romano']"]
+
+
+def test_additions():
+    people = {
+        "jane-doe": Person("jane-doe", "Jane Doe", socials={"x": ["JaneDoe"]}, socials_sources=["https://county.gov/doe"]),
+        "john-roe": Person("john-roe", "John Roe"),
+        "max-poe": Person("max-poe", "Max Poe"),
+    }
+    updates, errors = additions(people, {
+        "jane-doe": {"x": ["janedoe", "CommDoe"], "instagram": "jane.doe", "sources": ["https://janedoe.com", "https://county.gov/doe"]},
+        "john-roe": {"facebook": "https://facebook.com/roe", "sources": ["https://roe.com"]},
+        "ann-lee": {"x": "AnnLee", "sources": ["https://lee.com"]},
+        "max-poe": {"x": "MaxPoe"},
+    })
+    # "janedoe" is "JaneDoe" already; the sources they had stay first.
+    assert updates == {"jane-doe": {
+        "x": ["JaneDoe", "CommDoe"],
+        "instagram": "jane.doe",
+        "socials_sources": ["https://county.gov/doe", "https://janedoe.com"],
+    }}
+    assert errors == [
+        "john-roe: not handles: facebook 'https://facebook.com/roe'",
+        "ann-lee: no such person",
+        "max-poe: no `sources` linking their accounts",
+    ]

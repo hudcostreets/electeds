@@ -149,7 +149,7 @@ A new type needs a title and a place in the order, in [`src/terms.ts`].
 
 `x`, `bluesky`, `instagram`, `facebook`, `threads`, `tiktok`, `youtube` and `linkedin` each hold a handle, or a list of them (official account first): the part of the account's URL after the platform's domain, without a leading `@` (`x: [SenBooker, CoryBooker]`, `bluesky: corybooker.com`, `linkedin: corybooker` for `linkedin.com/in/corybooker`). YouTube's is the channel's id (`UC…`) or its `@handle`. [`electeds/socials.py`] checks each one's form.
 
-Only accounts someone uses in public life belong here: as an official, a candidate or a public figure, not a private profile. `electeds socials` adds those on each person's Wikidata item, and, for members of Congress, their official accounts from [congress-legislators]; it only adds, keeping what's there first. An account found some other way needs a page of theirs (or their office's, or campaign's) that links to it, in `socials_sources`.
+Only accounts someone uses in public life belong here: as an official, a candidate or a public figure, not a private profile. `electeds socials fetch` adds those on each person's Wikidata item, and, for members of Congress, their official accounts from [congress-legislators]; it only adds, keeping what's there first. An account found some other way needs a page of theirs (or their office's, or campaign's) that links to it, in `socials_sources`; `electeds socials add <file>` adds such findings (person id → platform → handles, with `sources`), checking each handle's form.
 
 `last_name` is for short labels. Set it only where it isn't the last word of the name, leaving out "Jr." and the like (`Watson Coleman`, `Van Drew`).
 

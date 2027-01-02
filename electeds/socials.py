@@ -66,3 +66,32 @@ def merge(old: Socials, new: Socials) -> Socials:
         if have:
             out[p] = have
     return out
+
+
+def additions(people: dict, found: dict) -> tuple[dict[str, dict[str, str | list[str]]], list[str]]:
+    """`people.yml` updates adding `found` (person id → platform → handle or handles, and `sources`: the pages linking
+    them) to `people` (id → `seeds.Person`), and what's wrong with `found`."""
+    updates: dict[str, dict[str, str | list[str]]] = {}
+    errors: list[str] = []
+    for pid, d in found.items():
+        person = people.get(pid)
+        if person is None:
+            errors.append(f"{pid}: no such person")
+            continue
+        if unknown := set(d) - set(PLATFORMS) - {"sources"}:
+            errors.append(f"{pid}: unknown keys {sorted(unknown)}")
+        new = {p: d[p] if isinstance(d[p], list) else [d[p]] for p in PLATFORMS if p in d}
+        if bad := [f"{p} {h!r}" for p, hs in new.items() for h in hs if not isinstance(h, str) or not valid(p, h)]:
+            errors.append(f"{pid}: not handles: {', '.join(bad)}")
+            continue
+        sources = d.get("sources") or []
+        if new and not sources:
+            errors.append(f"{pid}: no `sources` linking their accounts")
+            continue
+        merged = merge(person.socials, new)
+        changed: dict[str, str | list[str]] = {k: v[0] if len(v) == 1 else v for k, v in merged.items() if v != person.socials.get(k)}
+        if changed:
+            links = list(dict.fromkeys([*person.socials_sources, *sources]))
+            changed["socials_sources"] = links
+            updates[pid] = changed
+    return updates, errors

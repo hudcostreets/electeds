@@ -296,11 +296,16 @@ def links_cmd(data_dir: Path):
 CONGRESS_SOCIAL = "https://unitedstates.github.io/congress-legislators/legislators-social-media.json"
 
 
-@cli.command("socials")
+@cli.group("socials")
+def socials_cmd():
+    """People's accounts elsewhere (`x`, `bluesky`, … in `people.yml`)."""
+
+
+@socials_cmd.command("fetch")
 @data_dir_opt
-def socials_cmd(data_dir: Path):
-    """Add people's accounts elsewhere (`x`, `bluesky`, … in `people.yml`) from their Wikidata items and, for members of
-    Congress, congress-legislators (their official accounts, listed first). Only adds: handles already there stay first."""
+def socials_fetch_cmd(data_dir: Path):
+    """Add accounts from people's Wikidata items and, for members of Congress, congress-legislators (their official
+    accounts, listed first). Only adds: handles already there stay first."""
     seeds = _load(data_dir)
     qids = {p.id: p.wikidata for p in seeds.people.values() if p.wikidata}
     items = wikidata.entities(qids.values(), "claims")
@@ -319,6 +324,22 @@ def socials_cmd(data_dir: Path):
     people.update(data_dir / "people.yml", updates)
     n = sum(len(v) if isinstance(v, list) else 1 for u in updates.values() for v in u.values())
     err(f"{len(qids)} people with a Wikidata item, {len(congress)} members of Congress: {len(updates)} people gained {n} accounts")
+    _load(data_dir)
+
+
+@socials_cmd.command("add")
+@data_dir_opt
+@argument("found", type=ClickPath(dir_okay=False, exists=True, path_type=Path))
+def socials_add_cmd(data_dir: Path, found: Path):
+    """Add accounts found on people's own pages: FOUND maps person id → platform → handle (or handles), and `sources`,
+    the pages linking them, which go in `socials_sources`. Only adds; checks every handle's form first."""
+    seeds = _load(data_dir)
+    updates, errors = socials.additions(seeds.people, yaml.safe_load(found.read_text()) or {})
+    if errors:
+        sys.exit("\n".join(errors))
+    people.update(data_dir / "people.yml", updates)
+    n = sum(len(v) if isinstance(v, list) else 1 for u in updates.values() for k, v in u.items() if k != "socials_sources")
+    err(f"{len(updates)} people gained accounts ({n} handles in all)")
     _load(data_dir)
 
 
