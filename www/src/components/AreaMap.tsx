@@ -80,6 +80,8 @@ export function AreaMap({ areas, frame, focus, zoom = false, pin }: Props) {
 
   if (!drawn) return null
   const lit = drawn.areas.some(a => a.id === hot?.id)
+  // Under an earlier map's district, the one this map highlights is outlined on top, to compare the two.
+  const was = overlay && focus ? drawn.areas.find(a => a.id === focus) : undefined
   const track = (a: MapArea) => ({ clientX: x, clientY: y, pointerType }: PointerEvent) => {
     if (pointerType === 'touch') return  // a tap opens the page
     setHover(a)
@@ -115,10 +117,18 @@ export function AreaMap({ areas, frame, focus, zoom = false, pin }: Props) {
             {overlay.siblings.map(d => <path key={d} className="sibling" d={d} />)}
             <path className="hot-fill" d={overlay.d} clipPath={`url(#${clip})`} />
             <path className="hot-edge" d={overlay.d} />
+            {was && <path className="was-focus" d={was.d} />}
           </g>
         )}
         {pin && <Pin at={drawn.project([pin.lon, pin.lat])} />}
       </svg>
+      {hot && (lit || overlay) && (
+        <figcaption className="pointed-caption">
+          {overlay
+            ? <>Filled: <strong>{hot.name}</strong>, its map’s other districts dashed.{was && <> Outlined: {was.name}.</>}</>
+            : <strong>{hot.name}</strong>}
+        </figcaption>
+      )}
       {hover && (
         <FloatingPortal>
           <div ref={refs.setFloating} className="tooltip" style={floatingStyles}>
