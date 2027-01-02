@@ -418,8 +418,7 @@ parties:
   sources:
   - https://en.wikipedia.org/wiki/George_E._Williams_(New_Jersey_politician)
   - https://en.wikipedia.org/wiki/New_Jersey%27s_7th_legislative_district
-  notes: From Wikipedia only. It cites the Philadelphia Inquirer of June 28, 1995 ("Williams joins GOP, assailing Democrats
-    in Camden County"), which says he "joined the ranks of the Republicans yesterday". I didn't fetch the clipping (newspapers.com/clip/114125398).
+  notes: From Wikipedia only. It cites the Philadelphia Inquirer of June 28, 1995 ("Williams joins GOP, assailing Democrats in Camden County"), which says he "joined the ranks of the Republicans yesterday"; that clipping (newspapers.com/clip/114125398) wasn't checked.
 - session: 2000
   house: S
   district: 3
@@ -431,9 +430,7 @@ parties:
   sources:
   - https://en.wikipedia.org/wiki/New_Jersey%27s_3rd_legislative_district
   - https://en.wikipedia.org/wiki/Raymond_Zane
-  notes: Not in the worklist. The day comes from a footnote in the Wikipedia district table; his article says only "February
-    2001". The Legislative Digests don't record party switches. The spelling is the 1996 roster's; I had no 2000 roster to
-    check against.
+  notes: The day comes from a footnote in the Wikipedia district table; his article says only "February 2001". The Legislative Digests don't record party switches. The spelling is the 1996 roster's; no 2000 roster was checked.
 - session: 2002
   house: A
   district: 38
@@ -1521,8 +1518,7 @@ changes:
   sources:
   - https://pub.njleg.gov/publications/legislative-digest/20060209.htm
   - https://en.wikipedia.org/wiki/Oadline_Truitt
-  notes: 'Not on the worklist. The seat was vacant from Jan. 10, 2006: Evelyn Williams, chosen for the new term, resigned
-    before it began.'
+  notes: 'The seat was vacant from Jan. 10, 2006: Evelyn Williams, chosen for the new term, resigned before it began.'
 - session: 2006
   house: S
   district: 31
@@ -1747,8 +1743,7 @@ changes:
   start: 2010-01-19
   sources:
   - https://pub.njleg.gov/publications/legislative-digest/011910.htm
-  notes: Not on the worklist. Succeeded Dana L. Redd after the seat sat vacant from Jan. 1, 2010. Won the Nov. 2010 special
-    election and took the oath again Dec. 6, 2010.
+  notes: Succeeded Dana L. Redd after the seat sat vacant from Jan. 1, 2010. Won the Nov. 2010 special election and took the oath again Dec. 6, 2010.
 - session: 2010
   house: A
   district: 5
@@ -1988,8 +1983,7 @@ changes:
   start: 2012-03-05
   sources:
   - https://pub.njleg.gov/publications/legislative-digest/030512.htm
-  notes: Not on the worklist (the roster shows three Active rows). The digest of 2012-03-05 records her oath, so the seat
-    was vacant from the session's start; the reason was not researched.
+  notes: The digest of 2012-03-05 records her oath, so the seat was vacant from the session's start, for a reason these sources don't give.
 - session: 2012
   house: A
   district: 16
@@ -1998,8 +1992,7 @@ changes:
   sources:
   - https://pub.njleg.gov/publications/legislative-digest/013012.htm
   - https://en.wikipedia.org/wiki/Peter_J._Biondi
-  notes: Not on the worklist (the roster shows three Active rows). The seat was vacant from the session's start (Peter J.
-    Biondi died on 2011-11-10, two days after being re-elected).
+  notes: 'The seat was vacant from the session''s start: Peter J. Biondi died on 2011-11-10, two days after being re-elected.'
 - session: 2012
   house: A
   district: 24
@@ -2484,8 +2477,7 @@ changes:
   sources:
   - https://newjerseyglobe.com/in-memoriam/senator-anthony-bucco-dies-at-81/
   - https://en.wikipedia.org/wiki/Anthony_R._Bucco
-  notes: 'Died. The worklist''s four rows are two people repeated (a cross-join of roster keys 148 and 419): Anthony R. Bucco
-    (father, key 148, Deceased) and Anthony M. Bucco (son, key 419, Active).'
+  notes: Died in office; his son, Anthony M. Bucco, was appointed to the seat.
 - session: 2018
   house: S
   district: 25
@@ -2540,7 +2532,7 @@ changes:
   sources:
   - https://pub.njleg.gov/publications/legislative-digest/012918.htm
   - https://newjerseyglobe.com/section-2/newest-legislator-takes-oath/
-  notes: Not on the worklist (the roster shows three Active rows); she replaced Oliver.
+  notes: Replaced Sheila Y. Oliver, who became lieutenant governor.
 - session: 2018
   house: A
   district: 36
@@ -2660,9 +2652,7 @@ changes:
   sources:
   - https://pub.njleg.gov/publications/legislative-digest/020320.htm
   - https://newjerseyglobe.com/legislature/bucco-would-be-the-5th-sitting-senator-to-run-for-assembly/
-  notes: Not on the worklist (the roster shows three Active rows). The digest of 2020-02-03 records her oath for the 219th,
-    so the seat was vacant from the session's start (Anthony M. Bucco, the Republican Assembly nominee when his father died,
-    ran for this seat in November 2019 with no intention of keeping it, per NJ Globe, and stayed in the Senate).
+  notes: 'The digest of 2020-02-03 records her oath for the 219th Legislature, so the seat was vacant from the session''s start: Anthony M. Bucco, the Republican Assembly nominee when his father died, ran for this seat in November 2019 with no intention of keeping it, per NJ Globe, and stayed in the Senate.'
 - session: 2020
   house: S
   district: 37

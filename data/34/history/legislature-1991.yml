@@ -498,9 +498,8 @@ offices:
     - https://pub.njleg.gov/leg-databases/9899data/DBASE.ZIP
     - https://pub.njleg.gov/leg-databases/2000data/dbase.zip
     - https://en.wikipedia.org/wiki/Raymond_Zane
-    notes: Not in the worklist. The day comes from a footnote in the Wikipedia district table; his article says only "February
-      2001". The Legislative Digests don't record party switches. The spelling is the 1996 roster's; I had no 2000 roster
-      to check against.
+    notes: The day comes from a footnote in the Wikipedia district table; his article says only "February 2001". The Legislative
+      Digests don't record party switches. The spelling is the 1996 roster's; no 2000 roster was checked.
   - name: Raymond J. Zane
     seat: district-3@1991
     party: R
@@ -1672,7 +1671,8 @@ offices:
     - https://en.wikipedia.org/wiki/New_Jersey%27s_7th_legislative_district
     - https://en.wikipedia.org/wiki/George_E._Williams_(New_Jersey_politician)
     notes: From Wikipedia only. It cites the Philadelphia Inquirer of June 28, 1995 ("Williams joins GOP, assailing Democrats
-      in Camden County"), which says he "joined the ranks of the Republicans yesterday". I didn't fetch the clipping (newspapers.com/clip/114125398).
+      in Camden County"), which says he "joined the ranks of the Republicans yesterday"; that clipping (newspapers.com/clip/114125398)
+      wasn't checked.
   - name: Steven M. Petrillo
     seat: district-7@1991
     party: D

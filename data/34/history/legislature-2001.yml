@@ -576,8 +576,8 @@ offices:
     sources:
     - https://pub.njleg.gov/leg-databases/2010data/dbase.zip
     - https://pub.njleg.gov/publications/legislative-digest/011910.htm
-    notes: Not on the worklist. Succeeded Dana L. Redd after the seat sat vacant from Jan. 1, 2010. Won the Nov. 2010 special
-      election and took the oath again Dec. 6, 2010.
+    notes: Succeeded Dana L. Redd after the seat sat vacant from Jan. 1, 2010. Won the Nov. 2010 special election and took
+      the oath again Dec. 6, 2010.
   - name: John H. Adler
     seat: district-6@2001
     party: D
@@ -2466,8 +2466,7 @@ offices:
     - https://pub.njleg.gov/leg-databases/2006data/dbase.zip
     - https://pub.njleg.gov/publications/legislative-digest/20060209.htm
     - https://en.wikipedia.org/wiki/Oadline_Truitt
-    notes: 'Not on the worklist. The seat was vacant from Jan. 10, 2006: Evelyn Williams, chosen for the new term, resigned
-      before it began.'
+    notes: 'The seat was vacant from Jan. 10, 2006: Evelyn Williams, chosen for the new term, resigned before it began.'
   - name: Cleopatra G. Tucker
     seat: district-28@2001
     party: D

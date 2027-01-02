@@ -913,8 +913,7 @@ offices:
     - https://pub.njleg.gov/leg-databases/2018data/DB2018_TEXT.zip
     - https://newjerseyglobe.com/in-memoriam/senator-anthony-bucco-dies-at-81/
     - https://en.wikipedia.org/wiki/Anthony_R._Bucco
-    notes: 'Died. The worklist''s four rows are two people repeated (a cross-join of roster keys 148 and 419): Anthony R.
-      Bucco (father, key 148, Deceased) and Anthony M. Bucco (son, key 419, Active).'
+    notes: Died in office; his son, Anthony M. Bucco, was appointed to the seat.
   - name: Anthony M. Bucco
     seat: district-25@2011
     party: R
@@ -1531,8 +1530,8 @@ offices:
     - https://pub.njleg.gov/leg-databases/2018data/DB2018_TEXT.zip
     - https://pub.njleg.gov/leg-databases/2020data/DB2020_TEXT.zip
     - https://pub.njleg.gov/leg-databases/2022data/DB2022.zip
-    notes: Not on the worklist (the roster shows three Active rows). The digest of 2012-03-05 records her oath, so the seat
-      was vacant from the session's start; the reason was not researched.
+    notes: The digest of 2012-03-05 records her oath, so the seat was vacant from the session's start, for a reason these
+      sources don't give.
   - name: Angel Fuentes
     seat: district-5@2011
     party: D
@@ -2019,8 +2018,7 @@ offices:
     - https://pub.njleg.gov/publications/legislative-digest/013012.htm
     - https://en.wikipedia.org/wiki/Peter_J._Biondi
     - https://pub.njleg.gov/leg-databases/2014data/DB2014_TEXT.zip
-    notes: Not on the worklist (the roster shows three Active rows). The seat was vacant from the session's start (Peter J.
-      Biondi died on 2011-11-10, two days after being re-elected).
+    notes: 'The seat was vacant from the session''s start: Peter J. Biondi died on 2011-11-10, two days after being re-elected.'
   - name: Andrew Zwicker
     seat: district-16@2011
     party: D
@@ -2415,9 +2413,9 @@ offices:
     - https://pub.njleg.gov/publications/legislative-digest/020320.htm
     - https://newjerseyglobe.com/legislature/bucco-would-be-the-5th-sitting-senator-to-run-for-assembly/
     - https://pub.njleg.gov/leg-databases/2022data/DB2022.zip
-    notes: Not on the worklist (the roster shows three Active rows). The digest of 2020-02-03 records her oath for the 219th,
-      so the seat was vacant from the session's start (Anthony M. Bucco, the Republican Assembly nominee when his father died,
-      ran for this seat in November 2019 with no intention of keeping it, per NJ Globe, and stayed in the Senate).
+    notes: 'The digest of 2020-02-03 records her oath for the 219th Legislature, so the seat was vacant from the session''s
+      start: Anthony M. Bucco, the Republican Assembly nominee when his father died, ran for this seat in November 2019 with
+      no intention of keeping it, per NJ Globe, and stayed in the Senate.'
   - name: Jay Webber
     seat: district-26@2011
     party: R
@@ -2770,7 +2768,7 @@ offices:
     - https://newjerseyglobe.com/section-2/newest-legislator-takes-oath/
     - https://pub.njleg.gov/leg-databases/2020data/DB2020_TEXT.zip
     - https://pub.njleg.gov/leg-databases/2022data/DB2022.zip
-    notes: Not on the worklist (the roster shows three Active rows); she replaced Oliver.
+    notes: Replaced Sheila Y. Oliver, who became lieutenant governor.
   - name: Benjie E. Wimberly
     seat: district-35@2011
     party: D
