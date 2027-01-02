@@ -56,6 +56,37 @@ function Pinned({ areas, at }: { areas: Area[], at: string }) {
   return <AreaMap areas={siblings} frame={focus.parent_id} focus={focus.id} pin={{ lat: Number(lat), lon: Number(lon) }} />
 }
 
+/** Most local first, for a spot outside New Jersey. */
+const OUTSIDE_ORDER = ['transportation_district', 'port_district', 'state', 'states']
+
+/**
+ * A spot in no New Jersey county. In New York, parts of it are areas here (the MTA's district, the Port District, the
+ * state), so it shows the officials we have for those.
+ */
+function Outside({ areas, terms, at, label }: { areas: Area[], terms: PointResponse['terms'], at: string, label?: string }) {
+  const state = areas.find(a => a.kind === 'state')
+  const bodies = areas
+    .map(area => ({ area, terms: terms.filter(t => t.office.jurisdiction_id === area.id) }))
+    .filter(b => b.terms.length > 0)
+    .sort((a, b) => OUTSIDE_ORDER.indexOf(a.area.kind) - OUTSIDE_ORDER.indexOf(b.area.kind))
+  return (
+    <>
+      <section>
+        <h1>Outside New Jersey</h1>
+        {bodies.length
+          ? <p>{label ?? 'That spot'} is {state ? `in ${state.name}` : 'outside New Jersey'}. This site covers New Jersey’s officials, and only some of {state ? `${state.name}’s` : 'its neighbors’'}. Here’s who it has for this spot.</p>
+          : <p>{label ?? 'That spot'} isn’t in any New Jersey county, so there’s nobody here to show.</p>}
+      </section>
+      {bodies.map(({ area, terms }) => (
+        <Section key={area.id} title={<AreaLink area={area} />}>
+          {/* Unfolded: most of these bodies are all appointees. */}
+          <Officials terms={terms} at={at} />
+        </Section>
+      ))}
+    </>
+  )
+}
+
 function Results({ data, label, accuracy }: { data: PointResponse } & FoundState) {
   const [atParam, setAt] = useUrlState('at', stringParam())
   const at = atParam && YMD_RE.test(atParam) ? atParam : today()
@@ -63,14 +94,9 @@ function Results({ data, label, accuracy }: { data: PointResponse } & FoundState
   const areas = data.areas.filter(a => inUse(a, at))
   const near = data.near.filter(n => inUse(n.area, at))
   const { terms } = data
-  if (!areas.length) {
-    return (
-      <section>
-        <h1>Outside New Jersey</h1>
-        <p>{label ?? 'That spot'} isn’t in any New Jersey county, so there’s nobody here to show.</p>
-      </section>
-    )
-  }
+  const county = areas.find(a => a.kind === 'county')
+  if (!county) return <Outside areas={areas} terms={terms} at={at} label={label} />
+  const place = areas.find(a => a.kind === 'ward') ?? areas.find(a => a.kind === 'muni') ?? county
   // Each government here, most local first, with the parts of it the spot is in. Congress's seats are the state's.
   const governments = areas.filter(a => ['state', 'county', 'muni'].includes(a.kind)).reverse()
     .flatMap(area => {
@@ -83,8 +109,6 @@ function Results({ data, label, accuracy }: { data: PointResponse } & FoundState
       ]
     })
     .filter(g => g.terms.length > 0)
-  const place = areas.find(a => a.kind === 'ward') ?? areas.find(a => a.kind === 'muni') ?? areas.find(a => a.kind === 'county')!
-  const county = areas.find(a => a.kind === 'county')!
   return (
     <>
       <section className="split">

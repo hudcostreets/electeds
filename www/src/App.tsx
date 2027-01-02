@@ -11,7 +11,7 @@ import FindPage from './pages/FindPage'
 import Home from './pages/Home'
 import PersonPage from './pages/PersonPage'
 import { useQuery } from '@tanstack/react-query'
-import { Loading } from './components/bits'
+import { Loading, PageErrorBoundary } from './components/bits'
 import { personQuery, useAreas } from './lib/api'
 
 export const REPO = 'https://github.com/hudcostreets/electeds'
@@ -52,7 +52,7 @@ function PathPage() {
 
 export default function App() {
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const { theme, cycle } = useTheme()
   const { openOmnibar } = useHotkeysContext()
   useEffect(() => {
@@ -89,14 +89,16 @@ export default function App() {
         </button>
       </header>
       <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/cards" element={<CardsPage />} />
-          <Route path="/changes" element={<ChangesPage />} />
-          <Route path="/find" element={<FindPage />} />
-          <Route path="/people/:id" element={<OldPersonPath />} />
-          <Route path="*" element={<PathPage />} />
-        </Routes>
+        <PageErrorBoundary resetKey={`${pathname}${search}`}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/cards" element={<CardsPage />} />
+            <Route path="/changes" element={<ChangesPage />} />
+            <Route path="/find" element={<FindPage />} />
+            <Route path="/people/:id" element={<OldPersonPath />} />
+            <Route path="*" element={<PathPage />} />
+          </Routes>
+        </PageErrorBoundary>
       </main>
       <footer className="site">
         <p>

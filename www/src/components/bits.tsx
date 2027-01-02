@@ -1,5 +1,5 @@
 /** Small shared pieces. */
-import { useEffect, type ReactNode } from 'react'
+import { Component, useEffect, type ErrorInfo, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE_NAME } from '../../../src/site'
 import { HttpError } from '../lib/api'
@@ -50,3 +50,35 @@ export const Section = ({ title, aside, children }: { title: ReactNode, aside?: 
     {children}
   </section>
 )
+
+/**
+ * A page that throws while rendering shows what went wrong, under the site's header, instead of a blank window. A new
+ * `resetKey` (the URL) clears it, without remounting a page that didn't fail.
+ */
+export class PageErrorBoundary extends Component<{ resetKey: string, children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null }
+
+  static getDerivedStateFromError(error: Error) {
+    return { error }
+  }
+
+  componentDidUpdate(prev: { resetKey: string }) {
+    if (this.state.error && prev.resetKey !== this.props.resetKey) this.setState({ error: null })
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error(error, info.componentStack)
+  }
+
+  render() {
+    const { error } = this.state
+    if (!error) return this.props.children
+    return (
+      <section>
+        <h1>Something went wrong</h1>
+        <p className="error">This page hit an error: {error.message}</p>
+        <p><Link to="/">Start from the map</Link>, or search.</p>
+      </section>
+    )
+  }
+}
