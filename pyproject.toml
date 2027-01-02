@@ -25,6 +25,11 @@ electeds = "electeds.cli:cli"
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.uv]
+# uv's own Pythons, not a system one (as on CI's runners), whose SQLite may parse decimals a unit off in the last place:
+# `electeds load` hashes and diffs rows as SQLite parses them (`tests/test_d1.py::test_sqlite_parses_floats_exactly`).
+python-preference = "only-managed"
+
 [tool.hatch.build.targets.wheel]
 packages = ["electeds"]
 

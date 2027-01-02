@@ -1,4 +1,7 @@
+import json
 import re
+import sqlite3
+from pathlib import Path
 
 from electeds.d1 import LocalD1, apply, normalize, plan
 from electeds.sql import clear_load_meta, inserts
@@ -234,3 +237,14 @@ def test_statements_fit():
     people = [s for s in p.stmts if s.startswith("INSERT INTO people")]
     assert (len(people), max(len(s) for s in p.stmts) < 100_000) == (3, True)
     assert re.findall(r"rebuilt \(new table\), (\d+) rows", lines(p)[3]) == ["600"]
+
+
+def test_sqlite_parses_floats_exactly():
+    """A load hashes and diffs the build's rows as this machine's SQLite parses them, so loads from different machines
+    agree only if it parses decimals to the nearest double, as Python does. Some system SQLites are off by a unit in the
+    last place (CI's was, for one of these); `python-preference` in `pyproject.toml` keeps to uv's own Pythons."""
+    index = json.loads((Path(__file__).parent.parent / "www/public/geo/boundaries.json").read_text())
+    coords = [c for a in index["areas"].values() for c in a["bbox"]]
+    db = sqlite3.connect(":memory:")
+    parsed = [v for v, in db.execute("SELECT column1 FROM (VALUES " + ", ".join(f"({c!r})" for c in coords) + ")")]
+    assert (len(coords) > 1000, [(c, v) for c, v in zip(coords, parsed) if c != v]) == (True, [])
