@@ -2,7 +2,8 @@
 -- committee roll call with each member's vote.
 --
 -- Loaded from the Legislature's bulk downloads (https://pub.njleg.gov/), not from `data/`: `electeds leg build`
--- renders `build/leg.sql`, which drops these tables, recreates them from this file, and loads every mirrored session.
+-- renders `build/leg.sql`, which drops these tables, recreates them from this file, and loads every mirrored session;
+-- `electeds load leg` writes only what changed.
 -- The seed build (`schema.sql`) leaves them alone. No foreign keys to the seed tables, so either can be rebuilt alone.
 --
 -- A session is the Legislature that starts in an even year: 2024 is 2024–25. Bills are `<type><number>` ('S4834',
@@ -117,7 +118,7 @@ CREATE INDEX idx_leg_bill_subjects_subject ON leg_bill_subjects(subject);
 -- this roll call matches, which says what the vote decided ('PS': passed the Senate; 'PA PBH': passed the Assembly,
 -- and so both houses).
 CREATE TABLE leg_roll_calls (
-  id INTEGER PRIMARY KEY,       -- assigned by each build: use `key` to refer to a roll call
+  id INTEGER PRIMARY KEY,       -- from `key` (`electeds/sql.py`'s `stable_id`)
   key TEXT NOT NULL UNIQUE,     -- 'S-20260112-S4834-3rdg-final-passage', 'STR-202512041100-S4834-r-sca'
   session INTEGER NOT NULL,
   bill TEXT NOT NULL,

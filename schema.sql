@@ -2,8 +2,10 @@
 --
 -- The seed files under `data/` are the source of truth. `electeds build` renders
 -- `build/seed.sql`: it drops these tables, recreates them from this file, and
--- loads the seeds. D1 is a derived artifact, so schema changes need no
--- migrations; edit this file and rebuild.
+-- loads the seeds. `electeds load seed` writes only what changed, and rebuilds a
+-- table whose definition here changed, so schema changes need no migrations;
+-- edit this file and rebuild. Ids derive from each row's natural key, so a row
+-- keeps its id when others come and go.
 --
 -- Dates are ISO `YYYY-MM-DD`. Term and role windows are half-open:
 -- [start_date, end_date). A term with an unknown start is in effect from
@@ -94,7 +96,7 @@ CREATE INDEX idx_seats_office ON seats(office_id);
 CREATE INDEX idx_seats_area ON seats(area_id);
 
 CREATE TABLE terms (
-  id INTEGER PRIMARY KEY,
+  id INTEGER PRIMARY KEY,        -- from the seat, the person and the start (`electeds/sql.py`'s `stable_id`)
   person_id TEXT NOT NULL REFERENCES people(id),
   seat_id TEXT NOT NULL REFERENCES seats(id),
   party TEXT,                    -- 'D' | 'R' | …, at the time of the term
@@ -142,13 +144,14 @@ CREATE TABLE contacts (
 CREATE UNIQUE INDEX idx_contacts ON contacts(office_id, COALESCE(person_id, ''));
 
 CREATE TABLE sources (
-  id INTEGER PRIMARY KEY,
+  id INTEGER PRIMARY KEY,        -- from the URL
   url TEXT NOT NULL UNIQUE
 );
 
 CREATE TABLE term_sources (
   term_id INTEGER NOT NULL REFERENCES terms(id),
   source_id INTEGER NOT NULL REFERENCES sources(id),
+  position INTEGER NOT NULL,     -- its place in the term's list of sources
   PRIMARY KEY (term_id, source_id)
 );
 

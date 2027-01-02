@@ -1,7 +1,7 @@
 name: CI
 
-# Every push / PR: tests, seed checks, type-check, site build. On `main`: rebuild the D1 DB
-# from `data/`, then deploy the Worker and site (`wrangler.toml`: D1 binding,
+# Every push / PR: tests, seed checks, type-check, site build. On `main`: bring the D1 DB up to
+# `data/` (`electeds load seed`: only what changed), then deploy the Worker and site (`wrangler.toml`: D1 binding,
 # `electeds.hccs.dev`, `electeds-api.hccs.dev`). Deploy waits for the repo's Cloudflare credentials: secret
 # `CLOUDFLARE_API_TOKEN` and variable `CLOUDFLARE_ACCOUNT_ID`.
 on:

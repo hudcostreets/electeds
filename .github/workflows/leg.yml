@@ -2,7 +2,7 @@ name: Legislative records
 
 # Every Tuesday: download the Legislature's bulk files for the sessions in `sources/njleg.yml` where they changed
 # (`electeds leg fetch`), copy the new versions into the private R2 bucket `electeds-archive` (`electeds leg mirror`),
-# rebuild the `leg_*` tables in D1, and commit the updated manifest. A push that changes how the tables are built, or
+# load the `leg_*` tables into D1 (`electeds load leg`: only what changed), and commit the updated manifest. A push that changes how the tables are built, or
 # a manual run, rebuilds them either way (CI's deploy leaves them alone). Runs only this repo's code on the
 # Legislature's files: no agents.
 on:

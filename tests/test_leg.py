@@ -5,6 +5,7 @@ import zipfile
 from pathlib import Path
 
 from electeds import leg
+from electeds.sql import stable_id
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -179,15 +180,17 @@ def test_render():
     s = leg.load(2024, {p: b for p, b in FILES.items() if leg.sessions_of([p]) == [2024]}, KEYS)
     db = sqlite3.connect(":memory:")
     db.executescript(leg.render((ROOT / "schema-leg.sql").read_text(), [s]))
-    assert db.execute("SELECT id, key, yes, no, abstain, not_voting, history_seq FROM leg_roll_calls ORDER BY id").fetchall() == [
-        (1, "S-20260112-S4834-3rdg-final-passage", 2, 1, 0, 0, 2),
-        (2, "S-20260112-S4834-3rdg-final-passage-2", 1, 1, 0, 1, 3),
-        (3, "STR-202512041100-S4834-r-sca", 1, 0, 1, 1, None),
+    # Ids derive from the keys, so they don't change when other roll calls come and go.
+    second = stable_id("S-20260112-S4834-3rdg-final-passage-2")
+    assert db.execute("SELECT id, key, yes, no, abstain, not_voting, history_seq FROM leg_roll_calls ORDER BY key").fetchall() == [
+        (stable_id("S-20260112-S4834-3rdg-final-passage"), "S-20260112-S4834-3rdg-final-passage", 2, 1, 0, 0, 2),
+        (second, "S-20260112-S4834-3rdg-final-passage-2", 1, 1, 0, 1, 3),
+        (stable_id("STR-202512041100-S4834-r-sca"), "STR-202512041100-S4834-r-sca", 1, 0, 1, 1, None),
     ]
-    assert db.execute("SELECT roll_call, legislator_id, vote FROM leg_votes WHERE roll_call = 2 ORDER BY legislator_id").fetchall() == [
-        (2, "benjie-e-wimberly", "not voting"),
-        (2, "nicholas-p-scutari", "yes"),
-        (2, "pamela-r-lampitt", "no"),
+    assert db.execute("SELECT roll_call, legislator_id, vote FROM leg_votes WHERE roll_call = ? ORDER BY legislator_id", (second,)).fetchall() == [
+        (second, "benjie-e-wimberly", "not voting"),
+        (second, "nicholas-p-scutari", "yes"),
+        (second, "pamela-r-lampitt", "no"),
     ]
     assert db.execute("SELECT * FROM legislators ORDER BY id").fetchall() == [
         ("benjie-e-wimberly", "Benjie E. Wimberly", "Wimberly, Benjie E."),

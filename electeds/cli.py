@@ -21,7 +21,8 @@ from electeds.history import congress as congress_history, fetch_legislators
 from electeds.rosters import ROSTER, compare, fetch, fetch_page
 from electeds.seeds import Area, Seeds, SeedError, load, load_texts
 from electeds.shapes import build as build_shapes, past_path as past_shapes_path
-from electeds.sql import render
+from electeds import d1
+from electeds.sql import TABLES as SEED_TABLES, IdCollision, render
 from electeds.updates import vet
 
 err = partial(print, file=sys.stderr)
@@ -162,13 +163,50 @@ def build_cmd(data_dir: Path, no_history: bool, out: Path):
     seeds = _load(data_dir)
     _check_photos(seeds)
     commits, changes = ([], []) if no_history else _history(data_dir)
-    sql = render(seeds, SCHEMA.read_text(), commits, changes, _boundaries(seeds.areas))
+    try:
+        sql = render(seeds, SCHEMA.read_text(), commits, changes, _boundaries(seeds.areas))
+    except IdCollision as e:
+        sys.exit(str(e))
     if str(out) == "-":
         sys.stdout.write(sql)
         return
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(sql)
     err(f"wrote {out}: {len(sql):,} bytes")
+
+
+@cli.command("load")
+@option("-d", "--db", type=ClickPath(dir_okay=False, path_type=Path), help="Load this SQLite file instead (a copy of the database, say)")
+@option("-f", "--full", is_flag=True, help="Rebuild every table, changed or not")
+@option("-n", "--dry-run", is_flag=True, help="Print what would change; write nothing")
+@option("-r", "--remote", is_flag=True, help="Load the D1 database in `wrangler.toml` (needs CLOUDFLARE_API_TOKEN)")
+@option("-s", "--sql", type=ClickPath(dir_okay=False, path_type=Path), help="The build to load; default: `build/<name>.sql`")
+@argument("name", type=Choice(["seed", "leg"]))
+def load_cmd(db: Path | None, full: bool, dry_run: bool, remote: bool, sql: Path | None, name: str):
+    """Bring D1 up to a build, writing only what changed: `seed` (`electeds build`) or `leg` (`electeds leg build`).
+
+    Tables whose content matches what `load_meta` says was last loaded are skipped; the rest are read back from D1 and
+    diffed; a table whose definition changed is rebuilt, with the tables that reference it. See `electeds/d1.py`."""
+    if remote == (db is not None):
+        sys.exit("give one of --remote or --db")
+    path, tables = {"seed": (SEED_SQL, SEED_TABLES), "leg": (LEG_SQL, leg.TABLES)}[name]
+    path = sql or path
+    try:
+        target = d1.RemoteD1.from_env(ROOT / "wrangler.toml") if remote else d1.LocalD1(db)
+        p = d1.plan(name, path.read_text(), tables, target, full=full)
+        if p.skipped:
+            err(f"{name}: unchanged since the last load; nothing to write")
+            return
+        for t in p.tables:
+            err(f"  {t}")
+        size = sum(len(s) for s in p.stmts)
+        if dry_run:
+            err(f"{name}: would run {len(p.stmts)} statements ({size:,} bytes)")
+            return
+        written = d1.apply(p, target)
+    except d1.LoadError as e:
+        sys.exit(str(e))
+    err(f"{name}: ran {len(p.stmts)} statements ({size:,} bytes); D1 wrote {written:,} rows")
 
 
 @cli.command("changes")
@@ -575,7 +613,10 @@ def _leg_sessions(archive: Path, data_dir: Path) -> list[leg.Session]:
 @option("-o", "--out", type=ClickPath(dir_okay=False, path_type=Path), default=LEG_SQL, help="SQL output path")
 def leg_build_cmd(archive: Path, data_dir: Path, out: Path):
     """Write SQL that rebuilds the `leg_*` tables from the mirrored files (`schema-leg.sql`)."""
-    sql = leg.render(LEG_SCHEMA.read_text(), _leg_sessions(archive, data_dir))
+    try:
+        sql = leg.render(LEG_SCHEMA.read_text(), _leg_sessions(archive, data_dir))
+    except IdCollision as e:
+        sys.exit(str(e))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(sql)
     err(f"wrote {out}: {len(sql):,} bytes")

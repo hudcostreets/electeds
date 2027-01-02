@@ -1,6 +1,6 @@
 # Seed files
 
-These YAML files are the source of truth for the electeds DB. `electeds build` checks them and renders `build/seed.sql`, which rebuilds D1 (tables and rows); `pnpm seed:local` / `pnpm seed:remote` build and load it. Edit here, run `electeds check`, rebuild; never edit D1 directly. A new area also needs a boundary and an outline: see [Local development].
+These YAML files are the source of truth for the electeds DB. `electeds build` checks them and renders `build/seed.sql`, which rebuilds D1 (tables and rows); `pnpm seed:local` / `pnpm seed:remote` build and load it (remotely, writing only what changed). Edit here, run `electeds check`, rebuild; never edit D1 directly. A new area also needs a boundary and an outline: see [Local development].
 
 Layout: one file per jurisdiction (three for the state), under its state FIPS: `34/state.yml`, `34/legislature.yml`, `34/congress.yml`, `34/counties/017-hudson.yml`, `34/munis/3401736000-jersey-city.yml`, … Past holders of offices are in `34/history/`, generated (see [History](#history)).
 

@@ -27,7 +27,7 @@ import yaml
 from electeds.paths import slug
 from electeds.rosters import full_name
 from electeds.seeds import Seeds
-from electeds.sql import inserts
+from electeds.sql import clear_load_meta, inserts, stable_ids
 
 API = "https://www.njleg.state.nj.us/api/downloads"
 PUB = "https://pub.njleg.gov"
@@ -421,6 +421,7 @@ def render(schema: str, sessions: Iterable[Session]) -> str:
     sessions = list(sessions)
     stmts = [f"DROP TABLE IF EXISTS {t};" for t in TABLES]
     stmts.append(schema.rstrip("\n"))
+    stmts += clear_load_meta("leg")
     legislators: dict[str, tuple[str, str]] = {}
     subjects: dict[str, tuple[str, str | None]] = {}
     for s in sorted(sessions, key=lambda s: s.year):  # the latest session's names and headings win
@@ -428,7 +429,6 @@ def render(schema: str, sessions: Iterable[Session]) -> str:
         subjects.update(s.subjects)
     stmts += inserts("legislators", ("id", "name", "sort_name"), [(id, *v) for id, v in sorted(legislators.items())])
     stmts += inserts("leg_subjects", ("key", "name", "parent"), [(k, *v) for k, v in sorted(subjects.items())])
-    n_roll_calls = 0
     for s in sessions:
         stmts += inserts("leg_members", ("session", "roster_key", "legislator_id", "house", "district", "party", "status", "position"), s.members)
         stmts += inserts("leg_committees", ("session", "code", "name", "house", "type"), s.committees)
@@ -444,8 +444,7 @@ def render(schema: str, sessions: Iterable[Session]) -> str:
         stmts += inserts("leg_bill_actions", ("session", "bill", "seq", "date", "house", "action", "comment"), s.actions)
         stmts += inserts("leg_sponsors", ("session", "bill", "seq", "legislator_id", "type", "added", "withdrawn"), s.sponsors)
         stmts += inserts("leg_bill_subjects", ("session", "bill", "subject"), s.bill_subjects)
-        numbered = list(enumerate(s.roll_calls, n_roll_calls + 1))
-        n_roll_calls += len(numbered)
+        numbered = list(zip(stable_ids([rc.id for rc in s.roll_calls], "roll calls", unique=True), s.roll_calls, strict=True))
         stmts += inserts(
             "leg_roll_calls",
             ("id", "key", "session", "bill", "date", "time", "house", "committee", "action", "yes", "no", "abstain", "not_voting", "history_seq"),

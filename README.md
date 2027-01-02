@@ -137,7 +137,7 @@ There are no scores, ratings or picks of "key votes", just the record. Endpoints
 
 - `electeds leg fetch -s 2024` mirrors a session's files into `build/njleg/`, and records each file's size, date and content hash in [`sources/njleg.yml`]. Without `-s`, it refreshes the sessions already there.
 - `electeds leg mirror` copies each version of each file into the private R2 bucket `electeds-archive`, as `njleg/<path>/<sha256>`, so a file the Legislature changes or removes is still there.
-- `electeds leg build` writes `build/leg.sql`, which rebuilds those tables; `pnpm leg:local` and `pnpm leg:remote` build and load it. The seed build leaves these tables alone.
+- `electeds leg build` writes `build/leg.sql`, which rebuilds those tables; `pnpm leg:local` and `pnpm leg:remote` build and load it (remotely, writing only what changed: see [Deploying](#deploying)). The seed build leaves these tables alone.
 - [`leg.yml`] fetches and mirrors every Tuesday, then rebuilds the tables and commits the manifest. A push that changes `electeds/leg.py` or `schema-leg.sql` rebuilds them too.
 - `electeds leg bill 2024 S4834` prints a bill's history and its roll calls, with every member's vote.
 - `electeds leg check` lists floor roll calls whose counts match no tally in the bill's history. So far that's 22 of 2,543; most are off by a vote or two in the Legislature's own records.
@@ -167,7 +167,9 @@ After adding areas, run these two, in order:
 
 ## Deploying
 
-[`wrangler.toml`] declares everything deployed: the Worker, the site's files, the D1 binding, the two custom domains (wrangler creates their DNS records), and logs. CI ([`.github/workflows/ci.yml`]) tests every push; on `main` it runs `pnpm seed:remote` to rebuild D1, then `pnpm run deploy` (build the site, `wrangler deploy`), then a smoke test. D1 goes first so that a new table is there before the Worker that reads it.
+[`wrangler.toml`] declares everything deployed: the Worker, the site's files, the D1 binding, the two custom domains (wrangler creates their DNS records), and logs. CI ([`.github/workflows/ci.yml`]) tests every push; on `main` it runs `pnpm seed:remote` to load D1, then `pnpm run deploy` (build the site, `wrangler deploy`), then a smoke test. D1 goes first so that a new table is there before the Worker that reads it.
+
+`electeds load seed --remote` (and `leg`) writes only what changed, since D1 bills every row written. A table whose content matches what it last loaded (recorded in D1's `load_meta`) is skipped; the rest are read back and diffed; a table whose definition changed is rebuilt, with the tables that reference it. `-n` prints what it would write; `-f` rebuilds every table. Row ids derive from natural keys (a term's seat, person and start), so one new row doesn't renumber the rest.
 
 CI deploys once the repo has a Cloudflare API token (secret `CLOUDFLARE_API_TOKEN`) and the HCCS account id (variable `CLOUDFLARE_ACCOUNT_ID`). The token (account-owned, "electeds deploy") has, on the HCCS account: Workers Scripts Edit, D1 Edit, Account Settings Read; on the `hccs.dev` zone: Workers Routes Edit, DNS Edit, Zone Read.
 

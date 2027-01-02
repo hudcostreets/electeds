@@ -1,8 +1,11 @@
-"""Render loaded seeds as SQL that rebuilds the D1 DB: drop every table, recreate it from `schema.sql`, load the rows."""
+"""Render loaded seeds as SQL that rebuilds the D1 DB: drop every table, recreate it from `schema.sql`, load the rows.
+`electeds load` writes only what changed (`electeds/d1.py`)."""
 
 from __future__ import annotations
 
 import json
+from collections import Counter
+from hashlib import sha256
 from collections.abc import Sequence
 from dataclasses import asdict
 
@@ -17,6 +20,40 @@ TABLES = (
     "areas",
 )
 MAX_STATEMENT = 50_000  # bytes; D1 caps a statement at 100 KB
+# What `electeds load` last loaded into D1, per table (`electeds/d1.py`). A full load clears its rows, so the next
+# `electeds load` compares every table with D1.
+LOAD_META = "CREATE TABLE IF NOT EXISTS load_meta (name TEXT PRIMARY KEY, sha256 TEXT NOT NULL, loaded_at TEXT NOT NULL);"
+
+
+def clear_load_meta(load: str) -> list[str]:
+    return [LOAD_META, f"DELETE FROM load_meta WHERE name = '{load}' OR name LIKE '{load}:%';"]
+
+
+class IdCollision(Exception):
+    pass
+
+
+def stable_id(key: str) -> int:
+    """A row id from the row's natural key, so it stays put when other rows come and go: the first 52 bits of its
+    SHA-256, exact as a JavaScript number."""
+    return int(sha256(key.encode()).hexdigest()[:13], 16)
+
+
+def stable_ids(keys: Sequence[str], what: str, unique: bool = False) -> list[int]:
+    """`stable_id` for each key; a key seen again gets `#2`, `#3`, … (or, `unique`, is an error)."""
+    seen: Counter[str] = Counter()
+    ids: list[int] = []
+    owner: dict[int, str] = {}
+    for key in keys:
+        seen[key] += 1
+        if seen[key] > 1 and unique:
+            raise IdCollision(f"two {what} are both {key!r}")
+        k = key if seen[key] == 1 else f"{key}#{seen[key]}"
+        i = stable_id(k)
+        if owner.setdefault(i, k) != k:
+            raise IdCollision(f"{what} {owner[i]!r} and {k!r} hash to the same id")
+        ids.append(i)
+    return ids
 
 
 def _json(v) -> str:
@@ -70,6 +107,7 @@ def render(
     """`boundaries`: the index `electeds boundaries` writes."""
     stmts = [f"DROP TABLE IF EXISTS {t};" for t in TABLES]
     stmts.append(schema.rstrip("\n"))
+    stmts += clear_load_meta("seed")
     areas = sorted(seeds.areas.values(), key=lambda a: _depth(seeds, a.id))
     stmts += inserts(
         "areas",
@@ -118,12 +156,12 @@ def render(
             for s in seeds.seats.values()
         ],
     )
-    source_ids: dict[str, int] = {}
-    term_sources: list[tuple[int, int]] = []
-    for term_id, t in enumerate(seeds.terms, 1):
-        for url in t.sources:
-            source_id = source_ids.setdefault(url, len(source_ids) + 1)
-            term_sources.append((term_id, source_id))
+    term_ids = stable_ids([f"{t.seat_id}|{t.person_id}|{t.start or ''}" for t in seeds.terms], "terms")
+    urls = list(dict.fromkeys(url for t in seeds.terms for url in t.sources))
+    source_ids = dict(zip(urls, stable_ids(urls, "sources", unique=True), strict=True))
+    term_sources: list[tuple[int, int, int]] = []
+    for term_id, t in zip(term_ids, seeds.terms, strict=True):
+        term_sources += [(term_id, source_ids[url], i) for i, url in enumerate(dict.fromkeys(t.sources))]
     stmts += inserts(
         "terms",
         (
@@ -135,7 +173,7 @@ def render(
                 i, t.person_id, t.seat_id, t.party, t.start, t.end, t.observed, t.since, t.basis, t.notes,
                 int(t.acting), t.appointed_by, t.nominated, t.confirmed, t.expires, t.appointer_id,
             )
-            for i, t in enumerate(seeds.terms, 1)
+            for i, t in zip(term_ids, seeds.terms, strict=True)
         ],
     )
     stmts += inserts(
@@ -155,7 +193,7 @@ def render(
         ],
     )
     stmts += inserts("sources", ("id", "url"), [(i, url) for url, i in source_ids.items()])
-    stmts += inserts("term_sources", ("term_id", "source_id"), sorted(set(term_sources)))
+    stmts += inserts("term_sources", ("term_id", "source_id", "position"), term_sources)
     stmts += inserts("commits", ("sha", "date", "subject"), [(c.sha, c.date, c.subject) for c in commits])
     stmts += inserts(
         "changes",

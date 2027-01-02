@@ -102,7 +102,7 @@ def test_render_changelog():
     commits = [Commit("abc", "2026-12-17T00:00:00Z", "Cedeño leaves")]
     changes = [Change("abc", "changed", "term", "s/fanny-cedeno", "34017", "fanny-cedeno", {"end_date": [None, "2026-12-20"]})]
     lines = render(Seeds(), "", commits, changes).split("\n")
-    assert lines[len(TABLES) + 2:] == [  # after a header, the drops and the (empty) schema
+    assert lines[len(TABLES) + 4:] == [  # after a header, the drops, the (empty) schema and clearing `load_meta`
         "INSERT INTO commits (sha, date, subject) VALUES",
         "('abc', '2026-12-17T00:00:00Z', 'Cedeño leaves');",
         "INSERT INTO changes (id, sha, op, entity, key, area_id, person_id, fields) VALUES",

@@ -267,7 +267,8 @@ function scopedTerms(db: D1Database, scope: string, at: string | null, key: stri
       SELECT r.* FROM roles r
       WHERE r.office_id IN (
         SELECT DISTINCT s.office_id FROM seats s WHERE s.area_id IN (SELECT id FROM scope)
-      ) ${at ? `AND ${activeAt('r')}` : ''}`,
+      ) ${at ? `AND ${activeAt('r')}` : ''}
+      ORDER BY COALESCE(r.start_date, r.observed_on), r.rowid`,
     ).bind(at, key),
   ]
 }
@@ -324,7 +325,7 @@ export async function getPerson(db: D1Database, id: string): Promise<PersonRespo
       JOIN sources src ON src.id = ts.source_id
       JOIN terms t ON t.id = ts.term_id
       WHERE t.person_id = ?
-      ORDER BY ts.term_id, src.id`,
+      ORDER BY ts.term_id, ts.position`,
     ).bind(id),
     db.prepare(`SELECT ${TERM_COLS} ${TERM_JOINS} WHERE t.appointer_id = ? ORDER BY COALESCE(t.start_date, t.observed_on)`).bind(id),
   ]) as [
